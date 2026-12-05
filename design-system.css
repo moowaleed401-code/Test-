@@ -604,15 +604,15 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .hb-chip:focus-visible{outline:2px solid var(--ds-red);outline-offset:2px}
 .hb-chip .hb-thumb{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#f2ecea}
 .hb-chip .hb-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.hb-chip.hb-search{width:50px;height:50px;padding:0;gap:0;justify-content:center;color:var(--ds-red);background:#fff;border:1.5px solid var(--ds-red);box-shadow:0 2px 8px rgba(140,15,20,.18)}
-.hb-chip.hb-search svg{width:24px;height:24px;stroke:var(--ds-red)}
-.hb-chip.hb-search:hover,.hb-chip.hb-search.open{background:var(--ds-red);color:#fff;border-color:var(--ds-red)}
-.hb-chip.hb-search:hover svg,.hb-chip.hb-search.open svg{stroke:#fff}
+.hb-chip.hb-search{width:58px;height:50px;padding:0;gap:0;justify-content:center;color:#fff;background:var(--ds-red);border:1px solid var(--ds-red);border-radius:16px;box-shadow:0 2px 8px rgba(140,15,20,.28)}
+.hb-chip.hb-search svg{width:24px;height:24px;stroke:#fff}
+.hb-chip.hb-search:hover{background:#a3151b;border-color:#a3151b;color:#fff;box-shadow:0 6px 16px rgba(140,15,20,.32)}
+.hb-chip.hb-search.open{background:var(--ds-red);color:#fff;border-color:var(--ds-red);box-shadow:0 0 0 3px rgba(140,15,20,.25)}
 @media(max-width:600px){
   .hb-bar{padding-top:16px}
   .hb-chips{gap:8px;padding:4px 12px 12px;scroll-padding-inline:12px}
   .hb-chip{height:42px;padding:0 14px 0 6px;gap:8px;font-size:13.5px;max-width:190px;border-radius:999px}
   .hb-chip .hb-thumb{width:30px;height:30px}
-  .hb-chip.hb-search{width:42px;height:42px;padding:0}
+  .hb-chip.hb-search{width:48px;height:42px;padding:0;border-radius:14px}
   .hb-chip.hb-search svg{width:20px;height:20px}
 }

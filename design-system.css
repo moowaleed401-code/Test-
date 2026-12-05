@@ -159,7 +159,8 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .fx-hdr-hidden .site-header{transform:translateY(-100%)}
 #page-menu:has(#view-inner.active.gallery-mode) > .site-header,#page-menu:has(#view-inner.active.offers-mode) > .site-header,#page-menu:has(#view-product.active) > .site-header{display:none}
 @media(max-width:1000px){.site-header .bt b{font-size:22px}.site-header .sh-nav{gap:18px}}
-@media(max-width:820px){.site-header{grid-template-columns:auto 1fr auto}.site-header .clock{display:none}.site-header .bt span{display:none}}
+@media(max-width:820px){.site-header{grid-template-columns:auto 1fr auto}.site-header .bt span{display:none}}
+@media(max-width:640px){.site-header .clock{display:none}}
 @media(max-width:640px){
   .site-header{height:56px;grid-template-columns:auto 1fr auto;column-gap:10px}
   .site-header .burger{width:22px;height:16px}
@@ -585,3 +586,8 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .pg-bottom .ds-btn{text-decoration:none}
 @media(max-width:640px){.pg-bottom{aspect-ratio:auto;min-height:240px;padding:28px 0}.pg-bottom .pg-copy{max-width:86%}}
 #pgBranches .pg-bottom .pg-copy{inset:auto;position:relative;transform:none;max-width:min(520px,70%)}
+
+/* Header clock: tap the icon to hide or show the time */
+.site-header .clock{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.site-header .clock.is-collapsed{padding:0 11px;gap:0}
+.site-header .clock.is-collapsed .kiosk-clock{display:none!important}

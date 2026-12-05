@@ -336,7 +336,9 @@ function pickDish(cat) {
   const list = (liveState.products[cat.id] || []).filter(Boolean);
   if (!list.length) return null;
   const fid = (homeGridCfg().featured || {})[String(cat.id)];
-  return (fid && list.find(p => String(p.id) === String(fid))) || list.find(p => p.imageUrl) || list[0];
+  const named = list.filter(p => p.name && String(p.name).trim());
+  const pool = named.length ? named : list;
+  return (fid && list.find(p => String(p.id) === String(fid))) || pool.find(p => p.imageUrl) || pool[0];
 }
 function dishPriceHTML(p) {
   let v = null;
@@ -379,12 +381,15 @@ function renderHomeChips() {
   if (!bar || !box) return;
   bar.hidden = !(chipsOn || searchOn);
   const searchChip = searchOn
-    ? `<button class="hb-chip hb-search${homeSearchOpen ? ' open' : ''}" type="button" aria-label="بحث" aria-expanded="${homeSearchOpen ? 'true' : 'false'}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>` : '';
+    ? `<button class="hb-chip hb-search${homeSearchOpen ? ' open' : ''}" type="button" aria-label="بحث" aria-expanded="${homeSearchOpen ? 'true' : 'false'}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>` : '';
   const shortcuts = chipsOn ? liveState.categories.map((cat, ci) => {
     const d = isMenuCat(cat) ? pickDish(cat) : null;
     if (!d) return '';
     const pi = (liveState.products[cat.id] || []).indexOf(d);
-    return `<button class="hb-chip" type="button" data-cat-idx="${ci}" data-prod-idx="${pi}">${escapeHtml(d.name || '')}</button>`;
+    const label = String(d.name || '').trim() || String(cat.name || '').trim();
+    if (!label) return '';
+    const thumb = d.imageUrl ? `<img class="hb-thumb" src="${escapeHtml(cldOptimize(d.imageUrl, 96))}" alt="" loading="lazy" decoding="async"/>` : '';
+    return `<button class="hb-chip hb-prod" type="button" data-cat-idx="${ci}" data-prod-idx="${pi}" title="${escapeHtml(String(cat.name || ''))}">${thumb}<span class="hb-label">${escapeHtml(label)}</span></button>`;
   }).join('') : '';
   box.innerHTML = searchChip + shortcuts;
 }

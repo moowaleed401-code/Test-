@@ -1,0 +1,14 @@
+{
+  "name": "أنوار لبنان — مخبز وحلويات",
+  "short_name": "أنوار لبنان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0A3626",
+  "icons": [
+    { "src": "./logo.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1620,3 +1620,15 @@ if (document.readyState === 'loading') {
   startPolling();
   setTimeout(checkScrollIndicator, 600);
 })();
+
+// Header clock: tap the clock to hide or show the time text
+document.addEventListener('click', (e) => {
+  const clock = e.target.closest && e.target.closest('.site-header .clock');
+  if (clock) clock.classList.toggle('is-collapsed');
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.site-header .clock')) {
+    e.preventDefault();
+    e.target.classList.toggle('is-collapsed');
+  }
+});

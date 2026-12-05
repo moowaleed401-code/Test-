@@ -622,11 +622,11 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
    whole screen width instead of stopping at 1200px (Moo, Dec 6 2026). Below
    1200px the old 1200px cap never bound, so every narrower view was already
    edge to edge and is untouched — phone portrait keeps its compact layout.
-   The grid auto-fills ~230px columns, so wide screens get more columns at the
-   reference card size instead of stretched cards. */
+   The grid keeps the same 4 columns per row as the iPad layout at every
+   width (Moo: 4 per line, not 5 or 6), so the cards grow with the screen. */
 @media(min-width:1200px){
   .hb-bar{max-width:none;width:100%;margin:0;padding:26px 0 0}
   .hb-chips{justify-content:space-between;gap:clamp(12px,1.1vw,26px);padding:6px var(--hm-pad) 16px;scroll-padding-inline:var(--hm-pad)}
   .home-search{max-width:none;width:100%;margin:0;padding:6px var(--hm-pad) 0}
-  #homeGrid{max-width:none;width:100%;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:18px var(--hm-pad) 25px}
+  #homeGrid{max-width:none;width:100%;padding:18px var(--hm-pad) 25px}
 }

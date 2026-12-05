@@ -418,14 +418,31 @@ function renderHomeGrid() {
 }
 
 /* One delegated listener (no inline handlers → CSP-safe). */
+/* Chip tap: open the category that holds the product, scroll to it and give
+   it a light shake so the visitor lands on the exact item they tapped
+   (Moo, Dec 6 2026). */
+function hgHighlightProduct(id) {
+  if (id == null) return;
+  const safe = String(id).replace(/[^\w-]/g, '');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const card = document.querySelector('#view-inner .prod-card[data-hero-id="' + safe + '"]');
+    if (!card) return;
+    card.scrollIntoView({ behavior: reducedMotionMQ && reducedMotionMQ.matches ? 'auto' : 'smooth', block: 'center' });
+    card.classList.remove('hg-wiggle');
+    void card.offsetWidth;
+    card.classList.add('hg-wiggle');
+    setTimeout(() => card.classList.remove('hg-wiggle'), 2000);
+  }));
+}
 function hgActivate(card) {
   const cat = liveState.categories[Number(card.dataset.catIdx)];
   if (!cat) return;
   if (card.dataset.prodIdx !== undefined) {
     const p = (liveState.products[cat.id] || [])[Number(card.dataset.prodIdx)];
     if (p) {
-      if (window.PRODUCT_PAGE !== false && document.getElementById('view-product') && findProductById(p.id)) { safeInvoke(openProduct, p.id); return; }
-      safeInvoke(openCategory, String(cat.id || '')); return;
+      safeInvoke(openCategory, String(cat.id || ''));
+      hgHighlightProduct(p.id);
+      return;
     }
   }
   openCategoryCard(cat);

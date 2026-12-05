@@ -688,3 +688,10 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
   #view-inner .prod-card .prod-img-wrap,#view-inner .prod-card.wide .prod-img-wrap,#view-inner .prod-card.tall .prod-img-wrap{border-radius:10px}
   #view-inner .prod-body,#view-inner .prod-card.wide .prod-body{padding:9px 6px 10px}
 }
+
+
+/* ── Tapped-item highlight: a light shake + red glow on the product card the
+   visitor tapped in the home chips bar (Moo, Dec 6 2026) ── */
+@keyframes hgWiggle{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-2.2deg) scale(1.03)}30%{transform:rotate(2deg) scale(1.03)}45%{transform:rotate(-1.6deg) scale(1.03)}60%{transform:rotate(1.2deg) scale(1.03)}75%{transform:rotate(-.6deg) scale(1.02)}}
+#view-inner .prod-card.hg-wiggle{position:relative;z-index:5;animation:hgWiggle .9s ease-in-out 2;box-shadow:0 0 0 3px var(--ds-red),0 12px 30px rgba(140,15,20,.22)!important}
+@media(prefers-reduced-motion:reduce){#view-inner .prod-card.hg-wiggle{animation:none}}

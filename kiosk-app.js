@@ -357,16 +357,13 @@ function hgFavHTML(id) {
   const on = hgIsFav(id);
   return `<button class="hg-fav${on ? ' on' : ''}" type="button" data-fav-id="${escapeHtml(id)}" aria-label="مفضلة" aria-pressed="${on ? 'true' : 'false'}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.6 17.3 3.2 13.9 3.2 10c0-2.7 2.1-4.8 4.7-4.8 1.6 0 3.1.8 4.1 2.2 1-1.4 2.5-2.2 4.1-2.2 2.6 0 4.7 2.1 4.7 4.8 0 3.9-3.4 7.3-8.8 10.7Z"/></svg></button>`;
 }
-function hgGoHTML() {
-  return `<span class="hg-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>`;
-}
 function hgDishCard(p, cat, catIdx, prodIdx, i, withTag) {
   const name = escapeHtml(p.name || '');
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   const heroId = String(p.id != null ? p.id : 'p' + i);
   const tag = withTag && cat.name ? `<span class="hg-tag">${escapeHtml(cat.name)}</span>` : '';
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-prod-idx="${prodIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(p.imageUrl || cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgFavHTML(heroId)}${hgGoHTML()}</div>
+    <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(p.imageUrl || cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgFavHTML(heroId)}</div>
     <div class="info"><div class="name">${name}</div><div class="price">${dishPriceHTML(p)}${tag}</div></div>
   </div>`;
 }
@@ -375,7 +372,7 @@ function hgCategoryCard(cat, catIdx, i) {
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   const heroId = 'cat-' + String(cat.id != null ? cat.id : catIdx);
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgFavHTML(heroId)}${hgGoHTML()}</div>
+    <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgFavHTML(heroId)}</div>
     <div class="info"><div class="name">${name}</div><div class="price hg-count">${escapeHtml(countLabel(cat))}</div></div>
   </div>`;
 }

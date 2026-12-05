@@ -575,9 +575,6 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 :is(#pgBranches,#pgCatering) .pg-copy{direction:ltr;text-align:left;max-width:min(480px,56%)}
 #pgBranches .pg-binfo h3,#pgBranches .pg-bsub{unicode-bidi:plaintext;text-align:left}
 
-/* Header clock: icon only */
-.site-header .clock{width:40px;padding:0;justify-content:center;gap:0}
-.site-header .clock .kiosk-clock{display:none!important}
 /* Branches page: image banner under the branches (same look as the cover on top) */
 .pg-bottom{position:relative;direction:ltr;overflow:hidden;aspect-ratio:3.4/1;min-height:230px;max-height:420px;background:linear-gradient(135deg,#ecebea,#dddcda);display:flex;align-items:center}
 .pg-bottom>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

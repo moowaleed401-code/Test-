@@ -51,7 +51,12 @@
    Shows the first script error / failed file at the bottom of the page. Tap it to dismiss. */
 (function () {
   var shown = false;
+  // Visitors must never see a raw error box. Turn it on only with ?debug=1 in the address (or localStorage anwarDebug=1).
+  var debug = false;
+  try { debug = /[?&]debug=1(&|$)/.test(location.search) || localStorage.getItem('anwarDebug') === '1'; } catch (e) {}
   function show(msg) {
+    try { console.warn('[site error]', msg); } catch (e) {}
+    if (!debug) return;
     if (shown) return; shown = true;
     var d = document.createElement('div');
     d.setAttribute('role', 'alert');

@@ -594,3 +594,25 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 
 /* Tablet portrait: tighter header so clock, nav and brand keep their own space */
 @media(min-width:641px) and (max-width:900px){.site-header{column-gap:10px}.site-header .sh-left{gap:12px}.site-header .sh-nav{gap:14px;font-size:14px}.site-header .clock{height:34px;gap:8px;padding:0 13px 0 14px;font-size:14px}.site-header .clock.is-collapsed{padding:0 10px}.site-header .bt b{font-size:19px}}
+
+/* Home chips bar: polished, product thumbnails, red search icon */
+.hb-bar{padding-top:26px}
+.hb-chips{gap:12px;padding:6px 18px 16px;scroll-snap-type:x proximity;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.hb-chip{scroll-snap-align:start;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 8px;border:1px solid #ece7e4;border-radius:999px;background:#fff;color:#2a1a1a;font:600 15px var(--ds-font-ui);box-shadow:0 2px 8px rgba(60,20,20,.08);max-width:240px;transition:transform .15s,box-shadow .2s,border-color .2s,color .2s}
+.hb-chip:hover{border-color:var(--ds-red);color:var(--ds-red);box-shadow:0 6px 16px rgba(140,15,20,.16)}
+.hb-chip:active{transform:scale(.97)}
+.hb-chip:focus-visible{outline:2px solid var(--ds-red);outline-offset:2px}
+.hb-chip .hb-thumb{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#f2ecea}
+.hb-chip .hb-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hb-chip.hb-search{width:50px;height:50px;padding:0;gap:0;justify-content:center;color:var(--ds-red);background:#fff;border:1.5px solid var(--ds-red);box-shadow:0 2px 8px rgba(140,15,20,.18)}
+.hb-chip.hb-search svg{width:24px;height:24px;stroke:var(--ds-red)}
+.hb-chip.hb-search:hover,.hb-chip.hb-search.open{background:var(--ds-red);color:#fff;border-color:var(--ds-red)}
+.hb-chip.hb-search:hover svg,.hb-chip.hb-search.open svg{stroke:#fff}
+@media(max-width:600px){
+  .hb-bar{padding-top:16px}
+  .hb-chips{gap:8px;padding:4px 12px 12px;scroll-padding-inline:12px}
+  .hb-chip{height:42px;padding:0 14px 0 6px;gap:8px;font-size:13.5px;max-width:190px;border-radius:999px}
+  .hb-chip .hb-thumb{width:30px;height:30px}
+  .hb-chip.hb-search{width:42px;height:42px;padding:0}
+  .hb-chip.hb-search svg{width:20px;height:20px}
+}

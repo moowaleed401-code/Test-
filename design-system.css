@@ -630,3 +630,68 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
   .home-search{max-width:none;width:100%;margin:0;padding:6px var(--hm-pad) 0}
   #homeGrid{max-width:none;width:100%;padding:18px var(--hm-pad) 25px}
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Reference-look redesign (Moo, Dec 6 2026): soft rounded media cards with
+   an inset image, a heart in the top corner, a white circle button at the
+   bottom corner, dark bold price, and a plain gray pill search box — the
+   "After" UI from Moo's reference image. Appended last so these rules win
+   over the earlier home/inner card rules at equal specificity.
+   ═══════════════════════════════════════════════════════════════════════ */
+/* ── Search box: plain light-gray pill, no border (reference search bar) ── */
+.home-search-box{max-width:none;height:52px;padding:0 20px;border:0;border-radius:999px;background:#f4f4f5;box-shadow:none;color:#6e6e73}
+.home-search-box:focus-within{border:0;background:#f4f4f5;color:#1c1c1e;box-shadow:0 0 0 2px #d9d9de}
+.home-search-box input{color:#1c1c1e;font-weight:500}
+.home-search-box input::placeholder{color:#8e8e93;font-weight:500}
+.home-search-box .hsb-clear{background:#e4e4e7;color:#5a5a5e}
+
+/* ── Chips: same pill look, lighter border and shadow (reference filters) ── */
+.hb-chip{border:1px solid #e7e5e3;box-shadow:0 1px 5px rgba(60,40,30,.06)}
+.hb-chip:hover{border-color:var(--ds-red)}
+
+/* ── Home category cards: inset rounded image + heart + circle button ── */
+.hg-card{border-radius:22px;background:#fff;box-shadow:0 4px 20px rgba(30,22,18,.08);padding:10px 10px 0}
+.hg-card:hover{box-shadow:0 10px 28px rgba(30,22,18,.13)}
+.hg-media{position:relative;border-radius:15px;overflow:hidden;background:#f6f4f2}
+.hg-card .hg-img{border-radius:0}
+.hg-fav{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#4a4a4c;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.14);transition:transform .15s ease,color .15s ease;-webkit-tap-highlight-color:transparent}
+.hg-fav:hover{color:#e5484d}
+.hg-fav:active{transform:scale(.88)}
+.hg-fav.on{color:#e5484d}
+.hg-fav.on svg{fill:#e5484d}
+.hg-go{position:absolute;bottom:8px;inset-inline-end:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:#fff;color:#1c1c1e;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.2);pointer-events:none}
+.hg-card .info{height:auto;min-height:76px;padding:12px 8px 14px}
+.hg-card .name{font:600 16px/1.3 var(--ds-font-ui);color:#1c1c1e}
+.hg-card .price{margin-top:6px;color:#8e8e93}
+.hg-card .price small{font:500 13px var(--ds-font-ui);color:#8e8e93}
+.hg-card .price b{font:700 20px var(--ds-font-ui);color:#1c1c1e}
+.hg-card .hg-dash{font:700 20px var(--ds-font-ui);color:#1c1c1e}
+.hg-card .price.hg-count{font:500 13.5px var(--ds-font-ui);color:#8e8e93}
+@media(max-width:600px){
+  .hg-card{border-radius:16px;padding:6px 6px 0}
+  .hg-media{border-radius:11px}
+  .hg-fav{top:5px;inset-inline-end:5px;width:24px;height:24px}
+  .hg-fav svg{width:13px;height:13px}
+  .hg-go{bottom:5px;inset-inline-end:5px;width:24px;height:24px}
+  .hg-go svg{width:13px;height:13px}
+  .hg-card .info{min-height:56px;padding:8px 6px 10px}
+  .hg-card .name{font-size:13px}
+  .hg-card .price.hg-count{font-size:11.5px;margin-top:3px}
+}
+
+/* ── Category page product cards: same inset-media reference look ── */
+#view-inner .prod-card{border-radius:20px;box-shadow:0 4px 20px rgba(30,22,18,.08);padding:10px 10px 0}
+#view-inner .prod-card.show:hover{box-shadow:0 10px 28px rgba(30,22,18,.13)}
+#view-inner .prod-card .prod-img-wrap,#view-inner .prod-card.wide .prod-img-wrap,#view-inner .prod-card.tall .prod-img-wrap{width:auto;margin:0;border-radius:13px;overflow:hidden}
+#view-inner .prod-card .prod-name,#view-inner .prod-card.wide .prod-name{color:#1c1c1e}
+#view-inner .prod-price{color:#1c1c1e}
+#view-inner .prod-price .prod-currency{color:#8e8e93}
+#view-inner .prod-price.dash{color:#1c1c1e}
+#view-inner .prod-sizeprice-chip{color:#1c1c1e}
+#view-inner .prod-body,#view-inner .prod-card.wide .prod-body{padding:11px 8px 14px}
+@media(max-width:600px){
+  #view-inner .prod-card{border-radius:16px;padding:6px 6px 0}
+  #view-inner .prod-card .prod-img-wrap,#view-inner .prod-card.wide .prod-img-wrap,#view-inner .prod-card.tall .prod-img-wrap{border-radius:10px}
+  #view-inner .prod-body,#view-inner .prod-card.wide .prod-body{padding:9px 6px 10px}
+}

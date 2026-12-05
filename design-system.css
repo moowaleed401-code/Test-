@@ -591,3 +591,6 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .site-header .clock{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .site-header .clock.is-collapsed{padding:0 11px;gap:0}
 .site-header .clock.is-collapsed .kiosk-clock{display:none!important}
+
+/* Tablet portrait: tighter header so clock, nav and brand keep their own space */
+@media(min-width:641px) and (max-width:900px){.site-header{column-gap:10px}.site-header .sh-left{gap:12px}.site-header .sh-nav{gap:14px;font-size:14px}.site-header .clock{height:34px;gap:8px;padding:0 13px 0 14px;font-size:14px}.site-header .clock.is-collapsed{padding:0 10px}.site-header .bt b{font-size:19px}}

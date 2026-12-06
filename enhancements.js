@@ -623,3 +623,34 @@
   });
   window.addEventListener('load', armGallery);
 })();
+
+/* ═══ holo-card.js ═══ */
+/* فويل لماع بيتحرك مع الإصبع على كارت الصنف. لمس بس، وبيتقفل مع تقليل الحركة. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var timers = new WeakMap();
+  function paint(card, x, y) {
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var px = ((x - r.left) / r.width) * 100, py = ((y - r.top) / r.height) * 100;
+    card.style.setProperty('--holo-x', px.toFixed(1) + '%');
+    card.style.setProperty('--holo-y', py.toFixed(1) + '%');
+    card.style.setProperty('--holo-a', (60 + px * 1.2).toFixed(0));
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (reduce.matches) return;
+    var card = e.target.closest && e.target.closest('.prod-card');
+    if (!card) return;
+    var p = e.touches && e.touches[0] ? e.touches[0] : e;
+    paint(card, p.clientX, p.clientY);
+    card.classList.add('holo-on');
+    clearTimeout(timers.get(card));
+    timers.set(card, setTimeout(function () { card.classList.remove('holo-on'); }, 700));
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (reduce.matches || !e.touches || !e.touches[0]) return;
+    var card = e.target.closest && e.target.closest('.prod-card');
+    if (card) paint(card, e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+})();

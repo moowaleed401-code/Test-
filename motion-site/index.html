@@ -39,10 +39,10 @@
     text-shadow:0 calc(6 * var(--u)) calc(26 * var(--u)) rgba(90,60,30,.18);
     font-weight:800;line-height:1;white-space:nowrap;color:#fff;
     letter-spacing:.005em;
-    top:calc(40 * var(--u));
-    height:calc(430 * var(--u));
+    top:calc(72 * var(--u));
+    height:calc(380 * var(--u));
     display:flex;align-items:center;justify-content:center;
-    font-size:calc(430 * var(--u));
+    font-size:calc(380 * var(--u));
     opacity:.95;
     z-index:1;
   }
@@ -244,7 +244,7 @@ stage.addEventListener('touchend', e => {
 
 const wordCtx = document.createElement('canvas').getContext('2d');
 function fitWords() {
-  const cap = matchMedia('(max-width:700px)').matches ? 300 : 430;
+  const cap = matchMedia('(max-width:700px)').matches ? 300 : 380;
   wordCtx.font = '800 100px Tajawal, system-ui, sans-serif';
   document.querySelectorAll('.word').forEach(el => {
     const w = wordCtx.measureText(el.textContent.trim()).width || 1;

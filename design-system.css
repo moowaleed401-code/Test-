@@ -691,6 +691,10 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .is-grab{display:flex;justify-content:center;align-items:center;height:26px;background:none;border:0;cursor:pointer;flex:none}
 .is-grab span{width:44px;height:5px;border-radius:999px;background:#d8d8dc}
 .is-scroll{overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:18px}
+/* أثناء View Transition من الكارت للشيت: الشيت يبقى في مكانه على طول، والصورة هي اللي تكبر
+   (الشريحة العادية بتاعت الشيت بتتقفل هنا عشان الصورة تكون هي الحركة) */
+html.vt-sheet .item-sheet .is-panel{transition:none;transform:none}
+html.vt-sheet .item-sheet .is-backdrop{transition:none}
 .is-media{height:230px;background:#f4f2f0;overflow:hidden}
 .is-media img{width:100%;height:100%;object-fit:cover;display:block}
 .is-body{padding:16px 20px 0}

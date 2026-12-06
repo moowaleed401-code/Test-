@@ -173,6 +173,7 @@
   var vt = document.startViewTransition ? document.startViewTransition.bind(document) : null;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var current = null; // { id, card }
+  var sheetFrom = null; // { id, card } — card the open item sheet came from
 
   function nameFor(id) { return 'hero-' + String(id).replace(/[^a-zA-Z0-9_-]/g, '_'); }
   function setName(el, id) { if (el) { el.style.viewTransitionName = nameFor(id); el.style.viewTransitionClass = 'hero'; } }
@@ -196,7 +197,20 @@
     setName(img, id);
     var t = vt(function () {
       clearName(img);                                   // old snapshot is already captured
-      card.onclick(e);                                  // kiosk-app's own handler (product page or photo viewer)
+      document.documentElement.classList.add('vt-sheet');  // panel lands in place → the photo carries the motion
+      card.onclick(e);                                  // kiosk-app's own handler (sheet, product page or photo viewer)
+      /* sheet first: since the item sheet landed, a card tap opens the sheet, so the photo has to
+         land in the sheet's media box, not in the old full-page viewer */
+      var sheet = document.getElementById('itemSheet');
+      if (sheet && sheet.classList.contains('open')) {
+        var media = sheet.querySelector('.is-media');
+        if (media) {
+          radii(rad(card), getComputedStyle(media).borderTopLeftRadius);
+          dest = media; setName(media, id);
+          sheetFrom = { id: id, card: card };
+          return;
+        }
+      }
       var pv = document.getElementById('view-product');
       var onPage = !!(pv && pv.classList.contains('active'));
       dest = onPage ? pv.querySelector('.pd-hero-wrap') : document.getElementById('image-menu-photo');
@@ -205,7 +219,7 @@
     });
     var dest = null;
     current = { id: id, card: card, page: false };
-    t.finished.finally(function () { clearName(dest); clearName(document.getElementById('image-menu-photo')); });
+    t.finished.finally(function () { clearName(dest); clearName(document.getElementById('image-menu-photo')); document.documentElement.classList.remove('vt-sheet'); });
   }, true);
 
   // CLOSE: viewer → the same card (reverse animation)
@@ -242,6 +256,29 @@
       c.card.scrollIntoView({ block: 'nearest' });
     });
     t.finished.finally(function () { clearName(wrap); clearName(c.card.querySelector('.prod-img')); });
+  }, true);
+
+  // CLOSE (item sheet): grab handle / backdrop / anything [data-is-close] → back into the same card
+  document.addEventListener('click', function (e) {
+    if (!sheetFrom || !ok()) return;
+    var btn = e.target.closest && e.target.closest('#itemSheet [data-is-close]');
+    if (!btn) return;
+    var sheet = document.getElementById('itemSheet');
+    if (!sheet || !sheet.classList.contains('open')) { sheetFrom = null; return; }
+    var c = sheetFrom, media = sheet.querySelector('.is-media');
+    if (!media || !document.body.contains(c.card)) { sheetFrom = null; return; }  // list re-rendered → plain close
+    sheetFrom = null;
+    e.stopImmediatePropagation();
+    radii(rad(media), rad(c.card));
+    setName(media, c.id);
+    var t = vt(function () {
+      clearName(media);
+      document.documentElement.classList.add('vt-sheet');
+      if (typeof window.closeItemSheet === 'function') window.closeItemSheet();
+      var im = c.card.querySelector('.prod-img'); setName(im, c.id);
+      c.card.scrollIntoView({ block: 'nearest' });
+    });
+    t.finished.finally(function () { clearName(c.card.querySelector('.prod-img')); document.documentElement.classList.remove('vt-sheet'); });
   }, true);
 
   /* ── CATEGORIES: home card photo → category banner (and back). Names go on the image WRAPPERS

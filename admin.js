@@ -4,7 +4,7 @@ import {
   createProduct, updateProduct, deleteProduct,
   reorderCategories, reorderProducts,
   createOffer, updateOffer, deleteOffer, reorderOffers,
-  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer } from "./firebase-app.js?v=20261206-6";
+  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer } from "./firebase-app.js?v=20261206-7";
 
 
 /* ── قفل أوفرلاي الأدمن ──
@@ -103,7 +103,7 @@ const titles = {
 
 setCallbacks({
   onAdminAuth: (user, info) => {
-    if (user) {
+    if (user && !(info && info.uncertain)) {
       $('#loginScreen').style.display = 'none';
       $('#appRoot').classList.add('show');
       $('#adminMailLabel').textContent = user.email || '';
@@ -113,6 +113,7 @@ setCallbacks({
       $('#appRoot').classList.remove('show');
       $('#loginScreen').style.display = 'flex';
       if (info && info.denied) $('#loginErr').textContent = 'الحساب ده مش مسموح له بدخول لوحة التحكم' + (window.__adminCheck ? ' [' + window.__adminCheck + ']' : '');
+      else if (info && info.uncertain) $('#loginErr').textContent = 'مش قادرين نتأكد من صلاحية الحساب دلوقتي (النت) — استنى لحظة وجرب تدخل تاني';
     }
   }
 });

@@ -401,8 +401,6 @@ function renderHomeChips() {
   if (searchRow) searchRow.hidden = !(searchOn && (homeSearchOpen || (input && input.value)));
   if (!bar || !box) return;
   bar.hidden = !(chipsOn || searchOn);
-  const searchChip = searchOn
-    ? `<button class="hb-chip hb-search${homeSearchOpen ? ' open' : ''}" type="button" aria-label="بحث" aria-expanded="${homeSearchOpen ? 'true' : 'false'}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>` : '';
   const shortcuts = chipsOn ? liveState.categories.map((cat, ci) => {
     const d = isMenuCat(cat) ? pickDish(cat) : null;
     if (!d) return '';
@@ -412,19 +410,23 @@ function renderHomeChips() {
     const thumb = d.imageUrl ? `<img class="hb-thumb" src="${escapeHtml(cldOptimize(d.imageUrl, 96))}" alt="" loading="lazy" decoding="async"/>` : '';
     return `<button class="hb-chip hb-prod" type="button" data-cat-idx="${ci}" data-prod-idx="${pi}" title="${escapeHtml(String(cat.name || ''))}">${thumb}<span class="hb-label">${escapeHtml(label)}</span></button>`;
   }).join('') : '';
-  /* الشريط بيفتح جوه صف الشرائح نفسه كبيل صغير (زي الساعة)، مش صف كبير تحت الأقسام.
-     الشرائح بتتبني في حاوية لوحدها (display:contents) عشان إعادة الرسم متلمسش خانة البحث
-     وهي متفوّسة، والمكان مش بيتحركش لو هو هو. */
+  /* صف الشرائح: زرار البحث وخانة البحث أبناء مباشرين للصف، والشرائح في حاوية لوحدها
+     (display:contents) عشان إعادة الرسم متلمسش خانة البحث وهي مفتوحة أو متفوّسة.
+     الشريط بيفتح جوه الصف نفسه كبيل صغير جنب زرار البحث، مش صف كبير تحت الأقسام (Moo, Dec 6 2026). */
   let list = box.querySelector('.hb-chiplist');
   if (!list) { list = document.createElement('div'); list.className = 'hb-chiplist'; box.appendChild(list); }
-  list.innerHTML = searchChip + shortcuts;
-  /* البيل بيفتح على الناحية التانية من زرار البحث (Moo, Dec 6 2026) */
-  if (searchRow && !searchRow.hidden) {
-    const searchBtn = box.querySelector('.hb-chip.hb-search');
-    const anchor = searchBtn && searchBtn.nextElementSibling ? searchBtn : null;
-    if (anchor) { if (searchRow.previousElementSibling !== searchBtn) searchBtn.after(searchRow); }
-    else if (searchRow.parentElement !== box) box.insertBefore(searchRow, box.firstChild);
+  let sbtn = box.querySelector('.hb-chip.hb-search');
+  if (searchOn && !sbtn) {
+    box.insertAdjacentHTML('afterbegin', '<button class="hb-chip hb-search" type="button" aria-label="بحث"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>');
+    sbtn = box.firstElementChild;
+  } else if (!searchOn && sbtn) { sbtn.remove(); sbtn = null; }
+  if (sbtn) {
+    sbtn.classList.toggle('open', homeSearchOpen);
+    sbtn.setAttribute('aria-expanded', homeSearchOpen ? 'true' : 'false');
   }
+  list.innerHTML = shortcuts;
+  /* البيل بيفتح على الناحية التانية من زرار البحث (Moo, Dec 6 2026) */
+  if (searchRow && !searchRow.hidden && sbtn && searchRow.previousElementSibling !== sbtn) sbtn.after(searchRow);
 }
 function hgCatCard(cat, idx, i) {
   const name = escapeHtml(cat.name || '');

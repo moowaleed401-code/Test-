@@ -618,3 +618,93 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   #pgCatering .pg-guests{ font-size:10.5px; }
   #pgBranches .pg-bgrid{ gap:10px!important; }
 }
+
+
+/* ═══ مراجعة تصميم صفحات الفروع / الكيترنج / تابعنا: جريد موحّد، عنوان مقروء، كروت أنضف ═══ */
+:root{ --pg-gap:clamp(10px,1.6vw,26px); }
+
+/* شبكة واحدة لكل الصفحات: ٤ في السطر على التابلت، ٣ على الموبايل، والصف الأخير الناقص بيتوسّط
+   بدل ما يبان مقطوع (زي ٤ مناسبات + ٢ لوحدهم) */
+:is(#pgBranches,#pgCatering,#pgSocial) .pg-grid,
+:is(#pgBranches,#pgCatering,#pgSocial) .pg-bgrid,
+#pgCatering .pg-steps{
+  display:flex!important; flex-wrap:wrap!important; justify-content:center!important; align-items:stretch;
+  gap:var(--pg-gap)!important; grid-template-columns:none!important;
+}
+:is(#pgBranches,#pgCatering,#pgSocial) .pg-grid > *,
+:is(#pgBranches,#pgCatering,#pgSocial) .pg-bgrid > *,
+#pgCatering .pg-steps > *{ flex:0 0 calc((100% - 3*var(--pg-gap))/4); min-width:0; }
+@media (max-width:600px){
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-grid > *,
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-bgrid > *,
+  #pgCatering .pg-steps > *{ flex-basis:calc((100% - 2*var(--pg-gap))/3); }
+  /* تابعنا ٤ كروت بس: ٣+١ هي نفس المشكلة اللي اتشكت منها، فبتيجي ٢×٢ */
+  #pgSocial .pg-grid > *{ flex-basis:calc((100% - var(--pg-gap))/2); }
+}
+
+/* الكارت: نفس اللغة البصرية في كل صفحة */
+:is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard){
+  display:flex; flex-direction:column; background:#fff; border-radius:16px;
+  box-shadow:0 2px 10px rgba(20,40,30,.07), 0 0 0 1px rgba(20,40,30,.06);
+  overflow:hidden; transition:transform .22s cubic-bezier(.2,.8,.25,1), box-shadow .22s;
+}
+:is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):hover{
+  transform:translateY(-3px); box-shadow:0 14px 28px rgba(20,40,30,.13), 0 0 0 1px rgba(20,40,30,.07);
+}
+:is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
+:is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
+#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
+#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
+#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
+#pgCatering .pg-pk ul{ margin:0; }
+
+/* الأزرار: مفيش قص ولا سطرين */
+#pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
+#pgBranches .pg-bbt a{
+  flex:1 1 0; min-width:0; height:40px; padding:0 12px; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:clamp(11.5px,1.5vw,14px); text-align:center;
+}
+@media (max-width:600px){
+  #pgBranches .pg-bgrid .pg-bbt{ flex-direction:column; }
+  #pgBranches .pg-bgrid .pg-bbt a{ flex:none; width:100%; height:36px; }
+}
+
+/* بادج MOST POPULAR: فوق الكارت مش فوق عنوان الباقة */
+#pgCatering .pg-pk .pg-tag{
+  position:static; align-self:flex-start; margin:10px 10px 0; display:inline-block;
+  font-size:10.5px; padding:5px 10px; letter-spacing:.03em; border-radius:999px;
+  background:var(--ds-red); color:#fff; font-weight:600;
+}
+
+/* عنوان الصفحة فوق الصورة: على الموبايل بيتحرك تحت الصورة على خلفية بيضاء مقروءة */
+@media (max-width:700px){
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-hero{
+    aspect-ratio:auto!important; min-height:240px; max-height:none!important;
+    display:flex; align-items:flex-end;
+  }
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-hero.has-img::after{
+    background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.97) 32%,rgba(255,255,255,.72) 58%,rgba(255,255,255,0) 94%)!important;
+  }
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-copy{
+    position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
+    max-width:none!important; width:100%; padding:110px 18px 18px; text-align:center;
+  }
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-copy h1{ font-size:clamp(24px,7.4vw,34px); margin-bottom:8px; }
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-copy .pg-sub{ font-size:13.5px; line-height:1.5; color:#2a3a35; }
+  #pgBranches .pg-stats{ margin-bottom:18px; }
+  .pg-cta{ padding:20px 18px; }
+}
+
+/* أنيميشن هادي: الكروت بتظهر متتابعة مرة واحدة عند فتح الصفحة */
+@keyframes pgRise{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:no-preference){
+  :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st){
+    animation:pgRise .4s cubic-bezier(.2,.8,.25,1) both;
+  }
+  :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(2){ animation-delay:.06s; }
+  :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(3){ animation-delay:.12s; }
+  :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(4){ animation-delay:.18s; }
+  :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(5){ animation-delay:.24s; }
+  :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(n+6){ animation-delay:.3s; }
+}

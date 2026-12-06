@@ -4,7 +4,7 @@
    بيقرا من firebase-app.js (liveState) بدل localStorage
 ══════════════════════════════════════ */
 import {
-  liveState, setCallbacks, fetchMenuData, startPolling } from "./firebase-app.js?v=20261206-6";
+  liveState, setCallbacks, fetchMenuData, startPolling } from "./firebase-app.js?v=20261206-7";
 
 /* ── بانر إيرور بسيط يظهر على الشاشة (بدل ما الزرار يبقى ميت من غير أي رسالة) ──
    ده مش تصميم نهائي، الهدف بس إننا نشوف أي خطأ JS بعينا على الموبايل من غير
@@ -1121,6 +1121,10 @@ function openItemSheet(id) {
   el.querySelector('.is-scroll').scrollTop = 0;
   el.classList.add('open');
   document.body.classList.add('sheet-open');
+  /* الفوكس بيتنقل جوّه الشيت: قبل كده كان بيفضل على الكارت اللي وراه، فقارئ الشاشة
+     وزرار التاب كانوا لسه بيتنقلوا في المنيو اللي تحت الشيت. */
+  const grab = el.querySelector('.is-grab');
+  if (grab) { try { grab.focus({ preventScroll: true }); } catch (e) { grab.focus(); } }
   if (window.resetKioskIdleTimer) resetKioskIdleTimer();
 }
 
@@ -1871,9 +1875,18 @@ function buildAttractSlides() {
   const sig = withImg.map(c => c.id).join(',');
   if (box.dataset.sig === sig && box.children.length) return;
   box.dataset.sig = sig;
-  box.innerHTML = withImg.map((c, i) => (
-    `<div class="ks-slide${i === 0 ? ' on' : ''}" style="background-image:url('${encodeURI(cldOptimize(c.bannerImageUrl || c.imageUrl, 1400))}')"></div>`
-  )).join('');
+  /* رابط الصورة كان بيتحط في ستايل جوه HTML من غير تهريب، فأي علامة اقتباس أو قوس
+     في الرابط كانت تكسر الشريحة. بنحط الصورة من الجافاسكريبت بعد الفلترة. */
+  const safeBg = (u) => {
+    const raw = String(u == null ? '' : u).trim();
+    if (!/^https?:\/\//i.test(raw)) return '';
+    return raw.replace(/["'()\\<>\s]/g, ch => encodeURIComponent(ch));
+  };
+  box.innerHTML = withImg.map((c, i) => `<div class="ks-slide${i === 0 ? ' on' : ''}"></div>`).join('');
+  Array.from(box.querySelectorAll('.ks-slide')).forEach((slideEl, i) => {
+    const url = safeBg(cldOptimize(withImg[i].bannerImageUrl || withImg[i].imageUrl, 1400));
+    if (url) slideEl.style.backgroundImage = 'url("' + url + '")';
+  });
   if (attractTimer) clearInterval(attractTimer);
   let idx = 0;
   attractTimer = setInterval(() => {

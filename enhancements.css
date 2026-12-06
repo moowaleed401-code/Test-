@@ -720,3 +720,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 #pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
 #pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
 #pgSocial .pg-sc .pg-bbt a{ width:100%; }
+
+/* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
+   الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
+#pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
+#pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
+#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
+#pgSocial .pg-hero .pg-copy,
+#pgSocial .pg-copy{
+  position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
+  max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
+}
+#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
+#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }

@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════════════════
+   إصلاحات ليلة ٧ ديسمبر ٢٠٢٦ — الرئيسية وصفحة القسم
+   ١) كروت الأقسام في الرئيسية: الصورة كاملة من غير قص + الاسم من غير قطع
+   ٢) هيرو القسم: بانر عريض نحيف كامل من غير قص، والعنوان تحته على أبيض
+   ٣) زرار الرجوع جوه القسم: بقى شغال وثابت في مكانه وانت بتنزل
+   ٤) أسماء الأصناف جوه القسم: سطرين بدل القطع
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── ١) كروت الأقسام في الرئيسية ─────────────────────────────────── */
+#homeGrid .hg-card .hg-media{
+  aspect-ratio:4/3!important;
+  height:auto!important;
+  background:#f2f2f0!important;
+}
+#homeGrid .hg-card .hg-img{
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  background:#f2f2f0!important;
+  /* إفكت الـ parallax كان بيكبّر الصورة ٥–٩٪ فبيقص جناب البانر */
+  transform:none!important;
+}
+#homeGrid .hg-card .info{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+#homeGrid .hg-card .name{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  display:block!important;
+  -webkit-line-clamp:none!important;
+  overflow-wrap:break-word;
+}
+#homeGrid .hg-card .price.hg-count{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+
+/* ── ٢) هيرو القسم: البانر كامل، عريض ونحيف، والعنوان تحته ────────── */
+/* شيل التظليل الأبيض اللي كان بيغطي البانر والعنوان (وكان بيمنع اللمس) */
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero.has-img::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap{
+  min-height:140px;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  background:#f2f2f0;
+  /* نفس الـ parallax كان بيكبّر بانر القسم ١٠٪ ويقصه */
+  transform:none!important;
+}
+
+/* ── ٣) زرار الرجوع: واحد، ثابت، وشغال ──────────────────────────── */
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-header.pg-copy .inner-back-btn{
+  display:none!important;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) #galleryBackBtn{
+  display:flex!important;
+  position:fixed!important;
+  top:auto!important;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  right:14px!important;
+  left:auto!important;
+  width:46px!important;
+  height:46px!important;
+  border-radius:50%;
+  background:#fff!important;
+  color:var(--ds-red)!important;
+  border:1px solid rgba(0,0,0,.08)!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.18)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  font-size:18px!important;
+  z-index:600!important;
+}
+
+/* ── ٤) أسماء الأصناف جوه القسم: سطرين ─────────────────────────── */
+#view-inner .prod-card .prod-name,
+#view-inner .prod-card.wide .prod-name{
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-height:1.25!important;
+}
+#view-inner .prod-body,
+#view-inner .prod-card.wide .prod-body{
+  height:auto!important;
+  min-height:83px!important;
+  overflow:visible!important;
+}

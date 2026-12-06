@@ -418,7 +418,13 @@ function renderHomeChips() {
   let list = box.querySelector('.hb-chiplist');
   if (!list) { list = document.createElement('div'); list.className = 'hb-chiplist'; box.appendChild(list); }
   list.innerHTML = searchChip + shortcuts;
-  if (searchRow && !searchRow.hidden && searchRow.parentElement !== box) box.insertBefore(searchRow, box.firstChild);
+  /* البيل بيفتح على الناحية التانية من زرار البحث (Moo, Dec 6 2026) */
+  if (searchRow && !searchRow.hidden) {
+    const searchBtn = box.querySelector('.hb-chip.hb-search');
+    const anchor = searchBtn && searchBtn.nextElementSibling ? searchBtn : null;
+    if (anchor) { if (searchRow.previousElementSibling !== searchBtn) searchBtn.after(searchRow); }
+    else if (searchRow.parentElement !== box) box.insertBefore(searchRow, box.firstChild);
+  }
 }
 function hgCatCard(cat, idx, i) {
   const name = escapeHtml(cat.name || '');

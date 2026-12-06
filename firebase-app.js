@@ -91,7 +91,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   else startSweep();
 }
 
-const app = initializeApp(firebaseConfig);
+/* A named app, not the default one: if a browser still holds an older copy of this module under a
+   different ?v=, both can live in the same page instead of the second one throwing
+   "Firebase App named [DEFAULT] already exists". */
+const app = initializeApp(firebaseConfig, "anwar-lebanon");
 const ownDb = getFirestore(app);
 // `db` is swapped for the shared project only while a read falls back; writes always use ownDb.
 let db = ownDb;

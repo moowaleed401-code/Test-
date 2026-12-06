@@ -731,3 +731,54 @@
   });
   window.addEventListener('load', scan);
 })();
+
+/* ═══ scroll-parallax.js — الصور بتتحرك بعمق مربوط بالسكرول (مش بمؤقت): البطاقة اللي في النص ثابتة، اللي داخلة بتكبر شوية ═══ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  if (reduce.matches) return;
+  var SEL = '.hg-card .hg-img, #view-inner .prod-card .prod-img, .gallery-view .gallery-item img, #view-inner .inner-banner';
+  var items = [], raf = 0, vh = window.innerHeight;
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { en.target.__pxIn = en.isIntersecting; });
+    schedule();
+  }, { rootMargin: '25% 0px 25% 0px' }) : null;
+  function collect() {
+    var list = document.querySelectorAll(SEL);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.__pxSeen) continue;
+      el.__pxSeen = true;
+      items.push(el);
+      if (io) io.observe(el);
+      else el.__pxIn = true;
+    }
+    schedule();
+  }
+  function schedule() { if (raf) return; raf = requestAnimationFrame(paint); }
+  function paint() {
+    raf = 0;
+    vh = window.innerHeight;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      if (el.__pxIn === false) continue;
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      var banner = el.classList.contains('inner-banner');
+      var p = 1 - (r.top + r.height / 2) / (vh + r.height);
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      var s = banner ? (1.10 - 0.10 * p) : (1.09 - 0.05 * p);
+      var y = (0.5 - p) * (banner ? 10 : 5);
+      el.style.transform = 'scale(' + s.toFixed(3) + ') translateY(' + y.toFixed(1) + 'px)';
+    }
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  var pending = 0;
+  function collectSoon() { if (pending) return; pending = requestAnimationFrame(function () { pending = 0; collect(); }); }
+  document.addEventListener('DOMContentLoaded', function () {
+    collect();
+    new MutationObserver(collectSoon).observe(document.body, { childList: true, subtree: true });
+  });
+  window.addEventListener('load', collect);
+})();

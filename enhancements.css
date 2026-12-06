@@ -541,3 +541,8 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
   .kt-bar{transform:none;opacity:1;transition:none}
 }
+
+/* ═══ scroll-parallax.css — الصور لازم تقبل التكبير جوه إطارها ═══ */
+.hg-card .hg-media,#view-inner .prod-card .prod-img-wrap,.gallery-view .gallery-item,#view-inner .inner-banner-wrap{overflow:hidden}
+.hg-card .hg-img,#view-inner .prod-card .prod-img,#view-inner .inner-banner,.gallery-view .gallery-item img{
+  transform-origin:50% 50%;will-change:auto;backface-visibility:hidden}

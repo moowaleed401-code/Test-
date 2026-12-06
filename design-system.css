@@ -758,3 +758,12 @@ body.sheet-open{overflow:hidden}
 @keyframes hgWiggle{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-2.2deg) scale(1.03)}30%{transform:rotate(2deg) scale(1.03)}45%{transform:rotate(-1.6deg) scale(1.03)}60%{transform:rotate(1.2deg) scale(1.03)}75%{transform:rotate(-.6deg) scale(1.02)}}
 #view-inner .prod-card.hg-wiggle{position:relative;z-index:5;animation:hgWiggle .9s ease-in-out 2;box-shadow:0 0 0 3px var(--ds-red),0 12px 30px rgba(140,15,20,.22)!important}
 @media(prefers-reduced-motion:reduce){#view-inner .prod-card.hg-wiggle{animation:none}}
+
+/* ═══ specular-button.css — زرار ابدأ في شاشة الاستراحة: حرف بيلقط النور ولمعة بتعدي (React Bits، محوّل CSS) ═══ */
+#kioskStartOverlay .kiosk-start-btn{position:relative;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(13,54,34,.07),0 12px 26px rgba(13,54,34,.18)}
+#kioskStartOverlay .kiosk-start-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(13,54,34,.12) 46%,rgba(255,255,255,.85) 52%,transparent 64%);
+  transform:translateX(-130%);animation:specSweep 5.4s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes specSweep{0%,68%{transform:translateX(-130%)}86%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){#kioskStartOverlay .kiosk-start-btn::before{animation:none;opacity:0}}

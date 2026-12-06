@@ -776,3 +776,14 @@ body.sheet-open{overflow:hidden}
   animation:trailSpin 3.6s linear infinite}
 @keyframes trailSpin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.is-full::after{animation:none;opacity:0}}
+
+/* ═══ photo-loop.css — شريط صور الأقسام بيمشي على طول تحت شريط الأقسام ═══ */
+.hg-loop{overflow:hidden;margin:10px 0 0;padding:0 0 2px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.hg-loop[hidden]{display:none}
+.hg-loop-track{display:flex;gap:9px;width:max-content;animation:hgLoop 30s linear infinite}
+.hg-loop-tile img{width:92px;height:62px;object-fit:cover;border-radius:12px;display:block;
+  box-shadow:0 4px 12px rgba(20,30,20,.16);background:#f2f2f0}
+@keyframes hgLoop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.hg-loop-track{animation:none}}

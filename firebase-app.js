@@ -243,7 +243,7 @@ function sanitizeSitePages(raw) {
       mapUrl: heroSafeUrl(x.mapUrl, false), services: heroClip(x.services, 200), image: heroSafeUrl(x.image, false) })).filter(x => x.name) },
     catering: { ...head(c),
       occasions: list(c.occasions, 12, (x, i) => ({ id: id(x, i), title: heroClip(x.title, 80), text: heroClip(x.text, 240), image: heroSafeUrl(x.image, false) })).filter(x => x.title),
-      packages: list(c.packages, 9, (x, i) => ({ id: id(x, i), title: heroClip(x.title, 80), price: heroClip(x.price, 40), hot: x.hot === true, includes: heroClip(x.includes, 600) })).filter(x => x.title),
+      packages: list(c.packages, 9, (x, i) => ({ id: id(x, i), title: heroClip(x.title, 80), guests: heroClip(x.guests, 60), price: heroClip(x.price, 40), hot: x.hot === true, includes: heroClip(x.includes, 600) })).filter(x => x.title),
       steps: list(c.steps, 8, (x, i) => ({ id: id(x, i), title: heroClip(x.title, 80), text: heroClip(x.text, 200) })).filter(x => x.title),
       quoteTitle: heroClip(c.quoteTitle, 80), quoteText: heroClip(c.quoteText, 300) },
     social: { ...head(so), gallery: list(so.gallery, 24, (x, i) => ({ id: id(x, i), image: heroSafeUrl(x.image, false) })).filter(x => x.image),
@@ -382,6 +382,24 @@ export function setCallbacks({ onRefresh, onConnection, onAdminAuth }) {
 /* ══════════════════════════════════════
    قراءة البيانات (عام + أدمن)
 ══════════════════════════════════════ */
+/* A cold page load asks for these two documents before the Firestore client has finished connecting,
+   and the SDK answers "offline" straight away instead of waiting. The catch below then quietly keeps
+   the built-in defaults until the next poll, so the homepage and the Branches / Catering pages show
+   content the admin has replaced. A short retry is enough: the collection reads running alongside
+   these bring the connection up. */
+async function getDocWarm(ref) {
+  let wait = 300;
+  for (let i = 0; ; i++) {
+    try { return await getDoc(ref); }
+    catch (err) {
+      const code = String(err?.code || '').replace(/^firestore\//, '');
+      if (i >= 3 || (code !== 'unavailable' && code !== 'deadline-exceeded')) throw err;
+      await new Promise(r => setTimeout(r, wait));
+      wait *= 2;
+    }
+  }
+}
+
 async function _fetchMenuData() {
   try {
     // اقرأ بدون orderBy عشان المنيو ما تعتمدش على Composite Index،
@@ -397,12 +415,12 @@ async function _fetchMenuData() {
 
     // العروض لا تدخل في Promise.all مع الأقسام والمنتجات.
     // لو Collection offers غير مسموح بها في Rules، المنيو الأساسية تفضل شغالة.
-    const heroPromise = getDoc(doc(db, "siteSettings", "hero")).catch(err => {
+    const heroPromise = getDocWarm(doc(db, "siteSettings", "hero")).catch(err => {
       console.warn("Hero settings unavailable; using default hero.", err);
       return null;
     });
-    const heroFallbackPromise = getDoc(doc(db, "categories", "system_hero_settings")).catch(() => null);
-    const seoPromise = getDoc(doc(db, "siteSettings", "seo")).catch(err => {
+    const heroFallbackPromise = getDocWarm(doc(db, "categories", "system_hero_settings")).catch(() => null);
+    const seoPromise = getDocWarm(doc(db, "siteSettings", "seo")).catch(err => {
       console.warn("SEO settings unavailable; using defaults.", err);
       return null;
     });
@@ -1262,36 +1280,5 @@ async function _reorderOffers(orderedIds) {
   return true;
 }
 
-/* Built-in Branches / Catering content: shown until saved, and pre-filled into the admin editor so it can be edited. */
-export const BRANCH_DEFAULTS = [
-  { name: 'الفرع الرئيسي', area: 'دبا', phone: '092442889', mapUrl: 'https://maps.app.goo.gl/GKNfJciwtpbubGek7?g_st=ac' },
-  { name: 'فرع مربح', phone: '0527440118', mapUrl: 'https://maps.app.goo.gl/xUMfKNcSxCxhcXNx9?g_st=ac' },
-  { name: 'فرع الرفاعة', phone: '0526808029', mapUrl: 'https://maps.app.goo.gl/bVNuioGiiid4NvuM9' }
-];
-export const CATERING_DEFAULTS = {
-  occasions: [
-    { title: 'الأعراس والخطوبة', text: 'طاولات حلويات ومقبلات أنيقة ليومك الكبير.' },
-    { title: 'فعاليات الشركات', text: 'بوكسات إفطار وأطباق اجتماعات وضيافة للمكاتب.' },
-    { title: 'أعياد الميلاد والحفلات', text: 'كيك ومعجنات ومقبلات خفيفة يحبها الجميع.' },
-    { title: 'التجمعات العائلية', text: 'صواني سخية للمشاركة حول المائدة.' },
-    { title: 'رمضان والعيد', text: 'حلويات العيد وسفرة الإفطار بالصينية.' },
-    { title: 'طلبات خاصة', text: 'أخبرنا بما تحتاجه وسنحققه لك.' }
-  ],
-  packages: [
-    { title: 'Classic', guests: '10–15 guests', includes: 'Assorted baklava\nMaamoul & kunafa\nSambousek tray' },
-    { title: 'Premium', guests: '20–30 guests', hot: true, includes: 'Everything in Classic\nZaatar manakish\nCheesecake slices\nMixed sweets platter' },
-    { title: 'Royal', guests: '40–60 guests', includes: 'Everything in Premium\nLive kunafa station\nCustom packaging\nFree delivery' }
-  ],
-  steps: [
-    { title: 'Choose your menu', text: 'Pick a package or build your own.' },
-    { title: 'Send your request', text: 'Share the date, guests and details.' },
-    { title: 'We confirm', text: 'Our team confirms and prepares your order.' },
-    { title: 'Delivered fresh', text: 'Right on time, beautifully packed.' }
-  ],
-  quoteTitle: 'Request a quote',
-  quoteText: 'Tell us about your event and our team will get back to you shortly. Please order at least 24 hours ahead.'
-};
-export const PAGE_SEEDS = {
-  branches: { enabled: true, eyebrow: '— FIND US —', title: 'Our Branches', sub: 'Three locations, one fresh taste. Visit the one closest to you.', items: BRANCH_DEFAULTS },
-  catering: Object.assign({ enabled: true, eyebrow: '— FOR EVERY OCCASION —', title: 'Catering', sub: 'Fresh Lebanese sweets and savories, prepared for your celebration and delivered with care.' }, CATERING_DEFAULTS)
-};
+/* محتوى صفحات الفروع والكيترنج (والعناوين والنصوص بتاعتها) مبقى في الكود خلاص:
+   بيتحفظ في siteSettings/hero → pages ويتعدل من لوحة التحكم → صفحات الموقع. */

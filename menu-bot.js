@@ -461,7 +461,10 @@
       var admin = document.getElementById('adminOverlay');
       if (admin && admin.classList.contains('show')) hide = true;
       var kiosk = document.getElementById('kioskStartOverlay');
-      if (kiosk && kiosk.offsetParent !== null && getComputedStyle(kiosk).display !== 'none') hide = true;
+      if (kiosk && !kiosk.hasAttribute('hidden') && kiosk.getClientRects().length > 0) {
+        var ks = getComputedStyle(kiosk);
+        if (ks.display !== 'none' && ks.visibility !== 'hidden' && Number(ks.opacity) !== 0) hide = true;
+      }
     } catch (e) {}
     els.btn.style.display = hide ? 'none' : '';
     if (hide && opened) close();
@@ -498,3 +501,4 @@
     aiAvailable: aiAvailable
   };
 })();
+

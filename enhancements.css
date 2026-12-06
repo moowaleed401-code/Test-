@@ -428,3 +428,16 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
+
+/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
+   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
+.prod-card .prod-img-wrap{position:relative}
+.prod-card,.hg-card{will-change:transform}
+.prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  opacity:0;transition:opacity .2s ease;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 46%,transparent 58%)}
+.prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
+  .prod-card,.hg-card{will-change:auto}
+}

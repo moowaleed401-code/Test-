@@ -478,3 +478,41 @@
     tracked.forEach(clear); root.classList.remove('fx-hdr-hidden');
   });
 })();
+
+/* ═══ card-tap-motion.js ═══ */
+/* ميل بسيط + لمعة على كارت الصنف/القسم أول ما الإصبع يلمسه. لمس مش hover.
+   مش بيمنع الفتح: مفيش preventDefault، والكليك بيكمل عادي بعده. بيتقفل لو الجهاز طالب تقليل الحركة. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var MAX = 7, cur = null;
+  function release(card) {
+    if (!card) return;
+    card.style.transition = 'transform .34s cubic-bezier(.2,.8,.25,1)';
+    card.style.transform = '';
+    card.style.zIndex = '';
+    setTimeout(function () { card.classList.remove('tilting'); }, 200);
+  }
+  function down(e) {
+    if (reduce.matches) return;
+    var t = e.target;
+    var card = t.closest && t.closest('.prod-card, .hg-card');
+    if (!card || (t.closest && t.closest('button,a,input,[data-no-nav]'))) return;
+    if (cur && cur !== card) release(cur);
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var p = e.touches && e.touches[0] ? e.touches[0] : e;
+    var dx = (p.clientX - r.left) / r.width - .5;
+    var dy = (p.clientY - r.top) / r.height - .5;
+    card.style.transition = 'transform .12s ease-out';
+    card.style.transform = 'perspective(700px) rotateX(' + (-dy * MAX * 2).toFixed(2) + 'deg) rotateY(' + (dx * MAX * 2).toFixed(2) + 'deg) scale(1.03)';
+    card.style.zIndex = '3';
+    card.classList.add('tilting');
+    cur = card;
+  }
+  function up() { var c = cur; cur = null; release(c); }
+  document.addEventListener('touchstart', down, { passive: true });
+  document.addEventListener('touchend', up, { passive: true });
+  document.addEventListener('touchcancel', up, { passive: true });
+  document.addEventListener('scroll', up, { passive: true, capture: true });
+})();

@@ -1806,6 +1806,7 @@ function renderAll() {
   applyPublicSeo(liveState.seoSettings);
   renderHero();
   renderHomeGrid();
+  if (typeof buildAttractSlides === 'function') buildAttractSlides();
   renderSitePages();
   renderNavDrawer();
   openSitePageFromHashOnce();
@@ -1837,6 +1838,59 @@ window.addEventListener('hero-settings-updated', () => { renderHomeGrid(); rende
 /* ══════════════════════════════════════
    وضع الكيوسك — بدء / شاشة كاملة / رجوع تلقائي بعد خمول
 ══════════════════════════════════════ */
+/* ── شاشة الجذب: صور الأقسام بتتقلب كل شوية، وأي لمسة تبدأ ── */
+let attractTimer = null;
+let attractClockTimer = null;
+function buildAttractSlides() {
+  const box = document.getElementById('ksSlides');
+  if (!box) return;
+  const withImg = (liveState.categories || [])
+    .filter(c => c && (c.imageUrl || c.bannerImageUrl) && c.displayType !== 'offers')
+    .slice(0, 5);
+  if (!withImg.length) return;
+  const sig = withImg.map(c => c.id).join(',');
+  if (box.dataset.sig === sig && box.children.length) return;
+  box.dataset.sig = sig;
+  box.innerHTML = withImg.map((c, i) => (
+    `<div class="ks-slide${i === 0 ? ' on' : ''}" style="background-image:url('${encodeURI(cldOptimize(c.bannerImageUrl || c.imageUrl, 1400))}')"></div>`
+  )).join('');
+  if (attractTimer) clearInterval(attractTimer);
+  let idx = 0;
+  attractTimer = setInterval(() => {
+    const slides = box.querySelectorAll('.ks-slide');
+    if (slides.length < 2) return;
+    slides[idx].classList.remove('on');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('on');
+  }, 6000);
+}
+function tickAttractClock() {
+  const el = document.getElementById('ksClock');
+  if (!el) return;
+  const d = new Date();
+  const hh = d.getHours();
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const hr12 = hh % 12 === 0 ? 12 : hh % 12;
+  el.textContent = `${hr12}:${mm} ${hh < 12 ? 'ص' : 'م'}`;
+}
+(function initAttractScreen() {
+  const overlay = document.getElementById('kioskStartOverlay');
+  if (!overlay) return;
+  buildAttractSlides();
+  tickAttractClock();
+  if (attractClockTimer) clearInterval(attractClockTimer);
+  attractClockTimer = setInterval(tickAttractClock, 20000);
+  let starting = false;
+  const start = () => {
+    if (starting || overlay.classList.contains('hidden')) return;
+    starting = true;
+    safeInvoke(window.startKiosk);
+    setTimeout(() => { starting = false; }, 800);
+  };
+  overlay.addEventListener('pointerdown', start, { passive: true });
+  overlay.addEventListener('touchstart', start, { passive: true });
+})();
+
 window.startKiosk = function () {
   document.getElementById('kioskStartOverlay').classList.add('hidden');
   const el = document.documentElement;

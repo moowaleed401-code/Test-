@@ -3190,9 +3190,15 @@ img { -webkit-user-drag: none; }
 <button class="back-to-top" id="backToTop" type="button" aria-label="الرجوع للأعلى" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <div id="kioskStartOverlay">
-  <img src="logo.png" class="kiosk-start-logo" alt="Anwar Lebanon">
-  <div class="kiosk-start-title">أنوار لبنان<br>مخبز وحلويات</div>
-  <button class="kiosk-start-btn" data-act="startKiosk">بدء العرض</button>
+  <div class="ks-slides" id="ksSlides" aria-hidden="true"></div>
+  <div class="ks-veil" aria-hidden="true"></div>
+  <div class="ks-content">
+    <img src="logo.png" class="kiosk-start-logo" alt="Anwar Lebanon">
+    <div class="kiosk-start-title">أنوار لبنان<br>مخبز وحلويات</div>
+    <div class="ks-hint">المس الشاشة وابدأ الفرجة على المنيو</div>
+    <button class="kiosk-start-btn" data-act="startKiosk">ابدأ</button>
+    <div class="ks-foot"><span id="ksClock">--:--</span></div>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════
@@ -3440,10 +3446,10 @@ img { -webkit-user-drag: none; }
 <div class="conn-status-dot" id="connStatusDot" title="حالة الاتصال"></div>
 
 <link rel="stylesheet" href="./enhancements.css?v=20261206-1">
-<link rel="stylesheet" href="./design-system.css?v=20261206-15">
+<link rel="stylesheet" href="./design-system.css?v=20261206-16">
 <script src="./boot.js?v=20261113-1"></script>
 <script type="module" src="./firebase-app.js?v=20261124-2"></script>
-<script type="module" src="./kiosk-app.js?v=20261206-11"></script>
+<script type="module" src="./kiosk-app.js?v=20261206-12"></script>
 <script type="module" src="./admin.js?v=20261124-2"></script>
 <script src="./enhancements.js?v=20261124-2" defer></script>
 

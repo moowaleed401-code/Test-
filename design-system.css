@@ -231,6 +231,21 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .prod-card:hover{box-shadow:0 10px 24px rgba(0,0,0,.24),0 0 0 1px #eee}
 /* Product page + start overlay inherit palette via bridge; tune accents */
 .pd-price,.pd-sizeprice-value{color:var(--ds-success)}
+/* ── شاشة الجذب (attract screen): صور بتتقلب + لمسة واحدة تبدأ ── */
+#kioskStartOverlay{background:#0A2E1C;overflow:hidden;padding:0}
+#kioskStartOverlay .ks-slides{position:absolute;inset:0;z-index:0}
+#kioskStartOverlay .ks-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;transform:scale(1.1);filter:blur(7px) saturate(1.05)}
+#kioskStartOverlay .ks-slide.on{opacity:1}
+#kioskStartOverlay .ks-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,18,12,.82) 0%,rgba(6,18,12,.62) 40%,rgba(6,18,12,.92) 100%)}
+#kioskStartOverlay .ks-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;width:100%;padding:28px;text-align:center;color:#fff}
+#kioskStartOverlay .kiosk-start-logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+#kioskStartOverlay .kiosk-start-title{font:900 clamp(22px,3.4vw,34px)/1.35 'Tajawal',sans-serif;letter-spacing:.2px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+#kioskStartOverlay .ks-hint{font:700 clamp(13px,1.5vw,17px) 'Tajawal',sans-serif;color:#F3E7C6;opacity:.95}
+#kioskStartOverlay .kiosk-start-btn{margin-top:6px;background:#fff;color:#0D3622;border:none;border-radius:999px;padding:16px 44px;font:800 clamp(15px,1.8vw,19px) 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:ksPulse 2.6s ease-in-out infinite}
+#kioskStartOverlay .ks-foot{position:absolute;bottom:20px;inset-inline:0;display:flex;justify-content:center}
+#kioskStartOverlay #ksClock{font:700 15px 'Tajawal',sans-serif;color:rgba(255,255,255,.75);letter-spacing:1px;font-variant-numeric:tabular-nums}
+@keyframes ksPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){#kioskStartOverlay .kiosk-start-btn{animation:none}#kioskStartOverlay .ks-slide{transition:none}}
 #kioskStartOverlay{background:var(--ds-bg)}
 
 /* ── 6. SITE PAGES (Branches / Catering / Follow Us) ───────────────────── */

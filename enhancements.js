@@ -589,3 +589,37 @@
   document.addEventListener('touchstart', start, { passive: true });
   document.addEventListener('touchmove', move, { passive: true });
 })();
+
+/* ═══ accordion-gallery.js ═══ */
+/* شريط المعرض: لمسة على صورة توسّعها، ولمسة تانية عليها تفتحها بالحجم الكامل (نفس سلوك المعرض القديم). */
+(function () {
+  'use strict';
+  function armGallery() {
+    var g = document.getElementById('galleryView');
+    if (!g || !g.querySelector('.gallery-item')) return;
+    g.classList.add('acc-on');
+    if (!g.querySelector('.gallery-item.acc-open')) {
+      var first = g.querySelector('.gallery-item');
+      if (first) first.classList.add('acc-open');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var g = document.getElementById('galleryView');
+    if (!g || !g.classList.contains('acc-on')) return;
+    var item = e.target.closest && e.target.closest('.gallery-item');
+    if (!item || !g.contains(item)) return;
+    if (item.classList.contains('acc-open')) return;         // مفتوحة → سيب المعرض يفتحها بالحجم الكامل
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    g.querySelectorAll('.gallery-item.acc-open').forEach(function (el) { el.classList.remove('acc-open'); });
+    item.classList.add('acc-open');
+    item.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, true);
+  var obs = new MutationObserver(function () { armGallery(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    var inner = document.getElementById('view-inner');
+    if (inner) obs.observe(inner, { childList: true, subtree: true });
+    armGallery();
+  });
+  window.addEventListener('load', armGallery);
+})();

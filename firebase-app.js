@@ -49,39 +49,66 @@ const SHARED_SRC_ATTR = "data-shared-src";
    tokens. Matching any short word followed by an underscore would eat a real public id such as
    img_1234 or abc_9 and quietly push that image onto the shared fallback. */
 const TRANSFORM_SEGMENT = /^(a|ac|af|ar|b|bg|bo|br|c|co|cs|d|db|dl|dn|dpr|ds|du|e|eo|f|fl|fn|fps|g|h|if|ki|l|o|p|pg|q|r|s|sd|sm|so|sp|sr|sv|t|u|usm|vc|vs|w|x|y|z)_[^/]+$/;
-function ownImageUrl(u) {
+/* Cloudinary packs several parameters into one comma-separated segment (f_auto,q_auto,w_96,c_limit),
+   so a segment is a transformation only when every comma part is one. */
+function isTransformSegment(seg) {
+  return String(seg).split(",").every(part => TRANSFORM_SEGMENT.test(part));
+}
+/* Delivery transform for an image drawn `width` CSS pixels wide, times the screen's pixel ratio.
+   A 96px thumb then downloads a ~96px file instead of the full-size original. */
+function deliveryTransform(width) {
+  const dpr = (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+  const raw = Math.round((Number(width) || 600) * (dpr > 1 ? dpr : 1));
+  const w = Math.min(1600, Math.max(96, raw));
+  return "f_auto,q_auto,w_" + w + ",c_limit/";
+}
+function ownImageUrl(u, width) {
   const s = String(u == null ? "" : u);
+  const sized = deliveryTransform(width);
   /* Two other hosts held some of this menu's images: a GitHub raw folder and an image host.
      Their files are copied into this site's own space with a prefix, so they stop depending on
      someone else's account. The shared URL stays as the fallback if a copy is ever missing. */
   if (s.indexOf("raw.githubusercontent.com/anwarlebanonbakery/bakery-images/") !== -1) {
     const base = s.split("?")[0].split("/").pop();
-    if (base) return "https://res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + OWN_IMAGE_FOLDER + "/gh-" + base;
+    if (base) return "https://res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + sized + OWN_IMAGE_FOLDER + "/gh-" + base;
   }
   if (s.indexOf("//i.ibb.co/") !== -1) {
     const base = s.split("?")[0].split("/").pop();
-    if (base) return "https://res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + OWN_IMAGE_FOLDER + "/ibb-" + base;
+    if (base) return "https://res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + sized + OWN_IMAGE_FOLDER + "/ibb-" + base;
   }
   const marker = "res.cloudinary.com/" + SHARED_CLOUD_NAME + "/image/upload/";
   const i = s.indexOf(marker);
   if (i === -1) return s;
   const parts = s.slice(i + marker.length).split("/");
-  while (parts.length > 1 && (/^v\d+$/.test(parts[0]) || TRANSFORM_SEGMENT.test(parts[0]))) parts.shift();
+  /* Keep any delivery transform the page already asked for (it carries the width the image is
+     drawn at) and drop the version segment. Losing it made the copy request a folder that does
+     not exist, and the image fell back to the shared original at full size. */
+  const transforms = [];
+  while (parts.length > 1 && (/^v\d+$/.test(parts[0]) || isTransformSegment(parts[0]))) {
+    if (!/^v\d+$/.test(parts[0])) transforms.push(parts[0]);
+    parts.shift();
+  }
   const rest = parts[0] === OWN_IMAGE_FOLDER ? parts.join("/") : OWN_IMAGE_FOLDER + "/" + parts.join("/");
-  return s.slice(0, i) + "res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + rest;
+  const prefix = transforms.length ? transforms.join("/") + "/" : sized;
+  return s.slice(0, i) + "res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + prefix + rest;
 }
 function applyOwnImage(img) {
   if (!img || img.tagName !== "IMG" || img.getAttribute(SHARED_SRC_ATTR)) return;
   const src = img.getAttribute("src") || "";
-  const own = ownImageUrl(src);
+  const rect = img.getBoundingClientRect ? img.getBoundingClientRect() : { width: 0 };
+  const own = ownImageUrl(src, rect.width || img.width || 600);
   if (!own || own === src) return;
   img.setAttribute(SHARED_SRC_ATTR, src);
   /* Two-step fallback: a copy stored in a different image format still resolves if the delivery
      URL asks for jpg explicitly, so try that before going back to the shared original. */
   img.addEventListener("error", () => {
     const src = img.getAttribute("src") || "";
-    const forced = src.indexOf("/image/upload/") !== -1 && src.indexOf("/image/upload/f_jpg/") === -1
-      ? src.replace("/image/upload/", "/image/upload/f_jpg/")
+    /* Swap the format inside the existing transform instead of adding a second segment: a later
+       segment would win and put f_auto straight back. */
+    const forced = src.indexOf("/image/upload/") !== -1 && src.indexOf("f_jpg") === -1
+      ? (src.indexOf("f_auto") !== -1
+        ? src.replace("f_auto", "f_jpg")
+        : src.replace("/image/upload/", "/image/upload/f_jpg/"))
       : "";
     if (forced && img.getAttribute("data-own-forced") !== "1") {
       img.setAttribute("data-own-forced", "1");
@@ -100,7 +127,7 @@ function sweepOwnImages() {
       const style = el.getAttribute("style") || "";
       if (style.indexOf(SHARED_CLOUD_NAME) === -1) return;
       el.setAttribute("style", style.replace(/res\.cloudinary\.com\/ytihtzxj\/image\/upload\/(?:[^"')\s]+\/)?([^"')\s]+)/g,
-        (m) => ownImageUrl(m)));
+        (m) => ownImageUrl(m, 1400)));
     });
   } catch (e) { /* never let an image rewrite break the page */ }
 }

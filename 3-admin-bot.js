@@ -1,0 +1,440 @@
+/* ══════════════════════════════════════════════════════════════
+   admin-bot.js — بوت الأدمن جوه لوحة التحكم
+   ──────────────────────────────────────────────────────────────
+   بيفهم أوامر عربي زي:
+     • غيّر سعر البقلاوة لـ 45
+     • غيّر اسم البقلاوة لـ بقلاوة بالفستق
+     • خفي المعمول / ظهر المعمول
+     • بدّل صورة المعمول   (وابعت الصورة مع الأمر)
+     • بدّل صورة الهيرو    (وابعت الصورة)
+     • اعمل نسخة احتياطية
+   كل أمر بيوري «هيتغير إيه» وبيستنى تأكيد قبل أي حفظ.
+
+   بيركب نفسه جوّه #adminOverlay، وبيشتغل بصلاحيات الأدمن اللي
+   مسجل دخول بالفعل — فمش محتاج Cloud Functions ولا خطة مدفوعة.
+
+   التركيب: <script type="module" src="./admin-bot.js"></script>
+   (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var DEBUG = !!window.ANWAR_BOT_DEBUG;
+  var DRY = !!window.ANWAR_ADMIN_BOT_DRY_RUN;
+  var CURRENCY = 'درهم';
+
+  function log() { if (DEBUG) { try { console.log.apply(console, ['[admin-bot]'].concat([].slice.call(arguments))); } catch (e) {} } }
+
+  /* ── داتا الموقع ───────────────────────────────────────────── */
+  var appMod = null;
+  function appModule() {
+    if (appMod) return Promise.resolve(appMod);
+    var tags = [].slice.call(document.querySelectorAll('script[src]'));
+    var tag = tags.filter(function (t) { return /(^|\/)firebase-app\.js(\?|$)/.test(t.getAttribute('src') || ''); })[0];
+    if (!tag) return Promise.reject(new Error('firebase-app.js مش موجود في الصفحة'));
+    return import(tag.src).then(function (m) { appMod = m; return m; });
+  }
+
+  var DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function norm(s) {
+    return String(s == null ? '' : s)
+      .replace(DIACRITICS, '')
+      .replace(/[\u0623\u0625\u0622\u0627]/g, 'ا')
+      .replace(/[\u0649\u064A]/g, 'ي')
+      .replace(/\u0629/g, 'ه')
+      .replace(/\u0624/g, 'و')
+      .replace(/\u0626/g, 'ي')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim()
+      .toLowerCase();
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function closest(list, query, nameOf) {
+    var nq = norm(query);
+    if (!nq) return null;
+    var qw = nq.split(' ').filter(Boolean), best = null, bestScore = 0;
+    list.forEach(function (it) {
+      var nn = norm(nameOf(it));
+      if (!nn) return;
+      var s = 0;
+      if (nn === nq) s = 100;
+      else if (nq.length >= 3 && nn.indexOf(nq) !== -1) s = 70 + Math.min(20, nq.length);
+      else {
+        var nw = nn.split(' '), hit = 0;
+        qw.forEach(function (w) {
+          if (w.length < 3) return;
+          if (nw.indexOf(w) !== -1) hit += 3;
+          else if (nw.some(function (x) { return x.indexOf(w) === 0 || w.indexOf(x) === 0; })) hit += 2;
+          else if (nw.some(function (x) { return lev(x, w) <= (w.length >= 6 ? 2 : 1); })) hit += 1;
+        });
+        s = hit ? 30 + hit * 8 : 0;
+      }
+      if (s > bestScore) { bestScore = s; best = it; }
+    });
+    return bestScore >= 30 ? best : null;
+  }
+
+  function allProducts(st) {
+    var out = [];
+    Object.keys(st.products || {}).forEach(function (cid) {
+      (st.products[cid] || []).forEach(function (p) { out.push(p); });
+    });
+    return out;
+  }
+  function money(v) { return (v === null || v === undefined || v === '') ? '—' : String(v) + ' ' + CURRENCY; }
+
+  /* ── فهم الأمر ─────────────────────────────────────────────── */
+  var R = {
+    price: /(غير|غيّر|عدل|عدّل|خلي|خلى|ظبط|اظبط|ضبط)\s+(سعر|السعر|بسعر)/,
+    price2: /(سعر)\s+.+\s+(ل|الي|إلى|ب)\s*\d/,
+    name: /(غير|غيّر|عدل|عدّل|خلي|خلى)\s+(اسم|الاسم)/,
+    hide: /(خفي|اخفي|اخفى|شيل|امسح من الموقع|قفله|مخفي|اخفاء)/,
+    show: /(ظهر|اظهر|أظهر|رجع|رجّع|فعّل|فعل|ظاهر)/,
+    image: /(بدل|بدّل|غير|غيّر|استبدل|ركب)\s+(صوره|صورة|الصوره|الصورة|صور)/,
+    hero: /(هيرو|hero|بانر|banner|الغلاف)/,
+    backup: /(نسخه احتياطيه|نسخة احتياطية|نسخه|باك اب|باكاب|backup)/,
+    count: /(كام منتج|عدد المنتجات|كام صنف|الاقسام كام|احصائيات)/,
+    help: /(مساعده|مساعدة|بتعرف تعمل ايه|الاوامر|help|ازاي)/,
+    cat: /(قسم|القسم|تصنيف|التصنيف)/
+  };
+
+  function parse(text, ctx) {
+    var nq = norm(text), raw = String(text || '').trim();
+    var st = ctx.st, prods = allProducts(st), cats = st.categories || [];
+
+    if (R.help.test(nq) || !raw) {
+      return { kind: 'help' };
+    }
+    if (R.backup.test(nq)) return { kind: 'backup' };
+    if (R.count.test(nq)) {
+      return { kind: 'info', text: 'عندك ' + cats.length + ' قسم و' + prods.length + ' منتج. الصور والبيانات في مشروع فاير الخاص بالموقع.' };
+    }
+
+    /* صورة الهيرو */
+    if (R.hero.test(nq) && R.image.test(nq)) {
+      if (!ctx.file) return { kind: 'needFile', text: 'ارفع الصورة الجديدة الأول (زرار الصورة جنب الكتابة)، وبعدها اكتب «بدّل صورة الهيرو».' };
+      return {
+        kind: 'confirm',
+        op: { type: 'hero.image', file: ctx.file },
+        title: 'تغيير صورة الهيرو',
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'باقي إعدادات الهيرو (الارتفاع، التغطية، النص) هتفضل زي ما هي.']
+      };
+    }
+
+    /* صورة صنف */
+    if (R.image.test(nq) && !R.hero.test(nq)) {
+      var pImg = closest(prods, nq, function (p) { return p.name; });
+      if (!pImg) return { kind: 'ask', text: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو، مثال: «بدّل صورة المعمول».' };
+      if (!ctx.file) return { kind: 'needFile', text: 'عايز صورة. اضغط زرار الصورة، اختار الصورة، وبعدها اكتب الأمر تاني.' };
+      return {
+        kind: 'confirm',
+        op: { type: 'product.image', id: pImg.id, name: pImg.name, file: ctx.file },
+        title: 'تغيير صورة: ' + (pImg.name || ''),
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري، مش بتتمسح.']
+      };
+    }
+
+    /* السعر */
+    if (R.price.test(nq) || R.price2.test(nq)) {
+      var numMatch = nq.match(/(\d+(?:[.,]\d+)?)/);
+      var pricePart = raw.replace(/\s+(?:ل|الي|إلى|لـ|ب)\s*\d[\s\S]*$/, '');
+      var pPrice = closest(prods, pricePart, function (p) { return p.name; });
+      if (!pPrice) return { kind: 'ask', text: 'مش لاقي الصنف. اكتب الاسم زي ما هو في المنيو، مثال: «غيّر سعر البقلاوة لـ 45».' };
+      if (!numMatch) return { kind: 'ask', text: 'مكتوبش السعر الجديد. مثال: «غيّر سعر ' + (pPrice.name || '') + ' لـ 45».' };
+      var newPrice = numMatch[1].replace(',', '.');
+      return {
+        kind: 'confirm',
+        op: { type: 'product.update', id: pPrice.id, name: pPrice.name, changes: { price: newPrice } },
+        title: 'تغيير سعر: ' + (pPrice.name || ''),
+        lines: ['السعر الحالي: ' + money(pPrice.price), 'السعر الجديد: ' + money(newPrice)]
+      };
+    }
+
+    /* الاسم */
+    if (R.name.test(nq)) {
+      /* الاسم القديم بس، من غير الجزء اللي بعد «لـ» — عشان الاسم الجديد مايلخبطش المطابقة */
+      var oldPart = raw.replace(/\s+(?:ل|الي|إلى|لـ)\s+.*$/, '');
+      var pName = closest(prods, oldPart, function (p) { return p.name; });
+      var catName = closest(cats, oldPart, function (c) { return c.name; });
+      var target = pName ? { kind: 'product', obj: pName } : (catName ? { kind: 'category', obj: catName } : null);
+      if (!target) return { kind: 'ask', text: 'مش لاقي الاسم القديم. مثال: «غيّر اسم البقلاوة لـ بقلاوة بالفستق».' };
+      var after = raw.split(/\s(?:ل|الي|إلى|لـ)\s*/).pop();
+      var clean = String(after || '').replace(/^[-:ـ\s]+/, '').trim();
+      if (!clean || norm(clean) === norm(target.obj.name)) {
+        return { kind: 'ask', text: 'مكتوبش الاسم الجديد. مثال: «غيّر اسم ' + (target.obj.name || '') + ' لـ اسم جديد».' };
+      }
+      return {
+        kind: 'confirm',
+        op: target.kind === 'product'
+          ? { type: 'product.update', id: target.obj.id, name: target.obj.name, changes: { name: clean } }
+          : { type: 'category.update', id: target.obj.id, name: target.obj.name, changes: { name: clean } },
+        title: 'تغيير اسم ' + (target.kind === 'product' ? 'صنف' : 'قسم'),
+        lines: ['الاسم الحالي: ' + (target.obj.name || ''), 'الاسم الجديد: ' + clean]
+      };
+    }
+
+    /* إخفاء / إظهار */
+    if (R.hide.test(nq) || R.show.test(nq)) {
+      var isHide = R.hide.test(nq) && !R.show.test(nq);
+      var pVis = closest(prods, nq, function (p) { return p.name; });
+      var cVis = closest(cats, nq, function (c) { return c.name; });
+      var visTarget = pVis ? { kind: 'product', obj: pVis } : (cVis ? { kind: 'category', obj: cVis } : null);
+      if (!visTarget) return { kind: 'ask', text: 'مش لاقي اللي عايز تخفيه. اكتب اسم الصنف أو القسم.' };
+      var visible = !isHide;
+      return {
+        kind: 'confirm',
+        op: visTarget.kind === 'product'
+          ? { type: 'product.update', id: visTarget.obj.id, name: visTarget.obj.name, changes: { visible: visible } }
+          : { type: 'category.update', id: visTarget.obj.id, name: visTarget.obj.name, changes: { visible: visible } },
+        title: (visible ? 'إظهار ' : 'إخفاء ') + (visTarget.kind === 'product' ? 'صنف' : 'قسم'),
+        lines: [visTarget.obj.name || '', visible ? 'هيظهر على الموقع للزباين.' : 'هيختفي من الموقع، والبيانات بتفضل محفوظة.']
+      };
+    }
+
+    return { kind: 'help' };
+  }
+
+  /* ── تنفيذ الأمر بعد التأكيد ───────────────────────────────── */
+  function apply(op, api, st) {
+    if (DRY) return Promise.resolve('تجربة: مفيش أي حفظ حصل.');
+
+    if (op.type === 'backup') {
+      return api.exportSiteBackup().then(function () { return 'تم تنزيل نسخة احتياطية كاملة.'; });
+    }
+
+    if (op.type === 'product.update' || op.type === 'category.update') {
+      var fn = op.type === 'product.update' ? api.updateProduct : api.updateCategory;
+      return fn(op.id, op.changes).then(function () { return 'تم الحفظ. الصفحة بتتحدث لوحدها خلال ثواني.'; });
+    }
+
+    if (op.type === 'product.image') {
+      return api.uploadMenuImage(op.file).then(function (up) {
+        return api.updateProduct(op.id, { imageUrl: up.url, imagePublicId: up.publicId || '' });
+      }).then(function () { return 'الصورة اترفعت واتربطت بالصنف. تم الحفظ.'; });
+    }
+
+    if (op.type === 'hero.image') {
+      return api.uploadMenuImage(op.file).then(function (up) {
+        var current = st.heroSettings || {};
+        var next = {};
+        Object.keys(current).forEach(function (k) { next[k] = current[k]; });
+        next.imageUrl = up.url;
+        next.imagePublicId = up.publicId || '';
+        return api.saveHeroSettings(next);
+      }).then(function () { return 'صورة الهيرو اتغيرت. باقي الإعدادات زي ما هي.'; });
+    }
+
+    return Promise.reject(new Error('أمر غير معروف'));
+  }
+
+  /* ── الواجهة ───────────────────────────────────────────────── */
+  var els = {}, opened = false, pendingFile = null;
+
+  function build() {
+    if (document.getElementById('anwarAdminBotBtn')) return;
+    var host = document.getElementById('adminOverlay') || document.body;
+
+    var btn = document.createElement('button');
+    btn.id = 'anwarAdminBotBtn';
+    btn.type = 'button';
+    btn.className = 'anwar-abot-btn';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 7V5h6v2M9 12h6M9 15h3"/></svg><span>بوت الأدمن</span>';
+
+    var panel = document.createElement('div');
+    panel.id = 'anwarAdminBotPanel';
+    panel.className = 'anwar-abot-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'بوت الأدمن');
+    panel.innerHTML =
+      '<div class="anwar-abot-head">' +
+        '<strong>بوت الأدمن</strong>' +
+        '<span class="anwar-abot-hint">مش بيحفظ غير بعد تأكيدك</span>' +
+        '<button type="button" class="anwar-abot-close" aria-label="اقفل">×</button>' +
+      '</div>' +
+      '<div class="anwar-abot-log" role="log" aria-live="polite"></div>' +
+      '<div class="anwar-abot-attach" hidden><span class="anwar-abot-file"></span><button type="button" class="anwar-abot-rm" aria-label="شيل الصورة">×</button></div>' +
+      '<form class="anwar-abot-form">' +
+        '<button type="button" class="anwar-abot-img" aria-label="ارفع صورة">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>' +
+        '</button>' +
+        '<input class="anwar-abot-fileinput" type="file" accept="image/*" hidden />' +
+        '<input class="anwar-abot-input" type="text" autocomplete="off" placeholder="اكتب أمر… مثال: غيّر سعر البقلاوة لـ 45" aria-label="أمر" />' +
+        '<button type="submit" class="anwar-abot-send" aria-label="إرسال">إرسال</button>' +
+      '</form>';
+
+    host.appendChild(btn);
+    host.appendChild(panel);
+    els.btn = btn; els.panel = panel;
+    els.log = panel.querySelector('.anwar-abot-log');
+    els.form = panel.querySelector('.anwar-abot-form');
+    els.input = panel.querySelector('.anwar-abot-input');
+    els.fileInput = panel.querySelector('.anwar-abot-fileinput');
+    els.attach = panel.querySelector('.anwar-abot-attach');
+    els.attachName = panel.querySelector('.anwar-abot-file');
+
+    btn.addEventListener('click', toggle);
+    panel.querySelector('.anwar-abot-close').addEventListener('click', close);
+    panel.querySelector('.anwar-abot-img').addEventListener('click', function () { els.fileInput.click(); });
+    els.fileInput.addEventListener('change', function () {
+      pendingFile = (els.fileInput.files || [])[0] || null;
+      if (pendingFile) { els.attachName.textContent = pendingFile.name; els.attach.hidden = false; }
+      else { els.attach.hidden = true; }
+    });
+    panel.querySelector('.anwar-abot-rm').addEventListener('click', function () {
+      pendingFile = null; els.fileInput.value = ''; els.attach.hidden = true;
+    });
+    els.form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = els.input.value.trim();
+      if (!v && !pendingFile) return;
+      els.input.value = '';
+      handle(v);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && opened) close(); });
+  }
+
+  function msg(text, cls) {
+    var d = document.createElement('div');
+    d.className = 'anwar-abot-msg ' + (cls || 'bot');
+    String(text).split('\n').forEach(function (line, i) {
+      if (i) d.appendChild(document.createElement('br'));
+      d.appendChild(document.createTextNode(line));
+    });
+    els.log.appendChild(d);
+    els.log.scrollTop = els.log.scrollHeight;
+    return d;
+  }
+
+  function userMsg(text) { msg(text, 'user'); }
+
+  function confirmCard(plan) {
+    var card = document.createElement('div');
+    card.className = 'anwar-abot-card';
+    var h = document.createElement('div');
+    h.className = 'anwar-abot-card-title';
+    h.textContent = plan.title;
+    card.appendChild(h);
+    (plan.lines || []).forEach(function (l) {
+      var p = document.createElement('div');
+      p.className = 'anwar-abot-card-line';
+      p.textContent = l;
+      card.appendChild(p);
+    });
+    var row = document.createElement('div');
+    row.className = 'anwar-abot-card-actions';
+    var ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'anwar-abot-ok';
+    ok.textContent = DRY ? 'تجربة بدون حفظ' : 'تأكيد الحفظ';
+    var no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'anwar-abot-no';
+    no.textContent = 'إلغاء';
+    row.appendChild(ok); row.appendChild(no);
+    card.appendChild(row);
+    els.log.appendChild(card);
+    els.log.scrollTop = els.log.scrollHeight;
+
+    no.addEventListener('click', function () {
+      card.classList.add('is-done');
+      row.remove();
+      msg('اتلغى. مفيش أي حاجة اتغيرت.', 'note');
+    });
+    ok.addEventListener('click', function () {
+      ok.disabled = true; no.disabled = true;
+      ok.textContent = 'بيحفظ…';
+      appModule().then(function (api) {
+        return apply(plan.op, api, api.liveState || {});
+      }).then(function (done) {
+        card.classList.add('is-done');
+        row.remove();
+        msg(done || 'تم.', 'ok');
+      }).catch(function (err) {
+        ok.disabled = false; no.disabled = false;
+        ok.textContent = 'حاول تاني';
+        var reason = (err && (err.message || err.code)) || String(err);
+        msg('ماحفظش: ' + reason, 'err');
+      });
+    });
+  }
+
+  function handle(text) {
+    if (text) userMsg(text);
+    if (pendingFile) msg('📎 ' + pendingFile.name, 'note');
+    appModule().then(function (m) {
+      var st = m.liveState || {};
+      if (!DRY && !st.isAdmin) {
+        msg('البوت ده للأدمن بس. سجّل دخول من لوحة التحكم الأول.', 'err');
+        return;
+      }
+      var ctx = { st: st, file: pendingFile };
+      var plan = parse(text, ctx);
+      if (plan.kind === 'confirm') {
+        if (plan.op.type === 'product.image' || plan.op.type === 'hero.image') {
+          pendingFile = null; els.fileInput.value = ''; els.attach.hidden = true;
+        }
+        confirmCard(plan);
+        return;
+      }
+      if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
+      if (plan.kind === 'info') { msg(plan.text); return; }
+      if (plan.kind === 'backup') {
+        confirmCard({ title: 'نسخة احتياطية', lines: ['هينزل ملف JSON فيه الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } });
+        return;
+      }
+      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> (مع رفع الصورة)\n• بدّل صورة الهيرو (مع رفع الصورة)\n• اعمل نسخة احتياطية\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
+    }).catch(function (err) {
+      log(err);
+      msg('مش قادر أوصل لداتا الموقع: ' + ((err && err.message) || err), 'err');
+    });
+  }
+
+  function toggle() { opened ? close() : open(); }
+  function open() {
+    opened = true;
+    els.panel.classList.add('is-open');
+    els.btn.classList.add('is-open');
+    if (!els.log.childElementCount) {
+      msg('أهلاً. اكتب الأمر وأنا أوريك اللي هيتغير قبل ما أحفظ.', 'bot');
+    }
+    setTimeout(function () { try { els.input.focus({ preventScroll: true }); } catch (e) {} }, 120);
+  }
+  function close() {
+    opened = false;
+    els.panel.classList.remove('is-open');
+    els.btn.classList.remove('is-open');
+  }
+
+  function start() {
+    try { build(); } catch (e) { log('build failed', e); }
+    /* بيظهر بس لما لوحة الأدمن تفتح */
+    var overlay = document.getElementById('adminOverlay');
+    if (overlay) {
+      var sync = function () {
+        var on = overlay.classList.contains('show');
+        els.btn.style.display = on ? '' : 'none';
+        if (!on && opened) close();
+      };
+      new MutationObserver(sync).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  window.anwarAdminBot = { parse: parse, handle: handle, apply: apply };
+})();

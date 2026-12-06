@@ -446,6 +446,16 @@ function staggerHomeGrid(grid) {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   grid.classList.add('hg-stagger');
 }
+/* شريط صور بيمشي على طول — الشاشة تفضل حية من غير لمس (React Bits Logo Loop، محوّل CSS) */
+function renderHomeLoop() {
+  const box = document.getElementById('homeLoop');
+  if (!box) return;
+  const cats = (liveState.categories || []).filter(c => c && c.imageUrl).slice(0, 8);
+  if (cats.length < 3) { box.hidden = true; return; }
+  const tile = c => `<span class="hg-loop-tile"><img src="${escapeHtml(cldOptimize(c.imageUrl, 260))}" alt="" loading="lazy" decoding="async"/></span>`;
+  const one = cats.map(tile).join('');
+  box.innerHTML = `<div class="hg-loop-track">${one}${one}</div>`;
+}
 function renderHomeGrid() {
   const grid = document.getElementById('homeGrid');
   if (!grid) return;
@@ -455,6 +465,7 @@ function renderHomeGrid() {
   renderPromoBanner();
   runHomeSearch();
   staggerHomeGrid(grid);
+  renderHomeLoop();
 }
 
 /* One delegated listener (no inline handlers → CSP-safe). */

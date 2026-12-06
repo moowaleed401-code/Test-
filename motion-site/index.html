@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنوار لبنان — حلويات ومخبز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --u: 1px;
+    --n: clamp(0.5px, min(100vw / 1440, 100vh / 900), 1.3px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Tajawal", system-ui, sans-serif;
+    background:#C9B79A;
+    color:#fff;
+    overflow:hidden;
+    touch-action:pan-y;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{position:fixed;inset:0;overflow:hidden;user-select:none}
+
+  .slide{position:absolute;inset:0;overflow:hidden;display:none}
+  .slide.on{display:block}
+
+  .frame{
+    position:absolute;width:calc(1440 * var(--u));height:calc(900 * var(--u));
+    left:50%;top:50%;transform:translate(-50%,-50%);
+  }
+  .layer{position:absolute;inset:0}
+
+  /* giant word behind the product */
+  .word{
+    position:absolute;left:50%;transform:translateX(-50%);
+    font-weight:800;line-height:1;white-space:nowrap;color:#fff;
+    letter-spacing:.005em;
+    top:calc(150 * var(--u));
+    font-size:calc(300 * var(--u));
+    opacity:.92;
+  }
+
+  /* soft floor shadow */
+  .shadow{
+    position:absolute;left:50%;top:calc(690 * var(--u));transform:translate(-50%,-50%);
+    width:calc(420 * var(--u));height:calc(40 * var(--u));
+    background:radial-gradient(closest-side, rgba(60,40,80,.22), transparent);
+    border-radius:50%;filter:blur(calc(4 * var(--u)));
+  }
+
+  /* product photo */
+  .product{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
+    width:calc(520 * var(--u));height:calc(520 * var(--u));
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(70,45,20,.18);
+    overflow:hidden;
+  }
+  .product img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* floating pieces */
+  .piece{
+    position:absolute;border-radius:50%;overflow:hidden;
+    box-shadow:0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(70,45,20,.18);
+    border:calc(4 * var(--u)) solid #fff;
+  }
+  .piece img{width:100%;height:100%;object-fit:cover}
+  .piece.blur{filter:blur(calc(9 * var(--u)));opacity:.85}
+
+  .p1{left:calc(120 * var(--u));top:calc(210 * var(--u));width:calc(120 * var(--u));height:calc(120 * var(--u))}
+  .p2{left:calc(1120 * var(--u));top:calc(180 * var(--u));width:calc(140 * var(--u));height:calc(140 * var(--u))}
+  .p3{left:calc(180 * var(--u));top:calc(560 * var(--u));width:calc(130 * var(--u));height:calc(130 * var(--u))}
+  .p4{left:calc(1080 * var(--u));top:calc(560 * var(--u));width:calc(125 * var(--u));height:calc(125 * var(--u))}
+  .p5{left:calc(-30 * var(--u));top:calc(640 * var(--u));width:calc(250 * var(--u));height:calc(250 * var(--u))}
+  .p6{left:calc(1230 * var(--u));top:calc(620 * var(--u));width:calc(240 * var(--u));height:calc(240 * var(--u))}
+
+  /* top nav */
+  nav{
+    position:absolute;top:calc(26 * var(--n));left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 calc(34 * var(--n));
+    font-size:calc(13 * var(--n));font-weight:500;
+    text-shadow:0 1px 6px rgba(90,70,40,.18);
+  }
+  nav .brand{font-weight:800;font-size:calc(17 * var(--n));letter-spacing:.02em}
+  nav ul{display:flex;gap:calc(26 * var(--n));list-style:none}
+  nav a{color:#fff;text-decoration:none;opacity:.92}
+  nav .side{display:flex;gap:calc(18 * var(--n));align-items:center}
+
+  /* bottom controls */
+  .cta{
+    position:absolute;bottom:calc(30 * var(--n));left:50%;transform:translateX(-50%);
+    font-size:calc(11 * var(--n));font-weight:700;letter-spacing:.28em;
+    text-shadow:0 1px 6px rgba(90,70,40,.18);
+  }
+  .arrow{
+    position:absolute;bottom:calc(18 * var(--n));
+    width:calc(46 * var(--n));height:calc(46 * var(--n));
+    background:none;border:0;color:#fff;cursor:pointer;
+    font-size:calc(20 * var(--n));line-height:1;
+    text-shadow:0 1px 6px rgba(90,70,40,.18);
+  }
+  .arrow.prev{left:calc(24 * var(--n))}
+  .arrow.next{right:calc(24 * var(--n))}
+
+  .dots{
+    position:absolute;bottom:calc(40 * var(--n));left:50%;transform:translateX(-50%);
+    display:flex;gap:calc(10 * var(--n));
+  }
+  .dots i{width:calc(7 * var(--n));height:calc(7 * var(--n));border-radius:50%;background:rgba(255,255,255,.45);display:block;transition:background .25s, transform .25s}
+  .dots i.on{background:#fff;transform:scale(1.35)}
+
+  .meta{
+    position:absolute;bottom:calc(96 * var(--n));left:0;right:0;text-align:center;
+    font-size:calc(13 * var(--n));font-weight:500;opacity:.95;
+    text-shadow:0 1px 6px rgba(90,70,40,.18);
+  }
+  .meta b{font-weight:700}
+
+  /* wipe transition */
+  .wipe{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .wipe::after{
+    content:"";position:absolute;inset:0;background:currentColor;
+    transform-origin:left center;transform:scaleX(0);
+  }
+  @keyframes wipeIn{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  .slide.in .layer{animation:drift .9s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes drift{from{transform:translateX(-90px);opacity:.4}to{transform:translateX(0);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.slide.in .layer{animation:none}}
+
+  @media (max-width:700px){
+    .word{font-size:calc(190 * var(--u));top:calc(120 * var(--u))}
+    .product{width:calc(760 * var(--u));height:calc(760 * var(--u));top:52%}
+    .p5,.p6{display:none}
+    nav ul{display:none}
+    .meta{bottom:calc(120 * var(--n))}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <nav>
+    <div class="brand">أنوار لبنان</div>
+    <ul>
+      <li><a href="#">المنيو</a></li>
+      <li><a href="#">الكاترينج</a></li>
+      <li><a href="#">الفروع</a></li>
+      <li><a href="#">تواصل معنا</a></li>
+    </ul>
+    <div class="side"><span>حلويات ومخبز</span></div>
+  </nav>
+
+  <div class="dots" id="dots"></div>
+  <div class="meta" id="meta"></div>
+  <div class="cta">اطلب من المنيو</div>
+  <button class="arrow prev" id="prev" aria-label="السابق">&#8250;</button>
+  <button class="arrow next" id="next" aria-label="التالي">&#8249;</button>
+</div>
+
+<script>
+const IMG = id => `https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_900,c_limit/anwar-lebanon/${id}.jpg`;
+
+const items = [
+  { word:'بقلاوة',  name:'بقلاوة بالفستق',  note:'طبقات رقيقة وفستق حلبي', color:'#BFD8A8', img:'fqfez3a0ako518ivtc1l' },
+  { word:'معمول',   name:'معمول بالتمر',    note:'معمول بلدي محشي تمر',    color:'#E9CBA6', img:'gh-FB_IMG_1779778928897' },
+  { word:'كنافة',   name:'كنافة بالجبن',    note:'كنافة طازة كل يوم',      color:'#F2C6A0', img:'ibb-FB_IMG-1779778686523' },
+  { word:'غريبة',   name:'غريبة بالسمن',    note:'تذوب في البق',           color:'#E7D3B5', img:'ibb-FB_IMG-1779778739654' }
+];
+
+const stage = document.getElementById('stage');
+const dotsBox = document.getElementById('dots');
+const meta = document.getElementById('meta');
+let current = 0, busy = false;
+
+items.forEach((it, i) => {
+  const slide = document.createElement('section');
+  slide.className = 'slide' + (i === 0 ? ' on' : '');
+  slide.style.background = it.color;
+  slide.dataset.i = i;
+  slide.innerHTML = `
+    <div class="frame">
+      <div class="layer">
+        <div class="word">${it.word}</div>
+        <div class="shadow"></div>
+        <div class="product"><img src="${IMG(it.img)}" alt="${it.name}" loading="${i===0?'eager':'lazy'}"></div>
+        <div class="piece p1"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+        <div class="piece p2"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+        <div class="piece p3"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+        <div class="piece p4"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+        <div class="piece p5 blur"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+        <div class="piece p6 blur"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+      </div>
+    </div>`;
+  stage.insertBefore(slide, dotsBox);
+  const d = document.createElement('i');
+  if (i === 0) d.className = 'on';
+  d.addEventListener('click', () => go(i));
+  dotsBox.appendChild(d);
+});
+
+function sync() {
+  document.body.style.background = items[current].color;
+  meta.innerHTML = `<b>${items[current].name}</b> — ${items[current].note}`;
+  [...dotsBox.children].forEach((d, i) => d.className = i === current ? 'on' : '');
+}
+
+function go(next) {
+  next = (next + items.length) % items.length;
+  if (busy || next === current) return;
+  busy = true;
+  const slides = stage.querySelectorAll('.slide');
+  const out = slides[current], inn = slides[next];
+  out.classList.remove('on');
+  inn.classList.add('on', 'in');
+  current = next;
+  sync();
+  setTimeout(() => { inn.classList.remove('in'); busy = false; }, 700);
+}
+
+document.getElementById('next').addEventListener('click', () => go(current + 1));
+document.getElementById('prev').addEventListener('click', () => go(current - 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') go(current + 1);
+  if (e.key === 'ArrowRight') go(current - 1);
+});
+let sx = 0;
+stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
+stage.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+function unit() {
+  const u = Math.min(innerWidth / 1440, innerHeight / 900);
+  document.documentElement.style.setProperty('--u', u + 'px');
+}
+addEventListener('resize', unit);
+unit();
+sync();
+</script>
+</body>
+</html>

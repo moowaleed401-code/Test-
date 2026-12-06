@@ -47,6 +47,17 @@ const OWN_IMAGE_FOLDER = "anwar-lebanon";
 const SHARED_SRC_ATTR = "data-shared-src";
 function ownImageUrl(u) {
   const s = String(u == null ? "" : u);
+  /* Two other hosts held some of this menu's images: a GitHub raw folder and an image host.
+     Their files are copied into this site's own space with a prefix, so they stop depending on
+     someone else's account. The shared URL stays as the fallback if a copy is ever missing. */
+  if (s.indexOf("raw.githubusercontent.com/anwarlebanonbakery/bakery-images/") !== -1) {
+    const base = s.split("?")[0].split("/").pop();
+    if (base) return "https://res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + OWN_IMAGE_FOLDER + "/gh-" + base;
+  }
+  if (s.indexOf("//i.ibb.co/") !== -1) {
+    const base = s.split("?")[0].split("/").pop();
+    if (base) return "https://res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + OWN_IMAGE_FOLDER + "/ibb-" + base;
+  }
   const marker = "res.cloudinary.com/" + SHARED_CLOUD_NAME + "/image/upload/";
   const i = s.indexOf(marker);
   if (i === -1) return s;

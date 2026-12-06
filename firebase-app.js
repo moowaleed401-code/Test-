@@ -393,11 +393,40 @@ async function getDocWarm(ref) {
     try { return await getDoc(ref); }
     catch (err) {
       const code = String(err?.code || '').replace(/^firestore\//, '');
-      if (i >= 3 || (code !== 'unavailable' && code !== 'deadline-exceeded')) throw err;
+      if (i >= 5 || (code !== 'unavailable' && code !== 'deadline-exceeded')) throw err;
       await new Promise(r => setTimeout(r, wait));
       wait *= 2;
     }
   }
+}
+
+/* إعدادات الموقع (الهيرو/السيو/صفحات الفروع والكيترنج) بتتقرأ لوحدها بعيد عن المنيو،
+   وأول ما توصل بنرسم الشاشة تاني. كده أي تعطيل لحظي في الاتصال مش بيوقف المنيو ولا
+   بيسيب الصفحة على المحتوى الافتراضي بدل اللي متحفظ. */
+let settingsLoadInFlight = null;
+function loadSettingsDocs() {
+  if (settingsLoadInFlight) return settingsLoadInFlight;
+  settingsLoadInFlight = (async () => {
+    try {
+      let heroSnap = null;
+      try { heroSnap = await getDocWarm(doc(db, "siteSettings", "hero")); }
+      catch (err) { console.warn("Hero settings unavailable; using default hero.", err); }
+      if (!heroSnap || !heroSnap.exists()) {
+        const fallbackSnap = await getDocWarm(doc(db, "categories", "system_hero_settings")).catch(() => null);
+        if (fallbackSnap && fallbackSnap.exists()) heroSnap = fallbackSnap;
+      }
+      if (heroSnap && heroSnap.exists()) liveState.heroSettings = mergeHeroSettings(heroSnap.data());
+      const seoSnap = await getDocWarm(doc(db, "siteSettings", "seo")).catch(err => {
+        console.warn("SEO settings unavailable; using defaults.", err);
+        return null;
+      });
+      if (seoSnap && seoSnap.exists()) liveState.seoSettings = mergeSeoSettings(seoSnap.data());
+    } finally {
+      settingsLoadInFlight = null;
+      onDataRefreshed();
+    }
+  })();
+  return settingsLoadInFlight;
 }
 
 async function _fetchMenuData() {
@@ -415,22 +444,7 @@ async function _fetchMenuData() {
 
     // العروض لا تدخل في Promise.all مع الأقسام والمنتجات.
     // لو Collection offers غير مسموح بها في Rules، المنيو الأساسية تفضل شغالة.
-    const heroPromise = getDocWarm(doc(db, "siteSettings", "hero")).catch(err => {
-      console.warn("Hero settings unavailable; using default hero.", err);
-      return null;
-    });
-    const heroFallbackPromise = getDocWarm(doc(db, "categories", "system_hero_settings")).catch(() => null);
-    const seoPromise = getDocWarm(doc(db, "siteSettings", "seo")).catch(err => {
-      console.warn("SEO settings unavailable; using defaults.", err);
-      return null;
-    });
-    const [catsSnap, prodsSnap, heroSnap, heroFallbackSnap, seoSnap] = await Promise.all([
-      getDocs(catsQ),
-      getDocs(prodsQ),
-      heroPromise,
-      heroFallbackPromise,
-      seoPromise
-    ]);
+    const [catsSnap, prodsSnap] = await Promise.all([getDocs(catsQ), getDocs(prodsQ)]);
 
     const categories = catsSnap.docs
       .filter(d => d.id !== "system_hero_settings")
@@ -453,9 +467,7 @@ async function _fetchMenuData() {
 
     liveState.categories = categories;
     liveState.products = productsByCategory;
-    if (heroSnap?.exists()) liveState.heroSettings = mergeHeroSettings(heroSnap.data());
-    else if (heroFallbackSnap?.exists()) liveState.heroSettings = mergeHeroSettings(heroFallbackSnap.data());
-    liveState.seoSettings = seoSnap?.exists() ? mergeSeoSettings(seoSnap.data()) : mergeSeoSettings();
+    loadSettingsDocs();   // مش بنستناها — المنيو بيظهر من غيرها
 
     // تحميل العروض منفصل. لو فشل، لا نعتبر المنيو Offline ولا نمسح الأقسام.
     try {
@@ -760,12 +772,19 @@ export async function adminLogout() {
    firestore.rules enforces the same condition on the server for every read/write. */
 async function verifyAdmin(user) {
   try {
-    const snap = await getDoc(doc(db, "admins", user.uid));
+    const snap = await getDocWarm(doc(db, "admins", user.uid));
     window.__adminCheck = snap.exists() ? 'ok' : 'missing:' + user.uid; // diagnostic only (shown on the login screen when denied)
     return snap.exists();
   } catch (err) {
-    window.__adminCheck = String(err?.code || err);
-    console.warn("Admin check failed:", err?.code || err);
+    const code = String(err?.code || '').replace(/^firestore\//, '');
+    window.__adminCheck = code || String(err);
+    /* القراءة فشلت بسبب الشبكة، مش لأن الحساب ممنوع. قبل كده كان بيطرده ويقول له
+       «الحساب ده مش مسموح له» وهو صاحب الحساب — بنرجع 'unknown' ونسيبه يحاول تاني. */
+    if (code === 'unavailable' || code === 'deadline-exceeded') {
+      console.warn("Admin check delayed:", code);
+      return 'unknown';
+    }
+    console.warn("Admin check failed:", code);
     return false;
   }
 }
@@ -773,15 +792,20 @@ async function verifyAdmin(user) {
 let deniedFlag = false;
 onAuthStateChanged(auth, async (user) => {
   if (idleLogoutTimer) clearTimeout(idleLogoutTimer);
-  if (user && !(await verifyAdmin(user))) {
-    deniedFlag = true;
-    liveState.isAdmin = false;
-    await signOut(auth).catch(() => {});
-    return; // signOut fires this callback again with user = null
+  let uncertain = false;
+  if (user) {
+    const verdict = await verifyAdmin(user);
+    if (verdict === false) {
+      deniedFlag = true;
+      liveState.isAdmin = false;
+      await signOut(auth).catch(() => {});
+      return; // signOut fires this callback again with user = null
+    }
+    uncertain = verdict === 'unknown';
   }
-  liveState.isAdmin = !!user;
+  liveState.isAdmin = !!user && !uncertain;
   await fetchMenuData(); // إعادة تحميل بصلاحيات مختلفة (يشوف المخفي لو أدمن)
-  const info = { denied: deniedFlag };
+  const info = { denied: deniedFlag, uncertain };
   deniedFlag = false;
   onAdminAuthChange(user, info); // نبلّغ الواجهة بعد ما البيانات والصلاحية اتحدثوا فعلاً
   if (user) resetAdminIdleTimer();

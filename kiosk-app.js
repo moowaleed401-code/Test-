@@ -4,7 +4,7 @@
    بيقرا من firebase-app.js (liveState) بدل localStorage
 ══════════════════════════════════════ */
 import {
-  liveState, setCallbacks, fetchMenuData, startPolling, BRANCH_DEFAULTS, CATERING_DEFAULTS } from "./firebase-app.js?v=20261206-2";
+  liveState, setCallbacks, fetchMenuData, startPolling, BRANCH_DEFAULTS, CATERING_DEFAULTS } from "./firebase-app.js?v=20261206-3";
 
 /* ── بانر إيرور بسيط يظهر على الشاشة (بدل ما الزرار يبقى ميت من غير أي رسالة) ──
    ده مش تصميم نهائي، الهدف بس إننا نشوف أي خطأ JS بعينا على الموبايل من غير

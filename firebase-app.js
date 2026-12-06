@@ -72,10 +72,21 @@ function applyOwnImage(img) {
   const own = ownImageUrl(src);
   if (!own || own === src) return;
   img.setAttribute(SHARED_SRC_ATTR, src);
+  /* Two-step fallback: a copy stored in a different image format still resolves if the delivery
+     URL asks for jpg explicitly, so try that before going back to the shared original. */
   img.addEventListener("error", () => {
+    const src = img.getAttribute("src") || "";
+    const forced = src.indexOf("/image/upload/") !== -1 && src.indexOf("/image/upload/f_jpg/") === -1
+      ? src.replace("/image/upload/", "/image/upload/f_jpg/")
+      : "";
+    if (forced && img.getAttribute("data-own-forced") !== "1") {
+      img.setAttribute("data-own-forced", "1");
+      img.setAttribute("src", forced);
+      return;
+    }
     const fallback = img.getAttribute(SHARED_SRC_ATTR);
     if (fallback && img.getAttribute("src") !== fallback) img.setAttribute("src", fallback);
-  }, { once: true });
+  });
   img.setAttribute("src", own);
 }
 function sweepOwnImages() {

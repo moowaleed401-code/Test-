@@ -733,3 +733,15 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 #pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
 #pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
+
+/* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
+   فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
+@media (min-width:601px){
+  #view-home #homeGrid,
+  #view-inner #view-inner .products-grid{ grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+  #view-home #homeGrid{ column-gap:18px!important; row-gap:22px!important; }
+}
+@media (max-width:600px){
+  #view-home #homeGrid,
+  #view-inner #view-inner .products-grid{ grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+}

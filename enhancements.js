@@ -828,3 +828,120 @@
   });
   window.addEventListener('load', collect);
 })();
+
+/* ═══ ks-shader.js — شيدر WebGL: غبار دهبي عايم على شاشة البداية (نقط متحركة في الـ vertex shader، 30 إطار/ث) ═══ */
+(function () {
+  'use strict';
+  var overlay = document.getElementById('kioskStartOverlay');
+  if (!overlay) return;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var canvas = document.createElement('canvas');
+  canvas.className = 'ks-shader';
+  canvas.setAttribute('aria-hidden', 'true');
+  var gl = null;
+  try {
+    gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', premultipliedAlpha: true });
+  } catch (e) { gl = null; }
+  if (!gl) return;                                   // مفيش WebGL → الشاشة تفضل زي ما هي
+  overlay.appendChild(canvas);                       // فوق الحجاب وتحت المحتوى
+
+  var VS = [
+    'attribute vec2 a_seed; attribute float a_r;',
+    'uniform vec2 u_res; uniform float u_t;',
+    'varying float v_a; varying float v_r;',
+    'void main(){',
+    '  float t = u_t * 0.035;',
+    '  float y = fract(a_seed.y - t * (0.35 + 0.65 * a_r));',
+    '  float x = a_seed.x + 0.014 * sin(u_t * 0.55 + a_r * 6.2831);',
+    '  gl_Position = vec4(x * 2.0 - 1.0, y * 2.0 - 1.0, 0.0, 1.0);',
+    '  gl_PointSize = (1.1 + 2.3 * a_r) * (u_res.y / 420.0) * 2.0;',
+    '  v_a = (0.30 + 0.70 * a_r) * smoothstep(0.0, 0.10, y) * smoothstep(1.0, 0.86, y);',
+    '  v_r = a_r;',
+    '}'
+  ].join('\n');
+  var FS = [
+    'precision mediump float;',
+    'varying float v_a; varying float v_r;',
+    'void main(){',
+    '  float d = length(gl_PointCoord - vec2(0.5));',
+    '  float a = smoothstep(0.5, 0.05, d) * v_a * 0.62;',
+    '  vec3 col = mix(vec3(0.86, 0.68, 0.22), vec3(1.0, 0.96, 0.86), v_r);',
+    '  gl_FragColor = vec4(col * a, a);',
+    '}'
+  ].join('\n');
+
+  function sh(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  }
+  var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) { canvas.remove(); return; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(prog);
+
+  var N = 150, seeds = new Float32Array(N * 2), rnd = new Float32Array(N);
+  for (var i = 0; i < N; i++) {
+    seeds[i * 2] = Math.random();
+    seeds[i * 2 + 1] = Math.random();
+    rnd[i] = Math.random();
+  }
+  var bSeed = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bSeed);
+  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+  var lSeed = gl.getAttribLocation(prog, 'a_seed');
+  gl.enableVertexAttribArray(lSeed);
+  gl.vertexAttribPointer(lSeed, 2, gl.FLOAT, false, 0, 0);
+  var bR = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bR);
+  gl.bufferData(gl.ARRAY_BUFFER, rnd, gl.STATIC_DRAW);
+  var lR = gl.getAttribLocation(prog, 'a_r');
+  gl.enableVertexAttribArray(lR);
+  gl.vertexAttribPointer(lR, 1, gl.FLOAT, false, 0, 0);
+
+  var uRes = gl.getUniformLocation(prog, 'u_res'), uT = gl.getUniformLocation(prog, 'u_t');
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  var raf = 0, last = 0, t0 = 0;
+  function size() {
+    var cw = overlay.clientWidth || window.innerWidth;
+    var ch = overlay.clientHeight || window.innerHeight;
+    canvas.width = Math.max(2, Math.round(cw * 0.5));
+    canvas.height = Math.max(2, Math.round(ch * 0.5));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+  }
+  function draw(t) {
+    gl.uniform1f(uT, t);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, N);
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (now - last < 33) return;                     // 30 إطار/ث
+    last = now;
+    if (!t0) t0 = now;
+    draw((now - t0) / 1000);
+  }
+  function run() {
+    if (raf || document.hidden || overlay.classList.contains('hidden')) return;
+    last = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  size();
+  if (reduce.matches) {
+    draw(12.0);                                      // إطار واحد ثابت، مفيش حركة
+  } else {
+    run();
+    new MutationObserver(function () {
+      if (overlay.classList.contains('hidden')) stop(); else run();
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else run(); });
+    window.addEventListener('resize', function () { size(); draw(reduce.matches ? 12.0 : (performance.now() - t0) / 1000); });
+  }
+})();

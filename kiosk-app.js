@@ -522,7 +522,7 @@ function buildProductCard(item, eager = false) {
   card.className = 'prod-card' + (item.wide ? ' wide' : '') + (item.tall ? ' tall' : '') + (item.hideInfo ? ' photo-only' : '');
   if (item.id != null) card.dataset.heroId = item.id; // stable id → shared-element transition name (hero-transition.js)
   // secondary controls (button / link / [data-no-nav]) never trigger card navigation
-  card.onclick = (e) => { if (e && e.target && e.target.closest && e.target.closest('button,a,input,[data-no-nav]')) return; if (window.PRODUCT_PAGE !== false && document.getElementById('view-product') && findProductById(item.id)) { safeInvoke(openProduct, item.id); return; } safeInvoke(openImageMenu, cldOptimize(item.imageUrl, 1200), item.name); };
+  card.onclick = (e) => { if (e && e.target && e.target.closest && e.target.closest('button,a,input,[data-no-nav]')) return; if (window.PRODUCT_PAGE !== false && document.getElementById('view-product') && findProductById(item.id)) { safeInvoke(openItemSheet, item.id); return; } safeInvoke(openImageMenu, cldOptimize(item.imageUrl, 1200), item.name); };
 
   /* ── صنف "صورة بس" (بدون اسم أو سعر) — بيعرض الصورة لوحدها من غير أي نص ── */
   if (item.hideInfo) {
@@ -976,6 +976,129 @@ function findProductById(id) {
   }
   return null;
 }
+
+/* ══════════════════════════════════════
+   شيت تفاصيل الصنف من تحت — بدل ما نسيب القسم ونروح لصفحة كاملة
+══════════════════════════════════════ */
+let itemSheetEl = null;
+let itemSheetLastFocus = null;
+
+function ensureItemSheet() {
+  if (itemSheetEl && document.body.contains(itemSheetEl)) return itemSheetEl;
+  const el = document.createElement('div');
+  el.className = 'item-sheet';
+  el.id = 'itemSheet';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `
+    <div class="is-backdrop" data-is-close="1"></div>
+    <div class="is-panel" role="document">
+      <button class="is-grab" type="button" aria-label="اقفل" data-is-close="1"><span></span></button>
+      <div class="is-scroll">
+        <div class="is-media"><img class="is-img" alt="" loading="eager" decoding="async"/></div>
+        <div class="is-body">
+          <h2 class="is-name"></h2>
+          <div class="is-price"></div>
+          <div class="is-sizes"></div>
+          <div class="is-chips"></div>
+          <p class="is-desc"></p>
+          <button class="is-full" type="button">التفاصيل الكاملة</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('[data-is-close]')) { closeItemSheet(); return; }
+    if (t.closest('.is-full')) {
+      const id = el.dataset.itemId;
+      closeItemSheet();
+      if (id != null) safeInvoke(openProduct, Number(id) || id);
+    }
+  });
+  const panel = el.querySelector('.is-panel');
+  let startY = 0, dy = 0, dragging = false;
+  panel.addEventListener('touchstart', (e) => {
+    const scroll = el.querySelector('.is-scroll');
+    if (scroll.scrollTop > 4) return;
+    startY = e.touches[0].clientY; dy = 0; dragging = true;
+    panel.style.transition = 'none';
+  }, { passive: true });
+  panel.addEventListener('touchmove', (e) => {
+    if (!dragging) return;
+    dy = Math.max(0, e.touches[0].clientY - startY);
+    panel.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  panel.addEventListener('touchend', () => {
+    if (!dragging) return;
+    dragging = false;
+    panel.style.transition = '';
+    panel.style.transform = '';
+    if (dy > 110) closeItemSheet();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && el.classList.contains('open')) closeItemSheet();
+  });
+  itemSheetEl = el;
+  return el;
+}
+
+function openItemSheet(id) {
+  const item = findProductById(id);
+  if (!item) { safeInvoke(openProduct, id); return; }
+  const el = ensureItemSheet();
+  itemSheetLastFocus = document.activeElement;
+  el.dataset.itemId = String(item.id);
+
+  const img = el.querySelector('.is-img');
+  img.classList.remove('img-loaded');
+  img.src = cldOptimize(item.imageUrl || '', 900);
+  img.alt = item.name || '';
+  setupImageLoading(img, fallbackImg);
+
+  el.querySelector('.is-name').textContent = item.name || '';
+
+  const hasSizePrices = item.sizePrices && item.sizePrices.length;
+  el.querySelector('.is-price').innerHTML = hasSizePrices
+    ? item.sizePrices.map(sp => `<span class="is-price-item">${escapeHtml(sp.name || '')} <b>${escapeHtml(sp.price)}</b> <span class="is-cur">AED</span></span>`).join('')
+    : ((item.price !== undefined && item.price !== null) ? `<span class="is-price-item"><b>${escapeHtml(item.price)}</b> <span class="is-cur">AED</span></span>` : '');
+
+  const priceEl = el.querySelector('.is-price');
+  if (priceEl) priceEl.hidden = !!hasSizePrices || !priceEl.innerHTML.trim();
+  const sizesEl = el.querySelector('.is-sizes');
+  sizesEl.innerHTML = hasSizePrices
+    ? item.sizePrices.map(sp => `<div class="is-size-row"><span>${escapeHtml(sp.name || '')}</span><b>${escapeHtml(sp.price)} <span class="is-cur">AED</span></b></div>`).join('')
+    : '';
+
+  let chips = '';
+  if (item.sizes && item.sizes.length) chips += `<div class="prod-sizes">${item.sizes.map(x => `<span class="prod-size-chip">${escapeHtml(x)}</span>`).join('')}</div>`;
+  if (item.flavors && item.flavors.length) chips += `<div class="prod-flavors">${item.flavors.map(x => `<span class="prod-flavor-chip">${escapeHtml(x)}</span>`).join('')}</div>`;
+  if (item.manaeshTypes && item.manaeshTypes.length) chips += `<div class="manaesh-types">${item.manaeshTypes.map(x => `<span class="manaesh-chip">${escapeHtml(x)}</span>`).join('')}</div>`;
+  el.querySelector('.is-chips').innerHTML = chips;
+
+  const sizesBox = el.querySelector('.is-sizes');
+  if (sizesBox) sizesBox.hidden = !sizesBox.innerHTML.trim();
+  const descEl = el.querySelector('.is-desc');
+  const desc = item.description || item.descriptionAr || '';
+  descEl.textContent = desc;
+  descEl.hidden = !desc;
+
+  el.querySelector('.is-scroll').scrollTop = 0;
+  el.classList.add('open');
+  document.body.classList.add('sheet-open');
+  if (window.resetKioskIdleTimer) resetKioskIdleTimer();
+}
+
+function closeItemSheet() {
+  const el = itemSheetEl;
+  if (!el) return;
+  el.classList.remove('open');
+  document.body.classList.remove('sheet-open');
+  if (itemSheetLastFocus && itemSheetLastFocus.focus) { try { itemSheetLastFocus.focus(); } catch (e) {} }
+  itemSheetLastFocus = null;
+}
+window.openItemSheet = openItemSheet;
+window.closeItemSheet = closeItemSheet;
 
 function openProduct(id) {
   const item = findProductById(id);

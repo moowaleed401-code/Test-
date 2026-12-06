@@ -661,6 +661,34 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 #view-inner .sk-media{height:164px;border-radius:13px}
 @media(max-width:640px){.sk-media{height:120px}#view-inner .sk-media{height:150px}}
 
+/* ── Item detail sheet (من تحت) ── */
+.item-sheet{position:fixed;inset:0;z-index:3000;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.item-sheet .is-backdrop{position:absolute;inset:0;background:rgba(12,20,15,.48);opacity:0;transition:opacity .22s ease}
+.item-sheet .is-panel{position:relative;width:100%;max-width:560px;max-height:88vh;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.28);transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.8,.24,1);display:flex;flex-direction:column;overflow:hidden}
+.item-sheet.open{pointer-events:auto}
+.item-sheet.open .is-backdrop{opacity:1}
+.item-sheet.open .is-panel{transform:translateY(0)}
+.is-grab{display:flex;justify-content:center;align-items:center;height:26px;background:none;border:0;cursor:pointer;flex:none}
+.is-grab span{width:44px;height:5px;border-radius:999px;background:#d8d8dc}
+.is-scroll{overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:18px}
+.is-media{height:230px;background:#f4f2f0;overflow:hidden}
+.is-media img{width:100%;height:100%;object-fit:cover;display:block}
+.is-body{padding:16px 20px 0}
+.is-name{font:800 20px/1.35 var(--ds-font-ui);color:#102d20;margin:0}
+.is-price{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.is-price-item{font:600 14px var(--ds-font-ui);color:#102d20;background:#f2f7f3;border-radius:10px;padding:6px 10px}
+.is-price-item b{font-weight:800;color:#0D3622}
+.is-cur{font-size:11px;opacity:.65}
+.is-sizes{margin-top:8px}
+.is-size-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #f0f0f2;font:600 14px var(--ds-font-ui);color:#2b3a31}
+.is-size-row:last-child{border-bottom:0}
+.is-chips{margin-top:10px}
+.is-desc{font:500 14px/1.75 var(--ds-font-ui);color:#4a5a50;margin:12px 0 0}
+.is-full{margin:16px 0 4px;width:100%;height:46px;border-radius:14px;border:1.5px solid #dfe6e1;background:#fff;color:#0D3622;font:700 14.5px var(--ds-font-ui);cursor:pointer}
+.is-price[hidden],.is-sizes[hidden],.is-desc[hidden]{display:none!important}
+body.sheet-open{overflow:hidden}
+@media(min-width:760px){.item-sheet{align-items:center}.item-sheet .is-panel{border-radius:24px;max-height:84vh}}
+
 /* ── Home category cards: inset rounded image + heart + circle button ── */
 .hg-card{border-radius:22px;background:#fff;box-shadow:0 4px 20px rgba(30,22,18,.08);padding:10px 10px 0}
 .hg-card:hover{box-shadow:0 10px 28px rgba(30,22,18,.13)}

@@ -446,35 +446,6 @@ function staggerHomeGrid(grid) {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   grid.classList.add('hg-stagger');
 }
-/* شريط صور بيمشي على طول — الشاشة تفضل حية من غير لمس (React Bits Logo Loop، محوّل CSS) */
-function renderHomeLoop() {
-  const box = document.getElementById('homeLoop');
-  if (!box) return;
-  /* صور أصناف حقيقية بدل بوسترات الأقسام: البوسترات فيها نص عربي مطبوع،
-     فالشريط كان بيبان كإعلانات مش أكل (Moo, Dec 6 2026) */
-  const perCat = (liveState.categories || []).map(cat => cat ? (liveState.products[cat.id] || []).filter(p => p && p.imageUrl) : []).filter(list => list.length);
-  const urls = [];
-  const seen = new Set();
-  for (let pass = 0; pass < 4 && urls.length < 12; pass++) {
-    for (const list of perCat) {
-      const p = list[pass];
-      if (!p || seen.has(p.imageUrl)) continue;
-      seen.add(p.imageUrl);
-      urls.push(p.imageUrl);
-      if (urls.length >= 12) break;
-    }
-  }
-  if (urls.length < 3) {
-    const cats = (liveState.categories || []).filter(c => c && c.imageUrl).slice(0, 8);
-    if (cats.length < 3) { box.hidden = true; return; }
-    urls.length = 0;
-    cats.forEach(c => { if (!seen.has(c.imageUrl)) { seen.add(c.imageUrl); urls.push(c.imageUrl); } });
-  }
-  box.hidden = false;
-  const tile = u => `<span class="hg-loop-tile"><img src="${escapeHtml(cldOptimize(u, 260))}" alt="" loading="lazy" decoding="async"/></span>`;
-  const one = urls.map(tile).join('');
-  box.innerHTML = `<div class="hg-loop-track">${one}${one}</div>`;
-}
 function renderHomeGrid() {
   const grid = document.getElementById('homeGrid');
   if (!grid) return;
@@ -484,7 +455,6 @@ function renderHomeGrid() {
   renderPromoBanner();
   runHomeSearch();
   staggerHomeGrid(grid);
-  renderHomeLoop();
 }
 
 /* One delegated listener (no inline handlers → CSP-safe). */

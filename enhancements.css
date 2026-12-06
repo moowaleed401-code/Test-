@@ -332,7 +332,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search-box{height:41px;padding:0 14px;gap:7px}.home-search-box input{font-size:14.5px}.home-search-box .hsb-ic svg{width:18px;height:18px}.hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 .search-hide{display:none!important}
 #view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}

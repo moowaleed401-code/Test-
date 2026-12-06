@@ -665,15 +665,13 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   display:inline-flex; align-items:center; justify-content:center;
   font-size:clamp(11.5px,1.5vw,14px); text-align:center;
 }
-@media (max-width:600px){
-  #pgBranches .pg-bgrid .pg-bbt{ flex-direction:column; }
-  #pgBranches .pg-bgrid .pg-bbt a{ flex:none; width:100%; height:36px; }
-}
+#pgBranches .pg-bgrid .pg-bbt{ flex-direction:column; }
+#pgBranches .pg-bgrid .pg-bbt a{ flex:none; width:100%; height:38px; }
 
 /* بادج MOST POPULAR: فوق الكارت مش فوق عنوان الباقة */
 #pgCatering .pg-pk .pg-tag{
-  position:static; align-self:flex-start; margin:10px 10px 0; display:inline-block;
-  font-size:10.5px; padding:5px 10px; letter-spacing:.03em; border-radius:999px;
+  position:static!important; inset:auto!important; align-self:flex-start; margin:10px 10px 0!important;
+  display:inline-block; font-size:10.5px; padding:5px 10px; letter-spacing:.03em; border-radius:999px;
   background:var(--ds-red); color:#fff; font-weight:600;
 }
 
@@ -707,4 +705,12 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(4){ animation-delay:.18s; }
   :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(5){ animation-delay:.24s; }
   :is(#pgBranches,#pgCatering,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard,.pg-st):nth-child(n+6){ animation-delay:.3s; }
+}
+
+/* تظليل أقوى خلف عنوان الصفحة على أي عرض، عشان النص يبان على أي صورة */
+@media (min-width:701px){
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-hero.has-img::after{
+    background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.45) 58%,rgba(255,255,255,0) 82%)!important;
+  }
+  :is(#pgBranches,#pgCatering,#pgSocial) .pg-copy .pg-sub{ color:#1e2a28!important; font-weight:500; }
 }

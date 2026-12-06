@@ -782,3 +782,49 @@
   });
   window.addEventListener('load', collect);
 })();
+
+/* ═══ scroll-3d.js — ميل 3D مربوط بالسكرول على صندوق صورة الكارت (مش الكارت نفسه، عشان مايتعارضش مع دخول الكارت) ═══ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  if (reduce.matches) return;
+  var SEL = '.hg-card .hg-media, #view-inner .prod-card .prod-img-wrap';
+  var items = [], raf = 0, vh = window.innerHeight;
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { en.target.__t3In = en.isIntersecting; });
+    schedule();
+  }, { rootMargin: '30% 0px 30% 0px' }) : null;
+  function collect() {
+    var list = document.querySelectorAll(SEL);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].__t3Seen) continue;
+      list[i].__t3Seen = true;
+      items.push(list[i]);
+      if (io) io.observe(list[i]); else list[i].__t3In = true;
+    }
+    schedule();
+  }
+  function schedule() { if (raf) return; raf = requestAnimationFrame(paint); }
+  function paint() {
+    raf = 0; vh = window.innerHeight;
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      if (el.__t3In === false) continue;
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -140 || r.top > vh + 140) continue;
+      var p = 1 - (r.top + r.height * 0.5) / (vh + r.height);      // 0 = لسه داخلة، 1 = طلعت فوق
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      var deg = (0.5 - p) * 26;                                     // تدخل مايلة 13° وتبقى مسطحة في النص
+      el.style.transform = 'rotateX(' + deg.toFixed(2) + 'deg)';
+    }
+  }
+  var pend = 0;
+  function soon() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; collect(); }); }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('DOMContentLoaded', function () {
+    collect();
+    new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+  });
+  window.addEventListener('load', collect);
+})();

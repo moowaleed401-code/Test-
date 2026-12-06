@@ -546,3 +546,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .hg-card .hg-media,#view-inner .prod-card .prod-img-wrap,.gallery-view .gallery-item,#view-inner .inner-banner-wrap{overflow:hidden}
 .hg-card .hg-img,#view-inner .prod-card .prod-img,#view-inner .inner-banner,.gallery-view .gallery-item img{
   transform-origin:50% 50%;will-change:auto;backface-visibility:hidden}
+
+/* ═══ scroll-3d.css — الكروت بتفتح في العمق (rotateX) وهي داخلة مع السكرول ═══ */
+#homeGrid,#view-inner .products-wrap{perspective:1000px;perspective-origin:50% 30%}
+.hg-card .hg-media,#view-inner .prod-card .prod-img-wrap{transform-origin:50% 100%;backface-visibility:hidden}

@@ -511,10 +511,8 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 /* ═══ holo-card.css — فويل لماع بيتحرك مع الإصبع على كارت الصنف (React Bits Holo Card، محوّل CSS) ═══ */
 .prod-card .prod-img-wrap::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
   transition:opacity .2s ease;mix-blend-mode:soft-light;
-  background:
-    repeating-linear-gradient(calc(var(--holo-a,115deg) * 1deg),rgba(255,255,255,0) 0 5px,rgba(255,255,255,.55) 7px,rgba(255,255,255,0) 12px),
-    linear-gradient(calc(var(--holo-a,115deg) * 1deg),#c9a227,#7de3c1 30%,#8ba9ff 52%,#e3a2ff 70%,#c9a227);
-  background-size:100% 100%,200% 200%;
-  background-position:0 0,var(--holo-x,50%) var(--holo-y,50%)}
-.prod-card.holo-on .prod-img-wrap::before{opacity:.95}
+  background:linear-gradient(calc(var(--holo-a,115deg) * 1deg),#c9a227,#7de3c1 30%,#8ba9ff 52%,#e3a2ff 70%,#c9a227);
+  background-size:200% 200%;
+  background-position:var(--holo-x,50%) var(--holo-y,50%)}
+.prod-card.holo-on .prod-img-wrap::before{opacity:.62}
 @media(prefers-reduced-motion:reduce){.prod-card .prod-img-wrap::before{display:none}}

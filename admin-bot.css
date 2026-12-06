@@ -6,8 +6,9 @@
 
 .anwar-abot-btn {
   position: fixed;
-  inset-block-end: 18px;
-  inset-inline-start: 18px;
+  bottom: 18px;
+  left: 18px;
+  right: auto;
   z-index: 2147482100;
   display: inline-flex;
   align-items: center;
@@ -29,10 +30,26 @@
 .anwar-abot-btn:focus-visible { outline: 3px solid rgba(18, 58, 48, .3); outline-offset: 3px; }
 .anwar-abot-btn.is-open { background: #8c0f14; box-shadow: 0 8px 20px rgba(140, 15, 20, .3); }
 
+/* لوحة التحكم فيها قاعدة #adminOverlay button {background:none; font:inherit; border:0}
+   بأولوية ID، وده كان بيخلي الزر شفاف بخط الموقع. القاعدة دي بنفس الأولوية عشان
+   الزر يفضل أخضر/أحمر بخط Cairo مهما كان مكانه. */
+#adminOverlay .anwar-abot-btn,
+body > .anwar-abot-btn {
+  border: 0;
+  background: #123a30;
+  color: #fff;
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+#adminOverlay .anwar-abot-btn.is-open,
+body > .anwar-abot-btn.is-open { background: #8c0f14; }
+
 .anwar-abot-panel {
   position: fixed;
-  inset-block-end: 70px;
-  inset-inline-start: 18px;
+  bottom: 70px;
+  left: 18px;
+  right: auto;
   z-index: 2147482101;
   display: none;
   flex-direction: column;

@@ -36,11 +36,13 @@
   /* giant word behind the product */
   .word{
     position:absolute;left:50%;transform:translateX(-50%);
+    text-shadow:0 calc(6 * var(--u)) calc(26 * var(--u)) rgba(90,60,30,.18);
     font-weight:800;line-height:1;white-space:nowrap;color:#fff;
     letter-spacing:.005em;
-    top:calc(150 * var(--u));
-    font-size:calc(300 * var(--u));
-    opacity:.92;
+    top:calc(40 * var(--u));
+    font-size:calc(430 * var(--u));
+    opacity:.95;
+    z-index:1;
   }
 
   /* soft floor shadow */
@@ -54,13 +56,15 @@
   /* product photo */
   .product{
     position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
-    width:calc(520 * var(--u));height:calc(520 * var(--u));
+    width:calc(360 * var(--u));height:calc(360 * var(--u));
     border-radius:50%;
     background:#fff;
     box-shadow:0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(70,45,20,.18);
     overflow:hidden;
   }
   .product img{width:100%;height:100%;object-fit:cover;display:block}
+  .product{z-index:2}
+  .piece{z-index:4}
 
   /* floating pieces */
   .piece{
@@ -80,7 +84,7 @@
 
   /* top nav */
   nav{
-    position:absolute;top:calc(26 * var(--n));left:0;right:0;
+    position:absolute;z-index:20;top:calc(26 * var(--n));left:0;right:0;
     display:flex;align-items:center;justify-content:space-between;
     padding:0 calc(34 * var(--n));
     font-size:calc(13 * var(--n));font-weight:500;
@@ -93,12 +97,12 @@
 
   /* bottom controls */
   .cta{
-    position:absolute;bottom:calc(30 * var(--n));left:50%;transform:translateX(-50%);
+    position:absolute;z-index:20;bottom:calc(30 * var(--n));left:50%;transform:translateX(-50%);
     font-size:calc(11 * var(--n));font-weight:700;letter-spacing:.28em;
     text-shadow:0 1px 6px rgba(90,70,40,.18);
   }
   .arrow{
-    position:absolute;bottom:calc(18 * var(--n));
+    position:absolute;z-index:20;bottom:calc(18 * var(--n));
     width:calc(46 * var(--n));height:calc(46 * var(--n));
     background:none;border:0;color:#fff;cursor:pointer;
     font-size:calc(20 * var(--n));line-height:1;
@@ -108,14 +112,14 @@
   .arrow.next{right:calc(24 * var(--n))}
 
   .dots{
-    position:absolute;bottom:calc(40 * var(--n));left:50%;transform:translateX(-50%);
+    position:absolute;z-index:20;bottom:calc(40 * var(--n));left:50%;transform:translateX(-50%);
     display:flex;gap:calc(10 * var(--n));
   }
   .dots i{width:calc(7 * var(--n));height:calc(7 * var(--n));border-radius:50%;background:rgba(255,255,255,.45);display:block;transition:background .25s, transform .25s}
   .dots i.on{background:#fff;transform:scale(1.35)}
 
   .meta{
-    position:absolute;bottom:calc(96 * var(--n));left:0;right:0;text-align:center;
+    position:absolute;z-index:20;bottom:calc(96 * var(--n));left:0;right:0;text-align:center;
     font-size:calc(13 * var(--n));font-weight:500;opacity:.95;
     text-shadow:0 1px 6px rgba(90,70,40,.18);
   }
@@ -133,8 +137,8 @@
   @media (prefers-reduced-motion:reduce){.slide.in .layer{animation:none}}
 
   @media (max-width:700px){
-    .word{font-size:calc(190 * var(--u));top:calc(120 * var(--u))}
-    .product{width:calc(760 * var(--u));height:calc(760 * var(--u));top:52%}
+    .word{font-size:calc(300 * var(--u));top:calc(80 * var(--u))}
+    .product{width:calc(620 * var(--u));height:calc(620 * var(--u));top:54%}
     .p5,.p6{display:none}
     nav ul{display:none}
     .meta{bottom:calc(120 * var(--n))}
@@ -171,6 +175,8 @@ const items = [
   { word:'غريبة',   name:'غريبة بالسمن',    note:'تذوب في البق',           color:'#E7D3B5', img:'ibb-FB_IMG-1779778739654' }
 ];
 
+const pick = (i, k) => items[(i + k) % items.length].img;
+
 const stage = document.getElementById('stage');
 const dotsBox = document.getElementById('dots');
 const meta = document.getElementById('meta');
@@ -187,12 +193,12 @@ items.forEach((it, i) => {
         <div class="word">${it.word}</div>
         <div class="shadow"></div>
         <div class="product"><img src="${IMG(it.img)}" alt="${it.name}" loading="${i===0?'eager':'lazy'}"></div>
-        <div class="piece p1"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
-        <div class="piece p2"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
-        <div class="piece p3"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
-        <div class="piece p4"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
-        <div class="piece p5 blur"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
-        <div class="piece p6 blur"><img src="${IMG(it.img)}" alt="" aria-hidden="true"></div>
+        <div class="piece p1"><img src="${IMG(pick(i,1))}" alt="" aria-hidden="true"></div>
+        <div class="piece p2"><img src="${IMG(pick(i,2))}" alt="" aria-hidden="true"></div>
+        <div class="piece p3"><img src="${IMG(pick(i,3))}" alt="" aria-hidden="true"></div>
+        <div class="piece p4"><img src="${IMG(pick(i,0))}" alt="" aria-hidden="true"></div>
+        <div class="piece p5 blur"><img src="${IMG(pick(i,2))}" alt="" aria-hidden="true"></div>
+        <div class="piece p6 blur"><img src="${IMG(pick(i,3))}" alt="" aria-hidden="true"></div>
       </div>
     </div>`;
   stage.insertBefore(slide, dotsBox);

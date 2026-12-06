@@ -4,7 +4,7 @@
    بيقرا من firebase-app.js (liveState) بدل localStorage
 ══════════════════════════════════════ */
 import {
-  liveState, setCallbacks, fetchMenuData, startPolling, BRANCH_DEFAULTS, CATERING_DEFAULTS } from "./firebase-app.js?v=20261206-5";
+  liveState, setCallbacks, fetchMenuData, startPolling } from "./firebase-app.js?v=20261206-5";
 
 /* ── بانر إيرور بسيط يظهر على الشاشة (بدل ما الزرار يبقى ميت من غير أي رسالة) ──
    ده مش تصميم نهائي، الهدف بس إننا نشوف أي خطأ JS بعينا على الموبايل من غير
@@ -44,15 +44,23 @@ function safeInvoke(fn, ...args) {
 window.safeInvoke = safeInvoke;
 
 /* ── الساعة ── */
+/* الساعتين على الشاشة (الهيدر وشاشة البداية) بيقروا نفس التوقيت: الإمارات.
+   التنسيق مباشر بتوقيت المنطقة بدل تحويل نص لتاريخ — التحويل ده مش مضمون على سفاري
+   وممكن يطلع Invalid Date أو ياخد توقيت التابلت بدل توقيت الفرع. */
+const UAE_TZ = 'Asia/Dubai';
+function uaeTimeParts() {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: UAE_TZ, hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(new Date());
+  const pick = t => (parts.find(p => p.type === t) || {}).value || '';
+  return { hour: pick('hour'), minute: pick('minute'), pm: /^PM$/i.test(pick('dayPeriod')) };
+}
 function updateKioskClock() {
   const el = document.getElementById('kioskClock');
   if (!el) return;
   const timeEl = el.querySelector('.kiosk-clock-time');
   const dateEl = el.querySelector('.kiosk-clock-date');
-  const now = new Date();
-  const uae = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dubai' }));
-  const timeText = 'UAE ' + uae.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-  const dateText = uae.toLocaleDateString('ar-AE', { day: '2-digit', month: 'short' });
+  const t = uaeTimeParts();
+  const timeText = 'UAE ' + t.hour + ':' + t.minute + (t.pm ? ' PM' : ' AM');
+  const dateText = new Intl.DateTimeFormat('ar-AE', { timeZone: UAE_TZ, day: '2-digit', month: 'short' }).format(new Date());
   if (timeEl) timeEl.textContent = timeText;
   if (dateEl) dateEl.textContent = dateText;
   if (!timeEl && !dateEl) el.textContent = timeText;
@@ -302,11 +310,14 @@ function renderHero() {
 }
 
 function countLabel(cat) {
-  if (cat.displayType === 'image') return '📋 Tap to view menu';
-  if (cat.displayType === 'gallery') return '✨ Photo gallery';
-  if (cat.displayType === 'offers') return '🎁 Special offers';
+  if (cat.displayType === 'image') return '📋 دوس تشوف المنيو';
+  if (cat.displayType === 'gallery') return '✨ معرض الصور';
+  if (cat.displayType === 'offers') return '🎁 عروضنا';
   const n = (liveState.products[cat.id] || []).length;
-  return n + (n === 1 ? ' item' : ' items');
+  /* العدد بالعربي: صنف واحد / صنفين / 3–10 أصناف / 11 وطالع صنف */
+  if (n === 1) return 'صنف واحد';
+  if (n === 2) return 'صنفين';
+  return n + (n >= 3 && n <= 10 ? ' أصناف' : ' صنف');
 }
 
 /* ── تقسيم الأعمدة ديناميكيًا حسب المساحة وعدد العناصر (يمنع صف أخير فاضي) ──
@@ -450,7 +461,7 @@ function renderHomeGrid() {
   const grid = document.getElementById('homeGrid');
   if (!grid) return;
   renderHomeChips();
-  grid.innerHTML = liveState.categories.map((cat, idx) => hgCategoryCard(cat, idx, idx)).join('') || '<div class="hg-empty">No categories yet</div>';
+  grid.innerHTML = liveState.categories.map((cat, idx) => hgCategoryCard(cat, idx, idx)).join('') || '<div class="hg-empty">مفيش أقسام لسه — استنى لحظة وجرب تاني</div>';
   grid.querySelectorAll('.hg-img').forEach(img => setupImageLoading(img, CAT_FALLBACK));
   renderPromoBanner();
   runHomeSearch();
@@ -1541,12 +1552,14 @@ function runHomeSearch() {
 
 /* ── صفحات الموقع (الفروع / الكيترنج / تابعنا) — المحتوى من لوحة التحكم (siteSettings/hero → pages) ── */
 const SITE_PAGE_IDS = ['view-branches', 'view-catering', 'view-social'];
+/* الصفحات التلاتة: كل محتواها (العناوين، الفروع، المناسبات، الباقات، الخطوات، نص طلب
+   عرض السعر) بقى في siteSettings/hero → pages ويتعدل من لوحة التحكم. اللي هنا اسم
+   الصفحة في القوائم بس — مفيش أي محتوى مكتوب في الكود. */
 const SITE_PAGE_DEFAULTS = {
-  branches: { eyebrow: '— FIND US —', title: 'Our Branches', sub: 'Three locations, one fresh taste. Visit the one closest to you.', label: 'الفروع' },
-  catering: { eyebrow: '— FOR EVERY OCCASION —', title: 'Catering', sub: 'Fresh Lebanese sweets and savories, prepared for your celebration and delivered with care.', label: 'الكيترنج' },
-  social:   { eyebrow: '— ابقَ على تواصل —', title: 'تابعنا', label: 'تابعنا' }
+  branches: { label: 'الفروع' },
+  catering: { label: 'الكيترنج' },
+  social:   { label: 'تابعنا' }
 };
-/* Built-in content, used until the admin saves their own (the admin's data always wins). */
 
 const SOCIAL_NAMES = { facebook: 'فيس بوك', instagram: 'انستجرام', tiktok: 'تيك توك', snapchat: 'سناب شات' };
 const PG_ICON = {
@@ -1558,18 +1571,19 @@ const PG_ICON = {
 };
 function sitePagesCfg() { return (liveState.heroSettings && liveState.heroSettings.pages) || {}; }
 function sitePageCfg(name) {
-  const p = sitePagesCfg()[name];
-  if (name === 'branches') { const q = Object.assign({ enabled: true }, p || {}); if (!(q.items || []).length) q.items = BRANCH_DEFAULTS; return q; }
-  if (name === 'catering') {
-    const q = Object.assign({ enabled: true }, p || {});
-    if (!((q.occasions || []).length || (q.packages || []).length || (q.steps || []).length)) Object.assign(q, CATERING_DEFAULTS);
-    return q;
-  }
-  return p;
+  const p = sitePagesCfg()[name] || {};
+  /* الفروع والكيترنج ظاهرين افتراضيًا لو الحفظ مش مقفّلهم؛ «تابعنا» لازم يتفعّل صراحةً. */
+  return name === 'social' ? p : Object.assign({ enabled: true }, p);
 }
 function sitePageAvailable(name) {
   const p = sitePageCfg(name);
-  return !!p && p.enabled !== false && (name !== 'social' || p.enabled === true);
+  if (!p) return false;
+  if (name === 'social') return p.enabled === true;
+  if (p.enabled === false) return false;
+  /* صفحة من غير محتوى متحفظش = مفيش رابط ليها، أحسن من صفحة فاضية على الشاشة. */
+  if (name === 'branches') return (p.items || []).length > 0;
+  if (name === 'catering') return !!((p.occasions || []).length || (p.packages || []).length || (p.steps || []).length);
+  return true;
 }
 function siteSocials() {
   return Array.from(document.querySelectorAll('#navDrawerSocial a.ds-social')).map(a => {
@@ -1579,10 +1593,9 @@ function siteSocials() {
     return { kind, name: SOCIAL_NAMES[kind] || label, handle: label, href: a.href, icon: icon ? icon.outerHTML : '' };
   });
 }
-function pgHero(name, p) {
-  const d = SITE_PAGE_DEFAULTS[name];
+function pgHero(p) {
   return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" decoding="async"/>` : ''}
-    <div class="pg-copy"><p class="pg-eyebrow">${escapeHtml(p.eyebrow || d.eyebrow)}</p><h1>${escapeHtml(p.title || d.title)}</h1>${(p.sub || d.sub) ? `<p class="pg-sub">${escapeHtml(p.sub || d.sub)}</p>` : ''}</div></section>`;
+    <div class="pg-copy">${p.eyebrow ? `<p class="pg-eyebrow">${escapeHtml(p.eyebrow)}</p>` : ''}${p.title ? `<h1>${escapeHtml(p.title)}</h1>` : ''}${p.sub ? `<p class="pg-sub">${escapeHtml(p.sub)}</p>` : ''}</div></section>`;
 }
 function pgSection(title) { return `<div class="pg-sh"><h2>${escapeHtml(title)}</h2></div>`; }
 const PG_MAP_ART = '<svg class="pg-mapart" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e8e8e4"/><path d="M0 70 L400 105 L400 125 L0 92Z M0 195 L400 170 L400 188 L0 213Z" fill="#fff"/><path d="M95 0 L128 300 L108 300 L76 0Z M262 0 L280 300 L262 300 L246 0Z" fill="#f6f6f3"/><rect x="250" y="18" width="70" height="40" rx="8" fill="#d6e6d4"/></svg><svg class="pg-pin" width="44" height="54" viewBox="0 0 24 28" aria-hidden="true"><ellipse cx="12" cy="25.5" rx="5" ry="1.6" fill="rgba(0,0,0,.18)"/><path d="M12 24s8-7 8-13A8 8 0 0 0 4 11c0 6 8 13 8 13z" fill="#8c0f14"/><circle cx="12" cy="11" r="3" fill="#fff"/></svg>';
@@ -1609,7 +1622,7 @@ function renderBranchesPage(p) {
   };
   const stats = (p.stats && p.stats.length ? p.stats : [{ value: String(items.length), label: items.length === 1 ? 'Branch' : 'Branches' }]);
   const link = pgLink();
-  return pgHero('branches', p) + `<div class="pg-wrap"><div class="pg-stats">${stats.map(s => `<div><b>${escapeHtml(s.value)}</b><span>${escapeHtml(s.label)}</span></div>`).join('')}</div>
+  return pgHero(p) + `<div class="pg-wrap"><div class="pg-stats">${stats.map(s => `<div><b>${escapeHtml(s.value)}</b><span>${escapeHtml(s.label)}</span></div>`).join('')}</div>
     ${card(items[0], true)}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => card(b, false)).join('')}</div>` : ''}
   </div>${pgBottom(p, link)}`;
 }
@@ -1617,14 +1630,14 @@ function pgSection2(eyebrow, title) { return `<div class="pg-sh"><p class="pg-ey
 function renderCateringPage(p) {
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
   const wa = dl.whatsapp || '', phone = dl.phone || '';
-  let h = pgHero('catering', p) + '<div class="pg-wrap">';
+  let h = pgHero(p) + '<div class="pg-wrap">';
   if ((p.occasions || []).length) h += pgSection2('OCCASIONS', 'We cater to every moment') + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
   if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   if ((p.steps || []).length) h += pgSection2('HOW IT WORKS', 'Simple from start to finish') + `<div class="pg-steps">${p.steps.map((s, i) => `<div class="pg-st"><i>${i + 1}</i><h3 dir="auto">${escapeHtml(s.title)}</h3>${s.text ? `<p dir="auto">${escapeHtml(s.text)}</p>` : ''}</div>`).join('')}</div>`;
   if (wa || phone) {
     const occ = (p.occasions || []).map(o => `<option>${escapeHtml(o.title)}</option>`).join('') + '<option>مناسبة أخرى</option>';
     const pk = '<option value="">Package (optional)</option>' + (p.packages || []).map(k2 => `<option>${escapeHtml(k2.title)}</option>`).join('');
-    h += `<section class="pg-rq" id="pgQuote"><div><h2>${escapeHtml(p.quoteTitle || CATERING_DEFAULTS.quoteTitle)}</h2><p>${escapeHtml(p.quoteText || CATERING_DEFAULTS.quoteText)}</p></div>
+    h += `<section class="pg-rq" id="pgQuote"><div>${p.quoteTitle ? `<h2>${escapeHtml(p.quoteTitle)}</h2>` : ''}${p.quoteText ? `<p>${escapeHtml(p.quoteText)}</p>` : ''}</div>
       ${wa ? `<div class="pg-rqf"><input id="rqName" placeholder="Full name" autocomplete="name"/><input id="rqPhone" placeholder="Phone number" inputmode="tel" autocomplete="tel"/><select id="rqOcc" aria-label="Occasion">${occ}</select><select id="rqPkg" aria-label="Package">${pk}</select><input id="rqGuests" type="number" min="1" placeholder="Number of guests"/><textarea id="rqNote" rows="3" placeholder="Anything we should know?"></textarea><button class="ds-btn ds-btn--primary" type="button" data-quote-send>Send request</button></div>`
         : `<div class="pg-rqf"><a class="ds-btn ds-btn--primary" href="tel:${escapeHtml(phone)}">Call us</a></div>`}</section>`;
   }
@@ -1632,7 +1645,7 @@ function renderCateringPage(p) {
 }
 function renderSocialPage(p) {
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  let h = pgHero('social', p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${siteSocials().map(s => `<article class="pg-sc"><div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p><a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a></article>`).join('')}</div>`;
+  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${siteSocials().map(s => `<article class="pg-sc"><div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p><a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a></article>`).join('')}</div>`;
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;
   const rows = [];
   if (dl.phone) rows.push(`<p class="pg-brow">${PG_ICON.ph}<a href="tel:${escapeHtml(dl.phone)}" dir="ltr">${escapeHtml(dl.phone)}</a></p>`);
@@ -1874,11 +1887,9 @@ function buildAttractSlides() {
 function tickAttractClock() {
   const el = document.getElementById('ksClock');
   if (!el) return;
-  const d = new Date();
-  const hh = d.getHours();
-  const mm = String(d.getMinutes()).padStart(2, '0');
-  const hr12 = hh % 12 === 0 ? 12 : hh % 12;
-  el.textContent = `${hr12}:${mm} ${hh < 12 ? 'ص' : 'م'}`;
+  /* نفس توقيت الهيدر بالظبط — لو التابلت متظبط على القاهرة الفرق كان ساعة كاملة */
+  const t = uaeTimeParts();
+  el.textContent = t.hour + ':' + t.minute + ' ' + (t.pm ? 'م' : 'ص');
 }
 (function initAttractScreen() {
   const overlay = document.getElementById('kioskStartOverlay');

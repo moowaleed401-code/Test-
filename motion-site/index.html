@@ -40,6 +40,8 @@
     font-weight:800;line-height:1;white-space:nowrap;color:#fff;
     letter-spacing:.005em;
     top:calc(40 * var(--u));
+    height:calc(430 * var(--u));
+    display:flex;align-items:center;justify-content:center;
     font-size:calc(430 * var(--u));
     opacity:.95;
     z-index:1;
@@ -137,7 +139,7 @@
   @media (prefers-reduced-motion:reduce){.slide.in .layer{animation:none}}
 
   @media (max-width:700px){
-    .word{font-size:calc(300 * var(--u));top:calc(80 * var(--u))}
+    .word{font-size:calc(300 * var(--u));top:calc(80 * var(--u));height:calc(300 * var(--u))}
     .product{width:calc(620 * var(--u));height:calc(620 * var(--u));top:54%}
     .p5,.p6{display:none}
     nav ul{display:none}
@@ -171,8 +173,8 @@ const IMG = id => `https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_aut
 const items = [
   { word:'بقلاوة',  name:'بقلاوة بالفستق',  note:'طبقات رقيقة وفستق حلبي', color:'#BFD8A8', img:'fqfez3a0ako518ivtc1l' },
   { word:'معمول',   name:'معمول بالتمر',    note:'معمول بلدي محشي تمر',    color:'#E9CBA6', img:'gh-FB_IMG_1779778928897' },
-  { word:'كنافة',   name:'كنافة بالجبن',    note:'كنافة طازة كل يوم',      color:'#F2C6A0', img:'ibb-FB_IMG-1779778686523' },
-  { word:'غريبة',   name:'غريبة بالسمن',    note:'تذوب في البق',           color:'#E7D3B5', img:'ibb-FB_IMG-1779778739654' }
+  { word:'كنافة',   name:'كنافة بالجبن',    note:'كنافة طازة كل يوم',      color:'#F2C6A0', img:'lqaowujutalkfwgthuah' },
+  { word:'غريبة',   name:'غريبة بالسمن',    note:'تذوب في البق',           color:'#E7D3B5', img:'pwmmypomvoigydf9j89t' }
 ];
 
 const pick = (i, k) => items[(i + k) % items.length].img;
@@ -239,6 +241,24 @@ stage.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - sx;
   if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
 }, {passive:true});
+
+const wordCtx = document.createElement('canvas').getContext('2d');
+function fitWords() {
+  const cap = matchMedia('(max-width:700px)').matches ? 300 : 430;
+  wordCtx.font = '800 100px Tajawal, system-ui, sans-serif';
+  document.querySelectorAll('.word').forEach(el => {
+    const w = wordCtx.measureText(el.textContent.trim()).width || 1;
+    const size = Math.min(cap, 100 * 1300 / w);
+    el.style.fontSize = 'calc(' + size.toFixed(1) + ' * var(--u))';
+    el.style.height = 'calc(' + cap + ' * var(--u))';
+  });
+}
+fitWords();
+if (document.fonts) {
+  document.fonts.load('800 100px Tajawal').then(fitWords).catch(function(){});
+  if (document.fonts.ready) document.fonts.ready.then(fitWords);
+}
+addEventListener('resize', fitWords);
 
 function unit() {
   const u = Math.min(innerWidth / 1440, innerHeight / 900);

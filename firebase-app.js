@@ -11,7 +11,21 @@ import {
   initializeAuth, browserSessionPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
+/* ── This site's own Firebase project ──
+   The bakery test site keeps its data, admin login and settings in its own project, separate
+   from the two live sites. */
 const firebaseConfig = {
+  apiKey: "AIzaSyAKl1UlS80cxOAtGTsbtR_x-IB_oVemPk8",
+  authDomain: "anwar-lebanon-test.firebaseapp.com",
+  projectId: "anwar-lebanon-test",
+  storageBucket: "anwar-lebanon-test.firebasestorage.app",
+  messagingSenderId: "917879638065",
+  appId: "1:917879638065:web:46bf57a63d4ef8a55d6d10"
+};
+
+/* The project the two live sites use. This site only ever READS from it, and only when its own
+   project cannot answer. It is never written to. */
+const SHARED_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCde_rpDGJI8HIr03a1eKaRzPFPo3mrRjI",
   authDomain: "anwarlebanonbakery-5815b.firebaseapp.com",
   projectId: "anwarlebanonbakery-5815b",
@@ -21,11 +35,66 @@ const firebaseConfig = {
 };
 
 // Cloudinary — تخزين الصور (بديل Firebase Storage، مجاني من غير كارت)
-const CLOUDINARY_CLOUD_NAME = "ytihtzxj";
-const CLOUDINARY_UPLOAD_PRESET = "Anwar-images";
+const CLOUDINARY_CLOUD_NAME = "equ8tj7v";
+const CLOUDINARY_UPLOAD_PRESET = "anwar-lebanon";
+
+/* ── This site's own image space ──
+   Images already recorded in Firestore still point at the shared cloud that all three
+   sites use. Draw those from this site's own cloud and folder instead, and keep the
+   shared URL as a fallback so an image that has not been copied yet still displays. */
+const SHARED_CLOUD_NAME = "ytihtzxj";
+const OWN_IMAGE_FOLDER = "anwar-lebanon";
+const SHARED_SRC_ATTR = "data-shared-src";
+function ownImageUrl(u) {
+  const s = String(u == null ? "" : u);
+  const marker = "res.cloudinary.com/" + SHARED_CLOUD_NAME + "/image/upload/";
+  const i = s.indexOf(marker);
+  if (i === -1) return s;
+  const parts = s.slice(i + marker.length).split("/");
+  while (parts.length > 1 && (/^v\d+$/.test(parts[0]) || /^[a-z]{1,3}_[^/]+$/.test(parts[0]))) parts.shift();
+  const rest = parts[0] === OWN_IMAGE_FOLDER ? parts.join("/") : OWN_IMAGE_FOLDER + "/" + parts.join("/");
+  return s.slice(0, i) + "res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + rest;
+}
+function applyOwnImage(img) {
+  if (!img || img.tagName !== "IMG" || img.getAttribute(SHARED_SRC_ATTR)) return;
+  const src = img.getAttribute("src") || "";
+  const own = ownImageUrl(src);
+  if (!own || own === src) return;
+  img.setAttribute(SHARED_SRC_ATTR, src);
+  img.addEventListener("error", () => {
+    const fallback = img.getAttribute(SHARED_SRC_ATTR);
+    if (fallback && img.getAttribute("src") !== fallback) img.setAttribute("src", fallback);
+  }, { once: true });
+  img.setAttribute("src", own);
+}
+function sweepOwnImages() {
+  try {
+    document.querySelectorAll("img").forEach(applyOwnImage);
+    document.querySelectorAll("[style*='res.cloudinary.com']").forEach(el => {
+      const style = el.getAttribute("style") || "";
+      if (style.indexOf(SHARED_CLOUD_NAME) === -1) return;
+      el.setAttribute("style", style.replace(/res\.cloudinary\.com\/ytihtzxj\/image\/upload\/(?:[^"')\s]+\/)?([^"')\s]+)/g,
+        (m) => ownImageUrl(m)));
+    });
+  } catch (e) { /* never let an image rewrite break the page */ }
+}
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  const startSweep = () => {
+    sweepOwnImages();
+    try {
+      new MutationObserver(sweepOwnImages).observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ["src", "style"]
+      });
+    } catch (e) {}
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startSweep, { once: true });
+  else startSweep();
+}
 
 const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const ownDb = getFirestore(app);
+// `db` is swapped for the shared project only while a read falls back; writes always use ownDb.
+let db = ownDb;
 // Session-only persistence: an admin login is forgotten when the tab/app closes (this is a
 // shared, public kiosk tablet — a login must never survive a restart). No popup resolver →
 // Firebase does not load apis.google.com or an auth iframe, so the CSP can stay tight.
@@ -330,6 +399,7 @@ async function _fetchMenuData() {
     onDataRefreshed();
     return true;
   } catch (err) {
+    lastReadErrorCode = String(err?.code || err?.name || '');
     console.error("Firestore menu fetch failed:", err);
     if (liveState.isOnline) {
       liveState.isOnline = false;
@@ -483,6 +553,7 @@ function makeEmbeddedOfferId() {
    did not bump it (Firebase console edits, older admin pages).
 ══════════════════════════════════════ */
 let lastSeenV;           // undefined = unknown, null = doc doesn't exist yet
+let lastReadErrorCode;   // error code of the most recent failed menu read ('' = none)
 async function readStamp() {
   try { const sn = await getDoc(doc(db, "siteSettings", "version")); return sn.exists() ? sn.data().v : null; }
   catch (e) { return undefined; }
@@ -490,27 +561,69 @@ async function readStamp() {
 async function bumpVersion() {
   try { await setDoc(doc(db, "siteSettings", "version"), { v: Date.now() }); } catch (e) { console.warn("version stamp failed:", e?.code || e); }
 }
+/* ── Read-only fallback to the shared project ──
+   If this site's own project cannot answer (rules, quota, outage), the menu is still shown from
+   the shared project so the site never goes blank. Reads only: `db` is swapped for the length of
+   that one read and put back afterwards, and every write refuses to run while it is swapped. */
+let sharedDb;
+let readFallbackActive = false;
+/* An empty collection is a successful read, not a failure, so a brand-new project would draw an
+   empty menu without ever falling back. Until this project has been written to (a version stamp
+   exists, or a read returned data), a completely empty menu counts as "not seeded yet" and the
+   shared copy is shown instead. Once seeded, an empty menu is shown as it is. */
+let ownProjectSeeded = false;
+function getSharedDb() {
+  try {
+    if (!sharedDb) sharedDb = getFirestore(initializeApp(SHARED_FIREBASE_CONFIG, "shared-read"));
+    return sharedDb;
+  } catch (e) { console.warn("shared read fallback unavailable:", e?.code || e); return null; }
+}
+const READ_FALLBACK_CODES = /^(permission-denied|unauthenticated|resource-exhausted|unavailable|failed-precondition|internal|deadline-exceeded)$/;
+function assertOwnProject() {
+  if (readFallbackActive) throw new Error("الموقع بيقرأ من النسخة المشتركة دلوقتي — استنى لحظة وجرّب الحفظ تاني");
+}
 export async function fetchMenuData() {
   const v = await readStamp();            // read BEFORE the data, so a change in between is never missed
-  const r = await _fetchMenuData();
+  if (v !== undefined && v !== null) ownProjectSeeded = true;   // the admin panel has written here
+  lastReadErrorCode = '';
+  let ok = await _fetchMenuData();
+  const catCount = Array.isArray(liveState.categories) ? liveState.categories.length : 0;
+  const prodCount = liveState.products ? Object.keys(liveState.products).length : 0;
+  if (ok && (catCount || prodCount)) ownProjectSeeded = true;
+  let code = String(lastReadErrorCode || '').replace(/^firestore\//, '');
+  const emptyUnseeded = ok && !ownProjectSeeded && catCount === 0 && prodCount === 0;
+  if (emptyUnseeded) code = 'empty-unseeded';
+  if ((ok === false && READ_FALLBACK_CODES.test(code)) || emptyUnseeded) {
+    const sdb = getSharedDb();
+    if (sdb) {
+      console.warn("own project read failed (" + code + ") — showing the shared copy for now");
+      const own = db;
+      db = sdb; readFallbackActive = true;
+      try { lastReadErrorCode = ''; ok = await _fetchMenuData(); }
+      finally { db = own; readFallbackActive = false; }
+      try { window.__menuSource = ok ? 'shared' : 'none'; } catch (e) {}
+    }
+  }
+  else if (ok) { try { window.__menuSource = 'own'; } catch (e) {} }
   if (v !== undefined) lastSeenV = v;
-  return r;
+  return ok;
 }
-export async function createCategory(...args) { const r = await _createCategory(...args); await bumpVersion(); return r; }
-export async function updateCategory(...args) { const r = await _updateCategory(...args); await bumpVersion(); return r; }
-export async function deleteCategory(...args) { const r = await _deleteCategory(...args); await bumpVersion(); return r; }
-export async function createProduct(...args) { const r = await _createProduct(...args); await bumpVersion(); return r; }
-export async function updateProduct(...args) { const r = await _updateProduct(...args); await bumpVersion(); return r; }
-export async function deleteProduct(...args) { const r = await _deleteProduct(...args); await bumpVersion(); return r; }
-export async function reorderCategories(...args) { const r = await _reorderCategories(...args); await bumpVersion(); return r; }
-export async function reorderProducts(...args) { const r = await _reorderProducts(...args); await bumpVersion(); return r; }
-export async function createOffer(...args) { const r = await _createOffer(...args); await bumpVersion(); return r; }
-export async function updateOffer(...args) { const r = await _updateOffer(...args); await bumpVersion(); return r; }
-export async function deleteOffer(...args) { const r = await _deleteOffer(...args); await bumpVersion(); return r; }
-export async function reorderOffers(...args) { const r = await _reorderOffers(...args); await bumpVersion(); return r; }
-export async function saveHeroSettings(...args) { const r = await _saveHeroSettings(...args); await bumpVersion(); return r; }
-export async function saveSeoSettings(...args) { const r = await _saveSeoSettings(...args); await bumpVersion(); return r; }
+export async function createCategory(...args) { assertOwnProject(); const r = await _createCategory(...args); await bumpVersion(); return r; }
+export async function updateCategory(...args) { assertOwnProject(); const r = await _updateCategory(...args); await bumpVersion(); return r; }
+export async function deleteCategory(...args) { assertOwnProject(); const r = await _deleteCategory(...args); await bumpVersion(); return r; }
+export async function createProduct(...args) { assertOwnProject(); const r = await _createProduct(...args); await bumpVersion(); return r; }
+export async function updateProduct(...args) { assertOwnProject(); const r = await _updateProduct(...args); await bumpVersion(); return r; }
+export async function deleteProduct(...args) { assertOwnProject(); const r = await _deleteProduct(...args); await bumpVersion(); return r; }
+export async function reorderCategories(...args) { assertOwnProject(); const r = await _reorderCategories(...args); await bumpVersion(); return r; }
+export async function reorderProducts(...args) { assertOwnProject(); const r = await _reorderProducts(...args); await bumpVersion(); return r; }
+export async function createOffer(...args) { assertOwnProject(); const r = await _createOffer(...args); await bumpVersion(); return r; }
+export async function updateOffer(...args) { assertOwnProject(); const r = await _updateOffer(...args); await bumpVersion(); return r; }
+export async function deleteOffer(...args) { assertOwnProject(); const r = await _deleteOffer(...args); await bumpVersion(); return r; }
+export async function reorderOffers(...args) { assertOwnProject(); const r = await _reorderOffers(...args); await bumpVersion(); return r; }
+export async function saveHeroSettings(...args) { assertOwnProject(); const r = await _saveHeroSettings(...args); await bumpVersion(); return r; }
+export async function saveSeoSettings(...args) { assertOwnProject(); const r = await _saveSeoSettings(...args); await bumpVersion(); return r; }
 export async function importSiteBackup(...args) {
+  assertOwnProject();
   await downloadSafetySnapshot();   // current data is saved to the device BEFORE anything is changed
   const r = await _importSiteBackup(...args);
   await bumpVersion();

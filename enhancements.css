@@ -528,7 +528,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
 .kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:no-repeat}
+  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
 .kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
 .kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;

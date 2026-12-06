@@ -340,6 +340,14 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
 .home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
 .home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
+.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
+.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
+.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
+.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
+.hs-chip:hover{background:#f3f7f4}
+.hs-last{display:inline-flex;align-items:center;gap:6px;margin:8px 18px 0;font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
+.hs-last span{color:#7b8b82;font-weight:600}
+
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}

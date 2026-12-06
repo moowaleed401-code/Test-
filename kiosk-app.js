@@ -1190,6 +1190,87 @@ function renderPromoBanner() {
 /* ── البحث ── */
 const normAr = s => String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
 let productReturnHome = false, homeScrollY = 0;
+/* ── بحث أذكى: اقتراحات وإنت بتكتب، وأقرب نتيجة لو مفيش تطابق ── */
+const LAST_SEARCH_KEY = 'anw_last_search';
+
+function arTokens(str) {
+  return normAr(str).split(/[\s،,\-.()\/]+/).filter(t => t.length > 1);
+}
+function arEditDistance(a, b, cap) {
+  if (Math.abs(a.length - b.length) > cap) return cap + 1;
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      cur.push(v);
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > cap) return cap + 1;
+    prev = cur;
+  }
+  return prev[n];
+}
+function arFuzzyScore(name, q) {
+  if (!q) return 0;
+  const n = normAr(name);
+  if (!n) return 0;
+  if (n.includes(q)) return 100;
+  for (const t of arTokens(name)) if (t.startsWith(q)) return 80;
+  for (const t of arTokens(name)) {
+    if (Math.abs(t.length - q.length) <= 2 && arEditDistance(t, q, 1) <= 1) return 60;
+  }
+  let i = 0;
+  for (const ch of n) { if (ch === q[i]) i++; if (i >= q.length) break; }
+  return i >= q.length ? 30 : 0;
+}
+function arNearItems(q, limit) {
+  const scored = [];
+  for (const cat of liveState.categories) {
+    for (const p of (liveState.products[cat.id] || [])) {
+      if (!p) continue;
+      const sc = Math.max(arFuzzyScore(p.name, q), Math.round(arFuzzyScore(p.description, q) * 0.6));
+      if (sc >= 30) scored.push({ p, sc, cat });
+    }
+  }
+  scored.sort((a, b) => b.sc - a.sc);
+  return scored.slice(0, limit);
+}
+function renderSuggestChips(list, onPick) {
+  const row = document.createElement('div');
+  row.className = 'hs-suggest';
+  const label = document.createElement('span');
+  label.className = 'hs-suggest-l';
+  label.textContent = 'جرّب:';
+  row.appendChild(label);
+  list.forEach(txt => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hs-chip';
+    b.textContent = txt;
+    b.addEventListener('click', () => onPick(txt));
+    row.appendChild(b);
+  });
+  return row;
+}
+function nearHead(text) {
+  const h = document.createElement('div');
+  h.className = 'hs-near-head';
+  h.textContent = text;
+  return h;
+}
+function rememberSearch(q) {
+  try {
+    if (q && q.trim().length >= 2) localStorage.setItem(LAST_SEARCH_KEY, q.trim());
+  } catch (e) {}
+}
+function lastSearchValue() {
+  try { return localStorage.getItem(LAST_SEARCH_KEY) || ''; } catch (e) { return ''; }
+}
+
 function runHomeSearch() {
   const input = document.getElementById('homeSearchInput');
   if (!input) return;
@@ -1203,6 +1284,8 @@ function runHomeSearch() {
   const cards = Array.from(grid.querySelectorAll('.cat-card, .hg-card'));
   home.classList.toggle('is-searching', !!q);
   if (!q) { cards.forEach(c => c.classList.remove('search-hide')); res.hidden = true; res.innerHTML = ''; return; }
+  rememberSearch(raw);
+
   let catHits = 0;
   cards.forEach(c => {
     const cat = liveState.categories[Number(c.dataset.catIdx)];
@@ -1211,26 +1294,68 @@ function runHomeSearch() {
     c.classList.toggle('search-hide', !hit);
     if (hit) catHits++;
   });
+
   const items = [];
+  const seen = new Set();
+  const pushItem = (p) => {
+    if (!p || items.length >= 60) return;
+    const key = p.id != null ? 'id' + p.id : normAr(p.name) + '|' + (p.imageUrl || '');
+    if (seen.has(key)) return;
+    seen.add(key);
+    items.push(p);
+  };
   for (const cat of liveState.categories) {
     for (const p of (liveState.products[cat.id] || [])) {
       if (!p) continue;
-      if (normAr(p.name).includes(q) || normAr(p.description).includes(q)) items.push(p);
+      if (normAr(p.name).includes(q) || normAr(p.description).includes(q)) pushItem(p);
       if (items.length >= 60) break;
     }
     if (items.length >= 60) break;
   }
+  // لو اللي اتكتب اسم قسم، نعرض أصنافه كلها (مش بس اللي اسمه فيه الكلمة)
+  if (!items.length) {
+    for (const cat of liveState.categories) {
+      if (!normAr(cat.name).includes(q)) continue;
+      for (const p of (liveState.products[cat.id] || [])) pushItem(p);
+      if (items.length >= 60) break;
+    }
+  }
+
   res.innerHTML = '';
+  const pick = (txt) => { input.value = txt; runHomeSearch(); input.focus(); };
+
   if (items.length) {
     const wrap = document.createElement('div');
     wrap.className = 'products-grid home-search-grid';
-    items.forEach(it => wrap.appendChild(buildProductCard(it, false)));
+    fillProductsGrid(wrap, items, 6);
     res.appendChild(wrap);
-  } else if (!catHits) {
-    const empty = document.createElement('div');
-    empty.className = 'home-search-empty';
-    empty.innerHTML = '<div class="hse-ic">🔎</div><div class="hse-t">ما لقينا أي صنف بهذا الاسم</div><div class="hse-s">جرّب كلمة ثانية أو امسح البحث لعرض كل الأقسام</div>';
-    res.appendChild(empty);
+    if (items.length < 4) {
+      const near = arNearItems(q, 6).filter(x => !items.some(it => it.id === x.p.id));
+      if (near.length) {
+        res.appendChild(nearHead('أقرب حاجة كمان'));
+        const w2 = document.createElement('div');
+        w2.className = 'products-grid home-search-grid';
+        fillProductsGrid(w2, near.map(x => x.p), 4);
+        res.appendChild(w2);
+      }
+    }
+  } else {
+    const near = arNearItems(q, 8);
+    if (near.length) {
+      res.appendChild(nearHead('ملقيناش «' + raw.trim() + '» بالظبط — دي أقرب حاجة'));
+      res.appendChild(renderSuggestChips(near.slice(0, 4).map(x => x.p.name).filter(Boolean), pick));
+      const wrap = document.createElement('div');
+      wrap.className = 'products-grid home-search-grid';
+      fillProductsGrid(wrap, near.map(x => x.p), 4);
+      res.appendChild(wrap);
+    } else if (!catHits) {
+      const empty = document.createElement('div');
+      empty.className = 'home-search-empty';
+      empty.innerHTML = '<div class="hse-ic">🔎</div><div class="hse-t">ما لقينا أي صنف بهذا الاسم</div><div class="hse-s">جرّب كلمة ثانية أو امسح البحث لعرض كل الأقسام</div>';
+      res.appendChild(empty);
+      const cats = (liveState.categories || []).map(c => c.name).filter(Boolean).slice(0, 4);
+      if (cats.length) res.appendChild(renderSuggestChips(cats, pick));
+    }
   }
   res.hidden = res.childNodes.length === 0;
 }
@@ -1238,12 +1363,29 @@ function runHomeSearch() {
   const input = document.getElementById('homeSearchInput');
   if (!input) return;
   let raf = 0;
+  const showLast = () => {
+    const box = input.closest('.home-search') || input.parentElement;
+    if (!box) return;
+    const prev = box.querySelector('.hs-last');
+    if (prev) prev.remove();
+    const last = lastSearchValue();
+    if (!last || input.value) return;
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'hs-last';
+    chip.innerHTML = '<span>آخر بحث:</span> ' + escapeHtml(last);
+    chip.addEventListener('click', () => { input.value = last; runHomeSearch(); input.focus(); });
+    box.appendChild(chip);
+  };
+  input.addEventListener('focus', showLast);
+  input.addEventListener('input', () => { if (!input.value) showLast(); });
+  input.addEventListener('blur', () => { setTimeout(() => { const p = input.parentElement && input.parentElement.querySelector('.hs-last'); if (p) p.remove(); }, 180); });
   input.addEventListener('input', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(runHomeSearch); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && input.value) { input.value = ''; runHomeSearch(); e.stopPropagation(); }
     else if (e.key === 'Enter') input.blur();                         // hide the on-screen keyboard
   });
-  document.getElementById('homeSearchClear')?.addEventListener('click', () => { input.value = ''; runHomeSearch(); input.focus(); });
+  document.getElementById('homeSearchClear')?.addEventListener('click', () => { input.value = ''; runHomeSearch(); input.focus(); if (typeof showLast === 'function') showLast(); });
 })();
 
 /* ── صفحات الموقع (الفروع / الكيترنج / تابعنا) — المحتوى من لوحة التحكم (siteSettings/hero → pages) ── */

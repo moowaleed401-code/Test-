@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنوار لبنان — أشكال زرار المساعد (ديمو)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#8c0f14;          /* --ds-red */
+    --red-500:#a11a20;      /* --ds-red-500 */
+    --red-700:#730c10;      /* --ds-red-700 */
+    --red-50:#fbeeee;       /* --ds-red-50 */
+    --ink:#3A2A22;
+    --muted:#8A7466;
+    --line:#F0E2D2;
+    --cream:#FBF1E6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Tajawal",system-ui,sans-serif;
+    background:#fff;color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{padding:26px 18px 180px;min-height:100%;
+    background:
+      radial-gradient(800px 420px at 85% -10%, #FDF3EA 0%, transparent 62%),
+      radial-gradient(640px 380px at -10% 110%, #FDF0E7 0%, transparent 58%),
+      #fff;
+  }
+  .brand{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto 16px}
+  .brand .mark{width:42px;height:42px;border-radius:13px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+  .brand h1{font-size:18px;font-weight:800}
+  .brand p{font-size:13px;color:var(--muted)}
+  .card{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(140,15,20,.05)}
+  .card h2{font-size:15px;margin-bottom:8px}
+  .card p{font-size:14px;line-height:1.9;color:var(--muted)}
+
+  /* ---------- shared launcher shell ---------- */
+  .dock{
+    position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;
+    display:flex;align-items:flex-end;gap:16px;
+  }
+  .pick{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .pick .num{
+    font-size:13px;font-weight:800;color:var(--red);
+    background:#fff;border:1px solid #F2DEDB;border-radius:999px;
+    width:26px;height:26px;display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(140,15,20,.10);
+  }
+  .launch{border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+
+  /* ---------- 1) organic blob speech bubble ---------- */
+  .bubble{
+    position:relative;width:62px;height:58px;
+    background:linear-gradient(140deg,var(--red-500),var(--red) 55%,var(--red-700));
+    border-radius:58% 42% 55% 45% / 52% 58% 42% 48%;
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 14px 28px rgba(140,15,20,.30);
+    animation:blobBreathe 3.8s ease-in-out infinite;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1);
+  }
+  .bubble::after{
+    content:"";position:absolute;bottom:-6px;inset-inline-start:14px;
+    width:16px;height:14px;background:var(--red-700);
+    border-radius:0 0 70% 30%;
+    transform:rotate(12deg);
+  }
+  .bubble:hover{transform:translateY(-3px) scale(1.05)}
+  @keyframes blobBreathe{
+    0%,100%{box-shadow:0 14px 28px rgba(140,15,20,.26), 0 0 0 0 rgba(161,26,32,.32);border-radius:58% 42% 55% 45% / 52% 58% 42% 48%}
+    50%{box-shadow:0 16px 32px rgba(140,15,20,.30), 0 0 0 13px rgba(161,26,32,0);border-radius:46% 54% 48% 52% / 56% 46% 54% 44%}
+  }
+
+  /* ---------- 2) little baklava mascot ---------- */
+  .mascot{
+    position:relative;width:64px;height:64px;border-radius:50%;
+    background:#fff;border:2px solid #F3E1D2;
+    display:grid;place-items:center;
+    box-shadow:0 14px 26px rgba(140,15,20,.16);
+    animation:bob 3.4s ease-in-out infinite;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1);
+  }
+  .mascot:hover{transform:translateY(-3px) scale(1.05)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .mascot svg{width:46px;height:46px;display:block}
+  .mascot .eyes{animation:eyesBlink 5.5s infinite}
+  @keyframes eyesBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+  .mascot .eyes{transform-origin:center}
+
+  /* ---------- 3) assistant face ---------- */
+  .face{
+    position:relative;width:62px;height:62px;border-radius:50%;
+    background:linear-gradient(140deg,var(--red-500),var(--red) 60%,var(--red-700));
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 14px 28px rgba(140,15,20,.28);
+    transition:transform .3s cubic-bezier(.22,.61,.36,1);
+  }
+  .face:hover{transform:translateY(-3px) scale(1.05)}
+  .face::before{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(161,26,32,.22), transparent 70%);
+    animation:halo 3.2s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+  .face .eyes{display:flex;gap:10px}
+  .face .eyes i{
+    width:7px;height:9px;border-radius:50%;background:#fff;display:block;
+    animation:blink 6s infinite;
+  }
+  .face .eyes i:last-child{animation-delay:.06s}
+  @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.12)}}
+  .face .smile{
+    position:absolute;bottom:15px;width:16px;height:8px;
+    border:2px solid rgba(255,255,255,.85);border-top:0;
+    border-radius:0 0 16px 16px;
+  }
+  .face .live{
+    position:absolute;top:2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;
+    background:#43B36B;border:2px solid #fff;
+  }
+
+  /* ---------- chat panel (shared) ---------- */
+  .panel{
+    position:fixed;z-index:70;inset-inline-start:18px;bottom:120px;
+    width:min(380px, calc(100vw - 32px));
+    height:min(560px, calc(100dvh - 160px));
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 22px 50px rgba(140,15,20,.16);
+    display:flex;flex-direction:column;overflow:hidden;
+    transform:translateY(16px) scale(.97);opacity:0;pointer-events:none;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1), opacity .25s ease;
+  }
+  .panel.open{transform:none;opacity:1;pointer-events:auto}
+  .phead{
+    background:linear-gradient(135deg,var(--red-500) 0%,var(--red) 60%,var(--red-700) 100%);
+    color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;
+  }
+  .phead .ava{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .phead h3{font-size:14px;font-weight:800}
+  .phead .st{font-size:11px;opacity:.85;display:flex;align-items:center;gap:5px;margin-top:2px}
+  .phead .st i{width:6px;height:6px;border-radius:50%;background:#8FD18A;display:inline-block}
+  .phead .x{margin-inline-start:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer}
+  .body{flex:1;overflow-y:auto;padding:16px 14px;background:var(--cream);display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+  .msg{display:flex;gap:8px;max-width:88%;animation:pop .28s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg.bot{align-self:flex-start}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .bubble-msg{padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.85;background:#fff;border:1px solid var(--line)}
+  .msg.me .bubble-msg{background:linear-gradient(135deg,var(--red-500),var(--red));color:#fff;border-color:var(--red)}
+  .msg .ava2{width:28px;height:28px;border-radius:9px;background:var(--cream);color:var(--red);display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto}
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:13px 15px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#C9B49A;animation:blinkDot 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}
+  .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blinkDot{0%,60%,100%{opacity:.35}30%{opacity:1}}
+  .composer{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+  .composer input{flex:1;border:1px solid var(--line);background:var(--cream);border-radius:13px;padding:11px 13px;font-family:inherit;font-size:13.5px;outline:none}
+  .composer button{width:42px;height:42px;border:0;border-radius:13px;background:linear-gradient(140deg,var(--red-500),var(--red-700));color:#fff;cursor:pointer}
+
+  @media (max-width:600px){
+    .dock{gap:12px;inset-inline-start:14px;bottom:14px}
+    .bubble{width:56px;height:53px}
+    .mascot{width:58px;height:58px}
+    .face{width:56px;height:56px}
+    .panel{inset-inline-start:8px;inset-inline-end:8px;bottom:104px;width:auto;height:min(70dvh,540px)}
+    .page{padding-bottom:150px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bubble,.mascot,.face,.face::before,.mascot .eyes,.face .eyes i{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand">
+    <div class="mark">أ.ل</div>
+    <div>
+      <h1>أنوار لبنان</h1>
+      <p>اختار شكل زرار المساعد</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>٣ أشكال للزرار العائم</h2>
+    <p>كل واحد شغال ويفتح نفس بانل المساعد. دوس على أي واحد، وبعدها قول رقم اللي عجبك: ١ أو ٢ أو ٣. اللون المستخدم هو أحمر الموقع نفسه (#8c0f14) والخلفية بيضاء.</p>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="pick">
+    <button class="launch" data-open aria-label="الشكل ١"><span class="bubble">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.9-.8L3 21l1.9-4.1A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/>
+      </svg>
+    </span></button>
+    <span class="num">١</span>
+  </div>
+
+  <div class="pick">
+    <button class="launch" data-open aria-label="الشكل ٢"><span class="mascot">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g class="eyes">
+          <circle cx="19" cy="21" r="2.4" fill="#3A2A22"/>
+          <circle cx="29" cy="21" r="2.4" fill="#3A2A22"/>
+        </g>
+        <path d="M24 9 39 21 24 33 9 21z" fill="#E9C77B"/>
+        <path d="M24 12.5 34.5 21 24 29.5 13.5 21z" fill="#F3DEA6"/>
+        <path d="M24 16 30 21 24 26 18 21z" fill="#7FA35A"/>
+        <path d="M18.6 21h10.8" stroke="#6B8F49" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="21.4" cy="21" r="1" fill="#4E6B34"/>
+        <circle cx="26.6" cy="21" r="1" fill="#4E6B34"/>
+        <path d="M20.5 35.5q3.5 2.6 7 0" stroke="#8c0f14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </svg>
+    </span></button>
+    <span class="num">٢</span>
+  </div>
+
+  <div class="pick">
+    <button class="launch" data-open aria-label="الشكل ٣"><span class="face">
+      <span class="live"></span>
+      <span class="eyes"><i></i><i></i></span>
+      <span class="smile"></span>
+    </span></button>
+    <span class="num">٣</span>
+  </div>
+</div>
+
+<section class="panel" id="panel">
+  <header class="phead">
+    <div class="ava">أ.ل</div>
+    <div>
+      <h3>مساعد أنوار لبنان</h3>
+      <div class="st"><i></i> متاح دلوقتي</div>
+    </div>
+    <button class="x" id="close" aria-label="اقفل">✕</button>
+  </header>
+  <div class="body" id="body"></div>
+  <form class="composer" id="form">
+    <input id="input" type="text" placeholder="اكتب سؤالك…" autocomplete="off">
+    <button type="submit" aria-label="ابعت">➤</button>
+  </form>
+</section>
+
+<script>
+const panel = document.getElementById('panel');
+const body = document.getElementById('body');
+const input = document.getElementById('input');
+
+function bubble(text, who){
+  const w = document.createElement('div');
+  w.className = 'msg ' + who;
+  if (who === 'bot'){ const a = document.createElement('div'); a.className='ava2'; a.textContent='أ.ل'; w.appendChild(a); }
+  const b = document.createElement('div'); b.className='bubble-msg'; b.textContent = text;
+  w.appendChild(b); body.appendChild(w);
+  body.scrollTo({top: body.scrollHeight, behavior:'smooth'});
+  return w;
+}
+function typing(){
+  const w = document.createElement('div'); w.className='msg bot';
+  w.innerHTML = '<div class="ava2">أ.ل</div><div class="bubble-msg typing"><i></i><i></i><i></i></div>';
+  body.appendChild(w); body.scrollTo({top: body.scrollHeight, behavior:'smooth'});
+  return w;
+}
+function reply(q){
+  const t = q.toLowerCase();
+  if (/فستق|بقلاوة|قطر/.test(t)) return 'الفستق عندنا في البقلاوة التركية والقطرمشلت، وكمان في المكسرات.';
+  if (/معمول|تمر/.test(t)) return 'المعمول عندنا بالتمر وبالجوز، والتمر هو الأكثر طلباً.';
+  if (/سعر|كام|بكام/.test(t)) return 'الأسعار بتتغير حسب الوزن والعلبة — أقدر أقولك سعر الفرع لو تحب.';
+  return 'تحب أساعدك في إيه: حلويات شرقية، معمول، ولا أسعار؟';
+}
+
+let started = false;
+document.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => {
+  panel.classList.add('open');
+  if (!started){
+    started = true;
+    const t = typing();
+    setTimeout(() => { t.remove(); bubble('أهلاً بيك 🌿 أنا مساعد أنوار لبنان. تحب أساعدك في إيه؟', 'bot'); }, 1000);
+  }
+  setTimeout(() => input.focus(), 300);
+}));
+document.getElementById('close').addEventListener('click', () => panel.classList.remove('open'));
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = input.value.trim(); if (!q) return;
+  input.value = ''; bubble(q, 'me');
+  const t = typing();
+  setTimeout(() => { t.remove(); bubble(reply(q), 'bot'); }, 1200);
+});
+</script>
+</body>
+</html>

@@ -104,6 +104,22 @@ function cldOptimize(url, width) {
 }
 window.cldOptimize = cldOptimize; // لازم يبقى متاح عالميًا عشان onclick المكتوب كـ نص (inline) يقدر ينادي عليه
 
+/* ── Skeleton: كروت رمادية بنفس مقاسات الكروت الحقيقية لحد ما البيانات توصل ── */
+function showGridSkeleton(el, count, opts) {
+  if (!el) return;
+  const n = count || 8;
+  const cards = Array.from({ length: n }, () => (
+    '<div class="sk-card">' +
+      '<div class="sk-media ds-skeleton"></div>' +
+      '<div class="sk-line ds-skeleton"></div>' +
+      '<div class="sk-line short ds-skeleton"></div>' +
+    '</div>'
+  )).join('');
+  const asChildren = !!(opts && opts.children);
+  el.innerHTML = asChildren ? cards : '<div class="sk-grid">' + cards + '</div>';
+}
+window.showGridSkeleton = showGridSkeleton;
+
 function applyPublicSeo(settings) {
   const c = settings || {};
   const title = String(c.title || 'أنوار لبنان — Bakery & Sweets');
@@ -842,7 +858,12 @@ function openCategory(catId) {
     renderGalleryView(wrap, cat.galleryImages || [], { type: 'gallery' });
   } else {
     const items = (liveState.products[catId] || []);
-    if (cat.sections && cat.sections.length) {
+    const noDataYet = !liveState.lastGoodAt && !items.length;
+    if (noDataYet) {
+      wrap.classList.remove('products-wrap', 'products-grid');
+      wrap.classList.add('products-wrap');
+      showGridSkeleton(wrap, 8);
+    } else if (cat.sections && cat.sections.length) {
       renderSectionedCategory(wrap, cat, items);
     } else {
       wrap.classList.remove('products-wrap');
@@ -1679,6 +1700,11 @@ function onConnectionChange(isOnline) {
 }
 
 setCallbacks({ onRefresh: renderAll, onConnection: onConnectionChange });
+// أول ثانية قبل ما بيانات المنيو توصل: كروت رمادية بدل شاشة فاضية
+if (!liveState.lastGoodAt) {
+  const hg = document.getElementById('homeGrid');
+  if (hg && !hg.children.length) showGridSkeleton(hg, 8, { children: true });
+}
 // If the first Firestore fetch already finished before this module registered its callback (fast cache / fast network),
 // nothing would be drawn until the next 2-minute poll — draw now.
 if (liveState.lastGoodAt) renderAll();

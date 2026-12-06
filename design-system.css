@@ -650,6 +650,17 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
 .hb-chip{border:1px solid #e7e5e3;box-shadow:0 1px 5px rgba(60,40,30,.06)}
 .hb-chip:hover{border-color:var(--ds-red)}
 
+/* ── Skeleton cards (قبل ما البيانات توصل) ── */
+.sk-card{background:#fff;border-radius:22px;padding:10px 10px 0;box-shadow:0 4px 20px rgba(30,22,18,.06);overflow:hidden}
+.sk-media{height:150px;border-radius:15px}
+.sk-line{height:14px;border-radius:8px;margin:14px 6px 0}
+.sk-line.short{width:45%;height:11px;margin-bottom:18px}
+.sk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:16px;max-width:1074px;margin:0 auto}
+@media(min-width:900px){.sk-grid{grid-template-columns:repeat(4,1fr);gap:33px;padding:24px}}
+#view-inner .sk-card{border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+#view-inner .sk-media{height:164px;border-radius:13px}
+@media(max-width:640px){.sk-media{height:120px}#view-inner .sk-media{height:150px}}
+
 /* ── Home category cards: inset rounded image + heart + circle button ── */
 .hg-card{border-radius:22px;background:#fff;box-shadow:0 4px 20px rgba(30,22,18,.08);padding:10px 10px 0}
 .hg-card:hover{box-shadow:0 10px 28px rgba(30,22,18,.13)}

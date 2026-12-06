@@ -412,7 +412,13 @@ function renderHomeChips() {
     const thumb = d.imageUrl ? `<img class="hb-thumb" src="${escapeHtml(cldOptimize(d.imageUrl, 96))}" alt="" loading="lazy" decoding="async"/>` : '';
     return `<button class="hb-chip hb-prod" type="button" data-cat-idx="${ci}" data-prod-idx="${pi}" title="${escapeHtml(String(cat.name || ''))}">${thumb}<span class="hb-label">${escapeHtml(label)}</span></button>`;
   }).join('') : '';
-  box.innerHTML = searchChip + shortcuts;
+  /* الشريط بيفتح جوه صف الشرائح نفسه كبيل صغير (زي الساعة)، مش صف كبير تحت الأقسام.
+     الشرائح بتتبني في حاوية لوحدها (display:contents) عشان إعادة الرسم متلمسش خانة البحث
+     وهي متفوّسة، والمكان مش بيتحركش لو هو هو. */
+  let list = box.querySelector('.hb-chiplist');
+  if (!list) { list = document.createElement('div'); list.className = 'hb-chiplist'; box.appendChild(list); }
+  list.innerHTML = searchChip + shortcuts;
+  if (searchRow && !searchRow.hidden && searchRow.parentElement !== box) box.insertBefore(searchRow, box.firstChild);
 }
 function hgCatCard(cat, idx, i) {
   const name = escapeHtml(cat.name || '');
@@ -1517,29 +1523,12 @@ function runHomeSearch() {
   const input = document.getElementById('homeSearchInput');
   if (!input) return;
   let raf = 0;
-  const showLast = () => {
-    const box = input.closest('.home-search') || input.parentElement;
-    if (!box) return;
-    const prev = box.querySelector('.hs-last');
-    if (prev) prev.remove();
-    const last = lastSearchValue();
-    if (!last || input.value) return;
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'hs-last';
-    chip.innerHTML = '<span>آخر بحث:</span> ' + escapeHtml(last);
-    chip.addEventListener('click', () => { input.value = last; runHomeSearch(); input.focus(); });
-    box.appendChild(chip);
-  };
-  input.addEventListener('focus', showLast);
-  input.addEventListener('input', () => { if (!input.value) showLast(); });
-  input.addEventListener('blur', () => { setTimeout(() => { const p = input.parentElement && input.parentElement.querySelector('.hs-last'); if (p) p.remove(); }, 180); });
   input.addEventListener('input', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(runHomeSearch); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && input.value) { input.value = ''; runHomeSearch(); e.stopPropagation(); }
     else if (e.key === 'Enter') input.blur();                         // hide the on-screen keyboard
   });
-  document.getElementById('homeSearchClear')?.addEventListener('click', () => { input.value = ''; runHomeSearch(); input.focus(); if (typeof showLast === 'function') showLast(); });
+  document.getElementById('homeSearchClear')?.addEventListener('click', () => { input.value = ''; runHomeSearch(); input.focus(); });
 })();
 
 /* ── صفحات الموقع (الفروع / الكيترنج / تابعنا) — المحتوى من لوحة التحكم (siteSettings/hero → pages) ── */

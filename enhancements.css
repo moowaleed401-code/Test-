@@ -333,6 +333,20 @@ html.pd-open{overscroll-behavior-y:contain}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
 @media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+/* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
+.hb-chiplist{display:contents}
+.hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
+.hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
+.hb-chips .home-search .home-search-box input{font-size:13.5px}
+.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
+.hb-chips .home-search .hsb-clear{width:22px;height:22px}
+@keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
+@media (max-width:420px){
+  .hb-chips .home-search .home-search-box{width:168px;max-width:168px;height:32px;padding:0 11px;gap:6px}
+  .hb-chips .home-search .home-search-box input{font-size:13px}
+  .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
+}
 .search-hide{display:none!important}
 #view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
@@ -346,8 +360,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
 .hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
-.hs-last{display:flex;align-items:center;gap:6px;width:fit-content;max-width:calc(100% - 28px);margin:8px auto 0;font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hs-last span{color:#7b8b82;font-weight:600}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */

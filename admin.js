@@ -4,7 +4,7 @@ import {
   createProduct, updateProduct, deleteProduct,
   reorderCategories, reorderProducts,
   createOffer, updateOffer, deleteOffer, reorderOffers,
-  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer, PAGE_SEEDS } from "./firebase-app.js?v=20261206-5";
+  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer } from "./firebase-app.js?v=20261206-5";
 
 
 /* ── قفل أوفرلاي الأدمن ──
@@ -2566,7 +2566,6 @@ const PAGES_CFG = {
   social: { label: 'تابعنا', extra: [{ k: 'contactTitle', l: 'عنوان قسم التواصل' }, { k: 'contactText', l: 'نص قسم التواصل', type: 'textarea' }], lists: [
     { key: 'gallery', title: 'صور المعرض', item: 'صورة', max: 24, titleKey: 'image', fields: [{ k: 'image', l: 'الصورة', type: 'image', full: 1 }] }] }
 };
-function PAGES_CFG_LISTS_EMPTY(d) { return !['items', 'occasions', 'packages', 'steps'].some(k => (d[k] || []).length); }
 function pgFieldHtml(f, val, attrs, uid) {
   const a = attrs, lbl = `<label>${f.l}</label>`, v = val == null ? '' : val;
   if (f.type === 'select') return `<div class="hs-field${f.full ? ' full' : ''}">${lbl}<select ${a}>${f.opts.map(([o, t]) => `<option value="${o}" ${String(v) === o ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`;
@@ -2579,9 +2578,6 @@ function renderPagesSettings() {
   const c = liveState.heroSettings || {};
   if (!pagesDraft) pagesDraft = homeClone(c.pages || {});
   ['branches', 'catering', 'social'].forEach(n => { pagesDraft[n] = pagesDraft[n] || {}; });
-  /* First time: pre-fill the built-in branches / catering content so it can be edited like anything the admin typed. */
-  const hasAny = d => PAGES_CFG_LISTS_EMPTY(d);
-  ['branches', 'catering'].forEach(n => { if (hasAny(pagesDraft[n])) pagesDraft[n] = Object.assign({}, homeClone(PAGE_SEEDS[n]), { enabled: pagesDraft[n].enabled !== false }); });
   return `<div class="hero-settings-stack hs2">
     <div class="ds-seg" id="pgTabs">${Object.keys(PAGES_CFG).map(n => `<button type="button" data-tab="${n}" class="${n === pagesTab ? 'on' : ''}">${PAGES_CFG[n].label}</button>`).join('')}</div>
     <div id="pgPanel"></div>

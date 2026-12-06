@@ -1,7 +1,7 @@
 /* Service worker — caches ONLY this site's own public files (same origin).
    Cloudinary / Firebase / Google Fonts are cross-origin and are deliberately NOT touched here:
    the browser's normal HTTP cache handles them, and no CORS/caching policy was verified for opaque copies. */
-const CACHE = 'anwar-shell-v41';
+const CACHE = 'anwar-shell-v42';
 const SHELL = ['./', './index.html', './boot.js', './admin.js', './firebase-app.js', './kiosk-app.js', './enhancements.css', './enhancements.js', './design-system.css', './manifest.webmanifest', './logo.png'];
 const NETWORK_TIMEOUT_MS = 4000; // slow connection: fall back to the cached copy instead of waiting forever
 
@@ -71,6 +71,22 @@ function staleWhileRevalidate(req, event) {
 
 self.addEventListener('fetch', event => {
   const req = event.request;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;       // Cloudinary, Firebase, fonts: never cached here
+  if (url.pathname.startsWith('/__/')) return;           // Firebase Hosting reserved paths (auth helpers)
+
+  // App code: always try the network first so updates arrive; cached copy only when offline or very slow.
+  const isAppFile = req.mode === 'navigate' || url.pathname.endsWith('/') || /\.(html|js|webmanifest)$/.test(url.pathname);
+  event.respondWith(isAppFile ? networkFirst(req, event) : staleWhileRevalidate(req, event));
+});
+
+
+
+
+
+
+
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;       // Cloudinary, Firebase, fonts: never cached here

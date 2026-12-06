@@ -45,6 +45,10 @@ const CLOUDINARY_UPLOAD_PRESET = "anwar-lebanon";
 const SHARED_CLOUD_NAME = "ytihtzxj";
 const OWN_IMAGE_FOLDER = "anwar-lebanon";
 const SHARED_SRC_ATTR = "data-shared-src";
+/* A leading path segment is only a transformation if its parameter is one of Cloudinary's known
+   tokens. Matching any short word followed by an underscore would eat a real public id such as
+   img_1234 or abc_9 and quietly push that image onto the shared fallback. */
+const TRANSFORM_SEGMENT = /^(a|ac|af|ar|b|bg|bo|br|c|co|cs|d|db|dl|dn|dpr|ds|du|e|eo|f|fl|fn|fps|g|h|if|ki|l|o|p|pg|q|r|s|sd|sm|so|sp|sr|sv|t|u|usm|vc|vs|w|x|y|z)_[^/]+$/;
 function ownImageUrl(u) {
   const s = String(u == null ? "" : u);
   /* Two other hosts held some of this menu's images: a GitHub raw folder and an image host.
@@ -62,7 +66,7 @@ function ownImageUrl(u) {
   const i = s.indexOf(marker);
   if (i === -1) return s;
   const parts = s.slice(i + marker.length).split("/");
-  while (parts.length > 1 && (/^v\d+$/.test(parts[0]) || /^[a-z]{1,3}_[^/]+$/.test(parts[0]))) parts.shift();
+  while (parts.length > 1 && (/^v\d+$/.test(parts[0]) || TRANSFORM_SEGMENT.test(parts[0]))) parts.shift();
   const rest = parts[0] === OWN_IMAGE_FOLDER ? parts.join("/") : OWN_IMAGE_FOLDER + "/" + parts.join("/");
   return s.slice(0, i) + "res.cloudinary.com/" + CLOUDINARY_CLOUD_NAME + "/image/upload/" + rest;
 }

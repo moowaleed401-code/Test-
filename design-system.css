@@ -416,6 +416,11 @@ body,button,input,select,textarea{font-family:var(--ds-font-body)}
   .hg-card .price.hg-count{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.hg-card{animation:none;transition:none}}
+/* Stagger reveal لكروت الرئيسية — الكروت تطلع واحدة ورا التانية عند الفتح (Moo, Dec 6 2026).
+   --i موجود أصلاً على كل كارت من hgCategoryCard، فالترتيب جاهز من غير أي JS إضافي. */
+@keyframes hgIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.hg-stagger .hg-card{animation:hgIn .46s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 55ms)}
+@media(prefers-reduced-motion:reduce){.hg-stagger .hg-card{animation:none}}
 
 /* ══════════════════════════════════════════════════════════════════════
    CATEGORY PAGE (view-inner) — same system as the home grid / reference:

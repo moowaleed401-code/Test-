@@ -423,6 +423,15 @@ function hgCatCard(cat, idx, i) {
   </div>`;
 }
 /* Home: the categories live in the page grid; the top bar holds search + one product shortcut per category. */
+/* Stagger reveal مرة واحدة عند أول فتح للرئيسية — مش مع كل بحث أو إعادة رسم،
+   عشان الكروت متتحركش في وش الزبون وهو بيكتب (Moo, Dec 6 2026). */
+let hgStaggerDone = false;
+function staggerHomeGrid(grid) {
+  if (hgStaggerDone || !grid) return;
+  hgStaggerDone = true;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  grid.classList.add('hg-stagger');
+}
 function renderHomeGrid() {
   const grid = document.getElementById('homeGrid');
   if (!grid) return;
@@ -431,6 +440,7 @@ function renderHomeGrid() {
   grid.querySelectorAll('.hg-img').forEach(img => setupImageLoading(img, CAT_FALLBACK));
   renderPromoBanner();
   runHomeSearch();
+  staggerHomeGrid(grid);
 }
 
 /* One delegated listener (no inline handlers → CSP-safe). */

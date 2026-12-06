@@ -1554,6 +1554,19 @@ function runHomeSearch() {
   document.getElementById('homeSearchClear')?.addEventListener('click', () => { input.value = ''; runHomeSearch(); input.focus(); });
 })();
 
+/* لمسة على أي حاجة بعيد عن البحث بتقفل البحث (طلب العميل: أول ما تلمس الشاشة بعيد عنه يقفل) */
+document.addEventListener('pointerdown', (e) => {
+  if (!homeSearchOpen) return;
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('#homeSearch') || t.closest('.hb-search')) return;
+  homeSearchOpen = false;
+  const input = document.getElementById('homeSearchInput');
+  if (input && input.value) { input.value = ''; runHomeSearch(); }
+  if (input && document.activeElement === input) input.blur();
+  renderHomeChips();
+}, true);
+
 /* ── صفحات الموقع (الفروع / الكيترنج / تابعنا) — المحتوى من لوحة التحكم (siteSettings/hero → pages) ── */
 const SITE_PAGE_IDS = ['view-branches', 'view-catering', 'view-social'];
 /* الصفحات التلاتة: كل محتواها (العناوين، الفروع، المناسبات، الباقات، الخطوات، نص طلب
@@ -2037,3 +2050,4 @@ document.addEventListener('keydown', (e) => {
     e.target.classList.toggle('is-collapsed');
   }
 });
+

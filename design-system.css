@@ -763,7 +763,7 @@ body.sheet-open{overflow:hidden}
 #kioskStartOverlay .kiosk-start-btn{position:relative;overflow:hidden;isolation:isolate;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(13,54,34,.07),0 12px 26px rgba(13,54,34,.18)}
 #kioskStartOverlay .kiosk-start-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(115deg,transparent 30%,rgba(13,54,34,.12) 46%,rgba(255,255,255,.85) 52%,transparent 64%);
+  background:linear-gradient(115deg,transparent 32%,rgba(13,54,34,.06) 45%,rgba(255,255,255,.92) 51%,transparent 62%);
   transform:translateX(-130%);animation:specSweep 5.4s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes specSweep{0%,68%{transform:translateX(-130%)}86%,100%{transform:translateX(130%)}}
 @media(prefers-reduced-motion:reduce){#kioskStartOverlay .kiosk-start-btn::before{animation:none;opacity:0}}

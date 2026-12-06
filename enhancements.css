@@ -483,3 +483,15 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   100%{clip-path:inset(0 100% 0 0)}
 }
 @media(prefers-reduced-motion:reduce){.prod-card.flipping .prod-flip-card{opacity:0;animation:none}}
+
+/* ═══ magic-card.css — بقعة نور بتلف على كارت القسم وحدود مضيئة عند اللمس (Magic UI، محوّل CSS) ═══ */
+.hg-card{position:relative;isolation:isolate}
+.hg-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;
+  transition:opacity .22s ease;
+  background:radial-gradient(150px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.5),rgba(201,162,39,.16) 46%,transparent 72%)}
+.hg-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:2;opacity:0;
+  transition:opacity .22s ease;
+  background:linear-gradient(140deg,rgba(201,162,39,.95),rgba(255,255,255,.12) 46%,rgba(201,162,39,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}

@@ -557,3 +557,35 @@
     timers.set(card, setTimeout(function () { card.classList.remove('flipping'); }, 700));
   }, { passive: true });
 })();
+
+/* ═══ magic-card.js ═══ */
+/* بقعة نور بتتبع الإصبع على كارت القسم + حدود مضيئة. لمس بس، وبتقفل مع تقليل الحركة. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var timers = new WeakMap();
+  function paint(card, x, y) {
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    card.style.setProperty('--mx', Math.round(((x - r.left) / r.width) * 100) + '%');
+    card.style.setProperty('--my', Math.round(((y - r.top) / r.height) * 100) + '%');
+  }
+  function start(e) {
+    if (reduce.matches) return;
+    var t = e.target;
+    var card = t.closest && t.closest('.hg-card');
+    if (!card) return;
+    var p = e.touches && e.touches[0] ? e.touches[0] : e;
+    paint(card, p.clientX, p.clientY);
+    card.classList.add('magic-on');
+    clearTimeout(timers.get(card));
+    timers.set(card, setTimeout(function () { card.classList.remove('magic-on'); }, 600));
+  }
+  function move(e) {
+    if (reduce.matches || !e.touches || !e.touches[0]) return;
+    var card = e.target.closest && e.target.closest('.hg-card');
+    if (card) paint(card, e.touches[0].clientX, e.touches[0].clientY);
+  }
+  document.addEventListener('touchstart', start, { passive: true });
+  document.addEventListener('touchmove', move, { passive: true });
+})();

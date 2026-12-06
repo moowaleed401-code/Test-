@@ -746,3 +746,32 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   #view-inner .products-grid.products-grid{ grid-template-columns:repeat(3,minmax(0,1fr))!important; }
 }
 
+/* ── صفحة القسم: الصورة فوق والعنوان على أبيض تحتها ──
+   السبب الحقيقي: .inner-banner فيه z-index:1 فوق طبقة التظليل، فالعنوان كان بيتكتب
+   على الصورة مباشرة. بدل التظليل بنحط العنوان تحت الصورة زي بانر Follow Us. */
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-overlay{ display:none!important; }
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap{
+  height:auto!important; overflow:visible!important; display:block!important;
+  background:#f2f2f0;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner{
+  position:relative!important; inset:auto!important; display:block;
+  width:100%; height:clamp(190px,26vw,330px)!important; object-fit:cover;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-header.pg-copy{
+  position:static!important; inset:auto!important; top:auto!important; transform:none!important;
+  max-width:none!important; width:100%; display:block!important;
+  padding:16px 24px 6px!important; background:#fff!important;
+  border:0!important; box-shadow:none!important; text-align:start;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-header.pg-copy .inner-back-btn{
+  margin:0 0 10px; background:var(--ds-chip); box-shadow:none;
+}
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-title{ margin:0 0 6px; }
+#view-inner:not(.gallery-mode):not(.offers-mode) .banner-tag{ color:var(--ds-red); }
+
+/* شريط الشرائح: تلاشي عند الطرف عشان الشريحة المقطوعة تبان مقصودة */
+#view-inner .section-tabs-bar{
+  -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 30px),transparent 100%);
+  mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 30px),transparent 100%);
+}

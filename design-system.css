@@ -777,3 +777,19 @@ body.sheet-open{overflow:hidden}
   animation:trailSpin 3.6s linear infinite}
 @keyframes trailSpin{to{--trail-a:360deg}}
 @media(prefers-reduced-motion:reduce){.is-full::after{animation:none;opacity:0}}
+
+/* ═══ tablet.css — آيباد/تابلت: المنيو يبان فوق الطية، كروت وخط أكبر، شاشة البداية تملأ الشاشة ═══ */
+@media (min-width:700px){
+  #view-home .menu-hero{max-height:40vh!important}
+  #homeGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:26px;row-gap:30px}
+  #view-inner .prod-card .prod-name{font-size:18px}
+  #view-inner .prod-card .prod-price{font-size:22px}
+  #view-inner .prod-card .prod-sizeprice-chip .sz-val{font-size:15px}
+  #view-inner .prod-card .prod-sizeprice-chip .sz-name{font-size:13px}
+  #kioskStartOverlay{overflow:hidden}
+  #kioskStartOverlay .ks-content{max-height:100%;overflow:hidden}
+  #kioskStartOverlay .kiosk-start-logo{width:140px;height:140px}
+  #kioskStartOverlay .kiosk-start-title{font-size:clamp(30px,3.2vw,44px)}
+  #kioskStartOverlay .kiosk-start-btn{min-width:220px;min-height:64px;font-size:20px;padding:18px 48px}
+  .item-sheet .is-panel{max-width:680px}
+}

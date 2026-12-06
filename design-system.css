@@ -769,12 +769,13 @@ body.sheet-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#kioskStartOverlay .kiosk-start-btn::before{animation:none;opacity:0}}
 
 /* ═══ border-trail.css — شعاع دهبي بيلف على حدود زرار "التفاصيل الكاملة" في الشيت (Animata، محوّل CSS) ═══ */
+@property --trail-a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .is-full{position:relative;isolation:isolate}
 .is-full::after{content:"";position:absolute;inset:-1.5px;border-radius:15.5px;padding:1.7px;pointer-events:none;
-  background:conic-gradient(from 0deg,transparent 0 74%,#C9A227 84%,#F7E9AE 89%,transparent 95%);
+  background:conic-gradient(from var(--trail-a,0deg),transparent 0 74%,#C9A227 84%,#F7E9AE 89%,transparent 95%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   animation:trailSpin 3.6s linear infinite}
-@keyframes trailSpin{to{transform:rotate(1turn)}}
+@keyframes trailSpin{to{--trail-a:360deg}}
 @media(prefers-reduced-motion:reduce){.is-full::after{animation:none;opacity:0}}
 
 /* ═══ photo-loop.css — شريط صور الأقسام بيمشي على طول تحت شريط الأقسام ═══ */

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنوار لبنان — أشكال زرار المساعد v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#8c0f14;
+    --red-500:#a11a20;
+    --red-700:#730c10;
+    --cream:#FBF1E6;
+    --cream-2:#F6E7D2;
+    --line:#F0E2D2;
+    --ink:#3A2A22;
+    --muted:#8A7466;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"Tajawal",system-ui,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .page{
+    min-height:100%;padding:26px 18px 190px;
+    background:
+      radial-gradient(820px 420px at 86% -10%, #FDF3EA 0%, transparent 62%),
+      radial-gradient(640px 380px at -10% 110%, #FDF0E7 0%, transparent 58%),
+      #fff;
+  }
+  .brand{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto 16px}
+  .brand .mark{width:42px;height:42px;border-radius:13px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+  .brand h1{font-size:18px;font-weight:800}
+  .brand p{font-size:13px;color:var(--muted)}
+  .card{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(140,15,20,.05)}
+  .card h2{font-size:15px;margin-bottom:8px}
+  .card p{font-size:14px;line-height:1.9;color:var(--muted)}
+
+  /* ============ dock ============ */
+  .dock{position:fixed;bottom:20px;inset-inline-start:18px;z-index:60;display:flex;align-items:flex-end;gap:18px}
+  .pick{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .pick .num{font-size:13px;font-weight:800;color:var(--red);background:#fff;border:1px solid #F2DEDB;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(140,15,20,.10)}
+  .launch{border:0;background:none;padding:0;cursor:pointer;position:relative;display:grid;place-items:center}
+  .launch .halo{position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(closest-side, rgba(161,26,32,.16), transparent 72%);animation:halo 3.6s ease-in-out infinite;pointer-events:none}
+  @keyframes halo{0%,100%{opacity:.5;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+  .launch .art{position:relative;transition:transform .32s cubic-bezier(.22,.61,.36,1);animation:enter .6s cubic-bezier(.22,.61,.36,1) both}
+  .launch:hover .art{transform:translateY(-4px) scale(1.04)}
+  @keyframes enter{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+  .pick:nth-child(2) .art{animation-delay:.08s}
+  .pick:nth-child(3) .art{animation-delay:.16s}
+
+  .lbl{
+    background:#fff;color:var(--red);border:1px solid #F2DEDB;border-radius:999px;
+    padding:5px 11px;font-size:12px;font-weight:800;
+    box-shadow:0 8px 18px rgba(140,15,20,.10);
+    position:absolute;inset-inline-start:calc(100% + 8px);top:50%;transform:translateY(-50%);
+    white-space:nowrap;
+  }
+
+  /* ---- 1. baklava mascot ---- */
+  .art-baklava{
+    width:76px;height:76px;border-radius:50%;
+    background:radial-gradient(120% 120% at 30% 20%, #FFFDF8 0%, var(--cream) 55%, var(--cream-2) 100%);
+    border:1.5px solid rgba(140,15,20,.35);
+    display:grid;place-items:center;
+    box-shadow:0 14px 26px rgba(140,15,20,.14), inset 0 1px 0 #fff;
+  }
+  .art-baklava svg{width:58px;height:58px;display:block}
+
+  /* ---- 2. chef ---- */
+  .art-chef{
+    width:76px;height:76px;border-radius:50%;
+    background:linear-gradient(150deg,var(--red-500) 0%,var(--red) 55%,var(--red-700) 100%);
+    display:grid;place-items:center;
+    box-shadow:0 14px 28px rgba(140,15,20,.30), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .art-chef svg{width:58px;height:58px;display:block}
+
+  /* ---- 3. logo bubble ---- */
+  .art-logo{
+    position:relative;width:84px;height:64px;
+    background:linear-gradient(160deg,#FFFDF9,var(--cream));
+    border:1.5px solid rgba(140,15,20,.35);
+    border-radius:20px 20px 20px 6px;
+    display:grid;place-items:center;
+    box-shadow:0 14px 26px rgba(140,15,20,.14), inset 0 1px 0 #fff;
+  }
+  .art-logo::after{
+    content:"";position:absolute;bottom:-8px;inset-inline-start:14px;
+    width:18px;height:14px;background:var(--cream);
+    border-inline-start:1.5px solid rgba(140,15,20,.35);
+    border-bottom:1.5px solid rgba(140,15,20,.35);
+    border-radius:0 0 0 10px;transform:skewX(-14deg) rotate(6deg);
+  }
+  .art-logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 4px 10px rgba(140,15,20,.12)}
+
+  /* ============ panel ============ */
+  .panel{
+    position:fixed;z-index:70;inset-inline-start:18px;bottom:130px;
+    width:min(380px, calc(100vw - 32px));height:min(540px, calc(100dvh - 170px));
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 22px 50px rgba(140,15,20,.16);
+    display:flex;flex-direction:column;overflow:hidden;
+    transform:translateY(16px) scale(.97);opacity:0;pointer-events:none;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1), opacity .25s ease;
+  }
+  .panel.open{transform:none;opacity:1;pointer-events:auto}
+  .phead{background:linear-gradient(135deg,var(--red-500) 0%,var(--red) 60%,var(--red-700) 100%);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .phead .ava{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .phead h3{font-size:14px;font-weight:800}
+  .phead .st{font-size:11px;opacity:.85;display:flex;align-items:center;gap:5px;margin-top:2px}
+  .phead .st i{width:6px;height:6px;border-radius:50%;background:#8FD18A;display:inline-block}
+  .phead .x{margin-inline-start:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer}
+  .body{flex:1;overflow-y:auto;padding:16px 14px;background:var(--cream);display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+  .msg{display:flex;gap:8px;max-width:88%;animation:pop .28s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg.bot{align-self:flex-start}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .bubble-msg{padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.85;background:#fff;border:1px solid var(--line)}
+  .msg.me .bubble-msg{background:linear-gradient(135deg,var(--red-500),var(--red));color:#fff;border-color:var(--red)}
+  .msg .ava2{width:28px;height:28px;border-radius:9px;background:var(--cream);color:var(--red);display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto}
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:13px 15px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#C9B49A;animation:blinkDot 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}
+  .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blinkDot{0%,60%,100%{opacity:.35}30%{opacity:1}}
+  .composer{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+  .composer input{flex:1;border:1px solid var(--line);background:var(--cream);border-radius:13px;padding:11px 13px;font-family:inherit;font-size:13.5px;outline:none}
+  .composer button{width:42px;height:42px;border:0;border-radius:13px;background:linear-gradient(140deg,var(--red-500),var(--red-700));color:#fff;cursor:pointer}
+
+  @media (max-width:600px){
+    .dock{gap:12px;inset-inline-start:12px;bottom:14px}
+    .art-baklava,.art-chef{width:68px;height:68px}
+    .art-logo{width:74px;height:58px}
+    .lbl{display:none}
+    .panel{inset-inline-start:8px;inset-inline-end:8px;bottom:104px;width:auto;height:min(70dvh,520px)}
+    .page{padding-bottom:160px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .launch .halo,.launch .art{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand">
+    <div class="mark">أ.ل</div>
+    <div>
+      <h1>أنوار لبنان</h1>
+      <p>أشكال الزرار — النسخة التانية</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>٣ أشكال برسومات</h2>
+    <p>كل شكل جواه رسمة SVG متعددة الطبقات (هايلايت وظل وتفاصيل) مش شكل فلات. كلهم بيفتحوا نفس بانل المساعد، واللون أحمر الموقع #8c0f14 والخلفية بيضاء. قول رقم اللي عجبك: ١ أو ٢ أو ٣.</p>
+  </div>
+</div>
+
+<div class="dock">
+  <!-- 1. baklava mascot -->
+  <div class="pick">
+    <button class="launch" data-open aria-label="الشكل ١ — ماسكوت البقلاوة">
+      <span class="halo"></span>
+      <span class="art art-baklava">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F6D588"/><stop offset=".55" stop-color="#E4B457"/><stop offset="1" stop-color="#C8912F"/>
+            </linearGradient>
+            <linearGradient id="gInner" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FBEBC0"/><stop offset="1" stop-color="#EBCB86"/>
+            </linearGradient>
+            <linearGradient id="gPist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9CBD68"/><stop offset="1" stop-color="#6C8B44"/>
+            </linearGradient>
+            <radialGradient id="gGloss" cx=".3" cy=".2" r=".8">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="32" cy="55" rx="17" ry="3.4" fill="#8c0f14" opacity=".14"/>
+          <path d="M32 9 55 30 32 51 9 30z" fill="url(#gGold)"/>
+          <path d="M32 13.5 49 30 32 46.5 15 30z" fill="url(#gInner)"/>
+          <path d="M32 13.5 49 30 32 30z" fill="#FFFFFF" opacity=".22"/>
+          <path d="M32 19 42.5 30 32 41 21.5 30z" fill="url(#gPist)"/>
+          <path d="M32 19 42.5 30 32 30z" fill="#FFFFFF" opacity=".16"/>
+          <g fill="#4E6B34" opacity=".55">
+            <circle cx="28.5" cy="27" r=".9"/><circle cx="34.5" cy="26" r=".8"/>
+            <circle cx="36" cy="31.5" r=".8"/><circle cx="27.5" cy="32.5" r=".8"/>
+          </g>
+          <g>
+            <ellipse cx="29.2" cy="30.2" rx="1.7" ry="2.1" fill="#2E2118"/>
+            <ellipse cx="34.8" cy="30.2" rx="1.7" ry="2.1" fill="#2E2118"/>
+            <circle cx="29.7" cy="29.5" r=".55" fill="#fff"/>
+            <circle cx="35.3" cy="29.5" r=".55" fill="#fff"/>
+          </g>
+          <path d="M29.8 34.6q2.2 1.7 4.4 0" stroke="#3F5729" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M9 30 32 51 55 30" fill="none" stroke="#8c0f14" stroke-width=".7" opacity=".18"/>
+          <ellipse cx="26" cy="20" rx="10" ry="6" fill="url(#gGloss)"/>
+        </svg>
+      </span>
+      <span class="lbl">مساعد</span>
+    </button>
+    <span class="num">١</span>
+  </div>
+
+  <!-- 2. chef -->
+  <div class="pick">
+    <button class="launch" data-open aria-label="الشكل ٢ — الشيف">
+      <span class="halo"></span>
+      <span class="art art-chef">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="cJacket" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFE6DA"/>
+            </linearGradient>
+            <linearGradient id="cHat" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EDE4"/>
+            </linearGradient>
+            <linearGradient id="cTray" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F8DFA6"/><stop offset="1" stop-color="#DDB45F"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="56" rx="16" ry="2.8" fill="#2A0A0C" opacity=".28"/>
+          <!-- body -->
+          <path d="M20 52c0-9 5-14 12-14s12 5 12 14z" fill="url(#cJacket)"/>
+          <path d="M32 38c-2.5 0-4.6.6-6.4 1.7L32 46l6.4-6.3C36.6 38.6 34.5 38 32 38z" fill="#F7F1E8"/>
+          <!-- neckerchief -->
+          <path d="M26.5 38.5 32 44l5.5-5.5c-1.6-.7-3.4-1-5.5-1s-3.9.3-5.5 1z" fill="#8c0f14"/>
+          <!-- arms -->
+          <path d="M20 44c-3 1-4.6 3.6-4.6 6.4 0 1.6 1.3 2.6 2.8 2.6h2.6z" fill="#F3ECE2"/>
+          <path d="M44 44c3 1 4.6 3.6 4.6 6.4 0 1.6-1.3 2.6-2.8 2.6h-2.6z" fill="#F3ECE2"/>
+          <!-- tray -->
+          <rect x="17.5" y="44.5" width="29" height="4.4" rx="2.2" fill="url(#cTray)"/>
+          <rect x="17.5" y="44.5" width="29" height="1.6" rx=".8" fill="#FFF3D6" opacity=".8"/>
+          <!-- sweets -->
+          <circle cx="24" cy="42.6" r="2.6" fill="#E4B457"/>
+          <circle cx="32" cy="41.8" r="2.9" fill="#EFC877"/>
+          <circle cx="40" cy="42.6" r="2.6" fill="#E4B457"/>
+          <circle cx="24" cy="41.8" r=".8" fill="#7FA35A"/>
+          <circle cx="32" cy="40.9" r=".9" fill="#7FA35A"/>
+          <circle cx="40" cy="41.8" r=".8" fill="#7FA35A"/>
+          <!-- head -->
+          <circle cx="32" cy="28" r="9.2" fill="#F4CBA4"/>
+          <path d="M22.8 27c0-5 4.1-9.2 9.2-9.2s9.2 4.1 9.2 9.2c-2.6-1.4-5.8-2.2-9.2-2.2s-6.6.8-9.2 2.2z" fill="#E8B98F" opacity=".55"/>
+          <!-- hat -->
+          <path d="M21 20.6c0-3.3 2.6-5.4 5.4-5.4 1.2-2.1 3.3-3.2 5.6-3.2s4.4 1.1 5.6 3.2c2.8 0 5.4 2.1 5.4 5.4 0 2.1-1.7 3.4-3.8 3.4H24.8c-2.1 0-3.8-1.3-3.8-3.4z" fill="url(#cHat)"/>
+          <rect x="22.6" y="20.4" width="18.8" height="3.1" rx="1.5" fill="#FFFFFF"/>
+          <path d="M26 16.4c1.2-1.6 3-2.4 4.6-2.4" stroke="#E6DED2" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+          <!-- face -->
+          <circle cx="28.6" cy="27.4" r="1.15" fill="#3A2A22"/>
+          <circle cx="35.4" cy="27.4" r="1.15" fill="#3A2A22"/>
+          <circle cx="29" cy="27" r=".4" fill="#fff"/>
+          <circle cx="35.8" cy="27" r=".4" fill="#fff"/>
+          <circle cx="26.2" cy="30.4" r="1.6" fill="#E79C93" opacity=".55"/>
+          <circle cx="37.8" cy="30.4" r="1.6" fill="#E79C93" opacity=".55"/>
+          <path d="M29.4 31.4q2.6 2 5.2 0" stroke="#8c0f14" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="lbl">مساعد</span>
+    </button>
+    <span class="num">٢</span>
+  </div>
+
+  <!-- 3. shop logo in a bubble -->
+  <div class="pick">
+    <button class="launch" data-open aria-label="الشكل ٣ — لوجو المحل">
+      <span class="halo"></span>
+      <span class="art art-logo">
+        <img src="https://moowaleed401-code.github.io/Test-/logo.png" alt="أنوار لبنان">
+      </span>
+      <span class="lbl">مساعد</span>
+    </button>
+    <span class="num">٣</span>
+  </div>
+</div>
+
+<section class="panel" id="panel">
+  <header class="phead">
+    <div class="ava">أ.ل</div>
+    <div>
+      <h3>مساعد أنوار لبنان</h3>
+      <div class="st"><i></i> متاح دلوقتي</div>
+    </div>
+    <button class="x" id="close" aria-label="اقفل">✕</button>
+  </header>
+  <div class="body" id="body"></div>
+  <form class="composer" id="form">
+    <input id="input" type="text" placeholder="اكتب سؤالك…" autocomplete="off">
+    <button type="submit" aria-label="ابعت">➤</button>
+  </form>
+</section>
+
+<script>
+const panel = document.getElementById('panel');
+const body = document.getElementById('body');
+const input = document.getElementById('input');
+
+function bubble(text, who){
+  const w = document.createElement('div');
+  w.className = 'msg ' + who;
+  if (who === 'bot'){ const a = document.createElement('div'); a.className='ava2'; a.textContent='أ.ل'; w.appendChild(a); }
+  const b = document.createElement('div'); b.className='bubble-msg'; b.textContent = text;
+  w.appendChild(b); body.appendChild(w);
+  body.scrollTo({top: body.scrollHeight, behavior:'smooth'});
+  return w;
+}
+function typing(){
+  const w = document.createElement('div'); w.className='msg bot';
+  w.innerHTML = '<div class="ava2">أ.ل</div><div class="bubble-msg typing"><i></i><i></i><i></i></div>';
+  body.appendChild(w); body.scrollTo({top: body.scrollHeight, behavior:'smooth'});
+  return w;
+}
+function reply(q){
+  const t = q.toLowerCase();
+  if (/فستق|بقلاوة|قطر/.test(t)) return 'الفستق عندنا في البقلاوة التركية والقطرمشلت، وكمان في المكسرات.';
+  if (/معمول|تمر/.test(t)) return 'المعمول عندنا بالتمر وبالجوز، والتمر هو الأكثر طلباً.';
+  if (/سعر|كام|بكام/.test(t)) return 'الأسعار بتتغير حسب الوزن والعلبة — أقدر أقولك سعر الفرع لو تحب.';
+  return 'تحب أساعدك في إيه: حلويات شرقية، معمول، ولا أسعار؟';
+}
+let started = false;
+document.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => {
+  panel.classList.add('open');
+  if (!started){
+    started = true;
+    const t = typing();
+    setTimeout(() => { t.remove(); bubble('أهلاً بيك 🌿 أنا مساعد أنوار لبنان. تحب أساعدك في إيه؟', 'bot'); }, 1000);
+  }
+  setTimeout(() => input.focus(), 300);
+}));
+document.getElementById('close').addEventListener('click', () => panel.classList.remove('open'));
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = input.value.trim(); if (!q) return;
+  input.value = ''; bubble(q, 'me');
+  const t = typing();
+  setTimeout(() => { t.remove(); bubble(reply(q), 'bot'); }, 1200);
+});
+</script>
+</body>
+</html>

@@ -516,3 +516,28 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   background-position:var(--holo-x,50%) var(--holo-y,50%)}
 .prod-card.holo-on .prod-img-wrap::before{opacity:.62}
 @media(prefers-reduced-motion:reduce){.prod-card .prod-img-wrap::before{display:none}}
+
+/* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
+.kt{--kt-stagger:58ms}
+.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
+  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
+  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
+             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
+             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
+.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
+.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
+  background-size:220% 100%;background-position:120% 0;background-repeat:no-repeat}
+.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
+@keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
+.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
+  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
+  transform:scaleX(0);transform-origin:right center;opacity:0}
+.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
+  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
+@media(prefers-reduced-motion:reduce){
+  .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
+  .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
+  .kt-bar{transform:none;opacity:1;transition:none}
+}

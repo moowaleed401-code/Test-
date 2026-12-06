@@ -654,3 +654,80 @@
     if (card) paint(card, e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 })();
+
+/* ═══ kinetic-title.js — تقسيم العنوان لكلمات (مش حروف، عشان تشكيل العربي يفضل سليم) ═══ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function build(el, text) {
+    var words = text.split(/\s+/).filter(Boolean);
+    if (!words.length) return false;
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var outer = document.createElement('span');
+      outer.className = 'kt-w';
+      outer.style.setProperty('--i', i);
+      var inner = document.createElement('span');
+      inner.className = 'kt-i';
+      inner.textContent = w;
+      outer.appendChild(inner);
+      el.appendChild(outer);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    el.classList.add('kt');
+    el.classList.remove('kt-on');
+    // الكلمات بتستنى تحت القناع لحد ما انتقال الصفحة يخلص، بعدها تطلع
+    clearTimeout(el.__ktTimer);
+    el.__ktTimer = setTimeout(function () {
+      el.style.opacity = '';
+      el.classList.add('kt-on');
+      var single = words.length === 1 ? el.querySelector('.kt-i') : null;
+      if (single) {                                     // كلمة واحدة: لمعة دهبي بتعدي على حروفها
+        single.classList.remove('kt-sheen', 'kt-go');
+        single.classList.add('kt-sheen');
+        void single.offsetWidth;
+        single.classList.add('kt-go');
+      }
+    }, 430);
+    return true;
+  }
+  function barFor(el) {
+    var bar = el.nextElementSibling;
+    if (bar && bar.classList.contains('kt-bar')) return bar;
+    bar = document.createElement('span');
+    bar.className = 'kt-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    el.parentNode.insertBefore(bar, el.nextSibling);
+    return bar;
+  }
+  function sync(el) {
+    if (!el) return;
+    var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    if (el.dataset.ktSrc === text && el.querySelector('.kt-w')) return;   // نفس النص والسبانز موجودة
+    el.dataset.ktSrc = text;
+    if (reduce.matches) { el.classList.remove('kt'); return; }
+    el.style.opacity = '0';                              // مستخبي لحد ما انتقال الصفحة يخلص
+    if (!build(el, text)) { el.style.opacity = ''; return; }
+    var bar = barFor(el);
+    bar.classList.remove('kt-bar-on');
+    void bar.offsetWidth;
+    bar.classList.add('kt-bar-on');
+  }
+  function scan() {
+    sync(document.getElementById('inner-title'));
+    sync(document.querySelector('.menu-hero-name'));
+    var heads = document.querySelectorAll('.section-block-title');   // العناوين الكبيرة جوه صفحة القسم
+    for (var i = 0; i < heads.length; i++) sync(heads[i]);
+  }
+  var pend = 0;
+  var obs = new MutationObserver(function () {
+    if (pend) return;
+    pend = requestAnimationFrame(function () { pend = 0; scan(); });
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    scan();
+    obs.observe(document.body, { childList: true, characterData: true, subtree: true });   // العنصر بيتغير كليًا لما القسم يتفتح
+  });
+  window.addEventListener('load', scan);
+})();

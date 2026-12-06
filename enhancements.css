@@ -714,3 +714,9 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   }
   :is(#pgBranches,#pgCatering,#pgSocial) .pg-copy .pg-sub{ color:#1e2a28!important; font-weight:500; }
 }
+
+/* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
+#pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
+#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
+#pgSocial .pg-sc .pg-bbt a{ width:100%; }

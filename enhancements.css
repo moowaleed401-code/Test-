@@ -441,3 +441,22 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
+
+/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
+   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
+   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
+.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
+  text-align:center;clip-path:inset(0 0 0 100%)}
+.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
+.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
+@keyframes cardFlipWipe{
+  0%{clip-path:inset(0 0 0 100%)}
+  40%{clip-path:inset(0 0 0 0)}
+  60%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(0 100% 0 0)}
+}
+@media(prefers-reduced-motion:reduce){.prod-card.flipping .prod-flip-card{opacity:0;animation:none}}

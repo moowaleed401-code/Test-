@@ -516,3 +516,44 @@
   document.addEventListener('touchcancel', up, { passive: true });
   document.addEventListener('scroll', up, { passive: true, capture: true });
 })();
+
+/* ═══ card-flip.js ═══ */
+/* مسحة عند لمس كارت الصنف: كارت أخضر بالاسم والسعر يعدي على الصورة ويرجع.
+   الكارت بيتعمل أول لمسة بس (مش مع كل كارت في الصفحة) عشان الشاشة متتققلش وهي شغالة بالساعات.
+   لمس مش hover، وبيتقفل مع تقليل الحركة، ومش بيمنع الفتح. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var timers = new WeakMap();
+  function ensureFlipCard(card) {
+    var wrap = card.querySelector('.prod-img-wrap');
+    if (!wrap) return null;
+    var box = wrap.querySelector('.prod-flip-card');
+    if (!box) {
+      var nameEl = card.querySelector('.prod-name');
+      var priceEl = card.querySelector('.prod-price');
+      box = document.createElement('div');
+      box.className = 'prod-flip-card';
+      box.setAttribute('aria-hidden', 'true');
+      box.innerHTML = '<div class="fc-name"></div><div class="fc-price"></div>';
+      box.querySelector('.fc-name').textContent = nameEl ? nameEl.textContent.trim() : '';
+      var priceText = priceEl ? priceEl.textContent.replace(/AED/g, '').trim() : '';
+      if (priceText && priceText !== '—') box.querySelector('.fc-price').textContent = priceText + ' AED';
+      else box.querySelector('.fc-price').remove();   // صنف من غير سعر في البيانات → مفيش سطر سعر فاضي
+      wrap.appendChild(box);
+    }
+    return box;
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (reduce.matches) return;
+    var t = e.target;
+    var card = t.closest && t.closest('.prod-card');
+    if (!card || (t.closest && t.closest('button,a,input,[data-no-nav]'))) return;
+    if (!ensureFlipCard(card)) return;
+    card.classList.remove('flipping');
+    void card.offsetWidth;
+    card.classList.add('flipping');
+    clearTimeout(timers.get(card));
+    timers.set(card, setTimeout(function () { card.classList.remove('flipping'); }, 700));
+  }, { passive: true });
+})();

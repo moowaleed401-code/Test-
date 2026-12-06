@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنوار لبنان — مساعد المنيو (ديمو)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6E1F2B;
+    --maroon-deep:#571620;
+    --cream:#FBF4E7;
+    --cream-2:#F3E7D2;
+    --ink:#3A2A22;
+    --muted:#8A7466;
+    --line:#E8D8BF;
+    --shadow:0 18px 45px rgba(70,35,20,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Tajawal",system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    min-height:100%;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #F7E9D2 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #F1DFC4 0%, transparent 55%),
+      var(--cream);
+    padding:28px 20px 120px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto 18px}
+  .brand .mark{
+    width:44px;height:44px;border-radius:14px;background:var(--maroon);
+    display:grid;place-items:center;color:var(--cream);font-weight:800;font-size:18px;
+    box-shadow:0 8px 20px rgba(110,31,43,.28);
+  }
+  .brand h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+  .brand p{font-size:13px;color:var(--muted)}
+  .card{
+    max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);
+    border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(70,35,20,.06);
+  }
+  .card h2{font-size:16px;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted);line-height:1.9}
+  .hint{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    background:var(--cream-2);color:var(--maroon);border-radius:999px;
+    padding:8px 14px;font-size:13px;font-weight:700;
+  }
+
+  /* floating launcher */
+  .fab{
+    position:fixed;inset-inline-start:22px;bottom:22px;z-index:60;
+    width:60px;height:60px;border:0;border-radius:50%;
+    background:var(--maroon);color:var(--cream);cursor:pointer;
+    display:grid;place-items:center;
+    box-shadow:0 14px 30px rgba(110,31,43,.35);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .fab:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 18px 36px rgba(110,31,43,.42)}
+  .fab svg{width:26px;height:26px}
+  .fab .dot{
+    position:absolute;top:6px;inset-inline-end:6px;width:11px;height:11px;border-radius:50%;
+    background:#F5C86B;border:2px solid var(--cream);
+  }
+  .fab.hide{transform:scale(.6);opacity:0;pointer-events:none}
+
+  /* panel */
+  .panel{
+    position:fixed;z-index:70;inset-inline-start:22px;bottom:22px;
+    width:min(392px, calc(100vw - 32px));
+    height:min(600px, calc(100dvh - 44px));
+    background:#fff;border-radius:24px;border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;overflow:hidden;
+    transform:translateY(18px) scale(.96);opacity:0;pointer-events:none;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1), opacity .25s ease;
+  }
+  .panel.open{transform:none;opacity:1;pointer-events:auto}
+
+  .phead{
+    background:linear-gradient(180deg,var(--maroon) 0%,var(--maroon-deep) 100%);
+    color:var(--cream);padding:16px 18px;display:flex;align-items:center;gap:12px;
+  }
+  .phead .ava{
+    width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);
+    display:grid;place-items:center;font-weight:800;
+  }
+  .phead h3{font-size:15px;font-weight:800}
+  .phead .st{font-size:12px;opacity:.82;display:flex;align-items:center;gap:6px;margin-top:2px}
+  .phead .st i{width:7px;height:7px;border-radius:50%;background:#8FD18A;display:inline-block}
+  .phead .x{
+    margin-inline-start:auto;background:rgba(255,255,255,.14);border:0;color:var(--cream);
+    width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1;
+  }
+
+  .body{
+    flex:1;overflow-y:auto;padding:18px 16px;background:var(--cream);
+    display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;
+  }
+  .body::-webkit-scrollbar{width:8px}
+  .body::-webkit-scrollbar-thumb{background:#E2D0B4;border-radius:8px}
+
+  .msg{display:flex;gap:8px;max-width:88%;animation:pop .28s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg.bot{align-self:flex-start}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .bubble{
+    padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.85;
+    background:#fff;border:1px solid var(--line);color:var(--ink);
+    border-top-inline-start-radius:6px;
+  }
+  .msg.me .bubble{background:var(--maroon);color:#fff;border-color:var(--maroon);border-top-inline-start-radius:16px;border-top-inline-end-radius:6px}
+  .msg .ava{
+    width:30px;height:30px;border-radius:10px;background:var(--cream-2);color:var(--maroon);
+    display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto;
+  }
+
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#C9B49A;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}
+  .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;background:var(--cream)}
+  .chip{
+    border:1px solid #E3CFAF;background:#fff;color:var(--maroon);
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease, background .15s ease;
+  }
+  .chip:hover{transform:translateY(-1px);background:#FFF9EE}
+
+  .composer{
+    display:flex;gap:8px;align-items:center;padding:12px;background:#fff;border-top:1px solid var(--line);
+  }
+  .composer input{
+    flex:1;border:1px solid var(--line);background:var(--cream);
+    border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;color:var(--ink);
+    outline:none;
+  }
+  .composer input:focus{border-color:#D9BE95;box-shadow:0 0 0 3px rgba(217,190,149,.25)}
+  .composer button{
+    width:44px;height:44px;border:0;border-radius:14px;background:var(--maroon);color:#fff;
+    cursor:pointer;display:grid;place-items:center;
+  }
+  .composer button:disabled{opacity:.5;cursor:default}
+  .foot{font-size:11px;color:#A08D7C;text-align:center;padding:0 12px 10px;background:#fff}
+
+  @media (max-width:600px){
+    .panel{inset-inline-start:8px;inset-inline-end:8px;bottom:8px;width:auto;height:min(78dvh,620px);border-radius:20px}
+    .fab{inset-inline-start:16px;bottom:16px;width:56px;height:56px}
+    .page{padding-bottom:96px}
+  }
+  @media (min-width:601px) and (max-width:1024px){
+    .panel{width:420px;height:min(640px, calc(100dvh - 60px))}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand">
+    <div class="mark">أ.ل</div>
+    <div>
+      <h1>أنوار لبنان</h1>
+      <p>مخبز وحلويات — ديمو المساعد الذكي</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>مساعد المنيو</h2>
+    <p>دوس على الزرار اللي تحت على الشمال وهيفتح مساعد بيعرف أقسام المنيو ويساعد الزائر يوصل للحلويات اللي يدور عليها. الصفحة دي ديمو بس، مش متوصلة بأي بيانات حقيقية.</p>
+    <span class="hint">✦ جرّب: "عايز حاجة بالفستق"</span>
+  </div>
+</div>
+
+<button class="fab" id="fab" aria-label="افتح المساعد">
+  <span class="dot"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.9-.8L3 21l1.9-4.1A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/>
+  </svg>
+</button>
+
+<section class="panel" id="panel" aria-live="polite">
+  <header class="phead">
+    <div class="ava">أ.ل</div>
+    <div>
+      <h3>مساعد أنوار لبنان</h3>
+      <div class="st"><i></i> متاح دلوقتي</div>
+    </div>
+    <button class="x" id="close" aria-label="اقفل">✕</button>
+  </header>
+
+  <div class="body" id="body"></div>
+  <div class="chips" id="chips"></div>
+
+  <form class="composer" id="form">
+    <input id="input" type="text" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="اكتب رسالتك">
+    <button id="send" type="submit" aria-label="ابعت">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12 4 5l3 7-3 7 16-7z"/>
+      </svg>
+    </button>
+  </form>
+  <div class="foot">ديمو — الردود جاهزة من أقسام المنيو</div>
+</section>
+
+<script>
+const CATS = ['حلويات شرقية','بقلاوة تركية','معمول','كنافة','حلويات غربية','كيك وتورت','قطرمشلت','نواشف','مكسرات','عروض','مواد غذائية','وجبات خفيفة'];
+
+const body = document.getElementById('body');
+const chips = document.getElementById('chips');
+const panel = document.getElementById('panel');
+const fab = document.getElementById('fab');
+const input = document.getElementById('input');
+const form = document.getElementById('form');
+
+const SUGGESTIONS = ['إيه أحلى حاجة عندكم؟','عايز حاجة بالفستق','عندكم معمول بالتمر؟','الأسعار إيه؟'];
+
+const REPLY = {
+  pistachio: 'الفستق عندنا في البقلاوة التركية والقطرمشلت، وكمان في المكسرات. تحب أرشحلك البقلاوة ولا القطرمشلت؟',
+  maamoul: 'أيوه، المعمول عندنا بالتمر وبالجوز. المعمول بالتمر هو الأكثر طلباً في الفرع.',
+  sweet: 'لو بتحب الحلويات الشرقية: البقلاوة والقطرمشلت والكنافة. ولو تحب أخف: المعمول والغريبة.',
+  price: 'الأسعار بتتغير حسب الوزن والعلبة، وأقدر أقولك السعر الحالي في الفرع أو على واتساب. تحب أبعتلك رقم الفرع؟',
+  branches: 'عندنا فرعين. أقدر أقولك أقرب فرع ليك لو تحب.',
+  fallback: 'مش متأكد إني فهمت قصدك بالظبط. تحب أساعدك في إيه: حلويات شرقية، معمول، ولا أسعار؟'
+};
+
+function bubble(text, who) {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + who;
+  if (who === 'bot') {
+    const a = document.createElement('div');
+    a.className = 'ava';
+    a.textContent = 'أ.ل';
+    wrap.appendChild(a);
+  }
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.textContent = text;
+  wrap.appendChild(b);
+  body.appendChild(wrap);
+  body.scrollTo({top: body.scrollHeight, behavior: 'smooth'});
+  return wrap;
+}
+
+function typing() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg bot';
+  wrap.innerHTML = '<div class="ava">أ.ل</div><div class="bubble typing"><i></i><i></i><i></i></div>';
+  body.appendChild(wrap);
+  body.scrollTo({top: body.scrollHeight, behavior: 'smooth'});
+  return wrap;
+}
+
+function answer(q) {
+  const t = q.toLowerCase();
+  if (/فستق|بقلاوة|قطر/.test(t)) return REPLY.pistachio;
+  if (/معمول|تمر|جوز/.test(t)) return REPLY.maamoul;
+  if (/سعر|كام|بكام|فلوس/.test(t)) return REPLY.price;
+  if (/فرع|فين/.test(t)) return REPLY.branches;
+  if (/حلو|حلويات|أحلى|رشح/.test(t)) return REPLY.sweet;
+  return REPLY.fallback;
+}
+
+function renderChips() {
+  chips.innerHTML = '';
+  SUGGESTIONS.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.textContent = s;
+    b.addEventListener('click', () => send(s));
+    chips.appendChild(b);
+  });
+}
+
+let started = false;
+function openPanel() {
+  panel.classList.add('open');
+  fab.classList.add('hide');
+  if (!started) {
+    started = true;
+    const t = typing();
+    setTimeout(() => {
+      t.remove();
+      bubble('أهلاً بيك في أنوار لبنان 🌿 أنا مساعد المنيو. تحب أساعدك في إيه؟ عندنا ' + CATS.length + ' قسم في المنيو.', 'bot');
+      renderChips();
+    }, 1100);
+  }
+  setTimeout(() => input.focus(), 320);
+}
+function closePanel() {
+  panel.classList.remove('open');
+  fab.classList.remove('hide');
+}
+
+fab.addEventListener('click', openPanel);
+document.getElementById('close').addEventListener('click', closePanel);
+
+function send(text) {
+  const q = (text || input.value).trim();
+  if (!q) return;
+  input.value = '';
+  bubble(q, 'me');
+  chips.innerHTML = '';
+  const t = typing();
+  setTimeout(() => {
+    t.remove();
+    bubble(answer(q), 'bot');
+    renderChips();
+  }, 1300);
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); send(); });
+</script>
+</body>
+</html>

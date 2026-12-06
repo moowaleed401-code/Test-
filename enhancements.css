@@ -738,10 +738,11 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
 @media (min-width:601px){
   #view-home #homeGrid,
-  #view-inner #view-inner .products-grid{ grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+  #view-inner .products-grid.products-grid{ grid-template-columns:repeat(4,minmax(0,1fr))!important; }
   #view-home #homeGrid{ column-gap:18px!important; row-gap:22px!important; }
 }
 @media (max-width:600px){
   #view-home #homeGrid,
-  #view-inner #view-inner .products-grid{ grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  #view-inner .products-grid.products-grid{ grid-template-columns:repeat(3,minmax(0,1fr))!important; }
 }
+

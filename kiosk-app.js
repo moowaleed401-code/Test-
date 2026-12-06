@@ -415,8 +415,6 @@ function renderHomeGrid() {
   grid.querySelectorAll('.hg-img').forEach(img => setupImageLoading(img, CAT_FALLBACK));
   renderPromoBanner();
   runHomeSearch();
-
-  safeInvoke(renderOfferStrip);
 }
 
 /* One delegated listener (no inline handlers → CSP-safe). */
@@ -478,70 +476,6 @@ document.getElementById('homeChips')?.addEventListener('click', (e) => {
 
 
 /* ── أصناف بسعر واحد أو بأحجام (وسط/كبير...) ── */
-/* ── شارات حالة الصنف: جديد / الأكثر طلباً / خصم ──
-   بتظهر من حقول الأدمن نفسها (badge / limited / originalPrice) — مفيش بيانات جديدة. */
-function buildTagsHTML(item) {
-  const tags = [];
-  if (item.badge) tags.push(String(item.badge));
-  if (item.limited) tags.push('لفترة محدودة');
-  const now = Number(item.discountPrice ?? item.price);
-  const orig = Number(item.originalPrice);
-  if (orig > 0 && now > 0 && orig > now) tags.push('-' + Math.round((1 - now / orig) * 100) + '%');
-  if (!tags.length) return '';
-  return `<div class="prod-tags">${tags.slice(0, 2).map(t => `<span class="prod-tag">${escapeHtml(t)}</span>`).join('')}</div>`;
-}
-
-/* ── شريط العرض الثابت فوق المنيو ──
-   بياخد أول عرض شغّال من بيانات العروض، وبيعرض عدّاد لو ليه وقت انتهاء. */
-let offerStripTimer = null;
-function activeOfferForStrip() {
-  const list = (liveState.offers || []).filter(o => o && o.visible !== false && (typeof offerIsLive === 'function' ? offerIsLive(o) : true));
-  return list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))[0] || null;
-}
-function offerStripCountdown(offer) {
-  const end = offer && offer.endAt ? new Date(offer.endAt).getTime() : NaN;
-  if (isNaN(end)) return '';
-  const left = end - Date.now();
-  if (left <= 0) return '';
-  const h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000), sec = Math.floor((left % 60000) / 1000);
-  const pad = n => String(n).padStart(2, '0');
-  return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
-}
-function renderOfferStrip() {
-  const el = document.getElementById('offerStrip');
-  if (!el) return;
-  const offer = activeOfferForStrip();
-  if (!offer) { el.hidden = true; el.innerHTML = ''; if (offerStripTimer) { clearInterval(offerStripTimer); offerStripTimer = null; } return; }
-  const label = offer.badge || offer.titleAr || offer.titleEn || 'عرض اليوم';
-  const pct = offer.discountPercent != null && offer.discountPercent !== '' ? Math.round(offer.discountPercent) : null;
-  const countdown = offerStripCountdown(offer);
-  el.innerHTML = `<button type="button" class="os-main" data-offer-open="1">
-      <span class="os-tag">${pct ? '-' + pct + '%' : 'عرض'}</span>
-      <span class="os-text">${escapeHtml(label)}</span>
-      ${countdown ? `<span class="os-time" data-os-time>ينتهي بعد ${countdown}</span>` : ''}
-      <span class="os-go">شوف العروض ›</span>
-    </button>`;
-  el.hidden = false;
-  const btn = el.querySelector('.os-main');
-  if (btn && !btn.dataset.bound) {
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', () => {
-      const cat = (liveState.categories || []).find(c => c.displayType === 'offers');
-      if (cat) safeInvoke(openCategory, cat.id);
-    });
-  }
-  if (offerStripTimer) clearInterval(offerStripTimer);
-  if (countdown) {
-    offerStripTimer = setInterval(() => {
-      const timeEl = el.querySelector('[data-os-time]');
-      const c = offerStripCountdown(offer);
-      if (!timeEl || !c) { clearInterval(offerStripTimer); offerStripTimer = null; renderOfferStrip(); return; }
-      timeEl.textContent = 'ينتهي بعد ' + c;
-    }, 1000);
-  }
-}
-window.renderOfferStrip = renderOfferStrip;
-
 function buildPriceHTML(item) {
   if (item.sizePrices && item.sizePrices.length) {
     return `<div class="prod-sizeprice-row">${item.sizePrices.map(s =>
@@ -593,7 +527,6 @@ function buildProductCard(item, eager = false) {
     <div class="prod-img-wrap">
       <img class="prod-img" src="${escapeHtml(cldOptimize(item.imageUrl || '', 400))}" alt="${escapeHtml(item.name || '')}" loading="${lz}" decoding="async"/>
       ${buildBadgeHTML(item)}
-      ${buildTagsHTML(item)}
     </div>
     <div class="prod-body">
       <div>

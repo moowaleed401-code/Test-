@@ -93,6 +93,7 @@ export function resetIn() {
 }
 
 var aiPromise = null;
+var AC_STARTED = false;
 function loadAI() {
   if (aiPromise) return aiPromise;
   aiPromise = (async function () {
@@ -107,7 +108,8 @@ function loadAI() {
     /* App Check بمفتاح Fraud Defense (reCAPTCHA Enterprise) — مطلوب لطلبات Firebase AI Logic */
     try {
       var acMod = mods[2];
-      if (!acMod.getAppCheck(app)) {
+      if (!AC_STARTED) {
+        AC_STARTED = true;
         acMod.initializeAppCheck(app, {
           provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
           isTokenAutoRefreshEnabled: true

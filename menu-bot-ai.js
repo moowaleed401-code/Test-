@@ -81,13 +81,28 @@ export function buildSystem(menuText) {
   ].join('\n');
 }
 
+/* آخر أدوار المحادثة — عشان «وبكام؟» تعرف هي بتتكلم عن إيه.
+   askGemini بيبعت سؤال واحد، فبنمرر السياق في contextText. */
+let history = [];
+
 export async function askMenu(question, st) {
   const menuText = buildMenuContext(st);
-  return askGemini({
+  const ctx = history.length
+    ? 'سياق المحادثة قبل كده (الأحدث آخر حاجة):\n' + history.map(h => (h.role === 'user' ? 'العميل: ' : 'أنت: ') + h.text).join('\n')
+    : '';
+  const r = await askGemini({
     question: String(question || ''),
     systemText: buildSystem(menuText),
-    contextText: ''
+    contextText: ctx
   });
+  if (r && r.ok && r.text) {
+    history.push({ role: 'user', text: String(question || '') });
+    history.push({ role: 'bot', text: String(r.text) });
+    if (history.length > 8) history = history.slice(-8);
+  }
+  return r;
 }
+
+export function resetHistory() { history = []; }
 
 export { usageState, LIMITS, resetIn };

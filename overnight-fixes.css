@@ -308,9 +308,10 @@ html,body{height:auto!important}
 
 /* ═══ صفحة المناسبات: نفس شكل كروت الموبايل على كل المقاسات ═══
    طلب العميل (٧ ديسمبر): نسخة الديسكتوب تبقى زي الموبايل — نفس شكل الكارت ونسبه
-   ومسافاته، مش تصميم ديسكتوب تاني. الكروت بقت شرائح أفقية بعرض ٨٠٪ للمناسبات
-   و٨٤٪ للباقات في كل المقاسات، وارتفاع كارت المناسبة بنسبة ثابتة (٢٦١:٢٤٨)
-   عشان الشكل يفضل هو هو مهما اتغير عرض الشاشة. */
+   ومسافاته، مش تصميم ديسكتوب تاني. على الموبايل الكروت شرائح أفقية بعرض ٨٠٪
+   للمناسبات و٨٤٪ للباقات، وارتفاع كارت المناسبة بنسبة ثابتة (٢٦١:٢٤٨) عشان الشكل
+   يفضل هو هو مهما اتغير عرض الشاشة. على الشاشات الأوسع (٦٠١px وفوق) نفس الكروت
+   بالظبط بتترتب في شبكة بدل شريحة واحدة — الشكل والنسب والمسافات زي الموبايل. */
 #pgCatering .pg-grid:has(.pg-occ),#pgCatering .pg-grid:has(.pg-pk){
   display:flex!important;flex-wrap:nowrap!important;align-items:stretch;direction:rtl!important;
   justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;
@@ -352,3 +353,18 @@ html,body{height:auto!important}
 #pgCatering .pg-pk:nth-child(1)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/lqaowujutalkfwgthuah.jpg)}
 #pgCatering .pg-pk:nth-child(2)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/ibb-FB-IMG-1779778686523.jpg)}
 #pgCatering .pg-pk:nth-child(3)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/fqfez3a0ako518ivtc1l.jpg)}
+
+/* Desktop (601px and up): the very same mobile cards, laid out in a grid.
+   Card shape, proportions (261:248), radius, shadow, fonts and gaps are the
+   mobile ones; only the arrangement changes so a wide screen fills properly. */
+@media (min-width:601px){
+  #pgCatering .pg-grid:has(.pg-occ){
+    display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;
+    gap:14px!important;padding:2px 0 8px!important;overflow:visible!important;direction:rtl!important;
+  }
+  #pgCatering .pg-grid:has(.pg-pk){
+    display:grid!important;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;
+    gap:14px!important;padding:2px 0 8px!important;overflow:visible!important;direction:rtl!important;
+  }
+  #pgCatering .pg-occ,#pgCatering .pg-pk{width:auto!important;max-width:none!important;scroll-snap-align:unset}
+}

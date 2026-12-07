@@ -1605,7 +1605,7 @@ const PROMO_PLATES = {
   'حلويات غربية': 'img/hero/plates/western.webp',
   'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
 };
-const PROMO_ROT_INTERVAL = 5200;
+const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false };
 function promoRotSlides() {
   const out = [];
@@ -1680,12 +1680,20 @@ async function promoRotShow(i) {
   promoRot.busy = true;
   try {
     if (next.getAttribute('src') !== s.plate) {
+      next.classList.remove('is-on');
       next.src = s.plate;
-      if (next.decode) { try { await next.decode(); } catch (e) {} }
+      if (next.decode) {
+        try { await next.decode(); } catch (e) {}
+      } else if (!next.complete) {
+        await new Promise((res) => { next.onload = res; next.onerror = res; });
+      }
     }
   } finally { promoRot.busy = false; }
+  next.style.zIndex = '2';
+  cur.style.zIndex = '1';
   next.classList.add('is-on');
-  cur.classList.remove('is-on');
+  if (promoRot.hideTimer) clearTimeout(promoRot.hideTimer);
+  promoRot.hideTimer = setTimeout(() => { cur.classList.remove('is-on'); }, 1000);
   promoRot.front = 1 - promoRot.front;
   promoRot.idx = k;
   promoRotPaint(k);
@@ -1701,7 +1709,8 @@ function promoRotBuild(el, slides) {
   promoRot.root = root;
   const buf = root.querySelectorAll('.pr-plate img');
   buf[0].src = slides[0].plate;
-  buf[0].classList.add('is-on');
+  const reveal = () => buf[0].classList.add('is-on');
+  if (buf[0].decode) { buf[0].decode().then(reveal, reveal); } else { reveal(); }
   if (buf[1]) buf[1].src = (slides[1] || slides[0]).plate;
   promoRotPaint(0);
   if (!root.dataset.wired) {

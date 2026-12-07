@@ -499,6 +499,7 @@ function loadSettingsDocs() {
 
 async function _fetchMenuData() {
   try {
+    try { window.__menuDocUsed = false; } catch (e) {}
     // اقرأ بدون orderBy عشان المنيو ما تعتمدش على Composite Index،
     // وكمان عشان أي مستند قديم ناقص displayOrder ما يختفيش من النتيجة.
     // الترتيب بيتعمل محليًا بعد القراءة.
@@ -789,6 +790,7 @@ async function _fetchMenuFromDoc(v) {
     liveState.categories = categories;
     liveState.products = productsByCategory;
     liveState.offers = sortOffers((data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o })));
+    try { window.__menuDocUsed = true; } catch (e) {}
     loadSettingsDocs();
     liveState.lastGoodAt = new Date();
     if (!liveState.isOnline) { liveState.isOnline = true; onConnectionChange(true); }

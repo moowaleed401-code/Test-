@@ -1596,17 +1596,17 @@ const PROMO_PLATES = {
   'فطير مشلتت': 'img/hero/plates/feteer.webp?v=20261209',
   'قوالب الكيك': 'img/hero/plates/cakes.webp?v=20261208',
   'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
-  'البيتزا': 'img/hero/plates/pizza.webp',
+  'البيتزا': 'img/hero/plates/pizza.webp?v=20261209',
   'نواشف': 'img/hero/plates/nawashif.webp?v=20261208',
   'المكسرات': 'img/hero/plates/nuts.webp',
   'مواد غذائية': 'img/hero/plates/pantry.webp',
   'عروضنا': 'img/hero/plates/offers.webp',
-  'المشروبات والتحلية': 'img/hero/plates/drinks.webp',
+  'المشروبات والتحلية': 'img/hero/plates/drinks.webp?v=20261209',
   'حلويات غربية': 'img/hero/plates/western.webp',
   'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
 };
 const PROMO_ROT_INTERVAL = 7500;
-const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false };
+const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };
 function promoRotSlides() {
   const out = [];
   (liveState.categories || []).forEach(c => {
@@ -1657,18 +1657,35 @@ function promoRotFit(tag) {
   while (size > 9 && !fits(size) && guard++ < 14) size = Math.round((size - 0.5) * 10) / 10;
   tag.style.fontSize = size + 'px';
 }
-function promoRotPaint(i) {
+function promoRotFitAll(tag) {
+  if (!tag || !promoRot.slides.length) return;
+  const keep = tag.textContent;
+  let min = Infinity;
+  promoRot.slides.forEach((s) => {
+    tag.textContent = s.tag || '';
+    promoRotFit(tag);
+    const fs = parseFloat(tag.style.fontSize) || parseFloat(getComputedStyle(tag).fontSize) || 0;
+    if (fs > 0 && fs < min) min = fs;
+  });
+  tag.textContent = keep;
+  promoRot.fs = isFinite(min) ? Math.round(min * 10) / 10 + 'px' : '';
+  tag.style.fontSize = promoRot.fs;
+}
+function promoRotPaint(i, instant) {
   const root = promoRot.root;
   if (!root) return;
   const s = promoRot.slides[i] || {};
   const tag = root.querySelector('.pr-tag');
-  if (tag) {
-    tag.classList.remove('is-in');
+  if (!tag) return;
+  const apply = () => {
     tag.textContent = s.tag || '';
-    void tag.offsetWidth;
-    promoRotFit(tag);
+    tag.style.fontSize = promoRot.fs || '';
     tag.classList.add('is-in');
-  }
+  };
+  if (promoRot.textTimer) { clearTimeout(promoRot.textTimer); promoRot.textTimer = null; }
+  if (instant || !tag.classList.contains('is-in')) { apply(); return; }
+  tag.classList.remove('is-in');
+  promoRot.textTimer = setTimeout(apply, 280);
 }
 async function promoRotShow(i) {
   const root = promoRot.root;
@@ -1714,14 +1731,15 @@ function promoRotBuild(el, slides) {
   const reveal = () => buf[0].classList.add('is-on');
   if (buf[0].decode) { buf[0].decode().then(reveal, reveal); } else { reveal(); }
   if (buf[1]) buf[1].src = (slides[1] || slides[0]).plate;
-  promoRotPaint(0);
+  promoRotFitAll(root.querySelector('.pr-tag'));
+  promoRotPaint(0, true);
   if (!root.dataset.wired) {
     root.dataset.wired = '1';
     root.addEventListener('mouseenter', () => { promoRot.paused = true; });
     root.addEventListener('mouseleave', () => { promoRot.paused = false; });
     root.addEventListener('focusin', () => { promoRot.paused = true; });
     root.addEventListener('focusout', () => { promoRot.paused = false; });
-    window.addEventListener('resize', () => { if (promoRot.root) promoRotFit(promoRot.root.querySelector('.pr-tag')); });
+    window.addEventListener('resize', () => { if (promoRot.root) promoRotFitAll(promoRot.root.querySelector('.pr-tag')); });
   }
   promoRotStart();
 }

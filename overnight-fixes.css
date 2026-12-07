@@ -56,6 +56,9 @@
   aspect-ratio:2200/934!important;
   overflow:hidden!important;
   display:block!important;
+  /* كعنصر flex الارتفاع كان بينهار لصفر، فبناخده من نسبة الصورة */
+  flex:0 0 auto!important;
+  align-self:stretch!important;
 }
 #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner{
   position:absolute!important;

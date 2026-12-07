@@ -1,3 +1,70 @@
+/* ── آخر نسخة سليمة من المنيو (localStorage) — ٧ ديسمبر ٢٠٢٦ ──
+   لو قراءة فايرستور فشلت (429 / أوفلاين / تايم آوت) بنعرض آخر منيو اتحفظ بدل السكيلتون.
+   المسار الناجح زي ما هو بالحرف: الحفظ بيحصل بعده بس، ومفيش أي تغيير في الرسم. */
+const __MENU_CACHE_KEY = 'anwarMenuCacheV1';
+const __MENU_CACHE_MAX_AGE = 1000 * 60 * 60 * 24 * 14; // أسبوعين
+
+function __saveMenuSnapshot() {
+  try {
+    localStorage.setItem(__MENU_CACHE_KEY, JSON.stringify({
+      v: 1,
+      ts: Date.now(),
+      categories: liveState.categories,
+      products: liveState.products,
+      offers: liveState.offers
+    }));
+  } catch (e) { /* مساحة مليانة أو التخزين ممنوع — المنيو نفسه مش متأثر */ }
+}
+
+function __loadMenuSnapshot() {
+  try {
+    const raw = localStorage.getItem(__MENU_CACHE_KEY);
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.categories) || !s.categories.length) return false;
+    if (s.ts && (Date.now() - s.ts) > __MENU_CACHE_MAX_AGE) return false;
+    liveState.categories = s.categories;
+    liveState.products = (s.products && typeof s.products === 'object') ? s.products : {};
+    if (Array.isArray(s.offers)) liveState.offers = s.offers;
+    liveState.cachedMenuAt = s.ts ? new Date(s.ts) : null;
+    return true;
+  } catch (e) { return false; }
+}
+
+function __cachedMenuNotice(show) {
+  try {
+    let el = document.getElementById('cachedMenuNotice');
+    if (!show) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('div');
+    el.id = 'cachedMenuNotice';
+    el.setAttribute('role', 'status');
+    el.textContent = 'بتشوف آخر نسخة محفوظة من المنيو';
+    el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147482000;background:rgba(58,26,5,.82);color:#fff;font:600 12px/1.4 "Cairo",system-ui,sans-serif;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.16);pointer-events:none;direction:rtl;max-width:80vw;text-align:center;opacity:0;transition:opacity .25s ease';
+    (document.body || document.documentElement).appendChild(el);
+    requestAnimationFrame(() => { el.style.opacity = '1'; });
+  } catch (e) {}
+}
+
+/* اللفافة: نفس الدالة الأصلية، وبعدها بس بنقرر نحفظ أو نرجع للنسخة المحفوظة.
+   ?cached=1 في العنوان بيجبر مسار النسخة المحفوظة — للاختبار بس. */
+const __origFetchMenuData = fetchMenuData;
+fetchMenuData = async function () {
+  const forced = /[?&]cached=1(&|$)/.test(location.search);
+  const ok = forced ? false : await __origFetchMenuData.apply(this, arguments);
+  const haveData = Array.isArray(liveState.categories) && liveState.categories.length > 0;
+  if (ok) {
+    __cachedMenuNotice(false);
+    if (haveData) __saveMenuSnapshot();
+    return ok;
+  }
+  if (!haveData && __loadMenuSnapshot()) {
+    onDataRefreshed();
+    __cachedMenuNotice(true);
+    try { window.__menuSource = 'cache'; } catch (e) {}
+  }
+  return ok;
+};
 /* ══════════════════════════════════════
    FIREBASE APP — إعدادات المشروع
    خد القيم دي من: Firebase Console → Project Settings → Your apps → SDK setup and config

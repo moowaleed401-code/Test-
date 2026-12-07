@@ -84,12 +84,12 @@
 #view-inner #galleryBackBtn{
   display:flex!important;
   position:fixed!important;
-  top:calc(84px + env(safe-area-inset-top,0px))!important;
+  top:calc(94px + env(safe-area-inset-top,0px))!important;
   bottom:auto!important;
   right:12px!important;
   left:auto!important;
-  width:44px!important;
-  height:44px!important;
+  width:40px!important;
+  height:40px!important;
   border-radius:50%;
   background:#8c0f14!important;
   color:#fff!important;
@@ -97,7 +97,7 @@
   box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
-  font-size:20px!important;
+  font-size:18px!important;
   line-height:1!important;
   z-index:1200!important;
 }

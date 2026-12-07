@@ -12,15 +12,15 @@
   z-index: 2147482000;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 54px;
-  padding: 0 18px 0 16px;
+  gap: 7px;
+  height: 48px;
+  padding: 0 16px 0 14px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(135deg, #a11a20, #8c0f14);
   color: #fff;
   font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(140, 15, 20, .32), 0 2px 6px rgba(0, 0, 0, .18);
@@ -31,8 +31,9 @@
 .anwar-bot-btn:active { transform: translateY(0) scale(.98); }
 .anwar-bot-btn:focus-visible { outline: 3px solid rgba(160, 26, 32, .35); outline-offset: 3px; }
 .anwar-bot-btn-ico { display: inline-flex; }
+.anwar-bot-btn-ico svg { width: 22px; height: 22px; }
 .anwar-bot-btn.is-open .anwar-bot-btn-txt { display: none; }
-.anwar-bot-btn.is-open { padding: 0; width: 54px; justify-content: center; }
+.anwar-bot-btn.is-open { padding: 0; width: 48px; justify-content: center; }
 
 /* نبضة خفيفة أول ما الصفحة تفتح — بتلفت النظر مرة واحدة وبتقف */
 .anwar-bot-btn::after {
@@ -210,7 +211,7 @@
 
 @media (max-width: 420px) {
   .anwar-bot-btn-txt { display: none; }
-  .anwar-bot-btn { padding: 0; width: 54px; justify-content: center; }
+  .anwar-bot-btn { padding: 0; width: 48px; justify-content: center; }
   .anwar-bot-panel {
     inset-inline: 8px;
     width: auto;

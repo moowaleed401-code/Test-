@@ -202,7 +202,10 @@ html,body{height:auto!important}
 #page-menu #view-home .home-promo .promo-banner{display:block!important;height:auto!important;overflow:hidden!important}
 #page-menu #view-home .home-promo .promo-img{display:block!important;width:100%!important;height:auto!important;object-fit:cover!important;object-position:center center!important}
 
-/* 17) شريط تحت الهيرو: بياخد كل الفراغ الزايد، كلمتين بخط كبير فخم وجملة صغيرة تحتها، والنص أسود (مؤقت) */
-#page-menu #view-home .home-promo-band{flex:1 1 auto!important;min-height:96px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:12px 28px!important;background:transparent!important;text-align:center!important}
+/* 17) الفراغ الزايد بيتقسم: ربع مسافة بين آخر صف كروت والبانر، وتلات أرباع للشريط تحت الهيرو
+   الاتنين بيتكبروا ويصغروا بنفس النسبة مع طول الشاشة، والبانر لازق في آخر الصفحة */
+#page-menu #view-home .home-banner-gap{flex:25 1 0!important;min-height:0!important}
+#page-menu #view-home:has(#homePromo[hidden]) .home-banner-gap{flex-grow:0!important}
+#page-menu #view-home .home-promo-band{flex:75 1 0!important;min-height:96px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:12px 28px!important;background:transparent!important;text-align:center!important}
 #page-menu #view-home .home-promo-band .hpb-title{margin:0!important;font-family:'Aref Ruqaa','Lalezar','Cairo',serif!important;font-weight:700!important;font-size:clamp(26px,5vw,46px)!important;line-height:1.3!important;color:#1a1a1a!important}
 #page-menu #view-home .home-promo-band .hpb-line{margin:0!important;font-family:'Cairo','Tajawal',sans-serif!important;font-weight:500!important;font-size:clamp(14px,1.8vw,18px)!important;line-height:1.6!important;color:#1a1a1a!important;max-width:560px!important}

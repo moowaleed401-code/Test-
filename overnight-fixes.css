@@ -47,18 +47,31 @@
   content:none!important;
   background:none!important;
 }
+/* البانر صندوق مقفول بنسبة صورة الهيدر (٢٢٠٠×٩٣٤) والصورة تغطيه وتتقص جواه:
+   قبل كده الصورة كانت بتطلع أطول من الصندوق وتغطي أول صف منتجات. */
 #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap{
-  min-height:140px;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:2200/934!important;
+  overflow:hidden!important;
+  display:block!important;
 }
 #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner{
+  position:absolute!important;
+  inset:0!important;
   width:100%!important;
-  height:auto!important;
-  aspect-ratio:auto!important;
+  height:100%!important;
   max-height:none!important;
-  object-fit:contain!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
   background:#f2f2f0;
   /* نفس الـ parallax كان بيكبّر بانر القسم ١٠٪ ويقصه */
   transform:none!important;
+}
+@media (min-width:1100px){
+  /* على الشاشات العريضة البانر ما يطولش أكتر من ٤٤٠px، والصورة تفضل مغطية */
+  #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap{ aspect-ratio:auto!important; height:440px!important; }
 }
 
 /* ── ٣) زرار الرجوع: واحد، ثابت، وشغال ──────────────────────────── */

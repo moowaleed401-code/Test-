@@ -409,20 +409,22 @@ html,body{height:auto!important}
 #pgCatering .pg-sh,#pgCatering .pg-grid,#pgCatering .pg-hero,#pgCatering .pg-wrap{scroll-margin-top:88px}
 html:has(#view-catering:not([hidden])){scroll-padding-top:88px}
 
-/* ── ١٧) سعرين على كارت الصنف: كل سعر في سطر لوحده، ومن غير خلفية أو بادج ──
-   قبل كده كانوا جنب بعض في سطر واحد بخلفية خضرا، فالسعر التاني كان بيتقص. */
+/* ── ١٧) سعرين على كارت الصنف: كل سعر في سطر لوحده، من غير خلفية، وجوه نفس ارتفاع
+   السطر القديم بالظبط (٣١px موبايل / ٣٧px تابلت) عشان الكارت مايطولش. */
 .prod-sizeprice-row{
   display:flex!important;
   flex-direction:column!important;
   flex-wrap:nowrap!important;
   align-items:flex-start!important;
-  justify-content:flex-start!important;
-  gap:1px!important;
+  justify-content:center!important;
+  gap:0!important;
   overflow:visible!important;
   max-width:100%!important;
+  min-height:31px!important;
 }
 .prod-sizeprice-chip{
   display:flex!important;
+  align-items:center!important;
   background:transparent!important;
   border:0!important;
   border-radius:0!important;
@@ -433,5 +435,12 @@ html:has(#view-catering:not([hidden])){scroll-padding-top:88px}
   min-width:0!important;
   max-width:100%!important;
   white-space:nowrap!important;
-  line-height:1.25!important;
+  line-height:1.15!important;
+}
+.prod-sizeprice-chip .sz-val{font-size:11px!important}
+.prod-sizeprice-chip .sz-name{font-size:9px!important}
+@media(min-width:700px){
+  .prod-sizeprice-row{min-height:37px!important}
+  .prod-sizeprice-chip .sz-val{font-size:13px!important}
+  .prod-sizeprice-chip .sz-name{font-size:11px!important}
 }

@@ -1439,7 +1439,11 @@ const HERO_PLATES = {
   'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
   'البيتزا': 'img/hero/plates/pizza.webp',
   'نواشف': 'img/hero/plates/nawashif.webp',
-  'المكسرات': 'img/hero/plates/nuts.webp'
+  'المكسرات': 'img/hero/plates/nuts.webp',
+  'عروضنا': 'img/hero/plates/offers.webp',
+  'المشروبات والتحلية': 'img/hero/plates/drinks.webp',
+  'حلويات غربية': 'img/hero/plates/western.webp',
+  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
 };
 const HERO_TAGLINES = {
   'قوالب الكيك': 'قوالب كيك لكل مناسبة',

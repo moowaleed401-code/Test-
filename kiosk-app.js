@@ -1640,10 +1640,12 @@ function promoRotFit(tag) {
     if (w > avail) tag.style.fontSize = (Math.max(9, Math.floor(base * avail / w * 10) / 10)) + 'px';
     return;
   }
+  const maxH = box.clientHeight * 0.42;
   const fits = (fs) => {
     tag.style.fontSize = fs + 'px';
     const lh = parseFloat(getComputedStyle(tag).lineHeight) || fs * 1.25;
-    return tag.getBoundingClientRect().height <= lh * 2.1 && tag.scrollWidth <= avail + 2;
+    const h = tag.getBoundingClientRect().height;
+    return h <= lh * 2.1 && h <= maxH && tag.scrollWidth <= avail + 2;
   };
   let lo = 9, hi = 30, best = 9;
   for (let k = 0; k < 14; k++) {

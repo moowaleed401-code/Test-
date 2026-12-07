@@ -154,7 +154,7 @@ html,body{height:auto!important}
    كل القواعد جوه الميديا كويري دي وبس — الموبايل مش بيتغير. */
 @media (min-width:900px){
   #page-menu{width:740px!important;max-width:740px!important;margin-left:auto!important;margin-right:auto!important;float:none!important;overflow-x:clip!important;
-    display:flex!important;flex-direction:column!important;min-height:100vh!important}
+    display:flex!important;flex-direction:column!important;min-height:100vh!important;min-height:100dvh!important}
   #page-menu #view-home.active{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
   #page-menu #view-home .home-menu{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
   #page-menu #view-home .home-menu > div[style]{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important}
@@ -176,3 +176,6 @@ html,body{height:auto!important}
 #homeGrid{padding-bottom:0!important}
 .hb-bar{max-width:100%!important;overflow:visible!important}
 .hb-chips{width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+
+/* 13) البانر المخفي يختفي فعلًا (لو صاحب الموقع قفله من لوحة التحكم) */
+#view-home .home-promo[hidden],#homePromo[hidden]{display:none!important}

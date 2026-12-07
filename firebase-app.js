@@ -713,7 +713,27 @@ async function readStamp() {
   catch (e) { return undefined; }
 }
 async function bumpVersion() {
-  try { await setDoc(doc(db, "siteSettings", "version"), { v: Date.now() }); } catch (e) { console.warn("version stamp failed:", e?.code || e); }
+  const v = Date.now();
+  try { await setDoc(doc(db, "siteSettings", "version"), { v }); } catch (e) { console.warn("version stamp failed:", e?.code || e); }
+  try { await rebuildMenuDoc(v); } catch (e) { console.warn("menu document rebuild failed:", e?.code || e); }
+}
+/* بيعيد بناء مستند المنيو من البيانات اللي في الذاكرة بعد أي حفظ من اللوحة،
+   بنفس رقم النسخة اللي اتكتب في siteSettings/version. */
+async function rebuildMenuDoc(v) {
+  if (readFallbackActive) return;
+  const categories = (liveState.categories || [])
+    .filter(c => c && c.id !== "system_hero_settings" && c.visible !== false)
+    .map(c => ({ ...c }));
+  const products = {};
+  Object.keys(liveState.products || {}).forEach(cid => {
+    const items = Array.isArray(liveState.products[cid]) ? liveState.products[cid] : [];
+    const vis = items.filter(p => p && p.visible !== false).map(p => ({ ...p }));
+    if (vis.length) products[cid] = vis;
+  });
+  const offers = (liveState.offers || [])
+    .filter(o => o && o.visible !== false)
+    .map(o => { const { _storage, ...rest } = o; return rest; });
+  await setDoc(doc(db, "siteSettings", "menu"), { v, updatedAt: Date.now(), categories, products, offers });
 }
 /* ── Read-only fallback to the shared project ──
    If this site's own project cannot answer (rules, quota, outage), the menu is still shown from
@@ -736,11 +756,59 @@ const READ_FALLBACK_CODES = /^(permission-denied|unauthenticated|resource-exhaus
 function assertOwnProject() {
   if (readFallbackActive) throw new Error("الموقع بيقرأ من النسخة المشتركة دلوقتي — استنى لحظة وجرّب الحفظ تاني");
 }
+/* ── المنيو في مستند واحد (siteSettings/menu) ──
+   قراءة واحدة بدل قراءة كل صنف. المستند بيتبني من نفس بيانات الـcollections وبيمشي
+   معاه رقم النسخة (siteSettings/version)؛ القارئ بيقبله بس لو الرقمين متطابقين،
+   وأي اختلاف أو خطأ أو شكل غير متوقع بيرجّعنا لقراءة الـcollections زي الأول. */
+function byDisplayOrder(a, b) {
+  const ao = Number.isFinite(Number(a.displayOrder)) ? Number(a.displayOrder) : 999999;
+  const bo = Number.isFinite(Number(b.displayOrder)) ? Number(b.displayOrder) : 999999;
+  return ao - bo;
+}
+function menuDocShapeOk(data) {
+  return !!data && Array.isArray(data.categories) && !!data.products &&
+         typeof data.products === "object" && !Array.isArray(data.products) &&
+         Array.isArray(data.offers);
+}
+async function _fetchMenuFromDoc(v) {
+  try {
+    const snap = await getDocWarm(doc(db, "siteSettings", "menu"));
+    if (!snap.exists()) return false;
+    const data = snap.data();
+    if (!menuDocShapeOk(data) || data.v !== v) return false;
+    const categories = data.categories
+      .filter(c => c && c.id !== "system_hero_settings" && c.visible !== false)
+      .map(c => ({ ...c }))
+      .sort(byDisplayOrder);
+    const productsByCategory = {};
+    Object.keys(data.products).forEach(cid => {
+      const items = Array.isArray(data.products[cid]) ? data.products[cid] : [];
+      const vis = items.filter(p => p && p.visible !== false).map(p => ({ ...p })).sort(byDisplayOrder);
+      if (vis.length) productsByCategory[cid] = vis;
+    });
+    liveState.categories = categories;
+    liveState.products = productsByCategory;
+    liveState.offers = sortOffers((data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o })));
+    loadSettingsDocs();
+    liveState.lastGoodAt = new Date();
+    if (!liveState.isOnline) { liveState.isOnline = true; onConnectionChange(true); }
+    onDataRefreshed();
+    return true;
+  } catch (err) {
+    console.warn("menu document unavailable; reading collections instead:", err?.code || err);
+    return false;
+  }
+}
 export async function fetchMenuData() {
   const v = await readStamp();            // read BEFORE the data, so a change in between is never missed
   if (v !== undefined && v !== null) ownProjectSeeded = true;   // the admin panel has written here
   lastReadErrorCode = '';
-  let ok = await _fetchMenuData();
+  /* المنيو كلها في مستند واحد: قراءة واحدة بدل قراءة كل صنف.
+     أي مشكلة في المستند (مش موجود، رقم نسخة مختلف، شكل غلط، خطأ قراءة)
+     بترجّعنا لنفس قراءة الـcollections القديمة، فالموقع مايقفش أبدًا. */
+  let ok = false;
+  if (!liveState.isAdmin && v !== undefined && v !== null) ok = await _fetchMenuFromDoc(v);
+  if (!ok) ok = await _fetchMenuData();
   const catCount = Array.isArray(liveState.categories) ? liveState.categories.length : 0;
   const prodCount = liveState.products ? Object.keys(liveState.products).length : 0;
   if (ok && (catCount || prodCount)) ownProjectSeeded = true;

@@ -309,10 +309,11 @@ function renderHero() {
   const preload=document.getElementById('heroPreload'); if(preload && heroOptimizedUrl && preload.href!==heroOptimizedUrl) preload.href=heroOptimizedUrl;
 }
 
+function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === < ? l : escapeHtml(l); }
 function countLabel(cat) {
-  if (cat.displayType === 'image') return '📋 دوس تشوف المنيو';
-  if (cat.displayType === 'gallery') return '✨ معرض الصور';
-  if (cat.displayType === 'offers') return '🎁 عروضنا';
+  if (cat.displayType === 'image') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> دوس تشوف المنيو';
+  if (cat.displayType === 'gallery') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="M21 15.2l-4.6-4.6-5.6 5.6"/></svg> معرض الصور';
+  if (cat.displayType === 'offers') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20v3.6H2zM12 11.6V21"/><path d="M12 8S8.6 7 8.6 5.3A1.85 1.85 0 0 1 12 4a1.85 1.85 0 0 1 3.4 1.3C15.4 7 12 8 12 8z"/></svg> عروضنا';
   const n = (liveState.products[cat.id] || []).length;
   /* العدد بالعربي: صنف واحد / صنفين / 3–10 أصناف / 11 وطالع صنف */
   if (n === 1) return 'صنف واحد';
@@ -395,7 +396,7 @@ function hgCategoryCard(cat, catIdx, i) {
   const heroId = 'cat-' + String(cat.id != null ? cat.id : catIdx);
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-hero-id="${escapeHtml(heroId)}">
     <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
-    <div class="info"><div class="name">${name}</div><div class="price hg-count">${escapeHtml(countLabel(cat))}</div></div>
+    <div class="info"><div class="name">${name}</div><div class="price hg-count">${countLabelHtml(cat)}</div></div>
   </div>`;
 }
 function openCategoryCard(cat) {

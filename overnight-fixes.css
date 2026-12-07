@@ -62,28 +62,38 @@
 }
 
 /* ── ٣) زرار الرجوع: واحد، ثابت، وشغال ──────────────────────────── */
-#view-inner:not(.gallery-mode):not(.offers-mode) .inner-header.pg-copy .inner-back-btn{
+#view-inner .inner-header.pg-copy .inner-back-btn{
   display:none!important;
 }
-#view-inner:not(.gallery-mode):not(.offers-mode) #galleryBackBtn{
+#view-inner #galleryBackBtn{
   display:flex!important;
   position:fixed!important;
-  top:auto!important;
-  bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
-  right:14px!important;
+  top:calc(54px + env(safe-area-inset-top,0px))!important;
+  bottom:auto!important;
+  right:12px!important;
   left:auto!important;
-  width:46px!important;
-  height:46px!important;
+  width:44px!important;
+  height:44px!important;
   border-radius:50%;
-  background:#fff!important;
-  color:var(--ds-red)!important;
-  border:1px solid rgba(0,0,0,.08)!important;
-  box-shadow:0 6px 20px rgba(0,0,0,.18)!important;
+  background:#8c0f14!important;
+  color:#fff!important;
+  border:2px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
-  font-size:18px!important;
-  z-index:600!important;
+  font-size:20px!important;
+  line-height:1!important;
+  z-index:1200!important;
 }
+/* شريط الأقسام بيسيب مساحة للزرار فوق يمين */
+#view-inner .section-tabs-bar{
+  padding-right:66px!important;
+}
+/* نهاية الموقع: البانر هو آخر حاجة، مفيش فراغ أبيض تحته */
+#view-home{min-height:0!important}
+#view-home .home-promo{background:transparent!important}
+#view-home .home-promo .promo-banner{background:transparent!important;border-radius:0!important}
+#view-home .home-menu{padding-bottom:0!important;margin-bottom:0!important}
 
 /* ── ٤) أسماء الأصناف جوه القسم: سطرين ─────────────────────────── */
 #view-inner .prod-card .prod-name,

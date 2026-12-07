@@ -999,6 +999,23 @@ function goHome() {
 }
 window.goHome = goHome;
 
+/* الموقع يفتح على الرئيسية دايمًا: لو المتصفح رجّع الصفحة من الكاش/الجلسة
+   (bfcache) أو المستخدم رجع بعد فترة طويلة، نبدأ من الرئيسية مش من قسم. */
+(function alwaysOpenOnHome() {
+  let hiddenAt = 0;
+  const onSubPage = () => ['view-inner', 'view-product', 'view-image'].some(id => {
+    const el = document.getElementById(id);
+    return el && el.classList.contains('active');
+  });
+  const backHome = () => { if (onSubPage()) safeInvoke(goHome); };
+  window.addEventListener('pageshow', (e) => { if (e.persisted) backHome(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000) backHome();
+    hiddenAt = 0;
+  });
+})();
+
 /* ══════════════════════════════════════
    صفحة تفاصيل الصنف
 ══════════════════════════════════════ */

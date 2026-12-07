@@ -597,6 +597,9 @@
   function armGallery() {
     var g = document.getElementById('galleryView');
     if (!g || !g.querySelector('.gallery-item')) return;
+    var inner = document.getElementById('view-inner');
+    // معرض الصور العادي (زي حلويات غربية) بيرجع شبكة زي الأول. الأكورديون للعروض بس.
+    if (!inner || !inner.classList.contains('offers-mode')) { g.classList.remove('acc-on'); return; }
     g.classList.add('acc-on');
     if (!g.querySelector('.gallery-item.acc-open')) {
       var first = g.querySelector('.gallery-item');

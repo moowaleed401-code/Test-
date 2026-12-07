@@ -8,7 +8,7 @@
 .anwar-bot-btn {
   position: fixed;
   inset-block-end: calc(18px + env(safe-area-inset-bottom, 0px));
-  inset-inline-end: 16px;
+  inset-inline-start: 16px;
   z-index: 2147482000;
   display: inline-flex;
   align-items: center;
@@ -57,7 +57,7 @@
 .anwar-bot-panel {
   position: fixed;
   inset-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
-  inset-inline-end: 16px;
+  inset-inline-start: 16px;
   z-index: 2147482001;
   display: none;
   flex-direction: column;

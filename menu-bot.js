@@ -548,6 +548,7 @@
         '<div class="anwar-bot-title"><strong>مساعد ' + SITE_NAME + '</strong><span>بيرد من المنيو بس</span></div>' +
         '<button type="button" class="anwar-bot-close" aria-label="اقفل">×</button>' +
       '</div>' +
+      '<div class="anwar-bot-usage" title=""><span class="anwar-bot-usage-dot"></span><span class="anwar-bot-usage-txt">—</span><span class="anwar-bot-usage-bar"><i></i></span></div>' +
       '<div class="anwar-bot-log" role="log" aria-live="polite"></div>' +
       '<div class="anwar-bot-chips"></div>' +
       '<form class="anwar-bot-form">' +
@@ -562,6 +563,9 @@
 
     els.btn = btn; els.panel = panel;
     els.log = panel.querySelector('.anwar-bot-log');
+    els.usageBox = panel.querySelector('.anwar-bot-usage');
+    els.usageTxt = panel.querySelector('.anwar-bot-usage-txt');
+    els.usageFill = panel.querySelector('.anwar-bot-usage-bar i');
     els.chips = panel.querySelector('.anwar-bot-chips');
     els.form = panel.querySelector('.anwar-bot-form');
     els.input = panel.querySelector('.anwar-bot-input');
@@ -629,6 +633,48 @@
     if (act.type === 'wa') { window.open('https://wa.me/' + String(act.value).replace(/\D/g, ''), '_blank', 'noopener'); return; }
   }
 
+  /* ── طبقة Gemini (اختيارية): المنيو في التعليمات، والقواعد fallback ── */
+  var aiM = null;
+  function aiModule() {
+    if (aiM) return Promise.resolve(aiM);
+    return import('./menu-bot-ai.js?v=1').then(function (m) { aiM = m; return m; });
+  }
+
+  function updateUsage(u) {
+    if (!els.usageTxt) return;
+    if (!u) {
+      aiModule().then(function (m) {
+        try { updateUsage(m.usageState()); } catch (e) {}
+      }).catch(function () {
+        els.usageTxt.textContent = 'بجاوب من المنيو';
+        if (els.usageBox) els.usageBox.className = 'anwar-bot-usage is-off';
+      });
+      return;
+    }
+    var lim = u.limits || {};
+    els.usageTxt.textContent = 'اليوم ' + u.day + '/' + lim.rpd + ' · الدقيقة ' + u.minute + '/' + lim.rpm;
+    if (els.usageFill) els.usageFill.style.width = Math.max(u.dayPct || 0, 2) + '%';
+    var full = (u.dayLeft <= 0) || (u.minLeft <= 0);
+    var near = !full && ((u.dayPct || 0) >= 80 || (u.minPct || 0) >= 80);
+    if (els.usageBox) {
+      els.usageBox.className = 'anwar-bot-usage' + (full ? ' is-full' : near ? ' is-near' : '');
+      var reset = '';
+      try { reset = aiM && aiM.resetIn ? aiM.resetIn() : ''; } catch (e) {}
+      els.usageBox.title = 'أسئلة المساعد الذكي على الطبقة المجانية — الموديل ' + (lim.model || '') +
+        '\nالحد: ' + lim.rpm + ' سؤال/دقيقة و' + lim.rpd + ' سؤال/يوم' +
+        (reset ? '\nالحد اليومي بيتجدد بعد ' + reset : '') +
+        '\nلو خلص الحد، البوت بيرجع يجاوب من المنيو على طول.';
+    }
+  }
+
+  function aiChips(st) {
+    return [
+      { label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
+      { label: 'اقترح عليا', act: { type: 'ask', text: 'اقترح عليا حاجة' } },
+      { label: 'العروض', act: { type: 'ask', text: 'العروض' } }
+    ];
+  }
+
   function ask(text) {
     bubble(text, 'user');
     setChips([]);
@@ -641,10 +687,30 @@
         bubble('المنيو لسه بيحمّل عندي. استنى ثانية وجرّب تاني.');
         return;
       }
-      var out = reply(text, cat);
-      typing(false);
-      bubble(out.text, 'bot');
-      setChips(out.chips);
+      /* القواعد = شبكة الأمان: بترد دايمًا لو الموديل اتأخر أو خلص الحد */
+      function useRules(note) {
+        var out = reply(text, cat);
+        typing(false);
+        if (note) bubble(note, 'bot');
+        bubble(out.text, 'bot');
+        setChips(out.chips);
+      }
+      aiModule().then(function (ai) {
+        ai.askMenu(text, st).then(function (r) {
+          updateUsage(r.usage);
+          if (r.ok && r.text) {
+            typing(false);
+            bubble(r.text, 'bot');
+            setChips(aiChips(st));
+            return;
+          }
+          var lim = (r.usage && r.usage.limits) || {};
+          if (r.limited === 'day') return useRules('خلص حد النهاردة (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). بيتجدد بعد ' + ai.resetIn() + '. هجاوبك من المنيو على طول.');
+          if (r.limited === 'minute') return useRules('على السريع كده: الحد ' + lim.rpm + ' سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني — وهجاوبك دلوقتي من المنيو.');
+          if (r.limited === 'quota') return useRules('الخدمة الذكية مشغولة دلوقتي، هجاوبك من المنيو.');
+          return useRules(null);
+        }).catch(function (e) { log('ai failed', e); useRules(null); });
+      }).catch(function (e) { log('ai module failed', e); useRules(null); });
     }).catch(function (err) {
       typing(false);
       log(err);
@@ -692,6 +758,7 @@
       setTimeout(fitPanelToKeyboard, 150);
       setTimeout(fitPanelToKeyboard, 450);
     }, 320);
+    updateUsage(null);
     if (!greeted) {
       greeted = true;
       bubble('أهلاً بيك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم.', 'bot');

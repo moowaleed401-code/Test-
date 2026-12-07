@@ -193,13 +193,15 @@ html,body{height:auto!important}
 
 /* 15) البانر بيفضل بمقاسه الطبيعي (نسبة الهيرو)، والطول الزايد بيتوزع في مسافات صفوف الكروت */
 
-/* 16) الطول الزايد بيروح في الكروت: الخلية بتطول وصورتها بتكبر معاها (كروب من النص، مش تمديد)،
-   والهيرو والبانر ثابتين على مقاسهم الطبيعي ومسافات الصفوف زي ما هي */
+/* 16) المقاسات الأصلية زي ما هي: الهيرو بمقاسه، البانر رفيع بطبيعته، الكروت والمسافات على حالهم */
 #page-menu #view-home .menu-hero{flex:0 0 auto!important}
+#page-menu #view-home .home-menu{flex:0 0 auto!important}
+#page-menu #view-home .home-menu > div[style]{flex:0 0 auto!important}
+#page-menu #view-home .home-grid{flex:0 0 auto!important}
 #page-menu #view-home .home-promo{flex:0 0 auto!important;display:block!important}
 #page-menu #view-home .home-promo .promo-banner{display:block!important;height:auto!important;overflow:hidden!important}
 #page-menu #view-home .home-promo .promo-img{display:block!important;width:100%!important;height:auto!important;object-fit:cover!important;object-position:center center!important}
-#page-menu #view-home .home-grid{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important}
-#page-menu #view-home .home-grid .hg-card{min-height:0!important}
-#page-menu #view-home .home-grid .hg-media{flex:1 1 auto!important;min-height:0!important}
-#page-menu #view-home .home-grid .hg-media .hg-img{width:100%!important;height:100%!important;object-fit:cover!important}
+
+/* 17) شريط تحت الهيرو: بياخد كل الفراغ الزايد، وجواه جملة باللون الأحمر بخط فخم (النص مؤقت) */
+#page-menu #view-home .home-promo-band{flex:1 1 auto!important;min-height:96px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:10px 28px!important;background:transparent!important;text-align:center!important}
+#page-menu #view-home .home-promo-band .hpb-line{margin:0!important;font-family:'Aref Ruqaa','Lalezar','Cairo',serif!important;font-weight:700!important;font-size:clamp(20px,3.4vw,34px)!important;line-height:1.55!important;color:#8c0f14!important;max-width:640px!important}

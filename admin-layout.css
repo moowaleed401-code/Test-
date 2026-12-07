@@ -1,0 +1,52 @@
+/* ══════════════════════════════════════════════════════════════
+   admin-layout.css — تعديلات تخطيط لوحة التحكم (7 ديسمبر 2026)
+   1) زرار البوت (وشات البوت) على اليمين بدل الشمال
+   2) شريط الحفظ/النشر ثابت تحت الشاشة وهو بيعمل scroll
+   ملف مستقل عشان مفيش داعي نلمس ملفات تانية.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1) البوت يمين ─────────────────────────────────────────────
+   على الموبايل/التابلت (أقل من 1400px) الشريط الجانبي بقى شريط
+   علوي، فاليمين فاضي → 18px من حرف الشاشة.
+   على الديسكتوب الشريط الجانبي نفسه على اليمين بعرض 272px،
+   فالبوت بيتزح 272px عشان ميقعدش فوق الشريط أو أزراره.
+   لو الشريط مطوي (sidebar-collapsed) عرضه بيبقى صفر → يرجع 18px. */
+.anwar-abot-btn,
+.anwar-abot-panel {
+  left: auto !important;
+  right: 18px !important;
+}
+.anwar-abot-panel {
+  width: min(400px, calc(100vw - 24px)) !important;
+}
+
+@media (min-width: 1400px) {
+  body:not(:has(#appRoot.sidebar-collapsed)) .anwar-abot-btn,
+  body:not(:has(#appRoot.sidebar-collapsed)) .anwar-abot-panel {
+    right: calc(272px + 18px) !important;
+  }
+}
+
+/* ── 2) شريط الحفظ ثابت ────────────────────────────────────────
+   #adminOverlay .content هو اللي بيعمل scroll، فالشريط بيلتصق
+   تحت الكونتنت وبيفضل ظاهر لحد آخر الصفحة، وآخر حقل بيبقى فوقه
+   (الشريط في آخر التدفق مش فوق حاجة). */
+#adminOverlay .content .hs2-actions,
+#adminOverlay #siteSettingsMount .settings-actions {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 40;
+  background: var(--card, #fff);
+  border-top: 1px solid var(--line, rgba(0, 0, 0, .08));
+  box-shadow: 0 -10px 20px -14px rgba(20, 31, 25, .22);
+  padding-top: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 650px) {
+  #adminOverlay .content .hs2-actions .btn,
+  #adminOverlay #siteSettingsMount .settings-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

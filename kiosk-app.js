@@ -1626,16 +1626,32 @@ function promoRotStart() {
     promoRotShow(promoRot.idx + 1);
   }, PROMO_ROT_INTERVAL);
 }
+const promoRotNarrow = window.matchMedia('(max-width:520px)');
 function promoRotFit(tag) {
   if (!tag) return;
-  tag.style.fontSize = '';
   const box = tag.parentElement;
   if (!box) return;
   const avail = box.clientWidth;
-  const w = tag.getBoundingClientRect().width;
-  if (!(avail > 20) || !(w > avail)) return;
+  if (!(avail > 20)) return;
+  tag.style.fontSize = '';
   const base = parseFloat(getComputedStyle(tag).fontSize) || 12;
-  tag.style.fontSize = (Math.max(9, Math.floor(base * avail / w * 10) / 10)) + 'px';
+  if (!promoRotNarrow.matches) {
+    const w = tag.getBoundingClientRect().width;
+    if (w > avail) tag.style.fontSize = (Math.max(9, Math.floor(base * avail / w * 10) / 10)) + 'px';
+    return;
+  }
+  const fits = (fs) => {
+    tag.style.fontSize = fs + 'px';
+    const lh = parseFloat(getComputedStyle(tag).lineHeight) || fs * 1.25;
+    const lines = Math.round(tag.getBoundingClientRect().height / lh);
+    return lines <= 2 && tag.scrollWidth <= avail + 2;
+  };
+  let lo = 9, hi = 30, best = 9;
+  for (let k = 0; k < 12; k++) {
+    const mid = (lo + hi) / 2;
+    if (fits(mid)) { best = mid; lo = mid; } else { hi = mid; }
+  }
+  tag.style.fontSize = (Math.round(best * 10) / 10) + 'px';
 }
 function promoRotPaint(i) {
   const root = promoRot.root;

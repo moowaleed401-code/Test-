@@ -98,13 +98,22 @@
     var cats = (st.categories || []).filter(function (c) { return c && c.displayType !== 'offers'; });
     var byCat = st.products || {};
     var items = [];
+    var counts = {};
     cats.forEach(function (c) {
-      (byCat[c.id] || []).forEach(function (p) {
-        if (!p) return;
+      var raw = byCat[c.id] || [];
+      counts[c.id] = raw.length;
+      raw.forEach(function (p) {
+        if (!p || !String(p.name || '').trim()) return;
         items.push({ p: p, cat: c });
       });
     });
-    return { cats: cats, items: items, offers: st.offers || [], hero: st.heroSettings || {} };
+    /* العروض ممكن تكون مخزّنة جوّه قسم «عروضنا» مش في collection العروض */
+    var offers = st.offers || [];
+    if (!offers.length) {
+      var oc = (st.categories || []).filter(function (c) { return c && (c.displayType === 'offers' || (Array.isArray(c.offers) && c.offersStorage === 'embedded')); })[0];
+      if (oc && Array.isArray(oc.offers)) offers = oc.offers;
+    }
+    return { cats: cats, items: items, counts: counts, offers: offers, hero: st.heroSettings || {} };
   }
 
   function money(v) {
@@ -128,8 +137,8 @@
 
   /* ── 4. الردود ─────────────────────────────────────────────── */
   var ORDER_WORDS = /(اطلب|اوردر|أوردر|طلب|توصيل|دليفري|ديليفري|عايز اشتري|اشتري)/;
-  var GREET = /^(اهلا|أهلا|هلا|هاي|هالو|سلام|السلام عليكم|صباح|مساء|ازيك|ازاي حالك|هاي)/;
-  var THANKS = /(شكرا|شكرًا|تسلم|ميرسي|thanks)/;
+  var GREET = /^(اهلا|هلا|هاي|هالو|سلام|السلام عليكم|صباح|مساء|ازيك|ازاي حالك)/;
+  var THANKS = /(شكرا|تسلم|ميرسي|thanks)/;
   var BYE = /(سلام|باي|مع السلامه|يلا باي)/;
   var ASK_CATS = /(عندكم ايه|عندكو ايه|الاقسام|اقسام|المنيو|منيو|القائمه|قائمه|بتعملوا ايه|في ايه|فيه ايه|كل حاجه|كل حاجة)/;
   var ASK_OFFERS = /(عروض|عرض|خصم|تخفيض|اوفر|offer)/;
@@ -139,20 +148,116 @@
   var ASK_CATER = /(كاترينج|كيترنج|مناسبات|افراح|أفراح|حفلات|بوفيه|عزيمه|عزومه)/;
   var ASK_PRICE = /(بكام|سعر|اسعار|أسعار|كام|price)/;
   var ASK_ALL = /(الاغلي|الأغلى|اغلي|ارخص|أرخص|اقل سعر|اكثر سعر)/;
+  var ASK_SIZE = /(حجم|احجام|أحجام|كيلو|نص كيلو|ربع كيلو|كميه|كمية|علبه|علبة|قطعه|قطعة|افراد|كبير|وسط|صغير|سايز)/;
+  var MORE_LIKE = /(زي كده|زي ده|زيه|زيها|حاجه زي|تاني زي|بديل|في حاجه زي)/;
+  var NEGATE = /^(لا|لأ|مش ده|مش كده|مش قصدي|قصدي|انا اقصد|غلط|مش هو)/;
+  var CAPS = /(بتعمل ايه|تعمل ايه|بتعرف تعمل|تقدر تعمل|بتقدر تعمل|ممكن تعمل|ممكن تساعد|تقدر تساعد|تساعدني في ايه|بتساعدني ازاي|انت مين|مين انت|انت بوت|انت مساعد|مساعد ايه|بوت ايه|help|بتفهم في ايه|ازاي استخدمك|ايه اللي بتعمله|what can you do|ايه الخدمات|الخدمات|عايز اعرف ايه|ايه اللي عندكم|بتقدموا ايه|بتقدم ايه|تساعدني|عايز مساعده|عايز مساعدة)/;
+  var ACK = /^(تمام|ماشي|اوك|اوكي|خلاص|كويس|زي الفل|حلو|طيب|اوكيه|اوكى|ok|okay)$/;
+  var CONFUSED = /(مش فاهم|مش فاهمه|مش واضح|مش مفهوم|وضحلي|وضح لي|ايه ده|ايه دا|ازاي يعني)/;
+  var UNDECIDED = /(مش عارف|مش عارفه|مش متاكد|محتار|محتاره|اقترح|ترشح|رشح لي|ايه رايك|ايه الاحسن|ايه احسن|ساعدني اختار|اختار ايه|للضيوف|للضيافه|هديه|حاجه خفيفه|حاجه جديده|حاجه مميزه|اي حاجه|اي حاجة|حاجه حلوه|مش لاقي حاجه)/;
 
-  function reply(q, cat) {
-    var st = cat, nq = norm(q), t = q.trim();
+  /* جلسة المحادثة: بتخلي البوت يفتكر آخر صنف/قسم اتكلمنا عنه،
+     عشان «وبكام؟» بعد «البقلاوة» تعرف هي بتتكلم عن إيه. */
+  var session = { lastItem: null, lastCat: null };
+  function resetSession() { session.lastItem = null; session.lastCat = null; }
+  function remember(x) { if (x) { session.lastItem = x; if (x.cat) session.lastCat = x.cat; } }
+
+  /* كلمات زيادة في أول السؤال بتلخبط المطابقة: نشيلها قبل التحليل. */
+  var FILLER = /^(ممكن|لو سمحت|بليز|please|يا بوت|طيب|بص|هو|هي|انا|عايز|عايزه|محتاج|محتاجه|قولي|قوللي|قول|وريني|عرفني|هات|هاتلي|هات لي)\s+/;
+  function strip(s) { var t = s; for (var i = 0; i < 4; i++) t = t.replace(FILLER, ''); return t; }
+
+  function productAnswer(x) {
+    var p = x.p;
+    var txt = (p.name || 'الصنف') + '\nالسعر: ' + (priceOf(p) || 'مش متسجل') + '\nالقسم: ' + (x.cat.name || '');
+    if (p.description) txt += '\n' + p.description;
+    return { text: txt, chips: [{ label: 'افتح القسم', act: { type: 'category', id: x.cat.id } }] };
+  }
+
+  /* أقرب أصناف لسؤال مش مفهوم، عشان نقول «يمكن تقصد…» بدل «مش لاقي». */
+  function nearestItems(st, nq, n) {
+    var scored = [];
+    st.items.forEach(function (x) {
+      var nn = norm(x.p.name);
+      if (!nn) return;
+      var d = lev(nn, nq);
+      var r = d / Math.max(nn.length, nq.length || 1);
+      if (r <= 0.55) scored.push({ x: x, r: r });
+    });
+    scored.sort(function (a, b) { return a.r - b.r; });
+    return scored.slice(0, n || 3).map(function (o) { return o.x; });
+  }
+
+  function closestScored(list, query, nameOf) {
+    var nq = norm(query);
+    if (!nq) return { it: null, s: 0 };
+    var qw = nq.split(' ').filter(Boolean);
+    var best = null, bestScore = 0;
+    list.forEach(function (it) {
+      var nn = norm(nameOf(it));
+      if (!nn) return;
+      var s = 0;
+      if (nn === nq) s = 100;
+      else if (nq.length >= 3 && nn.indexOf(nq) !== -1) s = 70 + Math.min(20, nq.length);
+      else {
+        var nw = nn.split(' ');
+        var hit = 0;
+        qw.forEach(function (w) {
+          if (w.length < 3) return;
+          if (nw.indexOf(w) !== -1) hit += 3;
+          else if (nw.some(function (x) { return x.indexOf(w) === 0 || w.indexOf(x) === 0; })) hit += 2;
+          else if (nw.some(function (x) { return lev(x, w) <= (w.length >= 6 ? 2 : 1); })) hit += 1;
+        });
+        s = hit ? 30 + hit * 8 : 0;
+      }
+      if (s > bestScore) { bestScore = s; best = it; }
+    });
+    return { it: best, s: bestScore };
+  }
+
+  function reply(q, cat, sess) {
+    var st = cat, nq = norm(strip(q)), t = String(q || '').trim();
     var branches = ((st.hero.pages || {}).branches || {}).items || [];
     var catering = (st.hero.pages || {}).catering || {};
     var links = st.hero.drawerLinks || {};
 
     if (!t) return { text: 'اكتب اسم صنف أو قسم وأنا أقولك السعر والتفاصيل.' };
 
+    /* إيه اللي بتعمله؟ */
+    if (CAPS.test(nq)) {
+      return {
+        text: 'أنا مساعد ' + SITE_NAME + ' — برد من المنيو بس: أسعار الأصناف، الأقسام واللي فيها، العروض، والفروع.\n' +
+              'مثال: «بكام البقلاوة؟» أو «إيه اللي في الحلويات الشرقية؟» أو «اقترح عليا حاجة».\n' +
+              'مش باخد أوردرات، بس أقدر أوصلك برقم الفرع.',
+        chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
+                { label: 'اقترح عليا', act: { type: 'ask', text: 'اقترح عليا حاجة' } },
+                { label: 'العروض', act: { type: 'ask', text: 'العروض' } },
+                { label: 'الفروع', act: { type: 'ask', text: 'الفروع' } }]
+      };
+    }
+
     if (GREET.test(nq) && nq.length < 25) {
-      return { text: 'أهلاً بيك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم، وأنا أرد من المنيو.', chips: startChips(st) };
+      return {
+        text: 'أهلاً بيك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم، وأنا أرد من المنيو.\nمثلاً: «بكام البقلاوة؟» أو «عندكم إيه في الحلويات؟»',
+        chips: startChips(st)
+      };
     }
     if (THANKS.test(nq) && nq.length < 20) return { text: 'العفو. تحت أمرك في أي سؤال عن المنيو.' };
     if (BYE.test(nq) && nq.length < 20) return { text: 'مع السلامة.' };
+    if (ACK.test(nq)) {
+      return {
+        text: 'تمام. تحب تسأل عن إيه؟ أقدر أقولك سعر صنف، أو اللي في قسم، أو العروض.',
+        chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
+                { label: 'اقترح عليا', act: { type: 'ask', text: 'اقترح عليا حاجة' } },
+                { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
+      };
+    }
+    if (CONFUSED.test(nq) && nq.length < 30) {
+      return {
+        text: 'أنا مساعد المنيو. اكتب اسم صنف (زي «بقلاوة») أو قسم (زي «البيتزا») وأنا أقولك السعر والتفاصيل، أو اكتب «الأقسام» وأوريك كل اللي عندنا.',
+        chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
+                { label: 'اقترح عليا', act: { type: 'ask', text: 'اقترح عليا حاجة' } }]
+      };
+    }
 
     if (ORDER_WORDS.test(nq)) {
       var contact = [];
@@ -214,12 +319,130 @@
       return { text: 'العروض الحالية:\n' + ol.join('\n') };
     }
 
+    /* مطابقة الأسماء مرة واحدة، وبدرجات: قوية = الاسم نفسه، عادية = قريب. */
+    var ch = closestScored(st.cats, nq, function (c) { return c.name; });
+    var ph = closestScored(st.items, nq, function (x) { return x.p.name; });
+    var strongCat = ch.s >= 55 ? ch.it : null;
+    var strongProd = ph.s >= 55 ? ph.it : null;
+
+    /* أسئلة المتابعة: «وبكام؟» / «فيه منه كيلو؟» / «حاجة تانية زي كده» */
+    var anyName = (ph.s >= 30 || ch.s >= 30);
+    if (!strongProd && !strongCat) {
+      if (ASK_PRICE.test(nq) && !anyName && session.lastItem) {
+        var last = session.lastItem;
+        return { text: 'بنتكلم عن ' + (last.p.name || 'الصنف') + ':\nالسعر: ' + (priceOf(last.p) || 'مش متسجل') + '\nالقسم: ' + (last.cat.name || ''), chips: [{ label: 'افتح القسم', act: { type: 'category', id: last.cat.id } }] };
+      }
+      if (ASK_PRICE.test(nq) && !anyName && !session.lastItem && session.lastCat) {
+        var lc = session.lastCat;
+        var priced2 = st.items.filter(function (x) { return x.cat.id === lc.id && (Number(x.p.price) > 0 || (Array.isArray(x.p.sizePrices) && x.p.sizePrices.length)); })
+          .sort(function (a, b) { return Number(a.p.price) - Number(b.p.price); });
+        if (priced2.length) {
+          var lo = priced2[0], hi = priced2[priced2.length - 1];
+          var range = (lo.p.price ? money(lo.p.price) + ' لـ ' + money(hi.p.price) : '');
+          return { text: 'أسعار ' + lc.name + (range ? ' من ' + range : '') + ':\n' + priced2.slice(0, 4).map(function (x) { return productLine(x.p); }).join('\n'), chips: [{ label: 'افتح القسم', act: { type: 'category', id: lc.id } }] };
+        }
+        return { text: 'أسعار ' + lc.name + ' مش متسجلة عندي في المنيو. كلم الفرع يتأكدلك.', chips: [{ label: 'افتح القسم', act: { type: 'category', id: lc.id } }] };
+      }
+      if (ASK_SIZE.test(nq) && session.lastItem) {
+        var lp = session.lastItem.p;
+        if (Array.isArray(lp.sizePrices) && lp.sizePrices.length) {
+          return { text: (lp.name || 'الصنف') + ' متاح بأحجام:\n' + lp.sizePrices.map(function (s) { return '• ' + (s.name || 'حجم') + ' — ' + money(s.price); }).join('\n'), chips: [{ label: 'افتح القسم', act: { type: 'category', id: session.lastItem.cat.id } }] };
+        }
+        return { text: (lp.name || 'الصنف') + ' سعره ' + (priceOf(lp) || 'مش متسجل') + '، ومفيش أحجام متسجلة ليه في المنيو.', chips: [{ label: 'افتح القسم', act: { type: 'category', id: session.lastItem.cat.id } }] };
+      }
+      if (MORE_LIKE.test(nq) && session.lastCat) {
+        var sameCat = st.items.filter(function (x) { return x.cat.id === session.lastCat.id; }).slice(0, 3);
+        if (sameCat.length) {
+          remember(sameCat[0]);
+          return { text: 'في ' + session.lastCat.name + ' كمان:\n' + sameCat.map(function (x) { return productLine(x.p); }).join('\n'), chips: [{ label: 'افتح القسم', act: { type: 'category', id: session.lastCat.id } }] };
+        }
+      }
+    }
+
+    /* محتار / مش عارف يسأل عن إيه / عايز اقتراح */
+    if (UNDECIDED.test(nq)) {
+      var wantCat = strongCat || (ch.s >= 30 ? ch.it : null);
+      var sweet = /(حلو|كيك|شوكولا|بقلاو|كنافه|بسبوسه|تحليه)/.test(nq);
+      var salty = /(مالح|فطير|معجن|بيتزا|منقوش|فطار|ساندويتش)/.test(nq);
+      var drink = /(مشروب|عصير|قهوه|شاي)/.test(nq);
+      var pool = [];
+      if (wantCat) pool = [wantCat];
+      else if (sweet) pool = st.cats.filter(function (c) { return /حلويات|كيك|شوكولاتة/.test(c.name); });
+      else if (salty) pool = st.cats.filter(function (c) { return /فطائر|فطير|بيتزا|معجن/.test(c.name); });
+      else if (drink) pool = st.cats.filter(function (c) { return /مشروب/.test(c.name); });
+      else if (session.lastCat) pool = [session.lastCat];
+
+      function pickFrom(cs) {
+        var out = [];
+        cs.forEach(function (c) {
+          st.items.forEach(function (x) {
+            if (x.cat.id === c.id && out.length < 3) out.push(x);
+          });
+        });
+        return out;
+      }
+      var sugg = pickFrom(pool);
+      if (!sugg.length && pool.length === 1 && st.counts && st.counts[pool[0].id]) {
+        session.lastCat = pool[0];
+        return {
+          text: 'قسم ' + pool[0].name + ' فيه ' + st.counts[pool[0].id] + ' صنف، بس أسماءهم وأسعارهم مش متسجلة عندي، فمش أقدر أرشحلك حاجة منه. تحب أشوفلك قسم تاني؟',
+          chips: [{ label: 'افتح القسم', act: { type: 'category', id: pool[0].id } }, { label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } }]
+        };
+      }
+      if (!sugg.length) {
+        if (sweet) sugg = pickFrom(st.cats.filter(function (c) { return /حلويات|كيك|شوكولاتة|تحليه/.test(c.name); }));
+        else if (salty) sugg = pickFrom(st.cats.filter(function (c) { return /فطائر|فطير|بيتزا|معجن/.test(c.name); }));
+        else if (drink) sugg = pickFrom(st.cats.filter(function (c) { return /مشروب/.test(c.name); }));
+        if (sugg.length) pool = st.cats.filter(function (c) { return c.id === sugg[0].cat.id; });
+      }
+      if (!sugg.length) {
+        return {
+          text: 'تحت أمرك. عندنا: ' + st.cats.slice(0, 6).map(function (c) { return c.name; }).join('، ') + '.\nتحب حلو ولا مالح؟',
+          chips: [{ label: 'حلو', act: { type: 'ask', text: 'اقترح حلو' } },
+                  { label: 'مالح', act: { type: 'ask', text: 'اقترح مالح' } },
+                  { label: 'مشروبات', act: { type: 'ask', text: 'اقترح مشروبات' } },
+                  { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
+        };
+      }
+      remember(sugg[0]);
+      var chips = [{ label: 'بكام الأول؟', act: { type: 'ask', text: 'بكام ده' } }];
+      if (pool.length === 1) chips.push({ label: 'افتح القسم', act: { type: 'category', id: pool[0].id } });
+      return {
+        text: 'أقترح عليك:\n' + sugg.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nتحب أقولك تفاصيل واحدة منهم؟',
+        chips: chips
+      };
+    }
+
+    /* أغلى/أرخص في قسم أو في المنيو */
+    if (ASK_ALL.test(nq)) {
+      var pool2 = st.items;
+      var poolCat = (ch.s >= 30 ? ch.it : null);
+      if (poolCat) pool2 = pool2.filter(function (x) { return x.cat.id === poolCat.id; });
+      var priced = pool2.filter(function (x) { return Number(x.p.price) > 0; });
+      if (priced.length) {
+        var sorted = priced.slice().sort(function (a, b) { return Number(a.p.price) - Number(b.p.price); });
+        var pick = /(اغلي|الأغلى|اكثر)/.test(nq) ? sorted[sorted.length - 1] : sorted[0];
+        remember(pick);
+        return { text: (/(اغلي|الأغلى|اكثر)/.test(nq) ? 'الأغلى' : 'الأرخص') + ' عندنا: ' + pick.p.name + ' — ' + priceOf(pick.p) + (poolCat ? ' (في ' + poolCat.name + ')' : '') };
+      }
+    }
+
     /* قسم بالاسم؟ */
-    var catHit = closest(st.cats, nq, function (c) { return c.name; });
+    var catHit = ch.s >= 30 ? ch.it : null;
     if (catHit && (ASK_PRICE.test(nq) === false || nq.length <= norm(catHit.name).length + 6)) {
       var prods = st.items.filter(function (x) { return x.cat.id === catHit.id; });
+      var rawN = (st.counts && st.counts[catHit.id]) || 0;
+      if (!prods.length && rawN) {
+        session.lastCat = catHit;
+        return {
+          text: 'قسم ' + catHit.name + ' فيه ' + rawN + ' صنف، بس أسماءهم وأسعارهم مش متسجلة عندي في المنيو، فمش أقدر أقولك تفاصيل. تقدر تشوفهم من الصفحة.',
+          chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHit.id } }]
+        };
+      }
       if (prods.length) {
+        session.lastCat = catHit;
         var shown = prods.slice(0, 10);
+        session.lastItem = shown[0] || null;
         var head = (catHit.name || 'القسم') + ' فيه ' + prods.length + ' صنف:';
         var body = shown.map(function (x) { return productLine(x.p); }).join('\n');
         var more = prods.length > shown.length ? '\nوفيه ' + (prods.length - shown.length) + ' كمان في القسم.' : '';
@@ -228,25 +451,10 @@
     }
 
     /* صنف بالاسم؟ */
-    var prodHit = closest(st.items, nq, function (x) { return x.p.name; });
+    var prodHit = ph.s >= 30 ? ph.it : null;
     if (prodHit) {
-      var p = prodHit.p;
-      var txt = (p.name || 'الصنف') + '\nالسعر: ' + (priceOf(p) || 'مش متسجل') + '\nالقسم: ' + (prodHit.cat.name || '');
-      if (p.description) txt += '\n' + p.description;
-      return { text: txt, chips: [{ label: 'افتح القسم', act: { type: 'category', id: prodHit.cat.id } }] };
-    }
-
-    /* أغلى/أرخص في قسم أو في المنيو */
-    if (ASK_ALL.test(nq)) {
-      var pool = st.items;
-      var poolCat = closest(st.cats, nq, function (c) { return c.name; });
-      if (poolCat) pool = pool.filter(function (x) { return x.cat.id === poolCat.id; });
-      var priced = pool.filter(function (x) { return Number(x.p.price) > 0; });
-      if (priced.length) {
-        var sorted = priced.slice().sort(function (a, b) { return Number(a.p.price) - Number(b.p.price); });
-        var pick = /(اغلي|الأغلى|اكثر)/.test(nq) ? sorted[sorted.length - 1] : sorted[0];
-        return { text: (/(اغلي|الأغلى|اكثر)/.test(nq) ? 'الأغلى' : 'الأرخص') + ' عندنا: ' + pick.p.name + ' — ' + priceOf(pick.p) + (poolCat ? ' (في ' + poolCat.name + ')' : '') };
-      }
+      remember(prodHit);
+      return productAnswer(prodHit);
     }
 
     /* كل الأقسام */
@@ -263,13 +471,30 @@
         return words.every(function (w) { return nn.indexOf(w) !== -1; });
       });
       if (hits.length) {
+        remember(hits[0]);
         return { text: 'لقيت ' + hits.length + ':\n' + hits.slice(0, 8).map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') };
       }
     }
 
+    /* «لأ مش ده» — نسأله يوضّح بدل ما نرجع نفس الإجابة */
+    if (NEGATE.test(nq)) {
+      return { text: 'تمام. قولي اسم الصنف أو القسم اللي تقصده، أو اختار من الأقسام.', chips: catChips(st, 4) };
+    }
+
+    var near = nearestItems(st, nq, 3);
+    if (near.length) {
+      remember(near[0]);
+      return {
+        text: 'مش لاقي «' + t + '» بالاسم ده. يمكن تقصد:\n' + near.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nأو اكتب «الأقسام» وأنا أوريك كل اللي عندنا.',
+        chips: catChips(st, 4)
+      };
+    }
+    /* سؤال مش عن المنيو ومش مفهوم: نرد عليه كلام عادي بدل «مش لاقي» */
     return {
-      text: 'مش لاقي «' + t + '» في المنيو. جرّب اسم قسم أو صنف، أو اسألني «الأقسام».',
-      chips: catChips(st, 4)
+      text: 'مش متأكد إني فهمت قصدك. أنا برد على أسئلة المنيو: سعر صنف، اللي في قسم، العروض، والفروع.\nاسألني مثلاً: «بكام البيتزا؟» أو «إيه اللي في الحلويات الشرقية؟» أو «اقترح عليا حاجة».',
+      chips: [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } },
+              { label: 'اقترح عليا', act: { type: 'ask', text: 'اقترح عليا حاجة' } },
+              { label: 'العروض', act: { type: 'ask', text: 'العروض' } }]
     };
   }
 
@@ -528,7 +753,10 @@
     ask: ask,
     reply: reply,
     catalog: catalog,
-    aiAvailable: aiAvailable
+    aiAvailable: aiAvailable,
+    reset: resetSession,
+    session: function () { return session; }
   };
 })();
+
 

@@ -789,11 +789,15 @@ async function _fetchMenuFromDoc(v) {
     });
     liveState.categories = categories;
     liveState.products = productsByCategory;
+    /* العروض: لو قسم «عروضنا» بيخزّنها جوّاه (embedded) بنقراها من الأقسام زي الأصل،
+       وإلا بناخدها من المستند لو موجودة، وإلا من مسار الـcollections القديم. */
     const docOffers = (data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o }));
-    if (docOffers.length) liveState.offers = sortOffers(docOffers);
-    else {
-      try { liveState.offers = await loadOffersSafely(); } catch (e) { liveState.offers = []; }
-    }
+    const offersCat = (liveState.categories || []).find(c => c && (c.displayType === 'offers' || Array.isArray(c.offers)));
+    try {
+      if (offersCat && offersCat.offersStorage === 'embedded') liveState.offers = await loadOffersSafely();
+      else if (docOffers.length) liveState.offers = sortOffers(docOffers);
+      else liveState.offers = await loadOffersSafely();
+    } catch (e) { liveState.offers = []; }
     try { window.__menuDocUsed = true; } catch (e) {}
     loadSettingsDocs();
     liveState.lastGoodAt = new Date();

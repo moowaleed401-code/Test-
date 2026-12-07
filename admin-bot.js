@@ -440,7 +440,7 @@
       var sb = document.querySelector('#adminOverlay .sidebar');
       if (sb) {
         var r = sb.getBoundingClientRect();
-        var railOnRight = r.width > 100 && r.height > window.innerHeight * 0.5 && (window.innerWidth - r.right) < 12;
+        var railOnRight = r.width > 40 && r.height > window.innerHeight * 0.5 && (window.innerWidth - r.right) < 12;
         if (railOnRight) off = Math.round(window.innerWidth - r.left + 18);
       }
       document.documentElement.style.setProperty('--abot-right', off + 'px');

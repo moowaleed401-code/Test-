@@ -128,3 +128,7 @@ html,body{height:auto!important}
 /* 6) home cards show fully at once: no fade, no shift, no stagger */
 @keyframes hgIn{from{opacity:0}to{opacity:1}}
 .home-grid.hg-stagger .hg-card{animation:hgIn .18s ease-out both!important;animation-delay:0s!important}
+
+/* 7) only the active view shows: a category replaces home instead of stacking under it */
+#view-home:not(.active){display:none!important}
+.menu-view:not(.active){display:none!important}

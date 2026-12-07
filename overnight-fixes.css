@@ -179,3 +179,14 @@ html,body{height:auto!important}
 
 /* 13) البانر المخفي يختفي فعلًا (لو صاحب الموقع قفله من لوحة التحكم) */
 #page-menu #view-home .home-promo[hidden],#page-menu #homePromo[hidden],#view-home .home-promo[hidden],#homePromo[hidden]{display:none!important}
+
+/* 14) زرار البوت ثابت في الركن اليمين تحت في كل عرض وكل سكرول، ومش بيتنقل للشمال */
+.anwar-bot-btn{
+  position:fixed!important;
+  inset-inline-start:auto!important;
+  inset-inline-end:auto!important;
+  left:auto!important;
+  right:16px!important;
+  top:auto!important;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+}

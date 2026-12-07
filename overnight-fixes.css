@@ -214,9 +214,11 @@ html,body{height:auto!important}
 #page-menu #view-home .home-promo-band{min-height:auto!important}
 }
 
-/* 18) تجربة (Moo، ٧ ديسمبر): كلام الشريط بلون الموقع الأحمر بدل الأسود */
-#page-menu #view-home .home-promo-band .hpb-title,
-#page-menu #view-home .home-promo-band .hpb-line{color:#8c0f14!important}
+/* 18) ألوان كلام الشريط (Moo، ٧ ديسمبر): العنوان بأخضر الهيرو نفسه، والجملة برمادي دافي.
+   الأخضر #044533 هو اللون اللي بيتشاف فعلاً في بانل الهيرو (متسحب من صورة الهيرو نفسها)؛
+   --ds-green في الموقع هو #123a30 وهو لون الـCSS تحت الصورة. */
+#page-menu #view-home .home-promo-band .hpb-title{color:#044533!important}
+#page-menu #view-home .home-promo-band .hpb-line{color:#55504a!important}
 
 /* 19) تجربة (Moo، ٧ ديسمبر): شريط الأقسام أكبر شوية — نفس الصف الواحد القابل للسكرول */
 #view-home .hb-chip{height:56px!important;padding:0 21px 0 8px!important;font-size:16px!important;gap:11px!important}

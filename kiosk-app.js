@@ -2095,7 +2095,7 @@ document.addEventListener('keydown', (e) => {
     const btn = document.querySelector('.anwar-bot-btn');
     if (!btn) return;
     const panel = document.querySelector('.anwar-bot-panel');
-    if (panel && getComputedStyle(panel).display !== 'none') { btn.style.left = ''; btn.style.right = ''; btn.style.bottom = ''; return; }
+    if (panel && getComputedStyle(panel).display !== 'none') { btn.style.left = ''; btn.style.right = ''; btn.style.bottom = ''; btn.style.insetInlineStart = ''; btn.style.insetInlineEnd = ''; return; }
     const col = (document.getElementById('page-menu') || document.body).getBoundingClientRect();
     const w = btn.offsetWidth, h = btn.offsetHeight;
     if (!w) return;
@@ -2118,6 +2118,8 @@ document.addEventListener('keydown', (e) => {
       const rect = { left: c[0], right: c[0] + w, top: innerHeight - c[1] - h, bottom: innerHeight - c[1] };
       if (!zones.some(z => hit(rect, z))) { chosen = c; break; }
     }
+    btn.style.insetInlineStart = 'auto';
+    btn.style.insetInlineEnd = 'auto';
     btn.style.right = 'auto';
     btn.style.left = Math.round(chosen[0]) + 'px';
     btn.style.bottom = chosen[1] + 'px';

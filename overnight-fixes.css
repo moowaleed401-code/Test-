@@ -170,8 +170,6 @@ html,body{height:auto!important}
   .site-header .sh-nav{gap:11px!important;font-size:13px!important}
   .site-header .clock{font-size:13px!important;height:32px!important;padding:0 10px!important;gap:6px!important}
   #page-menu #homeGrid.home-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:18px!important;row-gap:22px!important;padding-left:28px!important;padding-right:28px!important}
-  .anwar-bot-btn{inset-inline-start:calc(50vw - 430px)!important}
-  .anwar-bot-panel{inset-inline-start:calc(50vw - 430px)!important}
 }
 
 /* 12) مفيش فراغ بين آخر صف كروت والبانر، وشريط الشرائح بيتسحب لآخره */

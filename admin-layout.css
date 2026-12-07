@@ -39,8 +39,8 @@
 /* الـ .content سايب padding تحت (50/40/32px حسب المقاس) فبيسيب فراغ
    تحت الشريط. بنشيله بس في الصفحات اللي فيها شريط حفظ، عشان الشريط
    يبقى ملزوق في آخر الشاشة (padding الشريط نفسه بيدّي المسافة). */
-#adminOverlay .content:has(.hs2-actions),
-#adminOverlay .content:has(#siteSettingsMount .settings-actions) {
+#adminOverlay#adminOverlay .content:has(.hs2-actions),
+#adminOverlay#adminOverlay .content:has(#siteSettingsMount .settings-actions) {
   padding-bottom: 0 !important;
 }
 

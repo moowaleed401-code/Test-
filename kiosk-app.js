@@ -2086,25 +2086,27 @@ document.addEventListener('keydown', (e) => {
 
 
 
-/* زرار البوت يختفي لما بانر آخر الصفحة يبان: ميجيش فوق البانر ولا فوق كروت القسم */
-(function keepBotOffBanner() {
+/* زرار البوت ميقفش فوق أي كارت ولا فوق البانر: يختفي لما يحصل تداخل */
+(function keepBotOffContent() {
   let raf = 0;
+  const hits = (a, b) => a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
   const apply = () => {
     raf = 0;
     const btn = document.querySelector('.anwar-bot-btn');
     if (!btn) return;
     const panel = document.querySelector('.anwar-bot-panel');
-    const panelOpen = panel && getComputedStyle(panel).display !== 'none';
-    const promo = document.getElementById('homePromo');
-    let hide = false;
-    if (promo && !promo.hidden) {
-      const r = promo.getBoundingClientRect();
-      hide = r.height > 0 && r.top < innerHeight && r.bottom > 0;
-    }
-    const on = hide && !panelOpen;
+    if (panel && getComputedStyle(panel).display !== 'none') { btn.style.opacity = ''; btn.style.pointerEvents = ''; return; }
+    const r = btn.getBoundingClientRect();
+    if (!r.width) return;
+    let over = false;
+    document.querySelectorAll('#homeGrid .hg-card, #view-inner .prod-card, #homePromo .promo-img, .hg-media').forEach(el => {
+      if (over) return;
+      const q = el.getBoundingClientRect();
+      if (q.width > 0 && q.height > 0 && hits(r, q)) over = true;
+    });
     btn.style.transition = 'opacity .18s ease';
-    btn.style.opacity = on ? '0' : '';
-    btn.style.pointerEvents = on ? 'none' : '';
+    btn.style.opacity = over ? '0' : '';
+    btn.style.pointerEvents = over ? 'none' : '';
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
   window.addEventListener('scroll', req, { passive: true });

@@ -1434,7 +1434,9 @@ const HERO_PLATES = {
      الأسماء المتوقعة: cakes chocolate drinks fatayer feteer nawashif nuts offers pantry pizza western sharqiya
      اللي مالوش صورة مابيظهرش، والهيرو بيرجع لصورة واحدة لو مفيش ولا طبق. */
   'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp',
-  'فطير مشلتت': 'img/hero/plates/feteer.webp'
+  'فطير مشلتت': 'img/hero/plates/feteer.webp',
+  'قوالب الكيك': 'img/hero/plates/cakes.webp',
+  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp'
 };
 const HERO_TAGLINES = {
   'قوالب الكيك': 'قوالب كيك لكل مناسبة',

@@ -1694,7 +1694,7 @@ function renderPromoBanner() {
     const inner =
       `<div class="pr-bg" style="background-image:url('${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}')"></div>` +
       '<div class="pr-plate"><img alt="" decoding="async" fetchpriority="high"><img alt="" decoding="async"></div>' +
-      '<div class="pr-copy"><div class="pr-h">حلويات لبنانية طازة كل يوم</div><div class="pr-s">من الفرن لعندك</div><div class="pr-tag" aria-live="polite"></div></div>';
+      '<div class="pr-copy"><picture><source media="(max-width:520px)" srcset="img/hero/lockup-mobile.webp"><img class="pr-lockup" src="img/hero/lockup-full.webp" alt="أنوار لبنان — مخبز وحلويات" decoding="async"></picture><div class="pr-tag" aria-live="polite"></div></div>';
     el.innerHTML = href
       ? `<a class="promo-banner pr-rot" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="عرض ترويجي">${inner}</a>`
       : `<div class="promo-banner pr-rot">${inner}</div>`;

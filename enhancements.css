@@ -7585,9 +7585,12 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 /* ═══ hero-rotator.css — هيرو متحرك: خلفية خضراء ثابتة + طبق بيتغيّر على الشمال + لوك-أب ونص على اليمين ═══ */
 #menuHero.hero-rotator-on{
   height:auto!important;min-height:0!important;max-height:none!important;
-  aspect-ratio:1925/817!important;
+  aspect-ratio:2200/934!important;
   flex:0 0 auto;overflow:hidden;
-  background:#044534 url(img/hero/hero-bg-1200.webp) center center/100% 100% no-repeat;
+  background:#044533 url(img/hero/hero-bg-780.webp) center center/100% 100% no-repeat;
+}
+@media (min-width:521px){
+  #menuHero.hero-rotator-on{background-image:url(img/hero/hero-bg-1200.webp)}
 }
 @media (min-width:900px){
   #menuHero.hero-rotator-on{background-image:url(img/hero/hero-bg.webp)}

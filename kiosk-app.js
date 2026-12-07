@@ -1432,7 +1432,9 @@ function renderHeroSlider(hero) {
 const HERO_PLATES = {
   /* سلايد بيتفعّل بس لما يكون فيه صورة طبق حقيقية في img/hero/plates/
      الأسماء المتوقعة: cakes chocolate drinks fatayer feteer nawashif nuts offers pantry pizza western sharqiya
-     لحد ما تنزل الصور، مفيش سلايدات والهيرو بيفضل زي ما هو. */
+     اللي مالوش صورة مابيظهرش، والهيرو بيرجع لصورة واحدة لو مفيش ولا طبق. */
+  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp',
+  'فطير مشلتت': 'img/hero/plates/feteer.webp'
 };
 const HERO_TAGLINES = {
   'قوالب الكيك': 'قوالب كيك لكل مناسبة',

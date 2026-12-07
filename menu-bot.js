@@ -171,9 +171,7 @@
       if (oc.length) out.push('المناسبات: ' + oc.map(function (o) { return o.title || o.name || ''; }).filter(Boolean).join('، ') + '.');
       if (pk.length) out.push('الباقات:\n' + pk.map(function (p) { return '• ' + (p.title || p.name || 'باقة') + (p.price ? ' — ' + money(p.price) : ''); }).join('\n'));
       if (catering.quoteText) out.push(catering.quoteText);
-      var chips = [];
-      if (links.whatsapp) chips.push({ label: 'اطلب عرض سعر', act: { type: 'waQuote', value: links.whatsapp } });
-      return { text: out.join('\n\n'), chips: chips };
+      return { text: out.join('\n\n') };
     }
 
     if (ASK_BRANCH.test(nq)) {
@@ -404,10 +402,6 @@
     }
     if (act.type === 'tel') { location.href = 'tel:' + String(act.value).replace(/[^\d+]/g, ''); return; }
     if (act.type === 'wa') { window.open('https://wa.me/' + String(act.value).replace(/\D/g, ''), '_blank', 'noopener'); return; }
-    if (act.type === 'waQuote') {
-      var msg = 'طلب عرض سعر — كاترينج';
-      window.open('https://wa.me/' + String(act.value).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    }
   }
 
   function ask(text) {

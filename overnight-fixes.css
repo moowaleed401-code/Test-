@@ -133,21 +133,16 @@ html,body{height:auto!important}
 #view-home:not(.active){display:none!important}
 .menu-view:not(.active){display:none!important}
 
-/* 8) site footer: closes the page under the banner instead of leaving white */
-html{overflow-x:hidden}
-#view-home .site-footer{
-  flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:118px;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);
-  color:#EAF4EC;text-align:center;direction:rtl;
-}
-#view-home .site-footer .sf-brand{display:flex;align-items:baseline;gap:8px;justify-content:center}
-#view-home .site-footer .sf-brand b{font-family:'Lalezar',cursive;font-size:20px;color:#fff;font-weight:400}
-#view-home .site-footer .sf-brand span{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2px;color:#E9C766}
-#view-home .site-footer .sf-tag{font-size:9.5px;letter-spacing:3.5px;color:#C9A227;margin-top:4px}
-#view-home .site-footer .sf-contact{margin-top:10px;font-size:13.5px;color:#EAF4EC}
-#view-home .site-footer .sf-contact a{color:#E9C766;text-decoration:none;font-weight:700}
-#view-home .site-footer .sf-copy{margin-top:9px;font-size:11px;color:rgba(234,244,236,.62)}
+/* 8) the page ends on the banner: it takes the leftover height and the photo crops to fill it */
+#page-menu.active{display:flex!important;flex-direction:column!important;min-height:100dvh!important}
+#view-home.active{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+#view-home .home-menu{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+#view-home .home-menu > div[style]{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important}
+#view-home .home-grid{flex:0 0 auto!important}
+#view-home .home-promo{flex:1 1 auto!important;min-height:0!important;display:flex!important;margin:0!important;padding:0!important;background:transparent!important}
+#view-home .home-promo .promo-banner{flex:1 1 auto!important;display:flex!important;min-height:0!important;overflow:hidden!important;background:#f2f2f0!important;border-radius:0!important;box-shadow:none!important}
+#view-home .home-promo .promo-img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center center!important;transform:none!important}
+#view-home .scroll-more-indicator{display:none!important}
 
 /* 9) the bot launcher must not sit on the last product row */
 #view-inner .products-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}

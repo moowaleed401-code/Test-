@@ -853,22 +853,22 @@ export async function fetchMenuData() {
      أي مشكلة في المستند (مش موجود، رقم نسخة مختلف، شكل غلط، خطأ قراءة)
      بترجّعنا لنفس قراءة الـcollections القديمة، فالموقع مايقفش أبدًا. */
   let ok = false;
+  let source = '';
   if (!liveState.isAdmin) {
     const sm = await __getStaticMenu();          // ملف ثابت: صفر قراءات من فايرستور
     if (sm && typeof v === "number" && sm.v === v) {
       await __applyMenuDoc(sm);
-      ok = true;
-      try { window.__menuSource = 'static'; } catch (e) {}
+      ok = true; source = 'static';
     } else if (sm && v === undefined) {
       /* فايرستور مش راد (حصة خلصت / أوفلاين): المنيو الكامل من الملف الثابت بدل شاشة فاضية. */
       await __applyMenuDoc(sm);
-      ok = true;
-      try { window.__menuSource = 'static-offline'; } catch (e) {}
+      ok = true; source = 'static-offline';
     } else if (v !== undefined && v !== null) {
       ok = await _fetchMenuFromDoc(v);
+      if (ok) source = 'doc';
     }
   }
-  if (!ok) ok = await _fetchMenuData();
+  if (!ok) { ok = await _fetchMenuData(); if (ok) source = 'collections'; }
   const catCount = Array.isArray(liveState.categories) ? liveState.categories.length : 0;
   const prodCount = liveState.products ? Object.keys(liveState.products).length : 0;
   if (ok && (catCount || prodCount)) ownProjectSeeded = true;
@@ -883,10 +883,11 @@ export async function fetchMenuData() {
       db = sdb; readFallbackActive = true;
       try { lastReadErrorCode = ''; ok = await _fetchMenuData(); }
       finally { db = own; readFallbackActive = false; }
-      try { window.__menuSource = ok ? 'shared' : 'none'; } catch (e) {}
+      source = ok ? 'shared' : 'none';
     }
   }
-  else if (ok) { try { window.__menuSource = 'own'; } catch (e) {} }
+  else if (ok && !source) source = 'own';
+  try { window.__menuSource = source || window.__menuSource; } catch (e) {}
   if (v !== undefined) lastSeenV = v;
   return ok;
 }

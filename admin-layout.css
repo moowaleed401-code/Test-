@@ -36,18 +36,12 @@
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
-/* الـ .content سايب padding تحت (50/40/32px حسب المقاس)، فبنسد
-   الفراغ اللي تحت الشريط بنفس لونه عشان يبان ملزوق في الآخر. */
-#adminOverlay .content .hs2-actions::after,
-#adminOverlay #siteSettingsMount .settings-actions::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 80px;
-  background: inherit;
-  pointer-events: none;
+/* الـ .content سايب padding تحت (50/40/32px حسب المقاس) فبيسيب فراغ
+   تحت الشريط. بنشيله بس في الصفحات اللي فيها شريط حفظ، عشان الشريط
+   يبقى ملزوق في آخر الشاشة (padding الشريط نفسه بيدّي المسافة). */
+#adminOverlay .content:has(.hs2-actions),
+#adminOverlay .content:has(#siteSettingsMount .settings-actions) {
+  padding-bottom: 0 !important;
 }
 
 @media (max-width: 650px) {

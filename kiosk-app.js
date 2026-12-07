@@ -1604,7 +1604,7 @@ const SITE_PAGE_IDS = ['view-branches', 'view-catering', 'view-social'];
    الصفحة في القوائم بس — مفيش أي محتوى مكتوب في الكود. */
 const SITE_PAGE_DEFAULTS = {
   branches: { label: 'الفروع' },
-  catering: { label: 'الكيترنج' },
+  catering: { label: 'المناسبات' },
   social:   { label: 'تابعنا' }
 };
 
@@ -1629,7 +1629,7 @@ function sitePageAvailable(name) {
   if (p.enabled === false) return false;
   /* صفحة من غير محتوى متحفظش = مفيش رابط ليها، أحسن من صفحة فاضية على الشاشة. */
   if (name === 'branches') return (p.items || []).length > 0;
-  if (name === 'catering') return !!((p.occasions || []).length || (p.packages || []).length || (p.steps || []).length);
+  if (name === 'catering') return !!((p.occasions || []).length || (p.packages || []).length);
   return true;
 }
 function siteSocials() {
@@ -1676,7 +1676,6 @@ function renderCateringPage(p) {
   let h = pgHero(p) + '<div class="pg-wrap">';
   if ((p.occasions || []).length) h += pgSection2('OCCASIONS', 'We cater to every moment') + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
   if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
-  if ((p.steps || []).length) h += pgSection2('HOW IT WORKS', 'Simple from start to finish') + `<div class="pg-steps">${p.steps.map((s, i) => `<div class="pg-st"><i>${i + 1}</i><h3 dir="auto">${escapeHtml(s.title)}</h3>${s.text ? `<p dir="auto">${escapeHtml(s.text)}</p>` : ''}</div>`).join('')}</div>`;
   return h + '</div>';
 }
 function renderSocialPage(p) {

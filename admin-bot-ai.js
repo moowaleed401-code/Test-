@@ -10,6 +10,8 @@
 
 const SDK_VERSION = '12.5.0';
 const MODEL = 'gemini-3.5-flash-lite';
+/* مفتاح الموقع (عام) لمزوّد Fraud Defense في App Check */
+const APPCHECK_SITE_KEY = '6Led4UEuAAAAAAu6kF9t2sbp4SGReLGMPEkN3MWi';
 
 /* نفس إعدادات المشروع اللي في firebase-app.js — لازم تفضل مطابقة */
 const FIREBASE_CONFIG = {
@@ -96,11 +98,22 @@ function loadAI() {
   aiPromise = (async function () {
     var mods = await Promise.all([
       import('https://www.gstatic.com/firebasejs/' + SDK_VERSION + '/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/' + SDK_VERSION + '/firebase-ai.js')
+      import('https://www.gstatic.com/firebasejs/' + SDK_VERSION + '/firebase-ai.js'),
+      import('https://www.gstatic.com/firebasejs/' + SDK_VERSION + '/firebase-app-check.js')
     ]);
     var appMod = mods[0], aiMod = mods[1];
     var app = appMod.getApps().filter(function (a) { return a.name === 'anwar-bot-ai'; })[0]
       || appMod.initializeApp(FIREBASE_CONFIG, 'anwar-bot-ai');
+    /* App Check بمفتاح Fraud Defense (reCAPTCHA Enterprise) — مطلوب لطلبات Firebase AI Logic */
+    try {
+      var acMod = mods[2];
+      if (!acMod.getAppCheck(app)) {
+        acMod.initializeAppCheck(app, {
+          provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
+          isTokenAutoRefreshEnabled: true
+        });
+      }
+    } catch (e) { /* لو فشل، الطلب هيرجع خطأ واضح */ }
     var ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
     return { aiMod: aiMod, ai: ai };
   })();

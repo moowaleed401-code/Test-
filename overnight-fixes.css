@@ -229,3 +229,21 @@ html,body{height:auto!important}
   #view-home .hb-chip.hb-search{width:52px!important;height:48px!important}
   #view-home .hb-chip.hb-search svg{width:21px!important;height:21px!important}
 }
+
+/* 20) تجربة (Moo، ٧ ديسمبر): خانة البحث في الشريط بنفس طول الشيبس */
+#view-home .hb-chips .home-search .home-search-box{height:56px!important;border-radius:999px!important}
+#view-home .hb-chips .home-search .home-search-box input{font-size:15px!important;height:100%!important}
+#view-home .hb-chips .home-search .home-search-box .hsb-ic svg{width:18px!important;height:18px!important}
+@media(max-width:600px){
+  #view-home .hb-chips .home-search .home-search-box{height:48px!important}
+  #view-home .hb-chips .home-search .home-search-box input{font-size:14px!important}
+  #view-home .hb-chips .home-search .home-search-box .hsb-ic svg{width:17px!important;height:17px!important}
+}
+
+/* 21) الديسكتوب: الصفحة مربوطة بالشاشة — مفيش سكرول للصفحة ولا زيادة في طولها مع السكرول.
+   القايمة بتسكرول جوه نفسها لو الشاشة أقصر من المحتوى. الموبايل (أقل من ٧٠٠) زي ما هو. */
+@media (min-width:700px){
+  html,body{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+  #page-menu{height:100dvh!important;max-height:100dvh!important;min-height:0!important;overflow:hidden!important}
+  #page-menu > .menu-view.active{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
+}

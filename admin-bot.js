@@ -17,6 +17,7 @@
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
 import { KB } from './admin-bot-knowledge.js?v=2';
+import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=1';
 
 (function () {
   'use strict';
@@ -322,6 +323,7 @@ import { KB } from './admin-bot-knowledge.js?v=2';
         '<span class="anwar-abot-hint">مش بيحفظ غير بعد تأكيدك</span>' +
         '<button type="button" class="anwar-abot-close" aria-label="اقفل">×</button>' +
       '</div>' +
+      '<div class="anwar-abot-usage"><span class="abot-usage-dot"></span><span class="abot-usage-txt">—</span><span class="abot-usage-bar"><i></i></span></div>' +
       '<div class="anwar-abot-log" role="log" aria-live="polite"></div>' +
       '<div class="anwar-abot-attach" hidden><span class="anwar-abot-file"></span><button type="button" class="anwar-abot-rm" aria-label="شيل الصورة">×</button></div>' +
       '<form class="anwar-abot-form">' +
@@ -337,6 +339,10 @@ import { KB } from './admin-bot-knowledge.js?v=2';
     host.appendChild(panel);
     els.btn = btn; els.panel = panel;
     els.log = panel.querySelector('.anwar-abot-log');
+    els.usageTxt = panel.querySelector('.abot-usage-txt');
+    els.usageBar = panel.querySelector('.abot-usage-bar');
+    els.usageFill = panel.querySelector('.abot-usage-bar i');
+    els.usageBox = panel.querySelector('.anwar-abot-usage');
     els.form = panel.querySelector('.anwar-abot-form');
     els.input = panel.querySelector('.anwar-abot-input');
     els.fileInput = panel.querySelector('.anwar-abot-fileinput');
@@ -489,6 +495,92 @@ import { KB } from './admin-bot-knowledge.js?v=2';
     els.log.scrollTop = els.log.scrollHeight;
   }
 
+  /* ── حدود الاستخدام (الطبقة المجانية) ─────────────────────── */
+  function refreshUsage() {
+    try {
+      var u = usageState();
+      if (!els.usageTxt) return;
+      els.usageTxt.textContent = 'اليوم ' + u.day + '/' + u.limits.rpd + ' · الدقيقة ' + u.minute + '/' + u.limits.rpm;
+      els.usageFill.style.width = Math.max(u.dayPct, 2) + '%';
+      var near = u.dayPct >= 80 || u.minPct >= 80;
+      var full = u.dayLeft <= 0 || u.minLeft <= 0;
+      els.usageBox.className = 'anwar-abot-usage' + (full ? ' is-full' : near ? ' is-near' : '');
+      els.usageBox.title = 'أسئلة جيميني على الطبقة المجانية — الموديل ' + u.limits.model +
+        '\nالحد: ' + u.limits.rpm + ' سؤال/دقيقة و' + u.limits.rpd + ' سؤال/يوم و' +
+        (u.limits.tpm / 1000) + ' ألف توكن/دقيقة' +
+        '\nالاستخدام النهاردة من المتصفح ده: ' + u.day + ' سؤال، ' + u.tokens + ' توكن' +
+        '\nالحد اليومي بيتجدد بعد ' + resetIn();
+    } catch (e) { log(e); }
+  }
+
+  function aiContext(q) {
+    var hits = findTopics(norm(q)).slice(0, 4);
+    var titles = KB.map(function (t) { return '• ' + t.title + ' — ' + t.where; }).join('\n');
+    var body = hits.map(function (t) {
+      return '• ' + t.title + '\n  فين: ' + t.where + '\n  بيعمل إيه: ' + t.what + (t.site ? '\n  على الموقع: ' + t.site : '');
+    }).join('\n');
+    return 'كل إعدادات اللوحة:\n' + titles + '\n\nأقرب إعدادات للسؤال ده:\n' + body;
+  }
+
+  function askAI(q) {
+    var box = document.createElement('div');
+    box.className = 'anwar-abot-card anwar-abot-answer anwar-abot-ai';
+    var head = document.createElement('div');
+    head.className = 'anwar-abot-card-title';
+    head.textContent = '🤖 جيميني بيفكر…';
+    box.appendChild(head);
+    els.log.appendChild(box);
+    els.log.scrollTop = els.log.scrollHeight;
+
+    var sys = 'انت مساعد لوحة تحكم مخبز «أنوار لبنان» (موقع + لوحة إدارة). ' +
+      'جاوب بالعامية المصرية في 3 سطور كحد أقصى، وقول له يروح فين بالظبط في اللوحة. ' +
+      'استخدم بس أسماء الشاشات والخانات اللي في القائمة اللي تحت، ومتخترعش أسماء. ' +
+      'لو السؤال مش عن اللوحة أو الموقع أو المخبز، قول إنك مش متأكد ومتقترحش حاجة.';
+
+    askGemini({ question: q, contextText: aiContext(q), systemText: sys }).then(function (r) {
+      refreshUsage();
+      if (r.ok && r.text) {
+        head.textContent = '🤖 جيميني';
+        var p = document.createElement('div');
+        p.className = 'anwar-abot-card-line';
+        p.textContent = r.text;
+        box.appendChild(p);
+        var t = findTopics(norm(q))[0];
+        if (t && t.view) {
+          var row = document.createElement('div');
+          row.className = 'anwar-abot-card-actions';
+          var go = document.createElement('button');
+          go.type = 'button';
+          go.className = 'anwar-abot-ok';
+          go.textContent = 'افتح: ' + t.title;
+          row.appendChild(go);
+          box.appendChild(row);
+          go.addEventListener('click', function () { go.disabled = true; goTo(t); });
+        }
+        els.log.scrollTop = els.log.scrollHeight;
+        return;
+      }
+      box.remove();
+      if (r.limited === 'day') {
+        msg('خلص حد النهاردة: ' + LIMITS.rpd + ' سؤال في اليوم على الطبقة المجانية. بيتجدد بعد ' + resetIn() + '. أوامر التعديل زي ما هي شغالة عادي، وأي سؤال عن شاشة اكتب اسم الإعداد نفسه (مثال: «الهيرو»).', 'note');
+        return;
+      }
+      if (r.limited === 'minute') {
+        msg('على السريع كده: الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني.', 'note');
+        return;
+      }
+      if (r.limited === 'quota') {
+        msg('جوجل قالت إن الحد اتعدّى دلوقتي. بيتجدد لوحده بعد شوية — أوامر التعديل شغالة في الوقت ده.', 'note');
+        return;
+      }
+      msg('جيميني مش راضي يرد دلوقتي. أوامر التعديل شغالة عادي، ولو السؤال عن شاشة معينة اكتب اسم الإعداد (مثال: «صورة الهيرو»).', 'note');
+    }).catch(function (e) {
+      box.remove();
+      log(e);
+      msg('مش قادر أوصل لجيميني دلوقتي. أوامر التعديل شغالة عادي.', 'err');
+    });
+  }
+
   function handle(text) {
     if (text) userMsg(text);
     if (pendingFile) msg('📎 ' + pendingFile.name, 'note');
@@ -514,7 +606,8 @@ import { KB } from './admin-bot-knowledge.js?v=2';
         confirmCard({ title: 'نسخة احتياطية', lines: ['هينزل ملف JSON فيه الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } });
         return;
       }
-      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> (مع رفع الصورة)\n• بدّل صورة الهيرو (مع رفع الصورة)\n• اعمل نسخة احتياطية\n\nوأي سؤال عن اللوحة: «فين أغيّر سعر صنف؟» • «إيه الفرق بين صورة القسم من الخارج والداخل؟» • «ليه صنف بيطلع بـ —؟» • «إزاي أضيف فرع؟»\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
+      if (text && String(text).trim().length > 2) { askAI(String(text).trim()); return; }
+      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> (مع رفع الصورة)\n• بدّل صورة الهيرو (مع رفع الصورة)\n• اعمل نسخة احتياطية\n\nواسألني أي سؤال عن اللوحة، ولو مش عارف هيسأل جيميني: «فين أغيّر سعر صنف؟» • «ليه صنف بيطلع بـ —؟»\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
     }).catch(function (err) {
       log(err);
       msg('مش قادر أوصل لداتا الموقع: ' + ((err && err.message) || err), 'err');
@@ -523,6 +616,7 @@ import { KB } from './admin-bot-knowledge.js?v=2';
 
   function toggle() { opened ? close() : open(); }
   function open() {
+    refreshUsage();
     opened = true;
     els.panel.classList.add('is-open');
     els.btn.classList.add('is-open');

@@ -256,3 +256,15 @@ body > .anwar-abot-btn.is-open { background: #8c0f14; }
 .anwar-abot-chips { flex-wrap: wrap; }
 .anwar-abot-chip, #adminOverlay .anwar-abot-chip { flex: 1 1 40%; min-height: 30px; padding: 5px 8px; border-radius: 8px; border: 1px solid #cfe0d9; background: #fff; color: #2f5347; font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.35; cursor: pointer; }
 .anwar-abot-chip:hover, #adminOverlay .anwar-abot-chip:hover { background: #eaf4ef; }
+
+/* ── شريط حدود الاستخدام (الطبقة المجانية) ─────────────────── */
+.anwar-abot-usage, #adminOverlay .anwar-abot-usage { display: flex; align-items: center; gap: 7px; padding: 6px 12px 2px; font-size: 11px; color: #6b7f78; font-weight: 700; font-family: inherit; }
+.abot-usage-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f9e63; flex: 0 0 auto; }
+.anwar-abot-usage.is-near .abot-usage-dot { background: #d79a00; }
+.anwar-abot-usage.is-full .abot-usage-dot { background: #b3261e; }
+.abot-usage-txt { white-space: nowrap; }
+.abot-usage-bar { flex: 1 1 auto; height: 4px; border-radius: 99px; background: #e6efe9; overflow: hidden; min-width: 40px; }
+.abot-usage-bar i { display: block; height: 100%; width: 2%; background: #2f9e63; border-radius: 99px; transition: width .3s ease; }
+.anwar-abot-usage.is-near .abot-usage-bar i { background: #d79a00; }
+.anwar-abot-usage.is-full .abot-usage-bar i { background: #b3261e; }
+.anwar-abot-ai { border-color: #cfe3f7; background: #f4f9ff; }

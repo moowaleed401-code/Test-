@@ -1643,15 +1643,17 @@ function promoRotFit(tag) {
   const fits = (fs) => {
     tag.style.fontSize = fs + 'px';
     const lh = parseFloat(getComputedStyle(tag).lineHeight) || fs * 1.25;
-    const lines = Math.round(tag.getBoundingClientRect().height / lh);
-    return lines <= 2 && tag.scrollWidth <= avail + 2;
+    return tag.getBoundingClientRect().height <= lh * 2.1 && tag.scrollWidth <= avail + 2;
   };
   let lo = 9, hi = 30, best = 9;
-  for (let k = 0; k < 12; k++) {
+  for (let k = 0; k < 14; k++) {
     const mid = (lo + hi) / 2;
     if (fits(mid)) { best = mid; lo = mid; } else { hi = mid; }
   }
-  tag.style.fontSize = (Math.round(best * 10) / 10) + 'px';
+  let size = Math.floor(best * 10) / 10;
+  let guard = 0;
+  while (size > 9 && !fits(size) && guard++ < 14) size = Math.round((size - 0.5) * 10) / 10;
+  tag.style.fontSize = size + 'px';
 }
 function promoRotPaint(i) {
   const root = promoRot.root;

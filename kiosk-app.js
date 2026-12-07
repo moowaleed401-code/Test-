@@ -1646,12 +1646,11 @@ function pgHero(p) {
 }
 function pgSection(title) { return `<div class="pg-sh"><h2>${escapeHtml(title)}</h2></div>`; }
 const PG_MAP_ART = '<svg class="pg-mapart" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e8e8e4"/><path d="M0 70 L400 105 L400 125 L0 92Z M0 195 L400 170 L400 188 L0 213Z" fill="#fff"/><path d="M95 0 L128 300 L108 300 L76 0Z M262 0 L280 300 L262 300 L246 0Z" fill="#f6f6f3"/><rect x="250" y="18" width="70" height="40" rx="8" fill="#d6e6d4"/></svg><svg class="pg-pin" width="44" height="54" viewBox="0 0 24 28" aria-hidden="true"><ellipse cx="12" cy="25.5" rx="5" ry="1.6" fill="rgba(0,0,0,.18)"/><path d="M12 24s8-7 8-13A8 8 0 0 0 4 11c0 6 8 13 8 13z" fill="#8c0f14"/><circle cx="12" cy="11" r="3" fill="#fff"/></svg>';
-function pgBottom(p, link) {
+function pgBottom(p) {
   const img = p.bottomImage || p.heroImage || '';
   return `<section class="pg-bottom${img ? ' has-img' : ''}">${img ? `<img src="${escapeHtml(cldOptimize(img, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
-    <div class="pg-copy"><h2>Can’t visit us today?</h2><p>Get our fresh baked goods and sweets delivered straight to your door.</p>${link ? `<a class="ds-btn ds-btn--primary" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Order online</a>` : ''}</div></section>`;
+    <div class="pg-copy"><h2>Can’t visit us today?</h2><p>Get our fresh baked goods and sweets delivered straight to your door.</p></div></section>`;
 }
-function pgLink() { return (((liveState.heroSettings || {}).promoBanner || {}).linkUrl || '').trim(); }
 function renderBranchesPage(p) {
   const items = p.items || [];
   const card = (b, feat) => {
@@ -1668,26 +1667,16 @@ function renderBranchesPage(p) {
       ${(b.mapUrl || b.phone) ? `<div class="pg-bbt">${b.mapUrl ? `<a class="p" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">Get directions</a>` : ''}${b.phone ? `<a class="s" href="tel:${escapeHtml(b.phone)}">Call</a>` : ''}</div>` : ''}</div></article>`;
   };
   const stats = (p.stats && p.stats.length ? p.stats : [{ value: String(items.length), label: items.length === 1 ? 'Branch' : 'Branches' }]);
-  const link = pgLink();
   return pgHero(p) + `<div class="pg-wrap"><div class="pg-stats">${stats.map(s => `<div><b>${escapeHtml(s.value)}</b><span>${escapeHtml(s.label)}</span></div>`).join('')}</div>
     ${card(items[0], true)}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => card(b, false)).join('')}</div>` : ''}
-  </div>${pgBottom(p, link)}`;
+  </div>${pgBottom(p)}`;
 }
 function pgSection2(eyebrow, title) { return `<div class="pg-sh"><p class="pg-eyebrow">— ${escapeHtml(eyebrow)} —</p><h2>${escapeHtml(title)}</h2></div>`; }
 function renderCateringPage(p) {
-  const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  const wa = dl.whatsapp || '', phone = dl.phone || '';
   let h = pgHero(p) + '<div class="pg-wrap">';
   if ((p.occasions || []).length) h += pgSection2('OCCASIONS', 'We cater to every moment') + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
   if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   if ((p.steps || []).length) h += pgSection2('HOW IT WORKS', 'Simple from start to finish') + `<div class="pg-steps">${p.steps.map((s, i) => `<div class="pg-st"><i>${i + 1}</i><h3 dir="auto">${escapeHtml(s.title)}</h3>${s.text ? `<p dir="auto">${escapeHtml(s.text)}</p>` : ''}</div>`).join('')}</div>`;
-  if (wa || phone) {
-    const occ = (p.occasions || []).map(o => `<option>${escapeHtml(o.title)}</option>`).join('') + '<option>مناسبة أخرى</option>';
-    const pk = '<option value="">Package (optional)</option>' + (p.packages || []).map(k2 => `<option>${escapeHtml(k2.title)}</option>`).join('');
-    h += `<section class="pg-rq" id="pgQuote"><div>${p.quoteTitle ? `<h2>${escapeHtml(p.quoteTitle)}</h2>` : ''}${p.quoteText ? `<p>${escapeHtml(p.quoteText)}</p>` : ''}</div>
-      ${wa ? `<div class="pg-rqf"><input id="rqName" placeholder="Full name" autocomplete="name"/><input id="rqPhone" placeholder="Phone number" inputmode="tel" autocomplete="tel"/><select id="rqOcc" aria-label="Occasion">${occ}</select><select id="rqPkg" aria-label="Package">${pk}</select><input id="rqGuests" type="number" min="1" placeholder="Number of guests"/><textarea id="rqNote" rows="3" placeholder="Anything we should know?"></textarea><button class="ds-btn ds-btn--primary" type="button" data-quote-send>Send request</button></div>`
-        : `<div class="pg-rqf"><a class="ds-btn ds-btn--primary" href="tel:${escapeHtml(phone)}">Call us</a></div>`}</section>`;
-  }
   return h + '</div>';
 }
 function renderSocialPage(p) {
@@ -1740,15 +1729,6 @@ function showSitePage(name) {
     if (!a) return;
     e.preventDefault();
     if (a.dataset.v === 'home') safeInvoke(goHome); else showSitePage(a.dataset.v);
-  });
-  // catering "request a quote" → opens WhatsApp with a ready message (no backend, nothing stored)
-  document.getElementById('pgCatering')?.addEventListener('click', (e) => {
-    if (!(e.target.closest && e.target.closest('[data-quote-send]'))) return;
-    const wa = ((liveState.heroSettings || {}).drawerLinks || {}).whatsapp;
-    if (!wa) return;
-    const v = id => (document.getElementById(id)?.value || '').trim();
-    const msg = ['طلب عرض سعر — كيترنج', v('rqName') && ('الاسم: ' + v('rqName')), v('rqPhone') && ('الهاتف: ' + v('rqPhone')), v('rqOcc') && ('المناسبة: ' + v('rqOcc')), v('rqPkg') && ('الباقة: ' + v('rqPkg')), v('rqGuests') && ('عدد الضيوف: ' + v('rqGuests')), v('rqNote') && ('ملاحظات: ' + v('rqNote'))].filter(Boolean).join('\n');
-    window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 })();
 

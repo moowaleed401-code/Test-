@@ -132,3 +132,22 @@ html,body{height:auto!important}
 /* 7) only the active view shows: a category replaces home instead of stacking under it */
 #view-home:not(.active){display:none!important}
 .menu-view:not(.active){display:none!important}
+
+/* 8) site footer: closes the page under the banner instead of leaving white */
+html{overflow-x:hidden}
+#view-home .site-footer{
+  flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:118px;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);
+  color:#EAF4EC;text-align:center;direction:rtl;
+}
+#view-home .site-footer .sf-brand{display:flex;align-items:baseline;gap:8px;justify-content:center}
+#view-home .site-footer .sf-brand b{font-family:'Lalezar',cursive;font-size:20px;color:#fff;font-weight:400}
+#view-home .site-footer .sf-brand span{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2px;color:#E9C766}
+#view-home .site-footer .sf-tag{font-size:9.5px;letter-spacing:3.5px;color:#C9A227;margin-top:4px}
+#view-home .site-footer .sf-contact{margin-top:10px;font-size:13.5px;color:#EAF4EC}
+#view-home .site-footer .sf-contact a{color:#E9C766;text-decoration:none;font-weight:700}
+#view-home .site-footer .sf-copy{margin-top:9px;font-size:11px;color:rgba(234,244,236,.62)}
+
+/* 9) the bot launcher must not sit on the last product row */
+#view-inner .products-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}

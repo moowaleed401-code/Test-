@@ -6,31 +6,24 @@
    ══════════════════════════════════════════════════════════════ */
 
 /* ── 1) البوت يمين ─────────────────────────────────────────────
-   على الموبايل/التابلت (أقل من 1400px) الشريط الجانبي بقى شريط
-   علوي، فاليمين فاضي → 18px من حرف الشاشة.
-   على الديسكتوب الشريط الجانبي نفسه على اليمين بعرض 272px،
-   فالبوت بيتزح 272px عشان ميقعدش فوق الشريط أو أزراره.
-   لو الشريط مطوي (sidebar-collapsed) عرضه بيبقى صفر → يرجع 18px. */
+   الشريط الجانبي في اللوحة نفسه على اليمين، وعرضه بيتغير (272px
+   مفتوح / 0 مطوي / شريط علوي على الموبايل). عشان كده admin-bot.js
+   بيقيس مكان الشريط ويحط الرقم في --abot-right، والزرار واللوحة
+   بيقعدوا على يمين المحتوى على طول من غير ما يغطوا الشريط.
+   لو المتغير مش موجود (لسه ما اتحسبش) بيرجع لـ 18px. */
 .anwar-abot-btn,
 .anwar-abot-panel {
   left: auto !important;
-  right: 18px !important;
+  right: var(--abot-right, 18px) !important;
 }
 .anwar-abot-panel {
   width: min(400px, calc(100vw - 24px)) !important;
 }
 
-@media (min-width: 1400px) {
-  body:not(:has(#appRoot.sidebar-collapsed)) .anwar-abot-btn,
-  body:not(:has(#appRoot.sidebar-collapsed)) .anwar-abot-panel {
-    right: calc(272px + 18px) !important;
-  }
-}
-
 /* ── 2) شريط الحفظ ثابت ────────────────────────────────────────
    #adminOverlay .content هو اللي بيعمل scroll، فالشريط بيلتصق
-   تحت الكونتنت وبيفضل ظاهر لحد آخر الصفحة، وآخر حقل بيبقى فوقه
-   (الشريط في آخر التدفق مش فوق حاجة). */
+   تحت الشاشة وبيفضل ظاهر لحد آخر الصفحة، وآخر حقل بيبقى فوقه
+   (الشريط في آخر التدفق مش فوق حقل). */
 #adminOverlay .content .hs2-actions,
 #adminOverlay #siteSettingsMount .settings-actions {
   position: sticky !important;
@@ -41,6 +34,20 @@
   box-shadow: 0 -10px 20px -14px rgba(20, 31, 25, .22);
   padding-top: 12px;
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+/* الـ .content سايب padding تحت (50/40/32px حسب المقاس)، فبنسد
+   الفراغ اللي تحت الشريط بنفس لونه عشان يبان ملزوق في الآخر. */
+#adminOverlay .content .hs2-actions::after,
+#adminOverlay #siteSettingsMount .settings-actions::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 80px;
+  background: inherit;
+  pointer-events: none;
 }
 
 @media (max-width: 650px) {

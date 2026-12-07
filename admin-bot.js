@@ -431,6 +431,27 @@
       new MutationObserver(sync).observe(overlay, { attributes: true, attributeFilter: ['class'] });
       sync();
     }
+
+    /* الزرار واللوحة على يمين المحتوى. الشريط الجانبي في اللوحة نفسه على اليمين
+       وعرضه بيتغير (مفتوح / مطوي / شريط علوي على الموبايل)، فبنقيس مكانه
+       وبنحط الرقم في --abot-right اللي admin-layout.css بيستخدمه. */
+    var placeBot = function () {
+      var off = 18;
+      var sb = document.querySelector('#adminOverlay .sidebar');
+      if (sb) {
+        var r = sb.getBoundingClientRect();
+        var railOnRight = r.width > 100 && r.height > window.innerHeight * 0.5 && (window.innerWidth - r.right) < 12;
+        if (railOnRight) off = Math.round(window.innerWidth - r.left + 18);
+      }
+      document.documentElement.style.setProperty('--abot-right', off + 'px');
+    };
+    placeBot();
+    window.addEventListener('resize', placeBot);
+    window.addEventListener('orientationchange', placeBot);
+    var appRoot = document.getElementById('appRoot');
+    if (appRoot) new MutationObserver(placeBot).observe(appRoot, { attributes: true, attributeFilter: ['class'] });
+    var sidebarEl = document.querySelector('#adminOverlay .sidebar');
+    if (sidebarEl && window.ResizeObserver) new ResizeObserver(placeBot).observe(sidebarEl);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

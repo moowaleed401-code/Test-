@@ -149,3 +149,26 @@ html,body{height:auto!important}
 
 /* 10) category-card labels use inline icons, never emoji (they render as empty boxes) */
 #homeGrid .hg-count .hg-ic{display:inline-block;vertical-align:-2px;margin-inline-end:4px;opacity:.95}
+
+/* 11) الديسكتوب: الموقع كله بعرض الموبايل في نص الشاشة، نفس شكل التليفون بالظبط */
+@media (min-width:900px){
+  #page-menu{width:390px!important;max-width:390px!important;margin-inline:auto!important;overflow-x:clip!important}
+  .site-header{height:45px!important;padding:0 9px!important;column-gap:6px!important;grid-template-columns:auto 1fr auto!important}
+  .site-header .burger{width:18px!important;height:12px!important}
+  .site-header .sh-nav{gap:7px!important;font-size:11.7px!important}
+  .site-header .bt b{font-size:12px!important}
+  .site-header .kt-logo,.site-header .kt-logo img{height:24px!important;min-width:24px!important}
+  .site-header .clock{display:none!important}
+  #homeGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:8px!important;row-gap:12px!important;padding:12px 10px 0!important}
+  #homeGrid .hg-card{border-radius:12px!important}
+  #homeGrid .hg-card .info{height:58px!important;padding:8px 9px 0!important}
+  #homeGrid .hg-card .name{font-size:13px!important}
+  #homeGrid .hg-card .price.hg-count{font-size:11px!important}
+  .hb-bar{padding-top:18px!important}
+  .hb-chips{gap:8px!important}
+  .hb-chip{height:38px!important;padding:0 18px!important;font-size:14px!important;border-radius:10px!important}
+  #view-inner .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:8px!important;row-gap:12px!important;padding:12px 10px 22px!important}
+  #view-inner .section-tabs-bar{top:56px!important;padding:14px 14px 8px!important;gap:8px!important}
+  .anwar-bot-btn{inset-inline-start:calc(50vw - 179px)!important}
+  .anwar-bot-panel{inset-inline-start:calc(50vw - 179px)!important}
+}

@@ -90,10 +90,13 @@
   padding-right:66px!important;
 }
 /* نهاية الموقع: البانر هو آخر حاجة، مفيش فراغ أبيض تحته */
-#view-home{min-height:0!important}
-#view-home .home-promo{background:transparent!important}
-#view-home .home-promo .promo-banner{background:transparent!important;border-radius:0!important}
-#view-home .home-menu{padding-bottom:0!important;margin-bottom:0!important}
+html,body{height:auto!important}
+#view-home{min-height:100dvh!important;display:flex!important;flex-direction:column}
+#view-home .home-menu{flex:1 1 auto!important;display:flex!important;flex-direction:column;padding-bottom:0!important;margin-bottom:0!important}
+#view-home .home-menu > div[style]{flex:1 1 auto!important;display:flex!important;flex-direction:column;min-height:0}
+#view-home .home-promo{flex:1 1 auto!important;min-height:0;margin:0!important;display:grid!important;grid-template-rows:1fr;background:transparent!important}
+#view-home .home-promo .promo-banner{display:grid!important;grid-template-rows:1fr;min-height:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+#view-home .home-promo .promo-img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover;object-position:right center}
 
 /* ── ٤) أسماء الأصناف جوه القسم: سطرين ─────────────────────────── */
 #view-inner .prod-card .prod-name,

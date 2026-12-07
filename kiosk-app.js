@@ -276,6 +276,7 @@ function renderHero() {
   const bg=document.getElementById('menuHeroBg'), overlay=document.getElementById('menuHeroOverlay'), glow=document.getElementById('menuHeroGlow'), contentEl=document.getElementById('menuHeroContent');
   hero.classList.toggle('hero-disabled', c.enabled === false);
   if (renderHeroSlider(hero)) return;           // admin-managed slider active → legacy single-image hero stays untouched underneath
+  if (renderHeroRotator(hero)) return;          // coded rotator (fixed green + changing plate + live text) owns the hero
   const imageFit = ['cover','contain','fill'].includes(c.imageFit) ? c.imageFit : 'contain';
   hero.classList.toggle('hero-fit-contain', imageFit === 'contain');
   hero.classList.toggle('hero-fit-cover', imageFit === 'cover');
@@ -1420,6 +1421,169 @@ function renderHeroSlider(hero) {
     : '';
   root.innerHTML = `<div class="hs-slides">${slidesHtml}</div>${nav}`;
   hsStart();
+  return true;
+}
+
+/* ══════════════════════════════════════
+   HERO ROTATOR — خلفية خضراء ثابتة + طبق بيتغيّر على الشمال
+   واللوك-أب والنص على اليمين. الصور في img/hero/.
+   مفيش سلايد غير للأقسام اللي ليها صورة طبق حقيقية في HERO_PLATES.
+══════════════════════════════════════ */
+const HERO_PLATES = {
+  'قوالب الكيك': 'img/hero/plates/cakes.webp',
+  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
+  'المشروبات والتحلية': 'img/hero/plates/drinks.webp',
+  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp',
+  'فطير مشلتت': 'img/hero/plates/feteer.webp',
+  'نواشف': 'img/hero/plates/nawashif.webp',
+  'المكسرات': 'img/hero/plates/nuts.webp',
+  'عروضنا': 'img/hero/plates/offers.webp',
+  'مواد غذائية': 'img/hero/plates/pantry.webp',
+  'البيتزا': 'img/hero/plates/pizza.webp',
+  'حلويات غربية': 'img/hero/plates/western.webp',
+  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp'
+};
+const HERO_TAGLINES = {
+  'قوالب الكيك': 'قوالب كيك لكل مناسبة',
+  'تشكيلة شوكولاتة': 'شوكولاتة للهدايا والضيافة',
+  'المشروبات والتحلية': 'مشروبات وتحلية باردة',
+  'فطائر ومعجنات': 'معجنات ساخنة من الفرن',
+  'فطير مشلتت': 'فطير مشلتت طازج',
+  'نواشف': 'نواشف وكعك للبيت',
+  'المكسرات': 'مكسرات محمّصة',
+  'عروضنا': 'عروض على أقسام مختارة',
+  'مواد غذائية': 'مواد غذائية للبيت',
+  'البيتزا': 'بيتزا بعجينة الفرن',
+  'حلويات غربية': 'حلويات غربية متنوعة',
+  'الحلويات الشرقية': 'حلويات شرقية على الأصول'
+};
+const HERO_ROT_INTERVAL = 5000;
+const heroRot = { slides: [], idx: 0, timer: null, paused: false, front: 0, root: null, busy: false };
+function heroPlateSrc(name) {
+  const o = window.__heroPlates;
+  return (o && o[name]) || HERO_PLATES[name] || '';
+}
+function heroRotSlides() {
+  const out = [];
+  (liveState.categories || []).forEach(c => {
+    const name = String((c && c.name) || '').trim();
+    const plate = heroPlateSrc(name);
+    if (!plate) return;
+    out.push({ name, plate, tag: HERO_TAGLINES[name] || '' });
+  });
+  return out;
+}
+function heroRotStop() { if (heroRot.timer) { clearInterval(heroRot.timer); heroRot.timer = null; } }
+function heroRotStart() {
+  heroRotStop();
+  if (heroRot.slides.length < 2 || reducedMotionMQ.matches) return;
+  heroRot.timer = setInterval(() => {
+    if (heroRot.paused || document.hidden || heroRot.busy) return;
+    heroRotGo(heroRot.idx + 1);
+  }, HERO_ROT_INTERVAL);
+}
+async function heroRotShow(i) {
+  const s = heroRot.slides[i];
+  const root = heroRot.root;
+  if (!s || !root) return;
+  const imgs = root.querySelectorAll('.hr-plate img');
+  if (imgs.length < 2) return;
+  const next = imgs[1 - heroRot.front], cur = imgs[heroRot.front];
+  heroRot.busy = true;
+  try {
+    if (next.getAttribute('src') !== s.plate) {
+      next.src = s.plate;
+      if (next.decode) { try { await next.decode(); } catch (e) {} }
+    }
+  } finally { heroRot.busy = false; }
+  next.classList.add('is-on');
+  cur.classList.remove('is-on');
+  heroRot.front = 1 - heroRot.front;
+  const tag = root.querySelector('.hr-tag');
+  if (tag) {
+    tag.classList.remove('is-in');
+    tag.textContent = s.tag;
+    void tag.offsetWidth;
+    tag.classList.add('is-in');
+  }
+  root.querySelectorAll('.hr-dot').forEach((d, k) => {
+    d.classList.toggle('is-on', k === i);
+    d.setAttribute('aria-selected', k === i ? 'true' : 'false');
+  });
+}
+function heroRotGo(i) {
+  const n = heroRot.slides.length;
+  if (!n) return;
+  heroRot.idx = ((i % n) + n) % n;
+  heroRotShow(heroRot.idx);
+}
+function renderHeroRotator(hero) {
+  const slides = heroRotSlides();
+  let root = document.getElementById('heroRotator');
+  if (!slides.length) {
+    if (root) root.remove();
+    hero.classList.remove('hero-rotator-on');
+    heroRotStop();
+    heroRot.slides = []; heroRot.root = null;
+    return false;
+  }
+  const c = liveState.heroSettings || {};
+  const ov = document.getElementById('menuHeroOverlay');
+  if (ov) ov.style.background = heroOverlayStyle(c.overlay || {});
+  const gl = document.getElementById('menuHeroGlow');
+  if (gl) gl.style.display = ((c.animation || {}).glow === false) ? 'none' : '';
+  heroRot.slides = slides;
+  hero.classList.add('hero-rotator-on');
+  const sig = slides.map(s => s.plate).join('|');
+  if (!root) {
+    root = document.createElement('div');
+    root.id = 'heroRotator';
+    root.className = 'hr';
+    root.setAttribute('role', 'region');
+    root.setAttribute('aria-roledescription', 'carousel');
+    root.setAttribute('aria-label', 'أقسام أنوار لبنان');
+    root.innerHTML =
+      '<div class="hr-plate"><img alt="" decoding="async" fetchpriority="high"><img alt="" decoding="async"></div>' +
+      '<div class="hr-brand"><picture><source media="(max-width:520px)" srcset="img/hero/lockup-mobile.webp"><img class="hr-lockup" src="img/hero/lockup-full.webp" alt="أنوار لبنان — مخبز وحلويات" decoding="async"></picture><div class="hr-tag" aria-live="polite"></div></div>' +
+      '<div class="hr-dots"></div>';
+    hero.insertBefore(root, hero.firstChild);
+    heroRot.root = root;
+    heroRot.idx = 0;
+    heroRot.front = 0;
+    const dots = root.querySelector('.hr-dots');
+    if (slides.length > 1) {
+      dots.innerHTML = slides.map((s, k) => '<button class="hr-dot" type="button" aria-label="' + escapeHtml(s.name) + '" data-i="' + k + '"></button>').join('');
+      dots.addEventListener('click', e => {
+        const b = e.target.closest('.hr-dot');
+        if (!b) return;
+        heroRotGo(Number(b.dataset.i) || 0);
+        heroRotStart();
+      });
+    } else if (dots) { dots.remove(); }
+    root.addEventListener('mouseenter', () => { heroRot.paused = true; });
+    root.addEventListener('mouseleave', () => { heroRot.paused = false; });
+    root.addEventListener('focusin', () => { heroRot.paused = true; });
+    root.addEventListener('focusout', () => { heroRot.paused = false; });
+    let sx = 0, sy = 0, tracking = false;
+    root.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; tracking = true; heroRot.paused = true; });
+    root.addEventListener('pointerup', e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        heroRotGo(heroRot.idx + (dx < 0 ? 1 : -1));
+        heroRotStart();
+      }
+      heroRot.paused = !!(e.pointerType === 'mouse' && root.matches(':hover'));
+    });
+  }
+  root.dataset.sig = sig;
+  if (root.dataset.shown !== sig) {
+    root.dataset.shown = sig;
+    heroRot.idx = Math.min(heroRot.idx, slides.length - 1);
+    heroRotShow(heroRot.idx);
+  }
+  heroRotStart();
   return true;
 }
 

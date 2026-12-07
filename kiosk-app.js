@@ -1009,12 +1009,19 @@ window.goHome = goHome;
     return el && el.classList.contains('active');
   });
   const backHome = () => { if (onSubPage()) safeInvoke(goHome); };
-  window.addEventListener('pageshow', (e) => { if (e.persisted) backHome(); });
+  // أي رجوع للصفحة (bfcache أو استرجاع التاب بعد ما كان مفتوح على قسم) يبدأ من الرئيسية
+  window.addEventListener('pageshow', () => backHome());
+  window.addEventListener('popstate', () => backHome());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
-    if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000) backHome();
+    if (hiddenAt && Date.now() - hiddenAt > 60 * 1000) backHome();
     hiddenAt = 0;
   });
+  // فتح جديد للصفحة: الرئيسية هي الظاهرة دايمًا
+  const fresh = () => { if (!(location.hash || '').replace('#', '')) backHome(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fresh);
+  else setTimeout(fresh, 0);
+  window.addEventListener('load', fresh);
 })();
 
 /* ══════════════════════════════════════

@@ -462,3 +462,10 @@ html:has(#view-catering:not([hidden])){scroll-padding-top:88px}
   .prod-sizeprice-chip .sz-name{font-size:11px!important}
   #view-inner .prod-card .prod-name{min-height:45px!important}
 }
+
+/* ── ١٨) الكارت أقصر شوية: صورة الصنف بتتقص أضيق (نسبة ١.٧٥ بدل ٢٥٠:١٦٢)
+   عشان الكارت ينزل ٨px على الموبايل و١٢px على التابلت، من غير ما يتغير
+   العرض ولا الاسم ولا السعر. */
+#view-inner .prod-card .prod-img-wrap,
+#view-inner .prod-card.wide .prod-img-wrap,
+#view-inner .prod-card.tall .prod-img-wrap{aspect-ratio:1.75!important;height:auto!important}

@@ -68,7 +68,7 @@
 #view-inner #galleryBackBtn{
   display:flex!important;
   position:fixed!important;
-  top:calc(54px + env(safe-area-inset-top,0px))!important;
+  top:calc(84px + env(safe-area-inset-top,0px))!important;
   bottom:auto!important;
   right:12px!important;
   left:auto!important;

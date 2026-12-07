@@ -1473,6 +1473,22 @@ function heroRotStart() {
     heroRotGo(heroRot.idx + 1);
   }, HERO_ROT_INTERVAL);
 }
+function heroRotPaint(i) {
+  const root = heroRot.root;
+  if (!root) return;
+  const s = heroRot.slides[i] || {};
+  const tag = root.querySelector('.hr-tag');
+  if (tag) {
+    tag.classList.remove('is-in');
+    tag.textContent = s.tag || '';
+    void tag.offsetWidth;
+    tag.classList.add('is-in');
+  }
+  root.querySelectorAll('.hr-dot').forEach((d, k) => {
+    d.classList.toggle('is-on', k === i);
+    d.setAttribute('aria-selected', k === i ? 'true' : 'false');
+  });
+}
 async function heroRotShow(i) {
   const s = heroRot.slides[i];
   const root = heroRot.root;
@@ -1490,17 +1506,7 @@ async function heroRotShow(i) {
   next.classList.add('is-on');
   cur.classList.remove('is-on');
   heroRot.front = 1 - heroRot.front;
-  const tag = root.querySelector('.hr-tag');
-  if (tag) {
-    tag.classList.remove('is-in');
-    tag.textContent = s.tag;
-    void tag.offsetWidth;
-    tag.classList.add('is-in');
-  }
-  root.querySelectorAll('.hr-dot').forEach((d, k) => {
-    d.classList.toggle('is-on', k === i);
-    d.setAttribute('aria-selected', k === i ? 'true' : 'false');
-  });
+  heroRotPaint(i);
 }
 function heroRotGo(i) {
   const n = heroRot.slides.length;
@@ -1541,6 +1547,10 @@ function renderHeroRotator(hero) {
     heroRot.root = root;
     heroRot.idx = 0;
     heroRot.front = 0;
+    const buf = root.querySelectorAll('.hr-plate img');
+    buf[0].src = slides[0].plate;
+    buf[0].classList.add('is-on');
+    if (buf[1]) buf[1].src = (slides[1] || slides[0]).plate;
     const dots = root.querySelector('.hr-dots');
     if (slides.length > 1) {
       dots.innerHTML = slides.map((s, k) => '<button class="hr-dot" type="button" aria-label="' + escapeHtml(s.name) + '" data-i="' + k + '"></button>').join('');
@@ -1572,7 +1582,9 @@ function renderHeroRotator(hero) {
   if (root.dataset.shown !== sig) {
     root.dataset.shown = sig;
     heroRot.idx = Math.min(heroRot.idx, slides.length - 1);
-    heroRotShow(heroRot.idx);
+    const cur = root.querySelectorAll('.hr-plate img')[heroRot.front];
+    if (cur) { cur.src = slides[heroRot.idx].plate; cur.classList.add('is-on'); }
+    heroRotPaint(heroRot.idx);
   }
   heroRotStart();
   return true;

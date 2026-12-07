@@ -150,10 +150,19 @@ html,body{height:auto!important}
 /* 10) category-card labels use inline icons, never emoji (they render as empty boxes) */
 #homeGrid .hg-count .hg-ic{display:inline-block;vertical-align:-2px;margin-inline-end:4px;opacity:.95}
 
-/* 11) الديسكتوب فقط: الموقع بعرض ٧٤٠ في نص الشاشة، ونفس شكل التليفون الكبير.
+/* 11) الديسكتوب فقط: الموقع بعرض ٧٤٠ في نص الشاشة، والبانر بيمتص الطول الزايد.
    كل القواعد جوه الميديا كويري دي وبس — الموبايل مش بيتغير. */
 @media (min-width:900px){
-  #page-menu{width:740px!important;max-width:740px!important;margin-inline:auto!important;overflow-x:clip!important}
+  #page-menu{width:740px!important;max-width:740px!important;margin-left:auto!important;margin-right:auto!important;float:none!important;overflow-x:clip!important;
+    display:flex!important;flex-direction:column!important;min-height:100vh!important}
+  #page-menu #view-home.active{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+  #page-menu #view-home .home-menu{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+  #page-menu #view-home .home-menu > div[style]{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding-bottom:0!important}
+  #page-menu #view-home .home-grid{flex:0 0 auto!important}
+  #page-menu #view-home .home-promo{flex:1 1 auto!important;display:flex!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important}
+  #page-menu #view-home .home-promo .promo-banner{flex:1 1 auto!important;display:flex!important;min-height:0!important;overflow:hidden!important;background:#f2f2f0!important;border-radius:0!important;box-shadow:none!important}
+  #page-menu #view-home .home-promo .promo-img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:right center!important;transform:none!important}
+  #page-menu #view-home .scroll-more-indicator{display:none!important}
   .site-header{grid-template-columns:auto 1fr auto!important;padding:0 28px!important}
   .site-header .bt span{display:none!important}
   .site-header .bt b{font-size:22px!important}

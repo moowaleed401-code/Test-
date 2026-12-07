@@ -106,18 +106,24 @@ function loadAI() {
     var appMod = mods[0], aiMod = mods[1];
     var app = appMod.getApps().filter(function (a) { return a.name === 'anwar-bot-ai'; })[0]
       || appMod.initializeApp(FIREBASE_CONFIG, 'anwar-bot-ai');
-    /* App Check بمفتاح Fraud Defense (reCAPTCHA Enterprise) — مطلوب لطلبات Firebase AI Logic */
+    /* App Check بمفتاح Fraud Defense (reCAPTCHA Enterprise) — مطلوب لطلبات Firebase AI Logic.
+       بنحاول كذا مرة لأن سكريبت reCAPTCHA ممكن ميكونش اتحمّل في أول لحظة، والطلب من غيره بيرجع 401 */
     try {
       var acMod = mods[2];
-      if (!AC_STARTED) {
-        AC_STARTED = true;
-        AC_INST = acMod.initializeAppCheck(app, {
-          provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
-          isTokenAutoRefreshEnabled: true
-        });
+      for (var acTry = 0; acTry < 4; acTry++) {
+        try {
+          if (!AC_INST) {
+            AC_INST = acMod.initializeAppCheck(app, {
+              provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
+              isTokenAutoRefreshEnabled: true
+            });
+          }
+          await acMod.getToken(AC_INST, false);
+          break;
+        } catch (e) {
+          await new Promise(function (r) { setTimeout(r, 700); });
+        }
       }
-      /* نستنى أول توكن قبل أول طلب — من غيره الطلب بيروح بدون هيدر App Check ويرجع 401 */
-      if (AC_INST) { try { await acMod.getToken(AC_INST, false); } catch (e) {} }
     } catch (e) { /* لو فشل، الطلب هيرجع خطأ واضح */ }
     var ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
     return { aiMod: aiMod, ai: ai };

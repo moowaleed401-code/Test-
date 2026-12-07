@@ -349,9 +349,16 @@ html,body{height:auto!important}
 #pgCatering .pg-pk .pg-guests{font-size:12px;color:#6b6b68;font-weight:600;margin:0 0 10px}
 #pgCatering .pg-pk ul{gap:7px!important;margin:0!important;padding:0!important}
 #pgCatering .pg-pk ul li{font-size:13px!important;line-height:1.45}
-#pgCatering .pg-pk .pg-tag{position:absolute;top:12px;inset-inline-start:12px;z-index:3;background:rgba(255,255,255,.94);color:#8c0f14;border-radius:999px;padding:5px 11px;font-size:10px;font-weight:800;letter-spacing:.05em;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+/* الـ badge بتاع "الأكثر طلباً" قعد تحت الصورة وفوق اسم الباقة، مش فوق الصورة،
+   عشان ما يغطيش الصورة ولا يتعارك معاها. الباقة المميزة بس هي اللي عندها badge. */
+#pgCatering .pg-pk .pg-tag{
+  position:static!important;z-index:2;display:inline-block!important;align-self:flex-start;
+  margin:0 18px 8px!important;background:#fbeaea;color:#8c0f14;border-radius:999px;
+  padding:4px 11px;font-size:10px;font-weight:800;letter-spacing:.05em;box-shadow:none;
+}
 #pgCatering .pg-pk:nth-child(1)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/lqaowujutalkfwgthuah.jpg)}
-#pgCatering .pg-pk:nth-child(2)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/ibb-FB-IMG-1779778686523.jpg)}
+/* صورة الباقة المميزة: صورة بتغطي الشريط كله زي الباقتين، بدل صورة الخلفية البيضا */
+#pgCatering .pg-pk:nth-child(2)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/ibb-FB-IMG-1779778739654.jpg)}
 #pgCatering .pg-pk:nth-child(3)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/fqfez3a0ako518ivtc1l.jpg)}
 
 /* Desktop (601px and up): the very same mobile cards, laid out in a grid.
@@ -374,6 +381,7 @@ html,body{height:auto!important}
   #pgCatering .pg-pk{display:flex!important;flex-direction:column!important;padding-top:112px!important}
   #pgCatering .pg-pk::before,#pgCatering .pg-pk::after{height:136px}
   #pgCatering .pg-pk .pg-body{flex:1 1 auto;padding:0 16px 16px!important}
+  #pgCatering .pg-pk .pg-tag{margin:0 16px 8px!important}
   #pgCatering .pg-pk h3{font-size:18px}
   #pgCatering .pg-pk ul li{font-size:12.5px!important}
 }

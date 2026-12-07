@@ -1594,7 +1594,7 @@ function renderHeroRotator(hero) {
 const PROMO_PLATES = {
   'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp?v=20261208',
   'فطير مشلتت': 'img/hero/plates/feteer.webp?v=20261208',
-  'قوالب الكيك': 'img/hero/plates/cakes.webp',
+  'قوالب الكيك': 'img/hero/plates/cakes.webp?v=20261208',
   'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
   'البيتزا': 'img/hero/plates/pizza.webp',
   'نواشف': 'img/hero/plates/nawashif.webp?v=20261208',

@@ -133,16 +133,16 @@ const REPO_CAT_IMAGES = {
 function repoCatSlug(cat) {
   return REPO_CAT_IMAGES[String((cat && cat.name) || '').trim()] || '';
 }
-/* كارت القسم: 250×162 (1×) و500×324 (2×) من نفس الصورة */
+/* كارت القسم: 4:3 — 250×188 (1×) و500×375 (2×) من نفس الصورة */
 function catImgAttrs(cat) {
   const slug = repoCatSlug(cat);
   if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
-  return ` src="img/cat/${slug}-500x324.jpg" srcset="img/cat/${slug}-250x162.jpg 1x, img/cat/${slug}-500x324.jpg 2x"`;
+  return ` src="img/cat/${slug}-500x375.jpg" srcset="img/cat/${slug}-250x188.jpg 1x, img/cat/${slug}-500x375.jpg 2x"`;
 }
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
   const slug = repoCatSlug(cat);
-  return slug ? `img/cat/${slug}-500x324.jpg` : cldOptimize((cat && cat.imageUrl) || '', 500);
+  return slug ? `img/cat/${slug}-500x375.jpg` : cldOptimize((cat && cat.imageUrl) || '', 500);
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {

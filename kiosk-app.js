@@ -1430,18 +1430,9 @@ function renderHeroSlider(hero) {
    مفيش سلايد غير للأقسام اللي ليها صورة طبق حقيقية في HERO_PLATES.
 ══════════════════════════════════════ */
 const HERO_PLATES = {
-  'قوالب الكيك': 'img/hero/plates/cakes.webp',
-  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
-  'المشروبات والتحلية': 'img/hero/plates/drinks.webp',
-  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp',
-  'فطير مشلتت': 'img/hero/plates/feteer.webp',
-  'نواشف': 'img/hero/plates/nawashif.webp',
-  'المكسرات': 'img/hero/plates/nuts.webp',
-  'عروضنا': 'img/hero/plates/offers.webp',
-  'مواد غذائية': 'img/hero/plates/pantry.webp',
-  'البيتزا': 'img/hero/plates/pizza.webp',
-  'حلويات غربية': 'img/hero/plates/western.webp',
-  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp'
+  /* سلايد بيتفعّل بس لما يكون فيه صورة طبق حقيقية في img/hero/plates/
+     الأسماء المتوقعة: cakes chocolate drinks fatayer feteer nawashif nuts offers pantry pizza western sharqiya
+     لحد ما تنزل الصور، مفيش سلايدات والهيرو بيفضل زي ما هو. */
 };
 const HERO_TAGLINES = {
   'قوالب الكيك': 'قوالب كيك لكل مناسبة',

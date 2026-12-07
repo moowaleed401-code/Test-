@@ -332,7 +332,7 @@
 /* Collapsible sidebar: ≥1024px open by default (choice remembered); 651–1023px collapsed, opens as overlay; phones use the dock. */
 (function () {
   'use strict';
-  var KEY = 'anwarNavCollapsed', big = window.matchMedia('(min-width:1024px)'), phone = window.matchMedia('(max-width:650px)');
+  var KEY = 'anwarNavCollapsed2', big = window.matchMedia('(min-width:1024px)'), phone = window.matchMedia('(max-width:650px)');
   function init() {
     var root = document.getElementById('appRoot'), ov = document.getElementById('adminOverlay');
     var side = root && root.querySelector(':scope > .sidebar');
@@ -345,13 +345,14 @@
     function set(c, save) {
       root.classList.toggle('nav-collapsed', c);
       b.setAttribute('aria-expanded', String(!c)); b.title = c ? 'إظهار القائمة' : 'إخفاء القائمة';
-      back.classList.toggle('show', !c && !big.matches && !phone.matches);
+      back.classList.toggle('show', false);   /* الشريط بقى جوّه الشبكة مش فوق المحتوى، فمش محتاجين تعتيم */
       if (save) { try { localStorage.setItem(KEY, c ? '1' : '0'); } catch (e) {} }
     }
-    function auto() { set(big.matches ? saved() : true, false); }
-    b.addEventListener('click', function () { set(!root.classList.contains('nav-collapsed'), big.matches); });
-    back.addEventListener('click', function () { set(true, false); });
-    side.addEventListener('click', function (e) { if (!big.matches && !phone.matches && e.target.closest('.nav-item,.logout-btn')) set(true, false); });
+    /* القائمة بتفضل مفتوحة والاسم جنب الأيقونة على كل مقاس فيه مساحة (تابلت وديسكتوب)،
+       والقرار اللي بيتاخد بالزرار هو اللي بيتحفظ. الموبايل شريط علوي ومش بيتأثر. */
+    function auto() { set(saved(), false); }
+    b.addEventListener('click', function () { set(!root.classList.contains('nav-collapsed'), true); });
+    back.addEventListener('click', function () { set(false, true); });
     big.addEventListener('change', auto); phone.addEventListener('change', auto);
     auto();
   }

@@ -3461,7 +3461,7 @@ img { -webkit-user-drag: none; }
 <script type="module" src="./firebase-app.js?v=20261207-6"></script>
 <script type="module" src="./kiosk-app.js?v=20261207-18"></script>
 <script type="module" src="./admin.js?v=20261207-6"></script>
-<script src="./enhancements.js?v=20261207-1" defer></script>
+<script src="./enhancements.js?v=20261207-2" defer></script>
 
 
 <style id="admin-sidebar-width-final">
@@ -3637,8 +3637,10 @@ img { -webkit-user-drag: none; }
 }
 /* tablets: sidebar sits collapsed (68px) and opens as an overlay with a backdrop */
 @media (min-width:651px) and (max-width:1023px){
-  #adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 68px !important}
-  #adminOverlay#adminOverlay #appRoot.show:not(.nav-collapsed) > .sidebar.rail{box-shadow:-18px 0 48px rgba(0,0,0,.22) !important}
+  /* التابلت بقى زي الديسكتوب: الشريط واخد مساحته في الشبكة بالاسم والأيقونة،
+     ومش بيغطي المحتوى. لو المستخدم ضغط "إخفاء" بيتصغّر لـ 68px. */
+  #adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) var(--nav-w) !important}
+  #adminOverlay#adminOverlay #appRoot.show:not(.nav-collapsed) > .sidebar.rail{box-shadow:none !important}
 }
 @media (max-width:650px){
   #adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"main" !important}

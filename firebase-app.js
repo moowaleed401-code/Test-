@@ -426,6 +426,9 @@ export const liveState = {
   products: {},     // { categoryId: [products...] }
   offers: [],       // عروضنا — منفصلة عن المنتجات، مرتبطة بقسم displayType:'offers'
   heroSettings: mergeHeroSettings(),
+  /* true بعد ما إعدادات الموقع المحفوظة توصل من Firebase. محررات الأدمن
+     بتستنى الراية دي قبل ما تفتح، عشان مستند مش محمّل ما يتكتبش فوقه فاضي. */
+  heroLoaded: false,
   seoSettings: null,
   lastGoodAt: null,
   isOnline: navigator.onLine,
@@ -476,14 +479,18 @@ function loadSettingsDocs() {
   if (settingsLoadInFlight) return settingsLoadInFlight;
   settingsLoadInFlight = (async () => {
     try {
-      let heroSnap = null;
-      try { heroSnap = await getDocWarm(doc(db, "siteSettings", "hero")); }
+      let heroSnap = null, heroReadOk = false;
+      try { heroSnap = await getDocWarm(doc(db, "siteSettings", "hero")); heroReadOk = true; }
       catch (err) { console.warn("Hero settings unavailable; using default hero.", err); }
       if (!heroSnap || !heroSnap.exists()) {
         const fallbackSnap = await getDocWarm(doc(db, "categories", "system_hero_settings")).catch(() => null);
         if (fallbackSnap && fallbackSnap.exists()) heroSnap = fallbackSnap;
       }
-      if (heroSnap && heroSnap.exists()) liveState.heroSettings = mergeHeroSettings(heroSnap.data());
+      if (heroSnap && heroSnap.exists()) { liveState.heroSettings = mergeHeroSettings(heroSnap.data()); heroReadOk = true; }
+      /* القراءة نجحت (حتى لو المستند لسه مش موجود) = الإعدادات معروفة ومحفوظة.
+         لو القراءة فشلت (نت مقطوع / حد القراءة اليومي)، الراية بتفضل مقفولة
+         ومحررات الأدمن بترفض الحفظ بدل ما تكتب محتوى فاضي فوق المحفوظ. */
+      liveState.heroLoaded = heroReadOk;
       const seoSnap = await getDocWarm(doc(db, "siteSettings", "seo")).catch(err => {
         console.warn("SEO settings unavailable; using defaults.", err);
         return null;
@@ -496,6 +503,8 @@ function loadSettingsDocs() {
   })();
   return settingsLoadInFlight;
 }
+/* إعادة قراءة الإعدادات (زر «إعادة المحاولة» في محررات الأدمن). */
+export const reloadSettings = loadSettingsDocs;
 
 async function _fetchMenuData() {
   try {
@@ -1019,8 +1028,32 @@ onAuthStateChanged(auth, async (user) => {
 /* ══════════════════════════════════════
    إعدادات الـ Hero — مستند واحد فقط siteSettings/hero
 ══════════════════════════════════════ */
-async function _saveHeroSettings(settings) {
+/* هل فيه محتوى محفوظ في صفحات الموقع (الفروع / الكيترنج / تابعنا)؟ */
+function heroPagesHaveContent(p) {
+  const r = p && typeof p === 'object' ? p : {};
+  const has = (x) => Array.isArray(x) && x.length > 0;
+  const b = r.branches || {}, c = r.catering || {}, s = r.social || {};
+  if (has(b.items) || has(c.occasions) || has(c.packages) || has(c.steps) || has(s.gallery)) return true;
+  return !!(b.title || b.sub || b.eyebrow || b.heroImage || c.title || c.sub || c.eyebrow || c.heroImage
+    || s.title || s.sub || s.eyebrow || s.heroImage || c.quoteTitle || c.quoteText || s.contactTitle || s.contactText);
+}
+
+async function _saveHeroSettings(settings, opts = {}) {
   const clean = mergeHeroSettings(settings);
+  /* حاجز 1: مفيش حفظ قبل ما الإعدادات المحفوظة تتحمّل. ده اللي كان بيسمح
+     لمحرر «صفحات الموقع» إنه ينشر نسخة فاضية لو المستند ما وصلش. */
+  if (!liveState.heroLoaded) {
+    const err = new Error('إعدادات الموقع لسه ما اتحملتش من Firebase — الحفظ اتوقف. حدّث الصفحة أو اضغط «إعادة المحاولة».');
+    err.code = 'settings-not-loaded';
+    throw err;
+  }
+  /* حاجز 2: ممنوع استبدال محتوى محفوظ بنسخة فاضية من غير تأكيد صريح. */
+  if (heroPagesHaveContent(liveState.heroSettings && liveState.heroSettings.pages)
+    && !heroPagesHaveContent(clean.pages) && opts.allowEmptyPages !== true) {
+    const err = new Error('المحرر فاضي تمامًا بس فيه محتوى محفوظ للفروع/الكيترنج — الحفظ اتوقف عشان المحتوى ما يتمسحش بالغلط.');
+    err.code = 'empty-pages-blocked';
+    throw err;
+  }
   try {
     await setDoc(doc(db, "siteSettings", "hero"), { ...clean, updatedAt: serverTimestamp() });
   } catch (primaryErr) {
@@ -1044,6 +1077,7 @@ async function _saveHeroSettings(settings) {
     }
   }
   liveState.heroSettings = clean;
+  liveState.heroLoaded = true;
   return clean;
 }
 

@@ -4,7 +4,7 @@ import {
   createProduct, updateProduct, deleteProduct,
   reorderCategories, reorderProducts,
   createOffer, updateOffer, deleteOffer, reorderOffers,
-  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer } from "./firebase-app.js?v=20261207-5";
+  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer, reloadSettings } from "./firebase-app.js?v=20261207-6";
 
 
 /* ── قفل أوفرلاي الأدمن ──
@@ -358,6 +358,13 @@ function renderSiteSettings() {
       </div>`;
   }
   const back = `<div class="settings-section-head"><button class="settings-back" id="settingsBackBtn">→</button><div><h2 style="font-size:18px;font-weight:900">${settingsTitleOf(settingsSection)}</h2><p class="panel-sub">الإعدادات العامة للموقع</p></div></div>`;
+  /* محررات الـ Hero/السلايدر/البانر/الشبكة/الروابط/الصفحات كلها بتتبني من
+     liveState.heroSettings. لو المستند لسه ما وصلش (أو القراءة فشلت) المحرر
+     بيبان فاضي، وأي «حفظ ونشر» كان بيكتب النسخة الفاضية فوق المحفوظ.
+     هنا بنمنع فتح المحرر أصلًا قبل ما الإعدادات توصل. */
+  if (['hero', 'slider', 'promo', 'homegrid', 'drawer', 'pages'].includes(settingsSection) && !liveState.heroLoaded) {
+    return back + `<div class="panel"><div class="panel-head"><div><h3>جاري تحميل الإعدادات…</h3><p class="panel-sub">الإعدادات بتتقرأ من Firebase. المحرر مش هيفتح قبل ما المحتوى المحفوظ يوصل، عشان أي حفظ ما يمسحش اللي موجود.</p></div></div><button class="btn gold" id="settingsRetryBtn">إعادة المحاولة</button></div>`;
+  }
   if (settingsSection === 'hero') return back + renderHeroSettings();
   if (settingsSection === 'slider') return back + renderSliderSettings();
   if (settingsSection === 'promo') return back + renderPromoSettings();
@@ -1715,6 +1722,14 @@ function wireContentEvents() {
     render();
   }));
   $('#settingsBackBtn')?.addEventListener('click', () => { resetHomeDrafts(); settingsSection='hub'; render(); });
+  $('#settingsRetryBtn')?.addEventListener('click', async () => {
+    const btn = $('#settingsRetryBtn'); if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري إعادة المحاولة…'; }
+    try { await reloadSettings(); } catch (e) { console.error('reload settings', e); }
+    resetHomeDrafts();
+    renderContentOnly();
+    if (liveState.heroLoaded) showToast('✅ الإعدادات وصلت');
+    else showToast('⚠️ الإعدادات لسه ما وصلتش — جرّب تحديث الصفحة');
+  });
   $('#refreshMediaBtn')?.addEventListener('click', () => renderContentOnly());
   $$('.media-copy').forEach(btn => btn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(btn.dataset.url || ''); showToast('✅ اتنسخ رابط الصورة'); } catch { showToast('⚠️ المتصفح منع النسخ التلقائي'); } }));
   $('#exportBackupBtn')?.addEventListener('click', async () => {
@@ -2265,10 +2280,12 @@ function homeSaveError(err) {
   let msg = err?.message || err?.code || 'حصل خطأ في الحفظ';
   if (err?.code === 'permission-denied') msg = 'Firebase رفض الكتابة على siteSettings/hero. لازم Rules تسمح للأدمن بالكتابة.';
   else if (err?.code === 'unauthenticated') msg = 'جلسة الأدمن انتهت. سجّل الدخول مرة ثانية.';
+  else if (err?.code === 'settings-not-loaded') msg = 'إعدادات الموقع لسه ما اتحملتش من Firebase — الحفظ اتوقف. حدّث الصفحة أو اضغط «إعادة المحاولة».';
+  else if (err?.code === 'empty-pages-blocked') msg = 'المحرر فاضي تمامًا بس فيه محتوى محفوظ — الحفظ اتوقف عشان المحتوى ما يتمسحش بالغلط.';
   showToast('⚠️ ' + msg);
 }
-async function homeCommit(next, okMsg) {
-  const saved = await saveHeroSettings(next);
+async function homeCommit(next, okMsg, opts) {
+  const saved = await saveHeroSettings(next, opts);
   liveState.heroSettings = saved || next;
   window.dispatchEvent(new CustomEvent('hero-settings-updated'));
   showToast(okMsg);
@@ -2657,6 +2674,14 @@ function wirePagesSettings() {
     }
     const btn = $('#pgSave'); btn.disabled = true; btn.textContent = '⏳ جاري الحفظ…';
     try { await homeCommit({ ...(liveState.heroSettings || {}), pages: pagesDraft }, '✅ تم نشر صفحات الموقع'); pagesDraft = null; renderContentOnly(); }
-    catch (err) { homeSaveError(err); btn.disabled = false; btn.textContent = '💾 حفظ ونشر'; }
+    catch (err) {
+      if (err?.code === 'empty-pages-blocked') {
+        if (confirm('المحرر فاضي تمامًا، بس فيه محتوى محفوظ للفروع/الكيترنج. لو كمّلت، المحتوى المحفوظ هيتمسح. متأكد إن ده اللي عايزه؟')) {
+          try { await homeCommit({ ...(liveState.heroSettings || {}), pages: pagesDraft }, '✅ تم نشر صفحات الموقع', { allowEmptyPages: true }); pagesDraft = null; renderContentOnly(); return; }
+          catch (err2) { homeSaveError(err2); }
+        } else { showToast('✅ الحفظ اتوقف — المحتوى المحفوظ زي ما هو'); }
+      } else homeSaveError(err);
+      btn.disabled = false; btn.textContent = '💾 حفظ ونشر';
+    }
   });
 }

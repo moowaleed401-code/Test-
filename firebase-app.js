@@ -62,6 +62,7 @@ fetchMenuData = async function () {
     onDataRefreshed();
     __cachedMenuNotice(true);
     try { window.__menuSource = 'cache'; } catch (e) {}
+     setTimeout(() => { onDataRefreshed(); __cachedMenuNotice(true); }, 400);
   }
   return ok;
 };

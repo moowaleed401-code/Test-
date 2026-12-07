@@ -92,30 +92,35 @@ import { KB } from './admin-bot-knowledge.js?v=1';
   /* ── معرفة اللوحة: بحث في خريطة الإعدادات ─────────────────── */
   var QUESTION = /(فين|ازاي|ازاى|إزاي|ليه|ليش|ايه|إيه|هل|ممكن|الفرق|معني|معنى|بيعمل|بتعمل|بتاع|خيار|اعداد|أعداد|اعدادات|فاضي|مش بيظهر|مش ظاهر|مش شغال|مش بيتحفظ|اغير|أغير|اعدل|أعدل|اضيف|أضيف|ازود|أزود|بتاع ايه)/;
 
-  function findTopic(nq) {
-    if (!nq) return null;
-    var best = null, bestScore = 0;
+  function findTopics(nq) {
+    if (!nq) return [];
+    var scored = [];
     KB.forEach(function (t) {
       var s = 0, hit = 0;
       (t.k || []).forEach(function (kw) {
         var nk = norm(kw);
         if (!nk) return;
-        if (nq === nk) { s += 80; hit++; }
-        else if (nq.indexOf(nk) !== -1) { s += 24 + Math.min(20, nk.length); hit++; }
-        else if (nk.indexOf(nq) !== -1 && nq.length >= 5) { s += 14; hit++; }
-        else {
-          var nw = nk.split(' '), qw = nq.split(' '), m = 0;
-          qw.forEach(function (w) { if (w.length > 2 && nw.indexOf(w) !== -1) m++; });
-          if (m) { s += m * 6; hit++; }
+        if (nq === nk) { s += 90; hit++; return; }
+        if (nq.indexOf(nk) !== -1) {
+          s += 26 + Math.min(24, nk.length * 1.5) + (nk.indexOf(' ') !== -1 ? 12 : 0);
+          hit++; return;
         }
+        if (nk.indexOf(nq) !== -1 && nq.length >= 5) { s += 16; hit++; return; }
+        var nw = nk.split(' '), qw = nq.split(' '), m = 0;
+        qw.forEach(function (w) { if (w.length > 2 && nw.indexOf(w) !== -1) m++; });
+        if (m) { s += m * 7; hit++; }
       });
-      if (hit > 1) s += 8;
+      if (hit > 1) s += 10;
       var nt = norm(t.title);
-      if (nt && nq.indexOf(nt) !== -1) s += 30;
-      if (s > bestScore) { bestScore = s; best = t; }
+      if (nt && nq.indexOf(nt) !== -1) s += 34;
+      s = s * (t.pri || 1);
+      if (s > 0) scored.push({ t: t, s: s });
     });
-    return bestScore >= 26 ? best : null;
+    scored.sort(function (a, b) { return b.s - a.s; });
+    return scored.filter(function (x) { return x.s >= 26; }).map(function (x) { return x.t; });
   }
+
+  function findTopic(nq) { return findTopics(nq)[0] || null; }
 
   function allProducts(st) {
     var out = [];
@@ -147,8 +152,8 @@ import { KB } from './admin-bot-knowledge.js?v=1';
 
     /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
     if (raw && QUESTION.test(nq)) {
-      var qTopic = findTopic(nq);
-      if (qTopic) return { kind: 'answer', topic: qTopic };
+      var qList = findTopics(nq);
+      if (qList.length) return { kind: 'answer', topic: qList[0], also: qList.slice(1, 3) };
     }
 
     if (R.help.test(nq) || !raw) {
@@ -240,8 +245,8 @@ import { KB } from './admin-bot-knowledge.js?v=1';
       };
     }
 
-    var t2 = findTopic(nq);
-    if (t2) return { kind: 'answer', topic: t2 };
+    var qList2 = findTopics(nq);
+    if (qList2.length) return { kind: 'answer', topic: qList2[0], also: qList2.slice(1, 3) };
 
     return { kind: 'help' };
   }
@@ -425,7 +430,7 @@ import { KB } from './admin-bot-knowledge.js?v=1';
     } catch (e) { log(e); }
   }
 
-  function answerCard(t) {
+  function answerCard(t, also) {
     var card = document.createElement('div');
     card.className = 'anwar-abot-card anwar-abot-answer';
     var h = document.createElement('div');
@@ -453,6 +458,19 @@ import { KB } from './admin-bot-knowledge.js?v=1';
       card.appendChild(row);
       go.addEventListener('click', function () { go.disabled = true; go.textContent = 'اتفتحت'; goTo(t); });
     }
+    if (also && also.length) {
+      var chips = document.createElement('div');
+      chips.className = 'anwar-abot-card-actions anwar-abot-chips';
+      also.forEach(function (o) {
+        var c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'anwar-abot-chip';
+        c.textContent = 'قصدك: ' + o.title;
+        c.addEventListener('click', function () { answerCard(o, []); });
+        chips.appendChild(c);
+      });
+      card.appendChild(chips);
+    }
     els.log.appendChild(card);
     els.log.scrollTop = els.log.scrollHeight;
   }
@@ -475,7 +493,7 @@ import { KB } from './admin-bot-knowledge.js?v=1';
         confirmCard(plan);
         return;
       }
-      if (plan.kind === 'answer') { answerCard(plan.topic); return; }
+      if (plan.kind === 'answer') { answerCard(plan.topic, plan.also); return; }
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
       if (plan.kind === 'info') { msg(plan.text); return; }
       if (plan.kind === 'backup') {
@@ -547,5 +565,5 @@ import { KB } from './admin-bot-knowledge.js?v=1';
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.anwarAdminBot = { parse: parse, handle: handle, apply: apply, ask: function (q) { return findTopic(norm(q)); }, topics: KB };
+  window.anwarAdminBot = { parse: parse, handle: handle, apply: apply, ask: function (q) { return findTopics(norm(q)); }, topics: KB };
 })();

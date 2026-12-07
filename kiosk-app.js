@@ -1590,12 +1590,118 @@ function renderHeroRotator(hero) {
 }
 
 /* ── البانر الترويجي (بيظهر بس لو متفعّل وفيه صورة) ── */
+/* ═══ البانر السفلي: نفس خلفية Moo بالظبط + طبق بيتغيّر + كلام حقيقي ═══ */
+const PROMO_PLATES = {
+  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp',
+  'فطير مشلتت': 'img/hero/plates/feteer.webp',
+  'قوالب الكيك': 'img/hero/plates/cakes.webp',
+  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
+  'البيتزا': 'img/hero/plates/pizza.webp',
+  'نواشف': 'img/hero/plates/nawashif.webp',
+  'المكسرات': 'img/hero/plates/nuts.webp',
+  'مواد غذائية': 'img/hero/plates/pantry.webp',
+  'عروضنا': 'img/hero/plates/offers.webp',
+  'المشروبات والتحلية': 'img/hero/plates/drinks.webp',
+  'حلويات غربية': 'img/hero/plates/western.webp',
+  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
+};
+const PROMO_ROT_INTERVAL = 5200;
+const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false };
+function promoRotSlides() {
+  const out = [];
+  (liveState.categories || []).forEach(c => {
+    const name = String((c && c.name) || '').trim();
+    const plate = PROMO_PLATES[name];
+    if (!plate) return;
+    out.push({ name, plate, tag: HERO_TAGLINES[name] || '' });
+  });
+  return out;
+}
+function promoRotStop() { if (promoRot.timer) { clearInterval(promoRot.timer); promoRot.timer = null; } }
+function promoRotStart() {
+  promoRotStop();
+  if (promoRot.slides.length < 2 || reducedMotionMQ.matches) return;
+  promoRot.timer = setInterval(() => {
+    if (promoRot.paused || document.hidden || promoRot.busy) return;
+    promoRotShow(promoRot.idx + 1);
+  }, PROMO_ROT_INTERVAL);
+}
+function promoRotPaint(i) {
+  const root = promoRot.root;
+  if (!root) return;
+  const s = promoRot.slides[i] || {};
+  const tag = root.querySelector('.pr-tag');
+  if (tag) {
+    tag.classList.remove('is-in');
+    tag.textContent = s.tag || '';
+    void tag.offsetWidth;
+    tag.classList.add('is-in');
+  }
+}
+async function promoRotShow(i) {
+  const root = promoRot.root;
+  if (!root || !promoRot.slides.length) return;
+  const n = promoRot.slides.length;
+  const k = ((i % n) + n) % n;
+  const s = promoRot.slides[k];
+  const imgs = root.querySelectorAll('.pr-plate img');
+  if (imgs.length < 2) return;
+  const next = imgs[1 - promoRot.front], cur = imgs[promoRot.front];
+  promoRot.busy = true;
+  try {
+    if (next.getAttribute('src') !== s.plate) {
+      next.src = s.plate;
+      if (next.decode) { try { await next.decode(); } catch (e) {} }
+    }
+  } finally { promoRot.busy = false; }
+  next.classList.add('is-on');
+  cur.classList.remove('is-on');
+  promoRot.front = 1 - promoRot.front;
+  promoRot.idx = k;
+  promoRotPaint(k);
+}
+function promoRotBuild(el, slides) {
+  promoRotStop();
+  promoRot.slides = slides;
+  promoRot.idx = 0;
+  promoRot.front = 0;
+  promoRot.paused = false;
+  const root = el.querySelector('.pr-rot');
+  if (!root) return;
+  promoRot.root = root;
+  const buf = root.querySelectorAll('.pr-plate img');
+  buf[0].src = slides[0].plate;
+  buf[0].classList.add('is-on');
+  if (buf[1]) buf[1].src = (slides[1] || slides[0]).plate;
+  promoRotPaint(0);
+  if (!root.dataset.wired) {
+    root.dataset.wired = '1';
+    root.addEventListener('mouseenter', () => { promoRot.paused = true; });
+    root.addEventListener('mouseleave', () => { promoRot.paused = false; });
+    root.addEventListener('focusin', () => { promoRot.paused = true; });
+    root.addEventListener('focusout', () => { promoRot.paused = false; });
+  }
+  promoRotStart();
+}
 function renderPromoBanner() {
   const el = document.getElementById('homePromo');
   if (!el) return;
   const b = (liveState.heroSettings && liveState.heroSettings.promoBanner) || {};
-  if (!(b.enabled === true && b.imageUrl)) { el.hidden = true; el.innerHTML = ''; return; }
+  if (!(b.enabled === true && b.imageUrl)) { el.hidden = true; el.innerHTML = ''; promoRotStop(); return; }
   const href = hsSafeHref(b.linkUrl);
+  const pSlides = promoRotSlides();
+  if (pSlides.length) {
+    const inner =
+      `<div class="pr-bg" style="background-image:url('${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}')"></div>` +
+      '<div class="pr-plate"><img alt="" decoding="async" fetchpriority="high"><img alt="" decoding="async"></div>' +
+      '<div class="pr-copy"><div class="pr-h">حلويات لبنانية طازة كل يوم</div><div class="pr-s">من الفرن لعندك</div><div class="pr-tag" aria-live="polite"></div></div>';
+    el.innerHTML = href
+      ? `<a class="promo-banner pr-rot" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="عرض ترويجي">${inner}</a>`
+      : `<div class="promo-banner pr-rot">${inner}</div>`;
+    el.hidden = false;
+    promoRotBuild(el, pSlides);
+    return;
+  }
   const img = `<img class="promo-img" src="${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}" alt="" loading="lazy" decoding="async"/>`;
   el.innerHTML = href
     ? `<a class="promo-banner" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="عرض ترويجي">${img}</a>`

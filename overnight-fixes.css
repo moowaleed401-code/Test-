@@ -195,8 +195,8 @@ html,body{height:auto!important}
 
 /* 16) المقاسات الأصلية زي ما هي: الهيرو بمقاسه، البانر رفيع بطبيعته، الكروت والمسافات على حالهم */
 #page-menu #view-home .menu-hero{flex:0 0 auto!important}
-#page-menu #view-home .home-menu{flex:0 0 auto!important}
-#page-menu #view-home .home-menu > div[style]{flex:0 0 auto!important}
+#page-menu #view-home .home-menu{flex:25 0 auto!important}
+#page-menu #view-home .home-menu > div[style]{flex:1 1 auto!important}
 #page-menu #view-home .home-grid{flex:0 0 auto!important}
 #page-menu #view-home .home-promo{flex:0 0 auto!important;display:block!important}
 #page-menu #view-home .home-promo .promo-banner{display:block!important;height:auto!important;overflow:hidden!important}
@@ -204,8 +204,12 @@ html,body{height:auto!important}
 
 /* 17) الفراغ الزايد بيتقسم: ربع مسافة بين آخر صف كروت والبانر، وتلات أرباع للشريط تحت الهيرو
    الاتنين بيتكبروا ويصغروا بنفس النسبة مع طول الشاشة، والبانر لازق في آخر الصفحة */
-#page-menu #view-home .home-banner-gap{flex:25 1 0!important;min-height:0!important}
+#page-menu #view-home .home-banner-gap{flex:1 1 0!important;min-height:0!important}
 #page-menu #view-home:has(#homePromo[hidden]) .home-banner-gap{flex-grow:0!important}
 #page-menu #view-home .home-promo-band{flex:75 1 0!important;min-height:96px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:12px 28px!important;background:transparent!important;text-align:center!important}
 #page-menu #view-home .home-promo-band .hpb-title{margin:0!important;font-family:'Aref Ruqaa','Lalezar','Cairo',serif!important;font-weight:700!important;font-size:clamp(26px,5vw,46px)!important;line-height:1.3!important;color:#1a1a1a!important}
 #page-menu #view-home .home-promo-band .hpb-line{margin:0!important;font-family:'Cairo','Tajawal',sans-serif!important;font-weight:500!important;font-size:clamp(14px,1.8vw,18px)!important;line-height:1.6!important;color:#1a1a1a!important;max-width:560px!important}
+
+@media (max-width:389px){
+#page-menu #view-home .home-promo-band{min-height:auto!important}
+}

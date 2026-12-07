@@ -73,7 +73,7 @@ fetchMenuData = async function () {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, collection, doc, getDocs, getDoc, addDoc, updateDoc, deleteDoc,
-  query, where, orderBy, serverTimestamp, writeBatch, setDoc, Timestamp
+  query, where, orderBy, serverTimestamp, writeBatch, setDoc, Timestamp, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {
   initializeAuth, browserSessionPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged
@@ -226,7 +226,7 @@ const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 
 /* ── إعدادات قابلة للتعديل ── */
 const POLL_INTERVAL_MS = 2 * 60 * 1000;   // فحص رقم النسخة كل دقيقتين (قراءة واحدة بس)
-const FULL_REFRESH_EVERY = 15;           // قراءة كاملة كل 30 دقيقة كشبكة أمان
+const FULL_REFRESH_EVERY = 120;          // قراءة كاملة كل 4 ساعات كشبكة أمان (الفحص الدوري بيقرا رقم النسخة بس)
 const ADMIN_IDLE_LOGOUT_MS = 5 * 60 * 1000; // تسجيل خروج تلقائي بعد 5 دقايق بلا حركة داخل لوحة الأدمن
 
 /* ══════════════════════════════════════
@@ -715,13 +715,23 @@ async function readStamp() {
 }
 async function bumpVersion() {
   const v = Date.now();
-  try { await setDoc(doc(db, "siteSettings", "version"), { v }); } catch (e) { console.warn("version stamp failed:", e?.code || e); }
-  try { await rebuildMenuDoc(v); } catch (e) { console.warn("menu document rebuild failed:", e?.code || e); }
+  const menuDoc = __buildMenuDoc(v);
+  /* رقم النسخة والمستند المجمّع بيتكتبوا في معاملة واحدة: القارئ مستحيل يشوف رقم جديد
+     مع مستند قديم، أو العكس. لو المعاملة فشلت بنكتب الرقم لوحده (القارئ ساعتها بيرجع
+     لمسار الـcollections اللي فيه نفس البيانات الصح) ونحاول نبني المستند تاني. */
+  try {
+    await runTransaction(db, async (tx) => {
+      tx.set(doc(db, "siteSettings", "version"), { v });
+      tx.set(doc(db, "siteSettings", "menu"), menuDoc);
+    });
+  } catch (e) {
+    console.warn("atomic version+menu write failed:", e?.code || e);
+    try { await setDoc(doc(db, "siteSettings", "version"), { v }); } catch (e2) { console.warn("version stamp failed:", e2?.code || e2); }
+    try { await rebuildMenuDoc(v); } catch (e3) { console.warn("menu document rebuild failed:", e3?.code || e3); }
+  }
 }
-/* بيعيد بناء مستند المنيو من البيانات اللي في الذاكرة بعد أي حفظ من اللوحة،
-   بنفس رقم النسخة اللي اتكتب في siteSettings/version. */
-async function rebuildMenuDoc(v) {
-  if (readFallbackActive) return;
+/* بيبني محتوى المستند المجمّع من اللي في الذاكرة (نفس شكل مستند siteSettings/menu). */
+function __buildMenuDoc(v) {
   const categories = (liveState.categories || [])
     .filter(c => c && c.id !== "system_hero_settings" && c.visible !== false)
     .map(c => ({ ...c }));
@@ -733,8 +743,14 @@ async function rebuildMenuDoc(v) {
   });
   const offers = (liveState.offers || [])
     .filter(o => o && o.visible !== false)
-    .map(o => { const { _storage, ...rest } = o; return rest; });
-  await setDoc(doc(db, "siteSettings", "menu"), { v, updatedAt: Date.now(), categories, products, offers });
+    .map(o => { const _s = o._storage; const rest = { ...o }; delete rest._storage; return rest; });
+  return { v, updatedAt: Date.now(), categories, products, offers };
+}
+/* بيعيد بناء مستند المنيو من البيانات اللي في الذاكرة بعد أي حفظ من اللوحة،
+   بنفس رقم النسخة اللي اتكتب في siteSettings/version. */
+async function rebuildMenuDoc(v) {
+  if (readFallbackActive) return;
+  await setDoc(doc(db, "siteSettings", "menu"), __buildMenuDoc(v));
 }
 /* ── Read-only fallback to the shared project ──
    If this site's own project cannot answer (rules, quota, outage), the menu is still shown from
@@ -771,38 +787,58 @@ function menuDocShapeOk(data) {
          typeof data.products === "object" && !Array.isArray(data.products) &&
          Array.isArray(data.offers);
 }
+/* بترسم المنيو من أي مصدر بنفس الشكل (مستند siteSettings/menu أو ملف menu.json الثابت). */
+async function __applyMenuDoc(data) {
+  const categories = data.categories
+    .filter(c => c && c.id !== "system_hero_settings" && c.visible !== false)
+    .map(c => ({ ...c }))
+    .sort(byDisplayOrder);
+  const productsByCategory = {};
+  Object.keys(data.products).forEach(cid => {
+    const items = Array.isArray(data.products[cid]) ? data.products[cid] : [];
+    const vis = items.filter(p => p && p.visible !== false).map(p => ({ ...p })).sort(byDisplayOrder);
+    if (vis.length) productsByCategory[cid] = vis;
+  });
+  liveState.categories = categories;
+  liveState.products = productsByCategory;
+  /* العروض: لو قسم «عروضنا» بيخزّنها جوّاه (embedded) بنقراها من الأقسام زي الأصل،
+     وإلا بناخدها من المستند لو موجودة، وإلا من مسار الـcollections القديم. */
+  const docOffers = (data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o }));
+  const offersCat = (liveState.categories || []).find(c => c && (c.displayType === 'offers' || Array.isArray(c.offers)));
+  try {
+    if (offersCat && offersCat.offersStorage === 'embedded') liveState.offers = await loadOffersSafely();
+    else if (docOffers.length) liveState.offers = sortOffers(docOffers);
+    else liveState.offers = await loadOffersSafely();
+  } catch (e) { liveState.offers = []; }
+  loadSettingsDocs();
+  liveState.lastGoodAt = new Date();
+  if (!liveState.isOnline) { liveState.isOnline = true; onConnectionChange(true); }
+  onDataRefreshed();
+}
+
+/* ملف menu.json الثابت على Pages: نفس شكل المستند، بيتقرا من غير أي قراءة من فايرستور.
+   بنستخدمه بس لو رقم نسخته مطابق لرقم siteSettings/version، أو لو فايرستور مش راد أصلًا
+   (حصة/أوفلاين) — في الحالتين المنيو بيظهر كامل بدل ما الصفحة تفضل فاضية. */
+let __staticMenu;                       // undefined = لسه مجربناهوش، null = مش متاح
+async function __getStaticMenu() {
+  if (__staticMenu !== undefined) return __staticMenu;
+  try {
+    const res = await fetch("./menu.json", { cache: "no-cache" });
+    if (!res.ok) { __staticMenu = null; return null; }
+    const data = await res.json();
+    __staticMenu = (menuDocShapeOk(data) && typeof data.v === "number") ? data : null;
+  } catch (e) { __staticMenu = null; }
+  return __staticMenu;
+}
+
 async function _fetchMenuFromDoc(v) {
   try {
     const snap = await getDocWarm(doc(db, "siteSettings", "menu"));
     if (!snap.exists()) return false;
     const data = snap.data();
     if (!menuDocShapeOk(data) || data.v !== v) return false;
-    const categories = data.categories
-      .filter(c => c && c.id !== "system_hero_settings" && c.visible !== false)
-      .map(c => ({ ...c }))
-      .sort(byDisplayOrder);
-    const productsByCategory = {};
-    Object.keys(data.products).forEach(cid => {
-      const items = Array.isArray(data.products[cid]) ? data.products[cid] : [];
-      const vis = items.filter(p => p && p.visible !== false).map(p => ({ ...p })).sort(byDisplayOrder);
-      if (vis.length) productsByCategory[cid] = vis;
-    });
-    liveState.categories = categories;
-    liveState.products = productsByCategory;
-    /* العروض: لو قسم «عروضنا» بيخزّنها جوّاه (embedded) بنقراها من الأقسام زي الأصل،
-       وإلا بناخدها من المستند لو موجودة، وإلا من مسار الـcollections القديم. */
-    const docOffers = (data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o }));
-    const offersCat = (liveState.categories || []).find(c => c && (c.displayType === 'offers' || Array.isArray(c.offers)));
-    try {
-      if (offersCat && offersCat.offersStorage === 'embedded') liveState.offers = await loadOffersSafely();
-      else if (docOffers.length) liveState.offers = sortOffers(docOffers);
-      else liveState.offers = await loadOffersSafely();
-    } catch (e) { liveState.offers = []; }
+    await __applyMenuDoc(data);
     try { window.__menuDocUsed = true; } catch (e) {}
-    loadSettingsDocs();
-    liveState.lastGoodAt = new Date();
-    if (!liveState.isOnline) { liveState.isOnline = true; onConnectionChange(true); }
-    onDataRefreshed();
     return true;
   } catch (err) {
     console.warn("menu document unavailable; reading collections instead:", err?.code || err);
@@ -817,8 +853,22 @@ export async function fetchMenuData() {
      أي مشكلة في المستند (مش موجود، رقم نسخة مختلف، شكل غلط، خطأ قراءة)
      بترجّعنا لنفس قراءة الـcollections القديمة، فالموقع مايقفش أبدًا. */
   let ok = false;
-  if (!liveState.isAdmin && v !== undefined && v !== null) ok = await _fetchMenuFromDoc(v);
-  if (!ok) ok = await _fetchMenuData();
+  let source = '';
+  if (!liveState.isAdmin) {
+    const sm = await __getStaticMenu();          // ملف ثابت: صفر قراءات من فايرستور
+    if (sm && typeof v === "number" && sm.v === v) {
+      await __applyMenuDoc(sm);
+      ok = true; source = 'static';
+    } else if (sm && v === undefined) {
+      /* فايرستور مش راد (حصة خلصت / أوفلاين): المنيو الكامل من الملف الثابت بدل شاشة فاضية. */
+      await __applyMenuDoc(sm);
+      ok = true; source = 'static-offline';
+    } else if (v !== undefined && v !== null) {
+      ok = await _fetchMenuFromDoc(v);
+      if (ok) source = 'doc';
+    }
+  }
+  if (!ok) { ok = await _fetchMenuData(); if (ok) source = 'collections'; }
   const catCount = Array.isArray(liveState.categories) ? liveState.categories.length : 0;
   const prodCount = liveState.products ? Object.keys(liveState.products).length : 0;
   if (ok && (catCount || prodCount)) ownProjectSeeded = true;
@@ -833,10 +883,11 @@ export async function fetchMenuData() {
       db = sdb; readFallbackActive = true;
       try { lastReadErrorCode = ''; ok = await _fetchMenuData(); }
       finally { db = own; readFallbackActive = false; }
-      try { window.__menuSource = ok ? 'shared' : 'none'; } catch (e) {}
+      source = ok ? 'shared' : 'none';
     }
   }
-  else if (ok) { try { window.__menuSource = 'own'; } catch (e) {} }
+  else if (ok && !source) source = 'own';
+  try { window.__menuSource = source || window.__menuSource; } catch (e) {}
   if (v !== undefined) lastSeenV = v;
   return ok;
 }
@@ -868,7 +919,7 @@ export function startPolling() {
   pollTimer = setInterval(async () => {
     if (document.visibilityState !== "visible") return;     // hidden screen: no reads
     tick++;
-    if (tick % 15 === 0) { fetchMenuData(); return; }       // 30-min safety-net full refresh
+    if (tick % FULL_REFRESH_EVERY === 0) { fetchMenuData(); return; }   // 4-hour safety-net full refresh
     const v = await readStamp();                            // 1 read
     if (v === undefined) return;                            // offline / error
     if (v === null) { if (tick % 5 === 0) fetchMenuData(); return; }   // no version doc yet → plain 10-min polling
@@ -880,9 +931,17 @@ export function stopPolling() {
   pollTimer = null;
 }
 
-window.addEventListener("online", () => fetchMenuData());
+/* رجوع الشاشة للظهور أو رجوع النت: قراءة رقم النسخة بس (قراءة واحدة).
+   القراءة الكاملة بتحصل فقط لو الرقم اتغير. */
+async function checkStampOnly() {
+  const v = await readStamp();
+  if (v === undefined) return;              // أوفلاين أو خطأ — الفحص الدوري هيعيد المحاولة
+  if (v === null) { fetchMenuData(); return; }
+  if (v !== lastSeenV) fetchMenuData();
+}
+window.addEventListener("online", () => checkStampOnly());
 window.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") fetchMenuData();
+  if (document.visibilityState === "visible") checkStampOnly();
 });
 
 /* ══════════════════════════════════════

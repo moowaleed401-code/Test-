@@ -248,9 +248,8 @@ function renderHero() {
 
   // Contain + fixed height creates the big empty/green letterbox shown on mobile.
   // Instead, measure the real image and make the Hero use the same aspect ratio.
-  let heroOptimizedUrl = c.imageUrl ? cldOptimize(String(c.imageUrl), 1400) : '';
-   if (!heroOptimizedUrl) { try { heroOptimizedUrl = localStorage.getItem('anwarHeroUrl') || ''; } catch (e) {} }
-  if (imageFit === 'contain' && heroOptimizedUrl) {
+  const heroOptimizedUrl = c.imageUrl ? cldOptimize(String(c.imageUrl), 1400) : '';
+  if (imageFit === 'contain' && c.imageUrl) {
     const heroUrl = heroOptimizedUrl;
     const alreadyMeasured = hero.dataset.heroContainUrl === heroUrl && hero.style.getPropertyValue('--hero-image-aspect');
     hero.dataset.heroContainUrl = heroUrl;

@@ -309,7 +309,7 @@ function renderHero() {
   const preload=document.getElementById('heroPreload'); if(preload && heroOptimizedUrl && preload.href!==heroOptimizedUrl) preload.href=heroOptimizedUrl;
 }
 
-function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === < ? l : escapeHtml(l); }
+function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === String.fromCharCode(60) ? l : escapeHtml(l); }
 function countLabel(cat) {
   if (cat.displayType === 'image') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> دوس تشوف المنيو';
   if (cat.displayType === 'gallery') return '<svg class="hg-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="M21 15.2l-4.6-4.6-5.6 5.6"/></svg> معرض الصور';

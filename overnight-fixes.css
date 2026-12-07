@@ -159,7 +159,7 @@ html,body{height:auto!important}
   .site-header .bt b{font-size:12px!important}
   .site-header .kt-logo,.site-header .kt-logo img{height:24px!important;min-width:24px!important}
   .site-header .clock{display:none!important}
-  #homeGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:8px!important;row-gap:12px!important;padding:12px 10px 0!important}
+  #page-menu #homeGrid.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:8px!important;row-gap:12px!important;padding:12px 10px 0!important}
   #homeGrid .hg-card{border-radius:12px!important}
   #homeGrid .hg-card .info{height:58px!important;padding:8px 9px 0!important}
   #homeGrid .hg-card .name{font-size:13px!important}

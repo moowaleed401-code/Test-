@@ -3810,7 +3810,9 @@ img { -webkit-user-drag: none; }
   #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-item.active{box-shadow:var(--nv-active-sh) !important}
 }
 @media (min-width:651px) and (max-width:1023px){
-  #adminOverlay#adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 92px !important}
+  /* التابلت زي الديسكتوب: مساحة الشريط بتتحدد بـ --nav-w (256px مفتوح / 92px مطوي)
+     عشان الأسماء تبان جنب الأيقونات ومحدش يغطي التاني. */
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) var(--nav-w) !important}
 }
 @media (min-width:1024px){
   #adminOverlay#adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) var(--nav-w) !important}

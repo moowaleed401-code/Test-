@@ -16,7 +16,7 @@
    التركيب: <script type="module" src="./admin-bot.js"></script>
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
-import { KB } from './admin-bot-knowledge.js?v=1';
+import { KB } from './admin-bot-knowledge.js?v=2';
 
 (function () {
   'use strict';
@@ -92,28 +92,36 @@ import { KB } from './admin-bot-knowledge.js?v=1';
   /* ── معرفة اللوحة: بحث في خريطة الإعدادات ─────────────────── */
   var QUESTION = /(فين|ازاي|ازاى|إزاي|ليه|ليش|ايه|إيه|هل|ممكن|الفرق|معني|معنى|بيعمل|بتعمل|بتاع|خيار|اعداد|أعداد|اعدادات|فاضي|مش بيظهر|مش ظاهر|مش شغال|مش بيتحفظ|اغير|أغير|اعدل|أعدل|اضيف|أضيف|ازود|أزود|بتاع ايه)/;
 
+  var STOP = ('في من على عن مع الي اللي ده دي دا ايه هل ممكن فين ازاي ازاى ليش الفرق بين الموقع موقع صفحه الصفحة اللوحه لوحه خانه خيار اعداد اعدادات حاجه بس ولا او ثم كل اي بيعمل بتعمل بتحكم معني اسم رقم بيظهر بظهر شغال').split(' ');
+  var STOPSET = {};
+  STOP.forEach(function (w) { STOPSET[w] = 1; });
+
   function findTopics(nq) {
     if (!nq) return [];
     var scored = [];
     KB.forEach(function (t) {
-      var s = 0, hit = 0;
+      var ph = 0, tok = 0, hit = 0;
       (t.k || []).forEach(function (kw) {
         var nk = norm(kw);
         if (!nk) return;
-        if (nq === nk) { s += 90; hit++; return; }
+        if (nq === nk) { ph += 90; hit++; return; }
         if (nq.indexOf(nk) !== -1) {
-          s += 26 + Math.min(24, nk.length * 1.5) + (nk.indexOf(' ') !== -1 ? 12 : 0);
+          ph += 26 + Math.min(24, nk.length * 1.5) + (nk.indexOf(' ') !== -1 ? 12 : 0);
           hit++; return;
         }
-        if (nk.indexOf(nq) !== -1 && nq.length >= 5) { s += 16; hit++; return; }
+        if (nk.indexOf(nq) !== -1 && nq.length >= 5) { ph += 16; hit++; return; }
         var nw = nk.split(' '), qw = nq.split(' '), m = 0;
-        qw.forEach(function (w) { if (w.length > 2 && nw.indexOf(w) !== -1) m++; });
-        if (m) { s += m * 7; hit++; }
+        qw.forEach(function (w) { if (w.length > 2 && !STOPSET[w] && nw.indexOf(w) !== -1) m++; });
+        if (m) { tok += m * 7; hit++; }
       });
-      if (hit > 1) s += 10;
+      (t.must || []).forEach(function (kw) {
+        var nm = norm(kw);
+        if (nm && nq.indexOf(nm) !== -1) { ph += 45; hit++; }
+      });
+      if (hit > 1) ph += 10;
       var nt = norm(t.title);
-      if (nt && nq.indexOf(nt) !== -1) s += 34;
-      s = s * (t.pri || 1);
+      if (nt && nq.indexOf(nt) !== -1) ph += 34;
+      var s = ph + tok * (t.pri || 1);
       if (s > 0) scored.push({ t: t, s: s });
     });
     scored.sort(function (a, b) { return b.s - a.s; });
@@ -149,6 +157,12 @@ import { KB } from './admin-bot-knowledge.js?v=1';
   function parse(text, ctx) {
     var nq = norm(text), raw = String(text || '').trim();
     var st = ctx.st, prods = allProducts(st), cats = st.categories || [];
+
+    /* الزائر شاف شرطة «—» مكان السعر وبيسأل عنها */
+    if (/—/.test(raw)) {
+      var epT = KB.filter(function (t) { return t.id === 'empty-price'; })[0];
+      if (epT) return { kind: 'answer', topic: epT, also: [] };
+    }
 
     /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
     if (raw && QUESTION.test(nq)) {

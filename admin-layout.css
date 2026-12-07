@@ -36,11 +36,11 @@
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
-/* الـ .content سايب padding تحت (50/40/32px حسب المقاس) فبيسيب فراغ
-   تحت الشريط. بنشيله بس في الصفحات اللي فيها شريط حفظ، عشان الشريط
-   يبقى ملزوق في آخر الشاشة (padding الشريط نفسه بيدّي المسافة). */
-#adminOverlay#adminOverlay .content:has(.hs2-actions),
-#adminOverlay#adminOverlay .content:has(#siteSettingsMount .settings-actions) {
+/* الـ .content سايب padding تحت (50/48/40/32px حسب المقاس) فبيسيب
+   فراغ تحت الشريط. بنشيله بس في الصفحات اللي فيها شريط حفظ عشان
+   الشريط يبقى ملزوق في آخر الشاشة. */
+#adminOverlay#adminOverlay #appRoot.show > .main .content:has(.hs2-actions),
+#adminOverlay#adminOverlay #appRoot.show > .main .content:has(#siteSettingsMount .settings-actions) {
   padding-bottom: 0 !important;
 }
 
@@ -49,5 +49,15 @@
   #adminOverlay #siteSettingsMount .settings-actions .btn {
     flex: 1;
     justify-content: center;
+  }
+  /* على الموبايل أزرار الشريط بتاخد العرض كله، فالبوت بيطلع فوق
+     الشريط بدل ما يقعد على زرار الحفظ. */
+  #adminOverlay:has(.content .hs2-actions) .anwar-abot-btn,
+  #adminOverlay:has(#siteSettingsMount .settings-actions) .anwar-abot-btn {
+    bottom: 84px !important;
+  }
+  #adminOverlay:has(.content .hs2-actions) .anwar-abot-panel,
+  #adminOverlay:has(#siteSettingsMount .settings-actions) .anwar-abot-panel {
+    bottom: 136px !important;
   }
 }

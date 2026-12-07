@@ -789,7 +789,11 @@ async function _fetchMenuFromDoc(v) {
     });
     liveState.categories = categories;
     liveState.products = productsByCategory;
-    liveState.offers = sortOffers((data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o })));
+    const docOffers = (data.offers || []).filter(o => o && o.visible !== false).map(o => ({ ...o }));
+    if (docOffers.length) liveState.offers = sortOffers(docOffers);
+    else {
+      try { liveState.offers = await loadOffersSafely(); } catch (e) { liveState.offers = []; }
+    }
     try { window.__menuDocUsed = true; } catch (e) {}
     loadSettingsDocs();
     liveState.lastGoodAt = new Date();

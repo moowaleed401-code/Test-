@@ -94,6 +94,7 @@ export function resetIn() {
 
 var aiPromise = null;
 var AC_STARTED = false;
+var AC_INST = null;
 function loadAI() {
   if (aiPromise) return aiPromise;
   aiPromise = (async function () {
@@ -110,11 +111,13 @@ function loadAI() {
       var acMod = mods[2];
       if (!AC_STARTED) {
         AC_STARTED = true;
-        acMod.initializeAppCheck(app, {
+        AC_INST = acMod.initializeAppCheck(app, {
           provider: new acMod.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
           isTokenAutoRefreshEnabled: true
         });
       }
+      /* نستنى أول توكن قبل أول طلب — من غيره الطلب بيروح بدون هيدر App Check ويرجع 401 */
+      if (AC_INST) { try { await acMod.getToken(AC_INST, false); } catch (e) {} }
     } catch (e) { /* لو فشل، الطلب هيرجع خطأ واضح */ }
     var ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
     return { aiMod: aiMod, ai: ai };

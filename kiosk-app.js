@@ -2076,3 +2076,31 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+
+
+/* زرار البوت ميقفش فوق بانر آخر الصفحة: يترفع لفوق لما البانر يبان */
+(function keepBotOffBanner() {
+  let raf = 0;
+  const SAFE = 'env(safe-area-inset-bottom, 0px)';
+  const apply = () => {
+    raf = 0;
+    const btn = document.querySelector('.anwar-bot-btn');
+    if (!btn) return;
+    const panel = document.querySelector('.anwar-bot-panel');
+    const panelOpen = panel && getComputedStyle(panel).display !== 'none';
+    const promo = document.getElementById('homePromo');
+    let lift = 0;
+    if (!panelOpen && promo && !promo.hidden) {
+      const r = promo.getBoundingClientRect();
+      if (r.height > 0 && r.top < innerHeight) lift = Math.max(0, Math.round(innerHeight - r.top)) + 10;
+    }
+    btn.style.bottom = lift ? 'calc(' + (18 + lift) + 'px + ' + SAFE + ')' : '';
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  window.addEventListener('load', req);
+  let tries = 0;
+  const boot = setInterval(() => { apply(); if (++tries > 20) clearInterval(boot); }, 500);
+  req();
+})();

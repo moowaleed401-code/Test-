@@ -2086,33 +2086,47 @@ document.addEventListener('keydown', (e) => {
 
 
 
-/* زرار البوت ميقفش فوق أي كارت ولا فوق البانر: يختفي لما يحصل تداخل */
-(function keepBotOffContent() {
+/* زرار البوت باين دايمًا، بس ميقفش فوق اسم كارت ولا عدّاد ولا كلام البانر */
+(function keepBotOffText() {
   let raf = 0;
-  const hits = (a, b) => a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
+  const hit = (a, b) => a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
   const apply = () => {
     raf = 0;
     const btn = document.querySelector('.anwar-bot-btn');
     if (!btn) return;
     const panel = document.querySelector('.anwar-bot-panel');
-    if (panel && getComputedStyle(panel).display !== 'none') { btn.style.opacity = ''; btn.style.pointerEvents = ''; return; }
-    const r = btn.getBoundingClientRect();
-    if (!r.width) return;
-    let over = false;
-    document.querySelectorAll('#homeGrid .hg-card, #view-inner .prod-card, #homePromo .promo-img, .hg-media').forEach(el => {
-      if (over) return;
+    if (panel && getComputedStyle(panel).display !== 'none') { btn.style.left = ''; btn.style.right = ''; btn.style.bottom = ''; return; }
+    const col = (document.getElementById('page-menu') || document.body).getBoundingClientRect();
+    const w = btn.offsetWidth, h = btn.offsetHeight;
+    if (!w) return;
+    const zones = [];
+    document.querySelectorAll('#homeGrid .hg-card .info, #view-inner .prod-card .prod-body, #view-inner .prod-name, #view-inner .prod-price').forEach(el => {
       const q = el.getBoundingClientRect();
-      if (q.width > 0 && q.height > 0 && hits(r, q)) over = true;
+      if (q.width > 0 && q.height > 0 && q.bottom > 0 && q.top < innerHeight) zones.push(q);
     });
-    btn.style.transition = 'opacity .18s ease';
-    btn.style.opacity = over ? '0' : '';
-    btn.style.pointerEvents = over ? 'none' : '';
+    const promo = document.getElementById('homePromo');
+    if (promo && !promo.hidden) {
+      const p = promo.getBoundingClientRect();
+      if (p.height > 0 && p.top < innerHeight && p.bottom > 0) {
+        zones.push({ left: p.left + p.width * 0.38, right: p.right, top: p.top, bottom: p.bottom });
+      }
+    }
+    const xRight = col.right - 16 - w, xLeft = col.left + 16;
+    const cands = [[xRight, 18], [xRight, 88], [xLeft, 18], [xLeft, 88], [xRight, 158], [xLeft, 158]];
+    let chosen = cands[0];
+    for (const c of cands) {
+      const rect = { left: c[0], right: c[0] + w, top: innerHeight - c[1] - h, bottom: innerHeight - c[1] };
+      if (!zones.some(z => hit(rect, z))) { chosen = c; break; }
+    }
+    btn.style.right = 'auto';
+    btn.style.left = Math.round(chosen[0]) + 'px';
+    btn.style.bottom = chosen[1] + 'px';
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', req);
   window.addEventListener('load', req);
   let tries = 0;
-  const boot = setInterval(() => { apply(); if (++tries > 20) clearInterval(boot); }, 500);
+  const boot = setInterval(() => { apply(); if (++tries > 24) clearInterval(boot); }, 500);
   req();
 })();

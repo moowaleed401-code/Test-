@@ -1436,7 +1436,10 @@ const HERO_PLATES = {
   'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp',
   'فطير مشلتت': 'img/hero/plates/feteer.webp',
   'قوالب الكيك': 'img/hero/plates/cakes.webp',
-  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp'
+  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
+  'البيتزا': 'img/hero/plates/pizza.webp',
+  'نواشف': 'img/hero/plates/nawashif.webp',
+  'المكسرات': 'img/hero/plates/nuts.webp'
 };
 const HERO_TAGLINES = {
   'قوالب الكيك': 'قوالب كيك لكل مناسبة',

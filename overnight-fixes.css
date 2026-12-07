@@ -141,7 +141,7 @@ html,body{height:auto!important}
 #view-home .home-grid{flex:0 0 auto!important}
 #view-home .home-promo{flex:1 1 auto!important;min-height:0!important;display:flex!important;margin:0!important;padding:0!important;background:transparent!important}
 #view-home .home-promo .promo-banner{flex:1 1 auto!important;display:flex!important;min-height:0!important;overflow:hidden!important;background:#f2f2f0!important;border-radius:0!important;box-shadow:none!important}
-#view-home .home-promo .promo-img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center center!important;transform:none!important}
+#view-home .home-promo .promo-img{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:right center!important;transform:none!important}
 #view-home .scroll-more-indicator{display:none!important}
 
 /* 9) the bot launcher must not sit on the last product row */

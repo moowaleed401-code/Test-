@@ -112,6 +112,44 @@ function cldOptimize(url, width) {
 }
 window.cldOptimize = cldOptimize; // لازم يبقى متاح عالميًا عشان onclick المكتوب كـ نص (inline) يقدر ينادي عليه
 
+/* ── صور الأقسام من الريبو (Moo، ٧ ديسمبر ٢٠٢٦) ──
+   الصور الجديدة محفوظة جوه الريبو في img/cat، وبنستبدل بيها صور كلاودنري القديمة
+   للأقسام اللي ليها صورة جديدة. المفتاح اسم القسم بالعربي زي ما هو محفوظ في البيانات،
+   مش الـid، عشان الخريطة تفضل شغالة لو الـid اتغير.
+   «الحلويات الشرقية» (شغل Moo بنفسه) و«فطير مشلتت» (صورته لسه بتتغير) مش في الخريطة. */
+const REPO_CAT_IMAGES = {
+  'قوالب الكيك': 'cakes',
+  'تشكيلة شوكولاتة': 'chocolate',
+  'المشروبات والتحلية': 'drinks',
+  'فطائر ومعجنات': 'fatayer',
+  'نواشف': 'nawashif',
+  'المكسرات': 'nuts',
+  'عروضنا': 'offers',
+  'مواد غذائية': 'pantry',
+  'البيتزا': 'pizza',
+  'حلويات غربية': 'western'
+};
+function repoCatSlug(cat) {
+  return REPO_CAT_IMAGES[String((cat && cat.name) || '').trim()] || '';
+}
+/* كارت القسم: 250×162 (1×) و500×324 (2×) من نفس الصورة */
+function catImgAttrs(cat) {
+  const slug = repoCatSlug(cat);
+  if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
+  return ` src="img/cat/${slug}-500x324.jpg" srcset="img/cat/${slug}-250x162.jpg 1x, img/cat/${slug}-500x324.jpg 2x"`;
+}
+/* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
+function catCardImage(cat) {
+  const slug = repoCatSlug(cat);
+  return slug ? `img/cat/${slug}-500x324.jpg` : cldOptimize((cat && cat.imageUrl) || '', 500);
+}
+/* بانر صفحة القسم */
+function catHeaderImage(cat, width) {
+  const slug = repoCatSlug(cat);
+  if (slug) return `img/cat/${slug}-2200x934.jpg`;
+  return cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', width || 900);
+}
+
 /* ── Skeleton: كروت رمادية بنفس مقاسات الكروت الحقيقية لحد ما البيانات توصل ── */
 function showGridSkeleton(el, count, opts) {
   if (!el) return;
@@ -391,7 +429,7 @@ function hgDishCard(p, cat, catIdx, prodIdx, i, withTag) {
   const heroId = String(p.id != null ? p.id : 'p' + i);
   const tag = withTag && cat.name ? `<span class="hg-tag">${escapeHtml(cat.name)}</span>` : '';
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-prod-idx="${prodIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(p.imageUrl || cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
+    <div class="hg-media"><img class="hg-img" src="${escapeHtml(p.imageUrl ? cldOptimize(p.imageUrl, 500) : catCardImage(cat))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
     <div class="info"><div class="name">${name}</div><div class="price">${dishPriceHTML(p)}${tag}</div></div>
   </div>`;
 }
@@ -400,7 +438,7 @@ function hgCategoryCard(cat, catIdx, i) {
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   const heroId = 'cat-' + String(cat.id != null ? cat.id : catIdx);
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media"><img class="hg-img" src="${escapeHtml(cldOptimize(cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
+    <div class="hg-media"><img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
     <div class="info"><div class="name">${name}</div><div class="price hg-count">${countLabelHtml(cat)}</div></div>
   </div>`;
 }
@@ -449,7 +487,7 @@ function hgCatCard(cat, idx, i) {
   const name = escapeHtml(cat.name || '');
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   return `<div class="cat-card${cat.wide ? ' wide' : ''}" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${idx}" data-hero-id="cat-${escapeHtml(String(cat.id != null ? cat.id : idx))}">
-    <div class="cat-img-wrap"><img class="cat-img" src="${escapeHtml(cldOptimize(cat.imageUrl || '', 500))}" alt="${name}" loading="${lazy}" decoding="async"/><div class="cat-img-overlay"></div></div>
+    <div class="cat-img-wrap"><img class="cat-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/><div class="cat-img-overlay"></div></div>
     <div class="cat-body"><div class="cat-name">${name}</div><div class="cat-meta"><div class="cat-count">${escapeHtml(countLabel(cat))}</div><div class="cat-arrow" aria-hidden="true">←</div></div></div>
   </div>`;
 }
@@ -877,7 +915,7 @@ function openCategory(catId) {
   if (innerSub) { const n = (liveState.products[catId] || []).length; innerSub.textContent = (isGallery || isOffers || !n) ? '' : (n === 1 ? 'صنف واحد' : n + ' صنف'); }
   const bannerImg = document.getElementById('inner-banner');
   bannerImg.classList.remove('img-loaded');
-  bannerImg.src = cldOptimize(cat.bannerImageUrl || cat.imageUrl, 900);
+  bannerImg.src = catHeaderImage(cat, 900);
   setupImageLoading(bannerImg, fallbackImg);
   const innerTagEl = document.getElementById('inner-tag');
   const isWesternSweets = (cat.name || '').includes('حلويات غربية');

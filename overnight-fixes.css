@@ -298,3 +298,11 @@ html,body{height:auto!important}
   min-height:0!important;
   max-height:none!important;
 }
+
+/* Branches page: the copy sits on the photo now, so give it the home hero's
+   treatment — white (and the hero's cream for the eyebrow) with the same shadows. */
+#pgBranches .pg-hero .pg-eyebrow{color:#f1e3c4!important;text-shadow:0 2px 12px rgba(0,0,0,.5)!important}
+#pgBranches .pg-hero .pg-copy h1{color:#ffffff!important;text-shadow:0 4px 20px rgba(0,0,0,.45)!important}
+#pgBranches .pg-hero .pg-copy .pg-sub{color:rgba(255,255,255,.96)!important;text-shadow:0 2px 14px rgba(0,0,0,.5)!important}
+#pgBranches .pg-bottom .pg-copy h2{color:#ffffff!important;text-shadow:0 4px 20px rgba(0,0,0,.45)!important}
+#pgBranches .pg-bottom .pg-copy p{color:rgba(255,255,255,.96)!important;text-shadow:0 2px 14px rgba(0,0,0,.5)!important}

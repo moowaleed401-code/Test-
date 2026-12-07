@@ -7611,7 +7611,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 .hr-dot.is-on{background:#FDC856;transform:scale(1.35)}
 .hr-dot:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:520px){
-  .hr-plate{width:50%}
+  .hr-plate{width:46%}
   .hr-brand{width:48%;padding-inline-end:2%}
   .hr-dots{display:none}
 }

@@ -192,3 +192,13 @@ html,body{height:auto!important}
 }
 
 /* 15) البانر بيفضل بمقاسه الطبيعي (نسبة الهيرو)، والطول الزايد بيتوزع في مسافات صفوف الكروت */
+
+/* 16) الطول الزايد بيتقسم على التلاتة: الهيرو أكبر نصيب (مفيش كلام عليه)، وبعده مسافات صفوف الكروت،
+   والبانر أصغر نصيب (عليه كلام، فبيكبر بالكروب من الشمال والكلام بيفضل في مكانه) */
+#page-menu #view-home .menu-hero{flex:40 1 auto!important;min-height:0!important}
+#page-menu #view-home .menu-hero .menu-hero-bg{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+#page-menu #view-home .home-menu{flex:60 1 auto!important}
+#page-menu #view-home .home-grid{flex:35 1 auto!important;min-height:0!important;align-content:space-between!important}
+#page-menu #view-home .home-promo{flex:25 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+#page-menu #view-home .home-promo .promo-banner{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+#page-menu #view-home .home-promo .promo-img{flex:1 1 auto!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;object-fit:cover!important;object-position:right center!important}

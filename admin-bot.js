@@ -16,6 +16,8 @@
    التركيب: <script type="module" src="./admin-bot.js"></script>
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
+import { KB } from './admin-bot-knowledge.js?v=1';
+
 (function () {
   'use strict';
 
@@ -87,6 +89,34 @@
     return bestScore >= 30 ? best : null;
   }
 
+  /* ── معرفة اللوحة: بحث في خريطة الإعدادات ─────────────────── */
+  var QUESTION = /(فين|ازاي|ازاى|إزاي|ليه|ليش|ايه|إيه|هل|ممكن|الفرق|معني|معنى|بيعمل|بتعمل|بتاع|خيار|اعداد|أعداد|اعدادات|فاضي|مش بيظهر|مش ظاهر|مش شغال|مش بيتحفظ|اغير|أغير|اعدل|أعدل|اضيف|أضيف|ازود|أزود|بتاع ايه)/;
+
+  function findTopic(nq) {
+    if (!nq) return null;
+    var best = null, bestScore = 0;
+    KB.forEach(function (t) {
+      var s = 0, hit = 0;
+      (t.k || []).forEach(function (kw) {
+        var nk = norm(kw);
+        if (!nk) return;
+        if (nq === nk) { s += 80; hit++; }
+        else if (nq.indexOf(nk) !== -1) { s += 24 + Math.min(20, nk.length); hit++; }
+        else if (nk.indexOf(nq) !== -1 && nq.length >= 5) { s += 14; hit++; }
+        else {
+          var nw = nk.split(' '), qw = nq.split(' '), m = 0;
+          qw.forEach(function (w) { if (w.length > 2 && nw.indexOf(w) !== -1) m++; });
+          if (m) { s += m * 6; hit++; }
+        }
+      });
+      if (hit > 1) s += 8;
+      var nt = norm(t.title);
+      if (nt && nq.indexOf(nt) !== -1) s += 30;
+      if (s > bestScore) { bestScore = s; best = t; }
+    });
+    return bestScore >= 26 ? best : null;
+  }
+
   function allProducts(st) {
     var out = [];
     Object.keys(st.products || {}).forEach(function (cid) {
@@ -114,6 +144,12 @@
   function parse(text, ctx) {
     var nq = norm(text), raw = String(text || '').trim();
     var st = ctx.st, prods = allProducts(st), cats = st.categories || [];
+
+    /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
+    if (raw && QUESTION.test(nq)) {
+      var qTopic = findTopic(nq);
+      if (qTopic) return { kind: 'answer', topic: qTopic };
+    }
 
     if (R.help.test(nq) || !raw) {
       return { kind: 'help' };
@@ -203,6 +239,9 @@
         lines: [visTarget.obj.name || '', visible ? 'هيظهر على الموقع للزباين.' : 'هيختفي من الموقع، والبيانات بتفضل محفوظة.']
       };
     }
+
+    var t2 = findTopic(nq);
+    if (t2) return { kind: 'answer', topic: t2 };
 
     return { kind: 'help' };
   }
@@ -371,6 +410,53 @@
     });
   }
 
+  function goTo(t) {
+    try {
+      var nav = t.view && document.querySelector('#adminOverlay .nav-item[data-view="' + t.view + '"]');
+      if (nav) nav.click();
+      if (t.card) {
+        setTimeout(function () {
+          var cards = [].slice.call(document.querySelectorAll('#adminOverlay .settings-card'));
+          var c = cards.filter(function (x) { return (x.textContent || '').indexOf(t.card) !== -1; })[0];
+          if (c) c.click();
+        }, 800);
+      }
+      close();
+    } catch (e) { log(e); }
+  }
+
+  function answerCard(t) {
+    var card = document.createElement('div');
+    card.className = 'anwar-abot-card anwar-abot-answer';
+    var h = document.createElement('div');
+    h.className = 'anwar-abot-card-title';
+    h.textContent = t.title;
+    card.appendChild(h);
+    [['📍 فين', t.where], ['⚙️ بيعمل إيه', t.what], ['🌐 على الموقع', t.site]].forEach(function (r) {
+      if (!r[1]) return;
+      var p = document.createElement('div');
+      p.className = 'anwar-abot-card-line';
+      var b = document.createElement('b');
+      b.textContent = r[0] + ': ';
+      p.appendChild(b);
+      p.appendChild(document.createTextNode(r[1]));
+      card.appendChild(p);
+    });
+    if (t.view) {
+      var row = document.createElement('div');
+      row.className = 'anwar-abot-card-actions';
+      var go = document.createElement('button');
+      go.type = 'button';
+      go.className = 'anwar-abot-ok';
+      go.textContent = 'افتح الشاشة';
+      row.appendChild(go);
+      card.appendChild(row);
+      go.addEventListener('click', function () { go.disabled = true; go.textContent = 'اتفتحت'; goTo(t); });
+    }
+    els.log.appendChild(card);
+    els.log.scrollTop = els.log.scrollHeight;
+  }
+
   function handle(text) {
     if (text) userMsg(text);
     if (pendingFile) msg('📎 ' + pendingFile.name, 'note');
@@ -389,13 +475,14 @@
         confirmCard(plan);
         return;
       }
+      if (plan.kind === 'answer') { answerCard(plan.topic); return; }
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
       if (plan.kind === 'info') { msg(plan.text); return; }
       if (plan.kind === 'backup') {
         confirmCard({ title: 'نسخة احتياطية', lines: ['هينزل ملف JSON فيه الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } });
         return;
       }
-      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> (مع رفع الصورة)\n• بدّل صورة الهيرو (مع رفع الصورة)\n• اعمل نسخة احتياطية\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
+      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> (مع رفع الصورة)\n• بدّل صورة الهيرو (مع رفع الصورة)\n• اعمل نسخة احتياطية\n\nوأي سؤال عن اللوحة: «فين أغيّر سعر صنف؟» • «إيه الفرق بين صورة القسم من الخارج والداخل؟» • «ليه صنف بيطلع بـ —؟» • «إزاي أضيف فرع؟»\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
     }).catch(function (err) {
       log(err);
       msg('مش قادر أوصل لداتا الموقع: ' + ((err && err.message) || err), 'err');
@@ -424,11 +511,14 @@
     var overlay = document.getElementById('adminOverlay');
     if (overlay) {
       var sync = function () {
-        var on = overlay.classList.contains('show');
+        /* بيظهر بس بعد تسجيل الدخول — مش على شاشة الدخول */
+        var on = overlay.classList.contains('show') && !!document.querySelector('#adminOverlay #appRoot.show');
         els.btn.style.display = on ? '' : 'none';
         if (!on && opened) close();
       };
       new MutationObserver(sync).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+      var root = document.getElementById('appRoot');
+      if (root) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
       sync();
     }
 
@@ -457,5 +547,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.anwarAdminBot = { parse: parse, handle: handle, apply: apply };
+  window.anwarAdminBot = { parse: parse, handle: handle, apply: apply, ask: function (q) { return findTopic(norm(q)); }, topics: KB };
 })();

@@ -357,8 +357,9 @@ html,body{height:auto!important}
   padding:4px 11px;font-size:10px;font-weight:800;letter-spacing:.05em;box-shadow:none;
 }
 #pgCatering .pg-pk:nth-child(1)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/lqaowujutalkfwgthuah.jpg)}
-/* صورة الباقة المميزة: صورة بتغطي الشريط كله زي الباقتين، بدل صورة الخلفية البيضا */
-#pgCatering .pg-pk:nth-child(2)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/ibb-FB-IMG-1779778739654.jpg)}
+/* صورة الباقة المميزة: صورة بتغطي الشريط كله زي الباقتين (الصورة القديمة كانت
+   تصوير منتج على خلفية بيضا، فكانت بتبان صغيرة جوه الشريط). */
+#pgCatering .pg-pk:nth-child(2)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/pwmmypomvoigydf9j89t.jpg)}
 #pgCatering .pg-pk:nth-child(3)::before{background-image:url(https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1200,c_limit/anwar-lebanon/fqfez3a0ako518ivtc1l.jpg)}
 
 /* Desktop (601px and up): the very same mobile cards, laid out in a grid.

@@ -408,3 +408,30 @@ html,body{height:auto!important}
    to the top of the viewport (in-page jumps, programmatic scrolls). */
 #pgCatering .pg-sh,#pgCatering .pg-grid,#pgCatering .pg-hero,#pgCatering .pg-wrap{scroll-margin-top:88px}
 html:has(#view-catering:not([hidden])){scroll-padding-top:88px}
+
+/* ── ١٧) سعرين على كارت الصنف: كل سعر في سطر لوحده، ومن غير خلفية أو بادج ──
+   قبل كده كانوا جنب بعض في سطر واحد بخلفية خضرا، فالسعر التاني كان بيتقص. */
+.prod-sizeprice-row{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:1px!important;
+  overflow:visible!important;
+  max-width:100%!important;
+}
+.prod-sizeprice-chip{
+  display:flex!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  gap:4px!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  line-height:1.25!important;
+}

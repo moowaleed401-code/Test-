@@ -1443,7 +1443,8 @@ const HERO_PLATES = {
   'عروضنا': 'img/hero/plates/offers.webp',
   'المشروبات والتحلية': 'img/hero/plates/drinks.webp',
   'حلويات غربية': 'img/hero/plates/western.webp',
-  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
+  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp',
+  'مواد غذائية': 'img/hero/plates/pantry.webp'
 };
 const HERO_TAGLINES = {
   'قوالب الكيك': 'قوالب كيك لكل مناسبة',

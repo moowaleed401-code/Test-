@@ -575,7 +575,7 @@ document.getElementById('homeChips')?.addEventListener('click', (e) => {
 function buildPriceHTML(item) {
   if (item.sizePrices && item.sizePrices.length) {
     return `<div class="prod-sizeprice-row">${item.sizePrices.map(s =>
-      `<span class="prod-sizeprice-chip"><span class="sz-name">${escapeHtml(s.name || '')}</span><span class="sz-val">${escapeHtml(s.price)}</span> <span class="prod-currency">AED</span></span></span>`
+      `<span class="prod-sizeprice-chip"><span class="sz-val">${escapeHtml(s.price)}</span><span class="sz-name">${escapeHtml(s.name || '')}</span></span></span>`
     ).join('')}</div>`;
   }
   if (item.price !== undefined && item.price !== null)

@@ -342,3 +342,13 @@ const MUST = {
   'product-image': ['صورة الصنف', 'صورة المنتج']
 };
 KB.forEach(function (t) { if (MUST[t.id]) t.must = MUST[t.id]; });
+
+const MUST2 = {
+  'settings-loading': ['فاضيه', 'فاضي', 'مش بتحمل', 'جاري التحميل'],
+  'catering': ['كاتيرنج', 'كاترينج', 'كيترنج'],
+  'empty-card': ['بيبان فاضي', 'كارت فاضي', 'الكارت فاضي'],
+  'overview': ['نظره عامه', 'نظرة عامة', 'الاحصائيات']
+};
+KB.forEach(function (t) {
+  if (MUST2[t.id]) t.must = (t.must || []).concat(MUST2[t.id]);
+});

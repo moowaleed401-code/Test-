@@ -16,7 +16,7 @@
    التركيب: <script type="module" src="./admin-bot.js"></script>
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
-import { KB } from './admin-bot-knowledge.js?v=2';
+import { KB } from './admin-bot-knowledge.js?v=3';
 import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=1';
 
 (function () {
@@ -129,6 +129,46 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=1';
     return scored.filter(function (x) { return x.s >= 26; }).map(function (x) { return x.t; });
   }
 
+  /* أقل درجة نقبلها كإجابة من الخريطة. أقل من كده بنسأل جيميني */
+  var KB_MIN = 55;
+
+  function findTopicsScored(nq) {
+    if (!nq) return [];
+    var scored = [];
+    KB.forEach(function (t) {
+      var ph = 0, tok = 0, hit = 0;
+      (t.k || []).forEach(function (kw) {
+        var nk = norm(kw);
+        if (!nk) return;
+        if (nq === nk) { ph += 90; hit++; return; }
+        if (nq.indexOf(nk) !== -1) {
+          ph += 26 + Math.min(24, nk.length * 1.5) + (nk.indexOf(' ') !== -1 ? 12 : 0);
+          hit++; return;
+        }
+        if (nk.indexOf(nq) !== -1 && nq.length >= 5) { ph += 16; hit++; return; }
+        var nw = nk.split(' '), qw = nq.split(' '), m = 0;
+        qw.forEach(function (w) { if (w.length > 2 && !STOPSET[w] && nw.indexOf(w) !== -1) m++; });
+        if (m) { tok += m * 7; hit++; }
+      });
+      (t.must || []).forEach(function (kw) {
+        var nm = norm(kw);
+        if (nm && nq.indexOf(nm) !== -1) { ph += 45; hit++; }
+      });
+      if (hit > 1) ph += 10;
+      var nt = norm(t.title);
+      if (nt && nq.indexOf(nt) !== -1) ph += 34;
+      var s = ph + tok * (t.pri || 1);
+      if (s > 0) scored.push({ t: t, s: s });
+    });
+    scored.sort(function (a, b) { return b.s - a.s; });
+    return scored;
+  }
+
+  function bestScore(nq) {
+    var r = findTopicsScored(nq)[0];
+    return r ? r.s : 0;
+  }
+
   function findTopic(nq) { return findTopics(nq)[0] || null; }
 
   function allProducts(st) {
@@ -168,7 +208,8 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=1';
     /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
     if (raw && QUESTION.test(nq)) {
       var qList = findTopics(nq);
-      if (qList.length) return { kind: 'answer', topic: qList[0], also: qList.slice(1, 3) };
+      if (qList.length && bestScore(nq) >= KB_MIN) return { kind: 'answer', topic: qList[0], also: qList.slice(1, 3) };
+      return { kind: 'ai' };
     }
 
     if (R.help.test(nq) || !raw) {
@@ -261,7 +302,8 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=1';
     }
 
     var qList2 = findTopics(nq);
-    if (qList2.length) return { kind: 'answer', topic: qList2[0], also: qList2.slice(1, 3) };
+    if (qList2.length && bestScore(nq) >= KB_MIN) return { kind: 'answer', topic: qList2[0], also: qList2.slice(1, 3) };
+    if (raw) return { kind: 'ai' };
 
     return { kind: 'help' };
   }
@@ -600,6 +642,7 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=1';
         return;
       }
       if (plan.kind === 'answer') { answerCard(plan.topic, plan.also); return; }
+      if (plan.kind === 'ai') { askAI(String(text || '').trim()); return; }
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
       if (plan.kind === 'info') { msg(plan.text); return; }
       if (plan.kind === 'backup') {

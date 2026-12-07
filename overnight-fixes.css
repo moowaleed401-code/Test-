@@ -192,3 +192,7 @@ html,body{height:auto!important}
 }
 
 /* 15) البانر بيفضل بمقاسه الطبيعي (نسبة الهيرو)، والطول الزايد بيتوزع في مسافات صفوف الكروت */
+
+/* 16) الطول الزايد بيروح في صورة الهيرو (كروب من النص مش تمديد)، والبانر بيفضل بمقاسه الطبيعي */
+#view-home .menu-hero{flex:1000 1 auto!important;min-height:0!important}
+#view-home .menu-hero .menu-hero-bg{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}

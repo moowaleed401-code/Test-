@@ -259,10 +259,12 @@ function renderHero() {
       if (hero.dataset.heroContainUrl !== heroUrl) return;
       if (probe.naturalWidth > 0 && probe.naturalHeight > 0) {
         hero.style.setProperty('--hero-image-aspect', `${probe.naturalWidth} / ${probe.naturalHeight}`);
+        document.documentElement.style.setProperty('--hero-image-aspect', `${probe.naturalWidth} / ${probe.naturalHeight}`);
       }
     };
     probe.onerror = () => {
       if (hero.dataset.heroContainUrl === heroUrl) hero.style.setProperty('--hero-image-aspect', '16 / 9');
+      if (hero.dataset.heroContainUrl === heroUrl) document.documentElement.style.setProperty('--hero-image-aspect', '16 / 9');
     };
     probe.src = heroUrl;
     }
@@ -271,6 +273,9 @@ function renderHero() {
     hero.style.removeProperty('--hero-image-aspect');
   }
 
+  /* site pages read the same ratio from :root so their hero matches the home hero */
+  const heroAspectNow = hero.style.getPropertyValue('--hero-image-aspect');
+  if (heroAspectNow) document.documentElement.style.setProperty('--hero-image-aspect', heroAspectNow);
   try { if (heroOptimizedUrl) localStorage.setItem('anwarHeroUrl', heroOptimizedUrl); } catch (e) {}
   if(bg){
     bg.style.backgroundImage = heroOptimizedUrl ? `url(${JSON.stringify(heroOptimizedUrl)})` : 'none';

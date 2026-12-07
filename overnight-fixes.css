@@ -269,3 +269,32 @@ html,body{height:auto!important}
 #view-home .hb-chip.hb-search{box-sizing:border-box!important}
 @media (min-width:700px){#view-home .hb-chip.hb-search{height:56px!important}}
 @media (max-width:699px){#view-home .hb-chip.hb-search{height:44px!important}}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10) Branches page — hero and bottom banner at the home page's sizes,
+       and no white wash over either of them.
+   Hero: same aspect as the home hero (the image ratio the home hero uses),
+         so it is 314px at 740 and 165px at 390, like home.
+   Bottom banner: the home promo banner's natural 2.64:1 (280px at 740).
+   Scoped to #pgBranches: Catering and Follow Us keep their current look.
+   ══════════════════════════════════════════════════════════════════════════ */
+#pgBranches .pg-hero{
+  height:auto!important;
+  aspect-ratio:var(--hero-image-aspect, 1400 / 594)!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#pgBranches .pg-hero.has-img::after,
+#pgBranches .pg-bottom.has-img::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+#pgBranches .pg-bottom{
+  width:100%!important;
+  margin:0!important;
+  height:auto!important;
+  aspect-ratio:2.64 / 1!important;
+  min-height:0!important;
+  max-height:none!important;
+}

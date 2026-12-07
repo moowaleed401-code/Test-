@@ -1962,6 +1962,14 @@ function tickAttractClock() {
 
 window.startKiosk = function () {
   document.getElementById('kioskStartOverlay').classList.add('hidden');
+  /* اللمسة اللي قفلت شاشة البداية ميوصلش للي تحتها — كانت بتفتح قسم */
+  const swallow = (e) => { e.stopPropagation(); e.preventDefault(); };
+  ['pointerup', 'click', 'touchend'].forEach(ev => document.addEventListener(ev, swallow, { capture: true, once: true }));
+  setTimeout(() => {
+    ['pointerup', 'click', 'touchend'].forEach(ev => document.removeEventListener(ev, swallow, true));
+  }, 700);
+  /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا */
+  safeInvoke(goHome);
   const el = document.documentElement;
   const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
   if (reqFS) { try { reqFS.call(el); } catch (e) {} }

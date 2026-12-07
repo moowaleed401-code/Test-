@@ -4,7 +4,7 @@ import {
   createProduct, updateProduct, deleteProduct,
   reorderCategories, reorderProducts,
   createOffer, updateOffer, deleteOffer, reorderOffers,
-  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer } from "./firebase-app-v5.js";
+  getSeoSettings, saveSeoSettings, exportSiteBackup, importSiteBackup, resetAdminIdleTimer } from "./firebase-app-v5.js?v=2";
 
 
 /* ── قفل أوفرلاي الأدمن ──

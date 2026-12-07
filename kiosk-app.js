@@ -1626,6 +1626,17 @@ function promoRotStart() {
     promoRotShow(promoRot.idx + 1);
   }, PROMO_ROT_INTERVAL);
 }
+function promoRotFit(tag) {
+  if (!tag) return;
+  tag.style.fontSize = '';
+  const box = tag.parentElement;
+  if (!box) return;
+  const avail = box.clientWidth;
+  const w = tag.getBoundingClientRect().width;
+  if (!(avail > 20) || !(w > avail)) return;
+  const base = parseFloat(getComputedStyle(tag).fontSize) || 12;
+  tag.style.fontSize = (Math.max(9, Math.floor(base * avail / w * 10) / 10)) + 'px';
+}
 function promoRotPaint(i) {
   const root = promoRot.root;
   if (!root) return;
@@ -1635,6 +1646,7 @@ function promoRotPaint(i) {
     tag.classList.remove('is-in');
     tag.textContent = s.tag || '';
     void tag.offsetWidth;
+    promoRotFit(tag);
     tag.classList.add('is-in');
   }
 }
@@ -1680,6 +1692,7 @@ function promoRotBuild(el, slides) {
     root.addEventListener('mouseleave', () => { promoRot.paused = false; });
     root.addEventListener('focusin', () => { promoRot.paused = true; });
     root.addEventListener('focusout', () => { promoRot.paused = false; });
+    window.addEventListener('resize', () => { if (promoRot.root) promoRotFit(promoRot.root.querySelector('.pr-tag')); });
   }
   promoRotStart();
 }

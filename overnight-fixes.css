@@ -178,4 +178,4 @@ html,body{height:auto!important}
 .hb-chips{width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 
 /* 13) البانر المخفي يختفي فعلًا (لو صاحب الموقع قفله من لوحة التحكم) */
-#view-home .home-promo[hidden],#homePromo[hidden]{display:none!important}
+#page-menu #view-home .home-promo[hidden],#page-menu #homePromo[hidden],#view-home .home-promo[hidden],#homePromo[hidden]{display:none!important}

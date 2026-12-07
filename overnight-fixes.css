@@ -115,3 +115,16 @@ html,body{height:auto!important}
   min-height:83px!important;
   overflow:visible!important;
 }
+/* 5) page end: the promo banner keeps its natural size and nothing follows it */
+html,body{height:auto!important}
+#view-home{min-height:0!important}
+#view-home .home-menu{flex:none!important;padding-bottom:0!important;margin-bottom:0!important}
+#view-home .home-menu > div[style]{display:block!important;padding-bottom:0!important;flex:none!important}
+#view-home .home-promo{display:block!important;flex:none!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important}
+#view-home .home-promo .promo-banner{display:block!important;min-height:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+#view-home .home-promo .promo-img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;transform:none!important}
+#view-home .scroll-more-indicator{display:none!important}
+
+/* 6) home cards show fully at once: no fade, no shift, no stagger */
+@keyframes hgIn{from{opacity:0}to{opacity:1}}
+.home-grid.hg-stagger .hg-card{animation:hgIn .18s ease-out both!important;animation-delay:0s!important}

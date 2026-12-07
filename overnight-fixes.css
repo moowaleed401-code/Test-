@@ -149,18 +149,3 @@ html,body{height:auto!important}
 
 /* 10) category-card labels use inline icons, never emoji (they render as empty boxes) */
 #homeGrid .hg-count .hg-ic{display:inline-block;vertical-align:-2px;margin-inline-end:4px;opacity:.95}
-
-/* 11) الديسكتوب: الموقع كله بعرض ٧٤٠ في نص الشاشة، نفس شكل التليفون الكبير بالظبط */
-#view-home .home-grid{padding-bottom:95px!important}
-@media (min-width:900px){
-  #page-menu{width:740px!important;max-width:740px!important;margin-inline:auto!important;overflow-x:clip!important}
-  .site-header{height:72px!important;padding:0 28px!important;column-gap:10px!important;grid-template-columns:auto 1fr auto!important}
-  .site-header .bt span{display:none!important}
-  .site-header .bt b{font-size:22px!important}
-  .site-header .sh-nav{gap:14px!important;font-size:14px!important}
-  #page-menu #homeGrid.home-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:18px!important;row-gap:22px!important;padding:18px 28px 95px!important}
-  .hb-chip{height:34px!important;font-size:13.5px!important}
-  #view-inner .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:24px!important;row-gap:28px!important}
-  .anwar-bot-btn{inset-inline-start:calc(50vw - 354px)!important}
-  .anwar-bot-panel{inset-inline-start:calc(50vw - 354px)!important}
-}

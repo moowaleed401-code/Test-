@@ -2086,10 +2086,9 @@ document.addEventListener('keydown', (e) => {
 
 
 
-/* زرار البوت ميقفش فوق بانر آخر الصفحة: يترفع لفوق لما البانر يبان */
+/* زرار البوت يختفي لما بانر آخر الصفحة يبان: ميجيش فوق البانر ولا فوق كروت القسم */
 (function keepBotOffBanner() {
   let raf = 0;
-  const SAFE = 'env(safe-area-inset-bottom, 0px)';
   const apply = () => {
     raf = 0;
     const btn = document.querySelector('.anwar-bot-btn');
@@ -2097,12 +2096,15 @@ document.addEventListener('keydown', (e) => {
     const panel = document.querySelector('.anwar-bot-panel');
     const panelOpen = panel && getComputedStyle(panel).display !== 'none';
     const promo = document.getElementById('homePromo');
-    let lift = 0;
-    if (!panelOpen && promo && !promo.hidden) {
+    let hide = false;
+    if (promo && !promo.hidden) {
       const r = promo.getBoundingClientRect();
-      if (r.height > 0 && r.top < innerHeight) lift = Math.max(0, Math.round(innerHeight - r.top)) + 10;
+      hide = r.height > 0 && r.top < innerHeight && r.bottom > 0;
     }
-    btn.style.bottom = lift ? 'calc(' + (18 + lift) + 'px + ' + SAFE + ')' : '';
+    const on = hide && !panelOpen;
+    btn.style.transition = 'opacity .18s ease';
+    btn.style.opacity = on ? '0' : '';
+    btn.style.pointerEvents = on ? 'none' : '';
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
   window.addEventListener('scroll', req, { passive: true });

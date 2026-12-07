@@ -7622,7 +7622,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 /* ═══ البانر السفلي: خلفية Moo الثابتة + طبق بيتغيّر + كلام حقيقي ═══ */
 .promo-banner.pr-rot{position:relative;display:block;width:100%;aspect-ratio:1280/484;overflow:hidden;background:#0f4232}
 .pr-bg{position:absolute;inset:0;background-position:center center;background-size:100% 100%;background-repeat:no-repeat}
-.pr-plate{position:absolute;left:5%;top:-5%;width:49.5%;height:110%}
+.pr-plate{position:absolute;left:3.5%;top:-12%;width:56%;height:124%}
 .pr-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;opacity:0;transition:opacity .6s ease;will-change:opacity}
 .pr-plate img.is-on{opacity:1}
 .pr-copy{position:absolute;right:3.5%;top:0;bottom:0;width:44%;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right}

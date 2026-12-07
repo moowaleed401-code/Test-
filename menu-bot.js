@@ -435,11 +435,44 @@
 
   function toggle() { opened ? close() : open(); }
 
+  /* لوحة المفاتيح: البانل يظهر الأول، بعدها الكيبورد يطلع،
+     والبانل يفضل فوق الكيبورد على أي شاشة */
+  function fitPanelToKeyboard() {
+    if (!els.panel) return;
+    var vv = window.visualViewport;
+    var vh = vv ? vv.height : window.innerHeight;
+    var offTop = vv ? (vv.offsetTop || 0) : 0;
+    var kb = Math.max(0, Math.round(window.innerHeight - vh - offTop));
+    if (!opened || !kb) {
+      els.panel.style.transform = '';
+      els.panel.style.height = '';
+    } else {
+      els.panel.style.transform = 'translateY(-' + kb + 'px)';
+      els.panel.style.height = Math.min(560, Math.max(220, Math.round(vh - 96))) + 'px';
+    }
+    if (els.log) els.log.scrollTop = els.log.scrollHeight;
+  }
+  function watchKeyboard() {
+    var vv = window.visualViewport;
+    if (!vv || vv.__anwarBotBound) return;
+    vv.__anwarBotBound = true;
+    vv.addEventListener('resize', fitPanelToKeyboard);
+    vv.addEventListener('scroll', fitPanelToKeyboard);
+    window.addEventListener('orientationchange', function () { setTimeout(fitPanelToKeyboard, 350); });
+  }
+
   function open() {
     opened = true;
     els.panel.classList.add('is-open');
     els.btn.classList.add('is-open');
-    setTimeout(function () { try { els.input.focus({ preventScroll: true }); } catch (e) {} }, 120);
+    watchKeyboard();
+    setTimeout(fitPanelToKeyboard, 60);
+    /* البانل يبان الأول، وبعد لحظة يطلع الكيبورد، وبعدها البانل يتظبط فوقه */
+    setTimeout(function () {
+      try { els.input.focus({ preventScroll: true }); } catch (e) {}
+      setTimeout(fitPanelToKeyboard, 150);
+      setTimeout(fitPanelToKeyboard, 450);
+    }, 320);
     if (!greeted) {
       greeted = true;
       bubble('أهلاً بيك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم.', 'bot');
@@ -451,6 +484,9 @@
     opened = false;
     els.panel.classList.remove('is-open');
     els.btn.classList.remove('is-open');
+    els.panel.style.transform = '';
+    els.panel.style.height = '';
+    try { els.input.blur(); } catch (e) {}
   }
 
   /* البوت بتاع الزباين مايظهرش جوه لوحة الأدمن ولا على شاشة البداية */

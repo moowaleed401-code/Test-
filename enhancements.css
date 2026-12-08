@@ -7834,7 +7834,7 @@ html[lang="en"] .pd-allergy{font-size:13px;line-height:1.55;letter-spacing:.005e
 .pr-tag .pr-l{white-space:nowrap}
 html[lang="en"] .pr-copy{left:60%}
 html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
-@media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(15px,5vw,25px)}}
+@media (max-width:520px){html[lang="en"] .pr-copy{left:58%}html[lang="en"] .pr-tag{font-size:clamp(14px,4.4vw,22px)}}
 /* على الموبايل الكلام يطلع لفوق بعيد عن زرار الشات وطبق الصورة */
 @media (max-width:520px){.pr-copy{left:58%;right:4%;top:6px;bottom:auto;height:auto;justify-content:flex-start;padding-top:0}
  html[lang="en"] .pr-copy{left:52%}}

@@ -1733,7 +1733,7 @@ async function promoRotShow(i) {
         await new Promise((res) => { next.onload = res; next.onerror = res; });
       }
     }
-    /* ٢) الشريحة كلها (الطبق والنص) تختفي مع بعض في ١٠٠ms */
+    /* ٢) الشريحة كلها (الطبق والنص) تختفي مع بعض فورًا — قطع، مش تلاشي */
     root.classList.add('is-fading');
     await new Promise((r) => setTimeout(r, 110));
     /* ٣) والاتنين مخفيين: تبديل واحد. مستحيل يبان طبقين أو جملتين */
@@ -1745,7 +1745,7 @@ async function promoRotShow(i) {
     promoRot.idx = k;
     promoRotPaint(k, true);
     void root.offsetWidth;
-    /* ٤) ترجع تظهر مع بعض بنفس ١٠٠ms */
+    /* ٤) الشريحة الجديدة تظهر مع بعض فورًا */
     root.classList.remove('is-fading');
     await new Promise((r) => setTimeout(r, 110));
   } finally { promoRot.busy = false; }

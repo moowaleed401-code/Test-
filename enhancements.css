@@ -7895,10 +7895,11 @@ html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
 /* الظل بقى ظل تلامس محسوب جوه صور الأطباق نفسها، فمفيش فلتر هنا */
 .promo-banner.pr-rot .pr-plate img{filter:none!important}
 
-/* الانتقالة: الطبق والنص وحدة واحدة — ١٠٠ms fade out للاتنين مع بعض، التبديل وهما
-   مخفيين خالص، وبعدها ١٠٠ms fade in (إجمالي ٢٠٠ms). ممنوع في أي لحظة يبان طبقين أو جملتين. */
-.promo-banner.pr-rot .pr-plate img{transition:opacity 100ms linear!important}
-.promo-banner.pr-rot .pr-copy{transition:opacity 100ms linear!important}
+/* الانتقالة: قطع نضيف، مش تلاشي. الشريحة القديمة (الطبق + النص) بتختفي فورًا، المنديل
+   بيفضل لوحده ١٠٠ms، والشريحة الجديدة بتظهر فورًا (إجمالي ٢٠٠ms). مفيش أي لحظة شفافية
+   فمستحيل الطبق يبان المنديل من وراه، ومستحيل يبان طبقين أو جملتين. */
+.promo-banner.pr-rot .pr-plate img{transition:none!important}
+.promo-banner.pr-rot .pr-copy{transition:none!important}
 .promo-banner.pr-rot.is-fading .pr-plate img,
 .promo-banner.pr-rot.is-fading .pr-copy{opacity:0!important}
 .promo-banner.pr-rot.is-fading .pr-tag{transition:none!important}

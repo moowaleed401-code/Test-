@@ -18,6 +18,12 @@ for c in ('sharqiya','feteer','fatayer','pizza','chocolate','western','nawashif'
 OUTD='/downloads/hero-slots'; os.makedirs(OUTD,exist_ok=True)
 
 def item_arrays(slot,rgb,al,fill=0.92):
+    R,A,sh,_=P.fit_arrays(slot,rgb,al,fill=fill,ref='mass')
+    outA=np.clip(A+sh*(1-A),0,1)
+    outR=np.where(outA[...,None]>1e-4,(R*A[...,None])/np.maximum(outA[...,None],1e-4),0)
+    return outR,outA,A.shape[1],A.shape[0]
+
+def _old(slot,rgb,al,fill=0.92):
     s=SLOTS[slot]
     rgb,al=P.trim(rgb,al)
     h,w=al.shape

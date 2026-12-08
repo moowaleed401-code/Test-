@@ -7643,7 +7643,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 #pgSocial{
   --fs-g:#174648;                 /* أخضر بانر تابعنا نفسه */
   --fs-y:#FEC74E;                 /* ذهب «تابعنا» نفسه */
-  --pg-gap:clamp(14px,2.2vw,30px); /* نفس المسافة تُحسب في عرض الكارت وفي الفراغ */
+  --pg-gap:clamp(16px,3vw,26px); /* نفس المسافة تُحسب في عرض الكارت وفي الفراغ */
   background:linear-gradient(180deg,rgba(23,70,72,.09) 0,rgba(23,70,72,.03) 190px,rgba(23,70,72,0) 300px);
 }
 #pgSocial .pg-wrap{ padding-top:clamp(30px,4.2vw,50px)!important; padding-bottom:clamp(40px,5.4vw,72px)!important; }
@@ -7651,11 +7651,11 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 /* العنوان: خط ذهبي رفيع فوقه، والحرف نفسه كاليجرافي */
 #pgSocial .pg-sh{ margin:0 0 clamp(22px,3vw,32px); }
 #pgSocial .pg-sh::before{
-  content:''; display:block; width:min(190px,46vw); height:1px; margin:0 auto clamp(16px,2.4vw,22px);
-  background:linear-gradient(90deg,transparent,rgba(254,199,78,.85),transparent);
+  content:''; display:block; width:min(250px,54vw); height:1px; margin:0 auto clamp(18px,2.6vw,26px);
+  background:linear-gradient(90deg,transparent,rgba(254,199,78,.95),transparent);
 }
 #pgSocial .pg-sh h2{
-  font:700 clamp(27px,4.4vw,40px)/1.45 'Aref Ruqaa','Cairo',serif;
+  font:700 clamp(29px,5vw,46px)/1.45 'Aref Ruqaa','Cairo',serif;
   color:var(--fs-g); margin:0; letter-spacing:0;
 }
 
@@ -7670,7 +7670,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   background:var(--fs-g);
   border:1px solid rgba(254,199,78,.30);
   border-radius:20px;
-  padding:clamp(24px,3vw,32px) clamp(14px,1.8vw,22px) clamp(20px,2.4vw,26px);
+  padding:clamp(26px,3.2vw,36px) clamp(14px,1.8vw,22px) clamp(20px,2.4vw,26px);
   box-shadow:0 10px 26px rgba(18,58,60,.16), inset 0 1px 0 rgba(254,199,78,.10);
   min-height:0!important;
   text-align:center;
@@ -7712,7 +7712,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* الاسم بالحرف الكاليجرافي، والمعرّف بذهب هادي */
 #pgSocial .pg-sc h3{
-  font:700 clamp(20px,2.6vw,25px)/1.5 'Aref Ruqaa','Cairo',serif;
+  font:700 clamp(21px,2.8vw,27px)/1.5 'Aref Ruqaa','Cairo',serif;
   color:var(--fs-y); margin:20px 0 5px; letter-spacing:0;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
 }

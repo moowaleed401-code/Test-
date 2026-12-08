@@ -1074,6 +1074,7 @@ window.goHome = goHome;
    صفحة تفاصيل الصنف
 ══════════════════════════════════════ */
 let currentProductFav = false;
+let currentProductId = null;
 
 function findProductById(id) {
   for (const catId in liveState.products) {
@@ -1162,7 +1163,7 @@ function openItemSheet(id) {
   img.alt = nameFor(item);
   setupImageLoading(img, fallbackImg);
 
-  el.querySelector('.is-name').textContent = item.name || '';
+  el.querySelector('.is-name').textContent = nameFor(item);
 
   const hasSizePrices = item.sizePrices && item.sizePrices.length;
   el.querySelector('.is-price').innerHTML = hasSizePrices
@@ -1213,6 +1214,7 @@ window.closeItemSheet = closeItemSheet;
 function openProduct(id) {
   const item = findProductById(id);
   if (!item) return;
+  currentProductId = id;
   currentProductFav = false;
 
   document.getElementById('pd-fav-btn').textContent = '🤍';
@@ -2518,3 +2520,16 @@ function detailsFor(item) {
   return ar.length ? ar : en;
 }
 window.nameFor = nameFor; window.descFor = descFor; window.detailsFor = detailsFor;
+
+
+/* تغيير اللغة بيعيد رسم اللي مفتوح، لأن أسماء وأوصاف الأصناف جاية من الداتا مش من القاموس */
+document.addEventListener('anwar:lang', function () {
+  try {
+    var prod = document.getElementById('view-product');
+    if (currentProductId && prod && prod.classList.contains('active')) { openProduct(currentProductId); return; }
+    var sheet = document.querySelector('.item-sheet.open');
+    if (sheet && sheet.dataset.itemId) { openItemSheet(sheet.dataset.itemId); return; }
+    var inner = document.getElementById('view-inner');
+    if (currentCategoryId && inner && inner.classList.contains('active')) { openCategory(currentCategoryId); }
+  } catch (e) {}
+});

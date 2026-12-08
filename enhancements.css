@@ -7630,3 +7630,8 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 .pr-tag.is-in{opacity:1}
 @media (max-width:520px){.pr-tag{white-space:normal;line-height:1.3;text-align:right}.pr-copy{justify-content:flex-start;padding-top:10px}}
 @media (prefers-reduced-motion:reduce){.pr-plate img,.pr-tag{transition:none}}
+
+/* ── الفروع والمناسبات: البانر صورة بس، من غير عنوان الصفحة ولا تظليل أبيض فوق الصورة ──
+   (قرار Moo: العنوان والعين والوصف بيتشالوا من البانر، والصورة هي اللي بتحمل العنوان) */
+:is(#pgBranches,#pgCatering) .pg-hero .pg-copy{ display:none!important; }
+:is(#pgBranches,#pgCatering) .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }

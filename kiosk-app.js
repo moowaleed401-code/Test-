@@ -668,11 +668,11 @@ function renderSectionedCategory(wrap, cat, items) {
   wrap.classList.add('products-wrap');
   wrap.innerHTML = `
     <div class="section-tabs-bar" id="sectionTabsBar">
-      ${allSections.map((s, i) => `<button class="section-tab${i === 0 ? ' active' : ''}" data-section="${escapeHtml(s.id)}">${escapeHtml(s.name)}</button>`).join('')}
+      ${allSections.map((s, i) => `<button class="section-tab${i === 0 ? ' active' : ''}" data-section="${escapeHtml(s.id)}">${escapeHtml(tr(s.name))}</button>`).join('')}
     </div>
     ${allSections.map(s => `
       <div class="section-block" id="sec-${escapeHtml(s.id)}">
-        <div class="section-block-title">${escapeHtml(s.name)}</div>
+        <div class="section-block-title">${escapeHtml(tr(s.name))}</div>
         <div class="products-grid" data-section="${escapeHtml(s.id)}"></div>
       </div>`).join('')}
   `;
@@ -913,7 +913,7 @@ function openCategory(catId) {
   document.getElementById('galleryBackBtn').style.display = (isGallery || isOffers) ? 'flex' : 'none';
 
   document.getElementById('inner-emoji').textContent = cat.emoji || '🍽️';
-  document.getElementById('inner-title').textContent = _isEn() ? (cat.nameEn || cat.name) : cat.name;
+  document.getElementById('inner-title').textContent = tr(cat.name);
   const innerSub = document.getElementById('inner-sub');
   if (innerSub) { const n = (liveState.products[catId] || []).length; innerSub.textContent = (isGallery || isOffers || !n) ? '' : (_isEn() ? (n === 1 ? '1 item' : n + ' items') : (n === 1 ? 'صنف واحد' : n + ' صنف')); }
   const bannerImg = document.getElementById('inner-banner');
@@ -2051,6 +2051,10 @@ function pageHeroCopy(name, p) {
   return o;
 }
 function L2(en, ar) { return _isEn() ? en : ar; }
+function tr(str) {
+  if (!_isEn() || !str) return str;
+  try { var v = window.AnwarI18n && window.AnwarI18n.t ? window.AnwarI18n.t(str) : null; return v || str; } catch (e) { return str; }
+}
 function pgHero(p) {
   return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" decoding="async"/>` : ''}
     <div class="pg-copy">${p.eyebrow ? `<p class="pg-eyebrow">${escapeHtml(p.eyebrow)}</p>` : ''}${p.title ? `<h1>${escapeHtml(p.title)}</h1>` : ''}${p.sub ? `<p class="pg-sub">${escapeHtml(p.sub)}</p>` : ''}</div></section>`;

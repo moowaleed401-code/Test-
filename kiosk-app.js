@@ -1675,7 +1675,7 @@ function promoRotFitAll(tag) {
   const keep = tag.textContent;
   let min = Infinity;
   promoRot.slides.forEach((s) => {
-    tag.textContent = s.tag || '';
+    tag.innerHTML = promoTwoLines(s.tag || '');
     promoRotFit(tag);
     const fs = parseFloat(tag.style.fontSize) || parseFloat(getComputedStyle(tag).fontSize) || 0;
     if (fs > 0 && fs < min) min = fs;
@@ -1684,6 +1684,20 @@ function promoRotFitAll(tag) {
   promoRot.fs = isFinite(min) ? Math.round(min * 10) / 10 + 'px' : '';
   tag.style.fontSize = promoRot.fs;
 }
+function promoTwoLines(str) {
+  const words = String(str || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length < 3) return escapeHtml(words.join(' '));
+  const lens = words.map(w => w.length);
+  const sum = lens.reduce((a, b) => a + b, 0) + words.length - 1;
+  let best = 1, bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = lens.slice(0, i).reduce((x, y) => x + y, 0) + (i - 1);
+    const b = sum - a - 1;
+    const d = Math.abs(a - b);
+    if (d < bestDiff) { bestDiff = d; best = i; }
+  }
+  return escapeHtml(words.slice(0, best).join(' ')) + '<br>' + escapeHtml(words.slice(best).join(' '));
+}
 function promoRotPaint(i, instant) {
   const root = promoRot.root;
   if (!root) return;
@@ -1691,7 +1705,7 @@ function promoRotPaint(i, instant) {
   const tag = root.querySelector('.pr-tag');
   if (!tag) return;
   const apply = () => {
-    tag.textContent = s.tag || '';
+    tag.innerHTML = promoTwoLines(s.tag || '');
     tag.style.fontSize = promoRot.fs || '';
     tag.classList.add('is-in');
   };

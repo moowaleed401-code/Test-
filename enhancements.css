@@ -7626,9 +7626,9 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 .pr-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:0;transition:opacity .9s ease;will-change:opacity}
 .pr-plate img.is-on{opacity:1}
 .pr-copy{position:absolute;left:60%;right:4%;top:0;bottom:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.pr-tag{font-family:'Aref Ruqaa','Cairo',serif;font-weight:700;color:#fff;font-size:clamp(20px,4.2vw,54px);line-height:1.24;white-space:normal;text-wrap:balance;max-width:100%;opacity:0;transition:opacity .25s ease;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.pr-tag{font-family:'Aref Ruqaa','Cairo',serif;font-weight:700;color:#fff;font-size:clamp(18px,3.6vw,44px);line-height:1.24;white-space:normal;text-wrap:balance;max-width:100%;opacity:0;transition:opacity .25s ease;text-shadow:0 3px 14px rgba(0,0,0,.45)}
 .pr-tag.is-in{opacity:1}
-@media (max-width:520px){.pr-tag{white-space:normal;line-height:1.26;text-align:center;font-size:clamp(14px,3.9vw,22px)}.pr-copy{left:58%;right:4%;justify-content:center;padding-top:0}}
+@media (max-width:520px){.pr-tag{white-space:normal;line-height:1.24;text-align:center;font-size:clamp(12px,3.3vw,18px)}.pr-copy{left:58%;right:4%;justify-content:center;padding-top:0}}
 @media (prefers-reduced-motion:reduce){.pr-plate img,.pr-tag{transition:none}}
 
 /* ── الفروع والمناسبات: البانر صورة بس، من غير عنوان الصفحة ولا تظليل أبيض فوق الصورة ──
@@ -7829,4 +7829,4 @@ html[lang="en"] .pd-allergy{font-size:13px;line-height:1.55;letter-spacing:.005e
 .home-search .home-search-box input,
 .hb-chips .home-search .home-search-box input{font-size:16px !important}
 /* الإنجليزية أطول من العربية: مساحة أوسع وخط أصغر شوية على الموبايل عشان تفضل سطرين */
-@media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(13px,3.4vw,19px);line-height:1.2}}
+@media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(12px,3.2vw,18px);line-height:1.2}}

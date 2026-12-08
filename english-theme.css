@@ -88,8 +88,3 @@ html[lang="en"] #pgSocial .pg-si{background:#123A30!important;border-color:rgba(
 html[lang="en"] #pgSocial .pg-sc a.ds-btn,
 html[lang="en"] #pgSocial .pg-sc .ds-btn.is-pending{color:#123A30!important;border-color:rgba(18,58,48,.55)!important}
 html[lang="en"] #pgSocial .pg-sc a.ds-btn:hover{background:#123A30!important;color:#fff!important;border-color:#123A30!important}
-
-/* الهاندل في كروت تابعنا: سطر واحد جوه الكارت ونقط لو مش داخل — زي فيسبوك بالظبط */
-html[lang="en"] #pgSocial .pg-sc{overflow:hidden}
-html[lang="en"] #pgSocial .pg-sc .pg-sc-t{min-width:0;width:100%}
-html[lang="en"] #pgSocial .pg-sc .pg-hd{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

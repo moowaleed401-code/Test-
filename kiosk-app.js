@@ -2216,9 +2216,7 @@ function pgHero(p) {
 function pgSection(title) { return `<div class="pg-sh"><h2>${escapeHtml(title)}</h2></div>`; }
 const PG_MAP_ART = '<svg class="pg-mapart" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e8e8e4"/><path d="M0 70 L400 105 L400 125 L0 92Z M0 195 L400 170 L400 188 L0 213Z" fill="#fff"/><path d="M95 0 L128 300 L108 300 L76 0Z M262 0 L280 300 L262 300 L246 0Z" fill="#f6f6f3"/><rect x="250" y="18" width="70" height="40" rx="8" fill="#d6e6d4"/></svg><svg class="pg-pin" width="44" height="54" viewBox="0 0 24 28" aria-hidden="true"><ellipse cx="12" cy="25.5" rx="5" ry="1.6" fill="rgba(0,0,0,.18)"/><path d="M12 24s8-7 8-13A8 8 0 0 0 4 11c0 6 8 13 8 13z" fill="#8c0f14"/><circle cx="12" cy="11" r="3" fill="#fff"/></svg>';
 function pgBottom(p) {
-  const img = p.bottomImage || (_isEn() ? '' : p.heroImage) || '';
-  /* إنجليزي: مبنكررش رسمة الهيرو في البانر السفلي — لو مفيش صورة سفلية محفوظة البانر مبيظهرش خالص */
-  if (_isEn() && !img) return '';
+  const img = p.bottomImage || p.heroImage || '';
   return `<section class="pg-bottom${img ? ' has-img' : ''}">${img ? `<img src="${escapeHtml(cldOptimize(img, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
     <div class="pg-copy"><h2>${L2('Can’t visit us today?', 'مش هتقدر تزورنا النهاردة؟')}</h2><p>${L2('Get our fresh baked goods and sweets delivered straight to your door.', 'اطلب منتجاتنا الطازجة والحلويات وتوصلك لحد باب البيت.')}</p></div></section>`;
 }

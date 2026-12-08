@@ -2543,7 +2543,8 @@ window.nameFor = nameFor; window.descFor = descFor; window.detailsFor = detailsF
 function syncSearchPlaceholder() {
   var el = document.getElementById('homeSearchInput');
   if (!el) return;
-  var en = _isEn();
+  var en;
+  try { en = (window.AnwarI18n && window.AnwarI18n.lang) ? (window.AnwarI18n.lang === 'en') : (document.documentElement.lang === 'en'); } catch (e) { en = false; }
   el.placeholder = en ? 'Search dishes...' : '\u0627\u0628\u062d\u062b \u0639\u0646 \u0635\u0646\u0641...';
   el.setAttribute('aria-label', en ? 'Search dishes' : '\u0627\u0628\u062d\u062b \u0639\u0646 \u0635\u0646\u0641');
 }
@@ -2560,3 +2561,4 @@ document.addEventListener('anwar:lang', function () {
 });
 
 try { if (document.readyState !== 'loading') syncSearchPlaceholder(); else document.addEventListener('DOMContentLoaded', syncSearchPlaceholder); } catch (e) {}
+try { new MutationObserver(syncSearchPlaceholder).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}

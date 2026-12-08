@@ -310,7 +310,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -1104,7 +1104,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -1861,7 +1861,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -2607,7 +2607,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -3353,7 +3353,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -4073,7 +4073,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -4867,7 +4867,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -5624,7 +5624,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -6370,7 +6370,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */
@@ -7138,7 +7138,7 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-search-box input::-webkit-search-cancel-button,.home-search-box input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hsb-clear{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;padding:0;background:rgba(13,54,34,.09);color:#2d4a3a;display:grid;place-items:center;cursor:pointer}
 .hsb-clear[hidden]{display:none}
-@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:14.5px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
+@media (max-width:420px){.home-search{padding:8px 16px 2px}.home-search .home-search-box{height:41px;padding:0 14px;gap:7px}.home-search .home-search-box input{font-size:16px}.home-search .home-search-box .hsb-ic svg{width:18px;height:18px}.home-search .hsb-clear{width:24px;height:24px}}
 /* ═══ بحث مصغّر جوه صف الشرائح: بيلف من الجناب زي بيل الساعة، مش صف كبير تحت الأقسام (Moo, Dec 6 2026) ═══ */
 .hb-chiplist{display:contents}
 /* ارتفاع شرائح القسم = ارتفاع خانة البحث بالظبط (ارتفاع بس، العرض زي ما هو) — Moo, Dec 6 2026 */

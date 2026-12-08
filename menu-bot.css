@@ -240,3 +240,15 @@
 .anwar-bot-usage.is-full .anwar-bot-usage-bar i { background: #b3261e; }
 .anwar-bot-usage.is-off { opacity: .55; }
 @media (max-width: 400px) { .anwar-bot-usage { font-size: 10.5px; gap: 6px; padding-inline: 12px; } }
+
+/* ── اتجاه النص حسب لغة الموقع ────────────────────────────────
+   البانل جوه صفحة عربية، فالإنجليزي لازم يتظبط لوحده، وإلا النقطة
+   وعلامة الاستفهام بتنط أول السطر. */
+html[lang="en"] .anwar-bot-log,
+html[lang="en"] .anwar-bot-msg,
+html[lang="en"] .anwar-bot-chips,
+html[lang="en"] .anwar-bot-input { direction: ltr; }
+html[lang="en"] .anwar-bot-msg { text-align: left; }
+html[lang="en"] .anwar-bot-input { text-align: left; }
+html[lang="en"] .anwar-bot-chips { justify-content: flex-start; }
+html[lang="ar"] .anwar-bot-msg { text-align: right; }

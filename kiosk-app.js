@@ -2081,8 +2081,7 @@ const SOCIAL_SUBS = {
 };
 const EXTRA_SOCIAL = [
   { kind: 'talabat', name: 'طلبات', href: 'https://www.talabat.com/ar/uae/restaurant/788269/anwar-lebanon-bakery-and-sweets-qidfa?aid=3899' },
-  { kind: 'threads', name: 'ثريد', handle: 'anwarlebanon_bakery', href: 'https://www.threads.com/@anwarlebanon_bakery', dir: 'ltr' },
-  { kind: 'whatsapp', name: 'واتساب', handle: '+971 50 708 2056', href: 'https://wa.me/971507082056', cta: 'اتصال واتساب', dir: 'ltr' }
+  { kind: 'threads', name: 'ثريد', handle: 'anwarlebanon_bakery', href: 'https://www.threads.com/@anwarlebanon_bakery', dir: 'ltr' }
 ];
 function socialCard(s) {
   const art = PG_SOCIAL_ART[s.kind];

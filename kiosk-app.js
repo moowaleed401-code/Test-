@@ -913,9 +913,9 @@ function openCategory(catId) {
   document.getElementById('galleryBackBtn').style.display = (isGallery || isOffers) ? 'flex' : 'none';
 
   document.getElementById('inner-emoji').textContent = cat.emoji || '🍽️';
-  document.getElementById('inner-title').textContent = cat.name;
+  document.getElementById('inner-title').textContent = _isEn() ? (cat.nameEn || cat.name) : cat.name;
   const innerSub = document.getElementById('inner-sub');
-  if (innerSub) { const n = (liveState.products[catId] || []).length; innerSub.textContent = (isGallery || isOffers || !n) ? '' : (n === 1 ? 'صنف واحد' : n + ' صنف'); }
+  if (innerSub) { const n = (liveState.products[catId] || []).length; innerSub.textContent = (isGallery || isOffers || !n) ? '' : (_isEn() ? (n === 1 ? '1 item' : n + ' items') : (n === 1 ? 'صنف واحد' : n + ' صنف')); }
   const bannerImg = document.getElementById('inner-banner');
   bannerImg.classList.remove('img-loaded');
   bannerImg.src = catHeaderImage(cat, 900);

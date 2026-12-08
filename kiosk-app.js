@@ -1592,16 +1592,16 @@ function renderHeroRotator(hero) {
 /* ── البانر الترويجي (بيظهر بس لو متفعّل وفيه صورة) ── */
 /* ═══ البانر السفلي: نفس خلفية Moo بالظبط + طبق بيتغيّر + كلام حقيقي ═══ */
 const PROMO_PLATES = {
-  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp?v=20261208',
-  'فطير مشلتت': 'img/hero/plates/feteer.webp?v=20261209',
-  'قوالب الكيك': 'img/hero/plates/cakes.webp?v=20261208',
+  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp?v=20261210',
+  'فطير مشلتت': 'img/hero/plates/feteer.webp?v=20261210',
+  'قوالب الكيك': 'img/hero/plates/cakes.webp?v=20261210',
   'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
-  'البيتزا': 'img/hero/plates/pizza.webp?v=20261209',
-  'نواشف': 'img/hero/plates/nawashif.webp?v=20261208',
+  'البيتزا': 'img/hero/plates/pizza.webp?v=20261210',
+  'نواشف': 'img/hero/plates/nawashif.webp?v=20261210',
   'المكسرات': 'img/hero/plates/nuts.webp',
   'مواد غذائية': 'img/hero/plates/pantry.webp',
   'عروضنا': 'img/hero/plates/offers.webp',
-  'المشروبات والتحلية': 'img/hero/plates/drinks.webp?v=20261209',
+  'المشروبات والتحلية': 'img/hero/plates/drinks.webp?v=20261210',
   'حلويات غربية': 'img/hero/plates/western.webp',
   'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
 };

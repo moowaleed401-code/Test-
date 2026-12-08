@@ -579,18 +579,18 @@ function buildPriceHTML(item) {
       `<span class="prod-sizeprice-chip"><span class="sz-val">${escapeHtml(s.price)}</span><span class="sz-name">${escapeHtml(sizeNameFor(s))}</span></span></span>`
     ).join('')}</div>`;
   }
-  if (item.price !== undefined && item.price !== null)
+  if (item.price !== undefined && item.price !== null && String(item.price).trim() !== '')
     return `<div class="prod-price">${escapeHtml(item.price)}<span class="prod-currency">AED</span></div>`;
-  return `<div class="prod-price dash">—</div>`;
+  return '';
 }
 function buildBadgeHTML(item) {
   if (item.sizePrices && item.sizePrices.length) {
     // في وضع الأحجام المتعددة، الأسعار كاملة بتتعرض تحت اسم الصنف بوضوح (وسط/كبير)، فمفيش داعي لبادچ ملخّص فوق الصورة ممكن يوهم إنه سعر واحد
     return '';
   }
-  if (item.price !== undefined && item.price !== null)
+  if (item.price !== undefined && item.price !== null && String(item.price).trim() !== '')
     return `<div class="prod-badge">${escapeHtml(item.price)} <span class="badge-currency">AED</span></div>`;
-  return `<div class="prod-badge no-price">—</div>`;
+  return '';
 }
 
 let currentCategoryId = null;
@@ -631,9 +631,7 @@ function buildProductCard(item, eager = false) {
         <div class="prod-name">${escapeHtml(nameFor(item))}</div>
         ${extras}${manaesh}
       </div>
-      <div class="prod-price-row">
-        ${buildPriceHTML(item)}
-      </div>
+      ${buildPriceHTML(item) ? `<div class="prod-price-row">${buildPriceHTML(item)}</div>` : ''}
     </div>`;
   return card;
 }

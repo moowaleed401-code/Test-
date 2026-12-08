@@ -900,6 +900,25 @@ export async function fetchMenuData() {
   if (v !== undefined) lastSeenV = v;
   return ok;
 }
+/* إعادة بناء مستند المنيو المجمّع من الـcollections نفسها، مش من الذاكرة.
+   أي كتابة جماعية برّه لوحة الأدمن (batch على products مثلاً) لازم تنادي الدالة دي
+   بعدها، وإلا siteSettings/menu يفضل على نسخة قديمة والزوار يشوفوها. */
+export async function rebuildMenuCache() {
+  assertOwnProject();
+  const ok = await _fetchMenuData();
+  if (!ok) throw new Error('menu collections read failed');
+  await bumpVersion();
+  const all = [];
+  Object.keys(liveState.products || {}).forEach(k => (liveState.products[k] || []).forEach(p => all.push(p)));
+  const c = f => all.filter(p => String(p[f] || '').trim()).length;
+  return {
+    products: all.length,
+    nameEn: c('nameEn'), descriptionAr: c('descriptionAr'), descriptionEn: c('descriptionEn'),
+    detailsEn: all.filter(p => Array.isArray(p.detailsEn) && p.detailsEn.length).length,
+    copyConfidence: c('copyConfidence')
+  };
+}
+
 export async function createCategory(...args) { assertOwnProject(); const r = await _createCategory(...args); await bumpVersion(); return r; }
 export async function updateCategory(...args) { assertOwnProject(); const r = await _updateCategory(...args); await bumpVersion(); return r; }
 export async function deleteCategory(...args) { assertOwnProject(); const r = await _deleteCategory(...args); await bumpVersion(); return r; }

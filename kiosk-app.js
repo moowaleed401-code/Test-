@@ -1733,9 +1733,9 @@ async function promoRotShow(i) {
         await new Promise((res) => { next.onload = res; next.onerror = res; });
       }
     }
-    /* ٢) الشريحة كلها (الطبق والنص) تختفي مع بعض في ١٨٠ms */
+    /* ٢) الشريحة كلها (الطبق والنص) تختفي مع بعض في ١٠٠ms */
     root.classList.add('is-fading');
-    await new Promise((r) => setTimeout(r, 190));
+    await new Promise((r) => setTimeout(r, 110));
     /* ٣) والاتنين مخفيين: تبديل واحد. مستحيل يبان طبقين أو جملتين */
     next.style.zIndex = '2';
     cur.style.zIndex = '1';
@@ -1745,9 +1745,9 @@ async function promoRotShow(i) {
     promoRot.idx = k;
     promoRotPaint(k, true);
     void root.offsetWidth;
-    /* ٤) ترجع تظهر مع بعض بنفس ١٨٠ms */
+    /* ٤) ترجع تظهر مع بعض بنفس ١٠٠ms */
     root.classList.remove('is-fading');
-    await new Promise((r) => setTimeout(r, 190));
+    await new Promise((r) => setTimeout(r, 110));
   } finally { promoRot.busy = false; }
 }
 function promoRotBuild(el, slides) {
@@ -2634,3 +2634,43 @@ document.addEventListener('anwar:lang', function () {
 
 try { if (document.readyState !== 'loading') syncSearchPlaceholder(); else document.addEventListener('DOMContentLoaded', syncSearchPlaceholder); } catch (e) {}
 try { new MutationObserver(syncSearchPlaceholder).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+
+/* ═══ الزراير العايمة متغطيش شريط البرومو: بترتفع بس وقت ما الشريط يبقى تحتها ═══ */
+(function promoKeepButtonsClear() {
+  var band = null, els = [];
+  function pick() {
+    band = document.querySelector('.promo-banner.pr-rot');
+    els = [document.getElementById('backToTop'), document.querySelector('.anwar-bot-btn')].filter(Boolean);
+  }
+  function upd() {
+    if (!band || !band.isConnected) pick();
+    if (!band || !els.length) return;
+    var b = band.getBoundingClientRect();
+    var vh = window.innerHeight || 0;
+    els.forEach(function (el) {
+      var cur = parseFloat(el.style.getPropertyValue('--promo-lift')) || 0;
+      var r = el.getBoundingClientRect();
+      var naturalTop = r.top + cur;
+      var lift = 0;
+      if (b.height > 4 && b.bottom > 0 && b.top < vh &&
+          !(r.right < b.left || r.left > b.right) && b.bottom > naturalTop && b.top < naturalTop + r.height) {
+        /* نرفعه لحد ما يبقى فوق حد الشريط بـ١٢px بالظبط */
+        var want = (naturalTop + r.height + 12) - b.top;
+        lift = Math.max(0, Math.min(naturalTop - 8, Math.round(want)));
+      }
+      el.style.setProperty('--promo-lift', lift + 'px');
+      var base = (el.id === 'backToTop') ? 16 : 18;
+      el.style.setProperty('bottom', (base + lift) + 'px', 'important');
+    });
+  }
+  var tick = false;
+  function onScroll() {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(function () { tick = false; upd(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('visibilitychange', onScroll);
+  setInterval(function () { if (!band || !band.isConnected) pick(); upd(); }, 700);
+})();

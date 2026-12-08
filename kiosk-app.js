@@ -1592,7 +1592,7 @@ function renderHeroRotator(hero) {
 /* ── البانر الترويجي (بيظهر بس لو متفعّل وفيه صورة) ── */
 /* ═══ البانر السفلي: نفس خلفية Moo بالظبط + طبق بيتغيّر + كلام حقيقي ═══ */
 const PROMO_PLATES = {
-  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp?v=20261210',
+  'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp?v=20261212',
   'فطير مشلتت': 'img/hero/plates/feteer.webp?v=20261210',
   'قوالب الكيك': 'img/hero/plates/cakes.webp?v=20261210',
   'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp?v=20261210',

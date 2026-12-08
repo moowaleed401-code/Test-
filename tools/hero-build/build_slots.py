@@ -4,7 +4,7 @@ Food only: no source plate in the layers (that was the 'plate on plate' bug)."""
 import numpy as np, math, json, os
 from PIL import Image
 from scipy import ndimage
-import layers as LB, place_rgba as P
+import layers as LB, place_rgba as P, tv_place as TV, top_slot as TS, final_fit as FF
 
 W,H=1925,817
 CSS_HERO_W=740.0
@@ -17,8 +17,8 @@ for c in ('sharqiya','feteer','fatayer','pizza','chocolate','western','nawashif'
     CUT[c]='/downloads/image-edit-%s.png'%c
 OUTD='/downloads/hero-slots'; os.makedirs(OUTD,exist_ok=True)
 
-def item_arrays(slot,rgb,al,fill=0.92):
-    R,A,sh,_=P.fit_arrays(slot,rgb,al,fill=fill,ref='mass')
+def item_arrays(slot,rgb,al,fill=0.92,cat=None):
+    R,A,sh,mm,m=FF.fitted(slot,cat,rgb,al)
     outA=np.clip(A+sh*(1-A),0,1)
     outR=np.where(outA[...,None]>1e-4,(R*A[...,None])/np.maximum(outA[...,None],1e-4),0)
     return outR,outA,A.shape[1],A.shape[0]
@@ -51,7 +51,7 @@ def _old(slot,rgb,al,fill=0.92):
 def build(slot,cat):
     s=SLOTS[slot]
     rgb,al=P.load_rgba(CUT[cat])
-    R,A,nw,nh=item_arrays(slot,rgb,al)
+    R,A,nw,nh=item_arrays(slot,rgb,al,cat=cat)
     ca,sa=math.cos(math.radians(s['ang'])),math.sin(math.radians(s['ang']))
     hw=math.sqrt((s['rx']*ca)**2+(s['ry']*sa)**2); hh=math.sqrt((s['rx']*sa)**2+(s['ry']*ca)**2)
     pad=2

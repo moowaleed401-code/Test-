@@ -1,7 +1,7 @@
 {
  "top/sharqiya": {
   "file": "top-sharqiya.webp",
-  "bytes": 49732,
+  "bytes": 47352,
   "size": [
    657,
    581
@@ -21,7 +21,7 @@
  },
  "top/feteer": {
   "file": "top-feteer.webp",
-  "bytes": 47156,
+  "bytes": 46220,
   "size": [
    657,
    581
@@ -41,7 +41,7 @@
  },
  "top/fatayer": {
   "file": "top-fatayer.webp",
-  "bytes": 75710,
+  "bytes": 67656,
   "size": [
    657,
    581
@@ -61,7 +61,7 @@
  },
  "top/pizza": {
   "file": "top-pizza.webp",
-  "bytes": 55072,
+  "bytes": 51266,
   "size": [
    657,
    581
@@ -81,7 +81,7 @@
  },
  "mid/cakes": {
   "file": "mid-cakes.webp",
-  "bytes": 52332,
+  "bytes": 42622,
   "size": [
    399,
    369
@@ -101,7 +101,7 @@
  },
  "mid/chocolate": {
   "file": "mid-chocolate.webp",
-  "bytes": 47738,
+  "bytes": 38638,
   "size": [
    399,
    369
@@ -121,7 +121,7 @@
  },
  "mid/western": {
   "file": "mid-western.webp",
-  "bytes": 54634,
+  "bytes": 44666,
   "size": [
    399,
    369
@@ -141,7 +141,7 @@
  },
  "mid/nawashif": {
   "file": "mid-nawashif.webp",
-  "bytes": 45924,
+  "bytes": 37806,
   "size": [
    399,
    369
@@ -161,7 +161,7 @@
  },
  "right/nuts": {
   "file": "right-nuts.webp",
-  "bytes": 47680,
+  "bytes": 37064,
   "size": [
    487,
    452
@@ -181,7 +181,7 @@
  },
  "right/pantry": {
   "file": "right-pantry.webp",
-  "bytes": 53432,
+  "bytes": 40616,
   "size": [
    487,
    452
@@ -201,7 +201,7 @@
  },
  "right/drinks": {
   "file": "right-drinks.webp",
-  "bytes": 57550,
+  "bytes": 43446,
   "size": [
    487,
    452

@@ -2079,7 +2079,7 @@ const SOCIAL_SUBS = {
   snapchat: { text: 'anwarlebanon' }
 };
 const EXTRA_SOCIAL = [
-  { kind: 'talabat', name: 'طلبات', href: 'https://www.talabat.com/ar/uae/restaurant/788269/anwar-lebanon-bakery-and-sweets-qidfa?aid=3899' },
+  { kind: 'talabat', name: 'طلبات', href: 'https://www.talabat.com/ar/uae/restaurant/788269/anwar-lebanon-bakery-and-sweets-qidfa?aid=3899', cta: 'اطلب الآن' },
   { kind: 'threads', name: 'ثريد', handle: 'anwarlebanon_bakery', href: 'https://www.threads.com/@anwarlebanon_bakery', dir: 'ltr' }
 ];
 function socialCard(s) {

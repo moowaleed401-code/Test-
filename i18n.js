@@ -651,6 +651,11 @@
     '+ إضافة صور': "+ Add images",
     '✏️ إعدادات القسم': "✏️ Section settings",
     '🖐 اسحب أي صورة لتغيير ترتيبها — الترتيب ده هو ترتيب المعرض عند العميل.': "🖐 Drag any image to change its order. This is the order customers see.",
+    'كل الأصناف': "All items",
+    '🖼️ إضافة صور دفعة واحدة': "🖼️ Add images in bulk",
+    '+ صنف جديد': "+ New item",
+    'الكل': "All",
+    'التقييم': "Rating",
   };
   for (var a in ADMIN) if (!Object.prototype.hasOwnProperty.call(DICT, a)) DICT[a] = ADMIN[a];
 
@@ -682,7 +687,8 @@
     [/^قسم:\s*(.+)$/, 'Section: $1'],
     [/^بانر:\s*(.+)$/, 'Banner: $1'],
     [/^معرض:\s*(.+)$/, 'Gallery: $1'],
-    [/^صنف • ظاهر$/, 'Item • visible']
+    [/^صنف • ظاهر$/, 'Item • visible'],
+    [/عروضنا \(Offers Experience\)$/, '🎁 Offers (Offers Experience)']
   ];
 
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }

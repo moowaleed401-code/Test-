@@ -1723,7 +1723,9 @@ function promoRotShow(i) {
   if (!next) { promoRot.idx = k; return; }
   if (next === cur) { promoRot.idx = k; return; }
   /* الصورة لسه مامحمّلتش؟ مانبدّلش — الطبقات كلها بتتحمّل قبل ما التدوير يبدأ */
-  if (!next.complete || next.naturalWidth === 0) { promoRot.idx = k; return; }
+  /* مش جاهزة؟ منقدّمش idx — نحاول تاني في التكة الجاية بدل ما نتخطى الشريحة
+     ونخلي اللي قبلها ظاهرة ١٥ ثانية */
+  if (!next.complete || next.naturalWidth === 0) return;
   /* كل حاجة في نفس الفريم الواحد: الطبقة اللي كانت ظاهرة تختفي واللي بعدها تظهر،
      والنص بيتغيّر معاهم. مفيش transition ومفيش انتظار، فالطبق بيفضل ظاهر طول الوقت
      والأكل بس هو اللي بيتغيّر في لحظة واحدة. */
@@ -1750,16 +1752,33 @@ function promoRotBuild(el, slides) {
   promoRotPaint(0, true);
   if (!root.dataset.wired) {
     root.dataset.wired = '1';
-    root.addEventListener('mouseenter', () => { promoRot.paused = true; });
-    root.addEventListener('mouseleave', () => { promoRot.paused = false; });
-    root.addEventListener('focusin', () => { promoRot.paused = true; });
-    root.addEventListener('focusout', () => { promoRot.paused = false; });
+    /* الوقوف عند اللمس/الهوفر للمؤشر الحقيقي بس. على الموبايل المتصفح بيبعت
+       mouseenter مع أول لمسة وبيبعتش mouseleave بعدها، فالتدوير كان بيقف للأبد
+       على الشريحة اللي اتلمست. */
+    const hoverPause = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (hoverPause) {
+      root.addEventListener('mouseenter', () => { promoRot.paused = true; });
+      root.addEventListener('mouseleave', () => { promoRot.paused = false; });
+      root.addEventListener('focusin', () => { promoRot.paused = true; });
+      root.addEventListener('focusout', () => { promoRot.paused = false; });
+    }
     window.addEventListener('resize', () => { if (promoRot.root) promoRotFitAll(promoRot.root.querySelector('.pr-tag')); });
   }
   /* بنستنى الطبقات كلها تتحمّل وتتفكّ، وبعدين نبدأ التدوير — كده التبديل فريم واحد
      من غير أي وميض decode. */
-  Promise.all(buf.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())))
-    .then(() => { promoRotStart(); });
+  const loaded = Promise.all(buf.map((im) => new Promise((res) => {
+    if (im.complete && im.naturalWidth) return res();
+    let done = false;
+    const fin = () => { if (!done) { done = true; res(); } };
+    im.addEventListener('load', fin, { once: true });
+    im.addEventListener('error', fin, { once: true });
+    if (im.decode) im.decode().then(fin).catch(fin);
+    const src = im.currentSrc || im.src;
+    if (src) { const probe = new Image(); probe.onload = fin; probe.onerror = fin; probe.src = src; }
+    setTimeout(fin, 6000);
+  })));
+  /* لو صورة اتأخرت أو فشلت، بنبدأ التدوير برضه بعد ٦ ثواني — الشريط مايقفش أبدًا */
+  Promise.race([loaded, new Promise((r) => setTimeout(r, 6000))]).then(() => { promoRotStart(); });
 }
 let promoRotSig = '';
 function renderPromoBanner() {

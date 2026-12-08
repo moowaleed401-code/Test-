@@ -2017,6 +2017,7 @@ function openProductDrawer(id) {
       <div class="field" id="dSectionWrap" style="display:none;"><label>القسم الفرعي</label><select id="dSection" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;background:#FBFAF7;"></select></div>
     </div>
     <div class="field"><label>اسم الصنف (اختياري لو مفعّلة "صورة بس" تحت)</label><input id="dName" value="${escAttr(item?.name || '')}"/></div>
+    <div class="field"><label>Item name (English)</label><input id="dNameEn" dir="ltr" value="${escAttr(item?.nameEn || '')}"/></div>
     <div class="field-row">
       <div class="field"><label>السعر (AED) — سيبه فاضي لو هتستخدمي أحجام وأسعار تحت</label><input id="dPrice" type="number" value="${item && !(item.sizePrices && item.sizePrices.length) ? (item.price ?? '') : ''}"/></div>
       <div class="field"><label>التقييم (0-5)</label><input id="dRating" type="number" min="0" max="5" step="0.1" value="${item?.rating ?? ''}"/></div>
@@ -2141,7 +2142,7 @@ function openProductDrawer(id) {
       const sectionEl = $('#dSection');
       const sectionId = (sectionEl && sectionEl.value) ? sectionEl.value : null;
       const data = {
-        name, categoryId, imageUrl,
+        name, nameEn: $('#dNameEn').value.trim(), categoryId, imageUrl,
         sectionId,
         price: cleanSizePrices.length ? null : num($('#dPrice').value),
         sizePrices: cleanSizePrices,

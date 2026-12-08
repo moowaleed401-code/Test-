@@ -426,7 +426,7 @@ function hgGoHTML() {
   return `<span class="hg-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>`;
 }
 function hgDishCard(p, cat, catIdx, prodIdx, i, withTag) {
-  const name = escapeHtml(p.name || '');
+  const name = escapeHtml(nameFor(p));
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   const heroId = String(p.id != null ? p.id : 'p' + i);
   const tag = withTag && cat.name ? `<span class="hg-tag">${escapeHtml(cat.name)}</span>` : '';
@@ -609,7 +609,7 @@ function buildProductCard(item, eager = false) {
   if (item.hideInfo) {
     card.innerHTML = `
       <div class="prod-img-wrap photo-only-wrap">
-        <img class="prod-img" src="${escapeHtml(cldOptimize(item.imageUrl || '', 400))}" alt="${escapeHtml(item.name || '')}" loading="${lz}" decoding="async"/>
+        <img class="prod-img" src="${escapeHtml(cldOptimize(item.imageUrl || '', 400))}" alt="${escapeHtml(nameFor(item))}" loading="${lz}" decoding="async"/>
       </div>`;
     return card;
   }
@@ -628,7 +628,7 @@ function buildProductCard(item, eager = false) {
     </div>
     <div class="prod-body">
       <div>
-        <div class="prod-name">${escapeHtml(item.name || '')}</div>
+        <div class="prod-name">${escapeHtml(nameFor(item))}</div>
         ${extras}${manaesh}
       </div>
       <div class="prod-price-row">
@@ -1159,7 +1159,7 @@ function openItemSheet(id) {
   const img = el.querySelector('.is-img');
   img.classList.remove('img-loaded');
   img.src = cldOptimize(item.imageUrl || '', 900);
-  img.alt = item.name || '';
+  img.alt = nameFor(item);
   setupImageLoading(img, fallbackImg);
 
   el.querySelector('.is-name').textContent = item.name || '';
@@ -1222,7 +1222,7 @@ function openProduct(id) {
   heroImg.src = cldOptimize(item.imageUrl, 800);
   setupImageLoading(heroImg, fallbackImg);
 
-  document.getElementById('pd-name').textContent = item.name;
+  document.getElementById('pd-name').textContent = nameFor(item);
   const hasSizePrices = item.sizePrices && item.sizePrices.length;
   document.getElementById('pd-price').innerHTML = hasSizePrices
     ? `${item.sizePrices.map(s => `${escapeHtml(s.name || '')} ${escapeHtml(s.price)}`).join(' / ')} <span class="prod-currency">AED</span>`
@@ -1824,7 +1824,7 @@ function arNearItems(q, limit) {
   for (const cat of liveState.categories) {
     for (const p of (liveState.products[cat.id] || [])) {
       if (!p) continue;
-      const sc = Math.max(arFuzzyScore(p.name, q), Math.round(arFuzzyScore(p.description, q) * 0.6));
+      const sc = Math.max(arFuzzyScore(p.name, q), arFuzzyScore(p.nameEn || '', q), Math.round(arFuzzyScore(p.description, q) * 0.6), Math.round(arFuzzyScore(p.descriptionEn || '', q) * 0.6));
       if (sc >= 30) scored.push({ p, sc, cat });
     }
   }
@@ -1899,7 +1899,7 @@ function runHomeSearch() {
   for (const cat of liveState.categories) {
     for (const p of (liveState.products[cat.id] || [])) {
       if (!p) continue;
-      if (normAr(p.name).includes(q) || normAr(p.description).includes(q)) pushItem(p);
+      if (normAr(p.name).includes(q) || normAr(p.nameEn || '').includes(q) || normAr(p.description).includes(q) || normAr(p.descriptionEn || '').includes(q)) pushItem(p);
       if (items.length >= 60) break;
     }
     if (items.length >= 60) break;
@@ -1935,7 +1935,7 @@ function runHomeSearch() {
     const near = arNearItems(q, 8);
     if (near.length) {
       res.appendChild(nearHead('ملقيناش «' + raw.trim() + '» بالظبط — دي أقرب حاجة'));
-      res.appendChild(renderSuggestChips(near.slice(0, 4).map(x => x.p.name).filter(Boolean), pick));
+      res.appendChild(renderSuggestChips(near.slice(0, 4).map(x => nameFor(x.p)).filter(Boolean), pick));
       const wrap = document.createElement('div');
       wrap.className = 'products-grid home-search-grid';
       fillProductsGrid(wrap, near.map(x => x.p), 4);
@@ -2500,6 +2500,11 @@ document.addEventListener('keydown', (e) => {
 
 /* وصف الصنف والتفاصيل بحسب لغة الموقع — العربي هو المصدر، والإنجليزي لو موجود */
 function _isEn() { try { return !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) { return false; } }
+function nameFor(item) {
+  if (!item) return '';
+  if (_isEn()) return item.nameEn || item.name || '';
+  return item.name || item.nameEn || '';
+}
 function descFor(item) {
   if (!item) return '';
   if (_isEn()) return item.descriptionEn || item.descriptionAr || item.description || '';
@@ -2512,4 +2517,4 @@ function detailsFor(item) {
   if (_isEn()) return en.length ? en : ar;
   return ar.length ? ar : en;
 }
-window.descFor = descFor; window.detailsFor = detailsFor;
+window.nameFor = nameFor; window.descFor = descFor; window.detailsFor = detailsFor;

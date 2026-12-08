@@ -2049,9 +2049,12 @@ function renderCateringPage(p) {
   if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   return h + '</div>';
 }
+const SOCIAL_HERO_FALLBACK = 'img/pages/anwar-hero-social-2200x934-8d5da12a.png';
 function renderSocialPage(p) {
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${siteSocials().map(s => `<article class="pg-sc"><div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p><a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a></article>`).join('')}</div>`;
+  /* البانر الجديد فيه العنوان نفسه، فلو الإعدادات مفيهاش صورة بنستخدم صورة الريبو */
+  const hero = Object.assign({}, p, { heroImage: p.heroImage || SOCIAL_HERO_FALLBACK });
+  let h = pgHero(hero) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${siteSocials().map(s => `<article class="pg-sc"><div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p><a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a></article>`).join('')}</div>`;
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;
   const rows = [];
   if (dl.phone) rows.push(`<p class="pg-brow">${PG_ICON.ph}<a href="tel:${escapeHtml(dl.phone)}" dir="ltr">${escapeHtml(dl.phone)}</a></p>`);

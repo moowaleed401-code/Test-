@@ -7635,3 +7635,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
    (قرار Moo: العنوان والعين والوصف بيتشالوا من البانر، والصورة هي اللي بتحمل العنوان) */
 :is(#pgBranches,#pgCatering) .pg-hero .pg-copy{ display:none!important; }
 :is(#pgBranches,#pgCatering) .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
+
+/* صفحة تابعنا: البانر بقى صورة فيها العنوان، فمفيش عنوان مكتوب تحتها ولا فوقها */
+#pgSocial .pg-hero .pg-copy{ display:none!important; }

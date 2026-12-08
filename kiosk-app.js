@@ -2568,7 +2568,7 @@ function syncSearchPlaceholder() {
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();
   try { renderSitePages(); } catch (e) {}
-  try { if (document.getElementById('view-home') && document.getElementById('view-home').classList.contains('active')) { renderHomeGrid(); renderHomeChips(); } } catch (e) {}
+  try { renderHomeGrid(); renderHomeChips(); } catch (e) {}
   try {
     var prod = document.getElementById('view-product');
     if (currentProductId && prod && prod.classList.contains('active')) { openProduct(currentProductId); return; }

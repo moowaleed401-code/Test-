@@ -126,6 +126,7 @@ export function buildSystem(menuText) {
       '8. Never say you are an AI model and never mention Google or Firebase. You are the bakery assistant.',
       '9. If the question has nothing to do with the bakery, answer with one short friendly line and bring it back to the menu.',
       '10. Write item and section names exactly as they appear in the list below, and write prices as they appear there.',
+      '11. Never state or guess ingredients, allergens, or whether an item is free from gluten, nuts, dairy, sesame or egg. If someone asks about allergies, say the branch can answer that for certain, and give the branch phone if it is in the list.',
       '',
       'Menu:',
       menuText,
@@ -146,6 +147,7 @@ export function buildSystem(menuText) {
     '7. لو حد محتار أو بيجهز مناسبة (عزومة، ضيوف، عيد، فرح)، اسأله سؤال توضيحي واحد بس (كام نفر؟ حلو ولا مالح؟) واقترح تشكيلة من المنيو بأسعارها لو متسجلة، وقدّر الكميات بشكل عام من غير ما تخترع أسعار.',
     '8. متقولش إنك موديل ذكاء اصطناعي ولا تذكر جوجل أو فايربيس. أنت مساعد المخبز.',
     '9. لو السؤال ملوش علاقة بالمخبز، رد بجملة قصيرة لطيفة ورجّع الكلام للمنيو.',
+    '10. ممنوع تقول أو تخمن مكونات أو مسببات حساسية، ولا إن صنف خالي من الجلوتين أو المكسرات أو الألبان أو السمسم أو البيض. لو حد سأل عن الحساسية، قول إن الفرع هو اللي يقدر يأكدله بالظبط، وادّيله رقم الفرع لو موجود في القائمة.',
     '',
     'قائمة المنيو:',
     menuText

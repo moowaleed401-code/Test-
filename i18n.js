@@ -656,6 +656,7 @@
     '+ صنف جديد': "+ New item",
     'الكل': "All",
     'التقييم': "Rating",
+    'لو عندك حساسية من أي مكوّن، اسأل الفرع قبل ما تطلب.': 'If you have a food allergy, ask the branch before you order.',
   };
   for (var a in ADMIN) if (!Object.prototype.hasOwnProperty.call(DICT, a)) DICT[a] = ADMIN[a];
 

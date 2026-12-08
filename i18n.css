@@ -74,3 +74,19 @@ html[lang="en"] .pg-bsub{ letter-spacing:.01em; }
 @media (max-width:480px){
   .site-header .brand .bt{ display:none !important; }
 }
+
+/* وصف الصنف: الاتجاه والمحاذاة صريحين لكل لغة، مش موروثين من الكارت */
+#pd-desc-block,
+#pd-desc-block .pd-desc,
+#pd-desc-block .pd-details,
+#pd-desc-block .pd-details li{ text-align:start; }
+html[lang="ar"] #pd-desc-block,
+html[lang="ar"] #pd-desc-block .pd-desc,
+html[lang="ar"] #pd-desc-block .pd-details,
+html[lang="ar"] #pd-desc-block .pd-details li{ direction:rtl; text-align:right !important; }
+html[lang="en"] #pd-desc-block,
+html[lang="en"] #pd-desc-block .pd-desc,
+html[lang="en"] #pd-desc-block .pd-details,
+html[lang="en"] #pd-desc-block .pd-details li{ direction:ltr; text-align:left !important; }
+html[lang="en"] #pd-desc-block .pd-details li{ padding-inline-start:17px; padding-inline-end:0; }
+html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; inset-inline-end:auto; }

@@ -7853,3 +7853,31 @@ html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
 
 /* هيرو المناسبات: الرسمة فيها الكلمة، فالكتابة فوقها متخفية بصريًا وموجودة للبحث */
 #pgCatering .pg-hero.hide-copy .pg-copy{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+
+/* promo rotator: full-bleed slide images, the band background image is retired
+   because it carried a second plate. Plate position is baked into each image. */
+.promo-banner.pr-rot .pr-bg{display:none!important}
+.promo-banner.pr-rot .pr-plate{left:0!important;top:0!important;width:100%!important;max-width:none!important;height:100%!important}
+.promo-banner.pr-rot .pr-plate img{object-fit:cover!important;object-position:center center!important}
+.promo-banner.pr-rot{background:#0f4232!important}
+
+/* الشريط: ورق الشجر بتاع الهيرو هو أساس الشريط (نفس الملف ونفس القاعدة بتاعة #menuHero)،
+   والقاعدة دي بتغلب #view-home ...!important اللي في overnight-fixes.css */
+#view-home .home-promo .promo-banner.pr-rot,
+#page-menu #view-home .home-promo .promo-banner.pr-rot{
+  background:#044533 url(img/hero/hero-bg-780.webp) center center/100% 100% no-repeat!important;
+}
+@media (min-width:521px){
+  #view-home .home-promo .promo-banner.pr-rot,
+  #page-menu #view-home .home-promo .promo-banner.pr-rot{background-image:url(img/hero/hero-bg-1200.webp)!important}
+}
+@media (min-width:900px){
+  #view-home .home-promo .promo-banner.pr-rot,
+  #page-menu #view-home .home-promo .promo-banner.pr-rot{background-image:url(img/hero/hero-bg.webp)!important}
+}
+/* خلفية الشريط: صورة البانر الأصلية كاملة (القماش بطيّاته وورق الشجر والظل)،
+   متظبّطة بمقاس واحد (scale أفقي 0.3703 ورأسي 0.3799) بحيث طبقها القديم يقع جوه طبقنا
+   أصغر منه ٥px من كل ناحية، فطبقنا يغطيه ومايبانش منه بيكسل. مفيش قص ولا تمديد ولا باترن. */
+.promo-banner.pr-rot .pr-plate{background:url(img/promo/band-bg.webp?v=20261208b1) center center/100% 100% no-repeat}
+/* الظل بقى ظل تلامس محسوب جوه صور الأطباق نفسها، فمفيش فلتر هنا */
+.promo-banner.pr-rot .pr-plate img{filter:none!important}

@@ -7830,3 +7830,8 @@ html[lang="en"] .pd-allergy{font-size:13px;line-height:1.55;letter-spacing:.005e
 .hb-chips .home-search .home-search-box input{font-size:16px !important}
 /* الإنجليزية أطول من العربية: مساحة أوسع وخط أصغر شوية على الموبايل عشان تفضل سطرين */
 @media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(12px,3.2vw,18px);line-height:1.2}}
+/* كل سطر في البانر يفضل سطر واحد: السطر مايتكسرش تاني */
+.pr-tag .pr-l{white-space:nowrap}
+html[lang="en"] .pr-copy{left:56%}
+html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
+@media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(12px,3.2vw,18px)}}

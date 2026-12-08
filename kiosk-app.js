@@ -1699,7 +1699,7 @@ function promoTwoLines(str) {
     const d = Math.abs(a - b);
     if (d < bestDiff) { bestDiff = d; best = i; }
   }
-  return escapeHtml(words.slice(0, best).join(' ')) + '<br>' + escapeHtml(words.slice(best).join(' '));
+  return '<span class="pr-l">' + escapeHtml(words.slice(0, best).join(' ')) + '</span><br><span class="pr-l">' + escapeHtml(words.slice(best).join(' ')) + '</span>';
 }
 function promoRotPaint(i, instant) {
   const root = promoRot.root;

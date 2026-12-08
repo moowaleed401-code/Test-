@@ -2540,7 +2540,15 @@ window.nameFor = nameFor; window.descFor = descFor; window.detailsFor = detailsF
 
 
 /* تغيير اللغة بيعيد رسم اللي مفتوح، لأن أسماء وأوصاف الأصناف جاية من الداتا مش من القاموس */
+function syncSearchPlaceholder() {
+  var el = document.getElementById('homeSearchInput');
+  if (!el) return;
+  var en = _isEn();
+  el.placeholder = en ? 'Search dishes...' : '\u0627\u0628\u062d\u062b \u0639\u0646 \u0635\u0646\u0641...';
+  el.setAttribute('aria-label', en ? 'Search dishes' : '\u0627\u0628\u062d\u062b \u0639\u0646 \u0635\u0646\u0641');
+}
 document.addEventListener('anwar:lang', function () {
+  syncSearchPlaceholder();
   try {
     var prod = document.getElementById('view-product');
     if (currentProductId && prod && prod.classList.contains('active')) { openProduct(currentProductId); return; }
@@ -2550,3 +2558,5 @@ document.addEventListener('anwar:lang', function () {
     if (currentCategoryId && inner && inner.classList.contains('active')) { openCategory(currentCategoryId); }
   } catch (e) {}
 });
+
+try { if (document.readyState !== 'loading') syncSearchPlaceholder(); else document.addEventListener('DOMContentLoaded', syncSearchPlaceholder); } catch (e) {}

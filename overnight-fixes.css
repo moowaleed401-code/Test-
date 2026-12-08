@@ -469,3 +469,16 @@ html:has(#view-catering:not([hidden])){scroll-padding-top:88px}
 #view-inner .prod-card .prod-img-wrap,
 #view-inner .prod-card.wide .prod-img-wrap,
 #view-inner .prod-card.tall .prod-img-wrap{aspect-ratio:1.75!important;height:auto!important}
+
+/* إنجليزي: عنوان بانر الرئيسية لازم يبان كامل. الخط اللاتيني أطول من العربي،
+   فالباند كان بيفضل على ارتفاعه الأدنى ويقص أعلى السطر الأول. */
+html[lang="en"] #page-menu #view-home .home-promo-band{
+  min-height:auto!important;
+  flex-basis:auto!important;
+  padding-top:18px!important;
+}
+/* إنجليزي: آخر شيب في الشريط يتلاشى بدل ما يبان مقطوع */
+html[lang="en"] .hb-chips{
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+}

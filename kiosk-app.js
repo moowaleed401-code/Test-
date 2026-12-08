@@ -1761,13 +1761,21 @@ function promoRotBuild(el, slides) {
   Promise.all(buf.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())))
     .then(() => { promoRotStart(); });
 }
+let promoRotSig = '';
 function renderPromoBanner() {
   const el = document.getElementById('homePromo');
   if (!el) return;
   const b = (liveState.heroSettings && liveState.heroSettings.promoBanner) || {};
-  if (!(b.enabled === true && b.imageUrl)) { el.hidden = true; el.innerHTML = ''; promoRotStop(); return; }
-  const href = hsSafeHref(b.linkUrl);
   const pSlides = promoRotSlides();
+  /* بصمة المحتوى: لو نفس الشرائح واللغة والإعدادات، مانعيدش البناء. إعادة البناء
+     بترجّع الشريط لأول طبق وبتعيد تحميل الـ١٢ صورة، فأي تحديث داتا كان بيخلي
+     طبق غلط يظهر مكان اللي الزبون مستنيه. */
+  const sig = JSON.stringify([b.enabled === true, String(b.imageUrl || ''), String(b.linkUrl || ''),
+    document.documentElement.lang, pSlides.map(s => s.name + '|' + s.plate + '|' + s.tag)]);
+  if (sig === promoRotSig && el.dataset.promoBuilt === '1') return;
+  promoRotSig = sig;
+  if (!(b.enabled === true && b.imageUrl)) { el.dataset.promoBuilt = ''; el.hidden = true; el.innerHTML = ''; promoRotStop(); return; }
+  const href = hsSafeHref(b.linkUrl);
   if (pSlides.length) {
     const inner =
       `<div class="pr-bg" style="background-image:url('${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}')"></div>` +
@@ -1777,6 +1785,7 @@ function renderPromoBanner() {
       ? `<a class="promo-banner pr-rot" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="عرض ترويجي">${inner}</a>`
       : `<div class="promo-banner pr-rot">${inner}</div>`;
     el.hidden = false;
+    el.dataset.promoBuilt = '1';
     promoRotBuild(el, pSlides);
     return;
   }

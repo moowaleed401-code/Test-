@@ -1,0 +1,46 @@
+/* ═══ English light theme (Moo, 8 Dec 2026) ═══════════════════════════════════
+   النسخة الإنجليزية: نفس التصميم بالظبط على خلفية فاتحة #E7E6E5 وكلام أخضر غامق #123A30.
+   كل القواعد هنا محصورة في html[lang="en"] — العربي مبيتغيّرش منه حاجة.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+html[lang="en"]{
+  --ds-bg:#E7E6E5;
+  --ds-page:#E7E6E5;
+  --ds-surface:#ffffff;
+  --ds-surface-2:#efeeec;
+  --ds-ink:#123A30;
+  --ds-muted:#3d5a51;
+  --ds-muted-2:#6b8079;
+  --cream:#E7E6E5;
+  --green:#123A30;
+  --green-deep:#123A30;
+  --green-d:#123A30;
+}
+html[lang="en"],
+html[lang="en"] body{background:#E7E6E5}
+
+/* ── هيرو الرئيسية: رسمة إنجليزي جاهزة بدل الروتيتور العربي ── */
+html[lang="en"] .hero-en-on{background:#E7E6E5;overflow:hidden}
+html[lang="en"] .hero-en-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center center;display:block;z-index:1
+}
+html[lang="en"] .hero-en-on .menu-hero-content,
+html[lang="en"] .hero-en-on .menu-hero-glow,
+html[lang="en"] .hero-en-on .menu-hero-bg,
+html[lang="en"] .hero-en-on .menu-hero-overlay,
+html[lang="en"] .hero-en-on .hero-content,
+html[lang="en"] .hero-en-on .hero-glow,
+html[lang="en"] .hero-en-on .hero-bg,
+html[lang="en"] .hero-en-on .hr,
+html[lang="en"] .hero-en-on::after{display:none!important}
+
+/* ── البانر السفلي: خلفية فاتحة، مفيش سكريم، والكلام أخضر غامق ── */
+html[lang="en"] .pr-bg{display:none!important}
+html[lang="en"] .promo-banner{background:#E7E6E5}
+html[lang="en"] .pr-plate img{object-position:left center}
+html[lang="en"] .pr-copy::before{display:none!important}
+html[lang="en"] .pr-tag{color:#123A30;text-shadow:none}
+
+/* ── بانرات الصفحات: الرسمة الإنجليزية فيها اسم الصفحة ── */
+html[lang="en"] .pg-hero.has-img{background:#E7E6E5}

@@ -130,22 +130,52 @@ const REPO_CAT_IMAGES = {
   'البيتزا': 'pizza',
   'حلويات غربية': 'western'
 };
+/* النسخة الإنجليزية من نفس الـ12 صورة — نفس التصميم بخلفية فاتحة وكلام إنجليزي (Moo، ٨ ديسمبر ٢٠٢٦) */
+const REPO_CAT_IMAGES_EN = {
+  'الحلويات الشرقية': 'levantine-sweets',
+  'قوالب الكيك': 'cake-tins',
+  'تشكيلة شوكولاتة': 'chocolate-selection',
+  'المشروبات والتحلية': 'drinks-and-desserts',
+  'فطائر ومعجنات': 'pies-and-pastries',
+  'فطير مشلتت': 'layered-feteer',
+  'نواشف': 'dry-goods',
+  'المكسرات': 'nuts',
+  'عروضنا': 'our-offers',
+  'مواد غذائية': 'groceries',
+  'البيتزا': 'pizza',
+  'حلويات غربية': 'western-sweets'
+};
 function repoCatSlug(cat) {
   return REPO_CAT_IMAGES[String((cat && cat.name) || '').trim()] || '';
 }
+/* مسارات صورة القسم حسب اللغة: الإنجليزي من img/en/cat، والعربي زي ما هو */
+function catImgPaths(cat) {
+  const key = String((cat && cat.name) || '').trim();
+  if (_isEn() && REPO_CAT_IMAGES_EN[key]) {
+    const s = REPO_CAT_IMAGES_EN[key];
+    return { big: `img/en/cat/anwar-cat-${s}-en-500x375.png`, small: `img/en/cat/anwar-cat-${s}-en-250x188.png` };
+  }
+  const s = REPO_CAT_IMAGES[key];
+  if (!s) return null;
+  return { big: `img/cat/${s}-500x375.jpg`, small: `img/cat/${s}-250x188.jpg` };
+}
 /* كارت القسم: 4:3 — 250×188 (1×) و500×375 (2×) من نفس الصورة */
 function catImgAttrs(cat) {
-  const slug = repoCatSlug(cat);
-  if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
-  return ` src="img/cat/${slug}-500x375.jpg" srcset="img/cat/${slug}-250x188.jpg 1x, img/cat/${slug}-500x375.jpg 2x"`;
+  const p = catImgPaths(cat);
+  if (!p) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
+  return ` src="${p.big}" srcset="${p.small} 1x, ${p.big} 2x"`;
 }
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
-  const slug = repoCatSlug(cat);
-  return slug ? `img/cat/${slug}-500x375.jpg` : cldOptimize((cat && cat.imageUrl) || '', 500);
+  const p = catImgPaths(cat);
+  return p ? p.big : cldOptimize((cat && cat.imageUrl) || '', 500);
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
+  if (_isEn()) {
+    const p = catImgPaths(cat);
+    if (p) return p.big;
+  }
   const slug = repoCatSlug(cat);
   if (slug) return `img/cat/${slug}-2200x934.jpg`;
   return cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', width || 900);
@@ -263,9 +293,39 @@ function heroOverlayStyle(o) {
   if(type==='radial') return `radial-gradient(circle at 50% 50%, ${color} 0%, ${transparent} 100%)`;
   return `linear-gradient(${o.direction||'to-bottom'}, ${transparent} 45%, ${color} 100%)`;
 }
+/* هيرو الرئيسية بالإنجليزي: رسمة جاهزة (نفس التصميم على خلفية فاتحة) بدل الروتيتور العربي */
+const HOME_HERO_EN_ART = 'img/pages/anwar-hero-home-en-1600x680.png';
+function renderHomeHeroEn(hero) {
+  if (!hero) return;
+  hero.classList.add('hero-en-on', 'hero-fit-contain');
+  hero.classList.remove('hero-rotator-on');
+  hero.style.setProperty('--hero-image-aspect', '1600 / 680');
+  const old = hero.querySelector('#heroRotator');
+  if (old) old.remove();
+  const ov = document.getElementById('menuHeroOverlay');
+  if (ov) ov.style.background = 'transparent';
+  const gl = document.getElementById('menuHeroGlow');
+  if (gl) gl.style.display = 'none';
+  const bgEl = document.getElementById('menuHeroBg');
+  if (bgEl) bgEl.style.backgroundImage = 'none';
+  let art = hero.querySelector('.hero-en-art');
+  if (!art) {
+    art = document.createElement('img');
+    art.className = 'hero-en-art';
+    art.alt = 'Anwar Lebanon - bakery and sweets';
+    art.decoding = 'async';
+    art.setAttribute('fetchpriority', 'high');
+    hero.insertBefore(art, hero.firstChild);
+  }
+  if (art.getAttribute('src') !== HOME_HERO_EN_ART) art.src = HOME_HERO_EN_ART;
+}
 function renderHero() {
   const hero=document.getElementById('menuHero');
   if(!hero) return;
+  if (_isEn()) { renderHomeHeroEn(hero); return; }
+  hero.classList.remove('hero-en-on');
+  if (hero.style.getPropertyValue('--hero-image-aspect') === '1600 / 680') hero.style.removeProperty('--hero-image-aspect');
+  const enArt = hero.querySelector('.hero-en-art'); if (enArt) enArt.remove();
   const c=liveState.heroSettings || {};
   const o=c.overlay || {};
   const content=c.content || {};
@@ -1616,13 +1676,18 @@ const PROMO_PLATES = {
   'حلويات غربية': 'img/hero/plates/western.webp?v=20261210',
   'فطائر ومعجنات': 'img/hero/plates/fatayer.webp?v=20261210'
 };
+/* أطباق البانر بالإنجليزي (نفس الطبق، الرسمة الإنجليزية) — الباقي بيفضل زي ما هو */
+const PROMO_PLATES_EN = {
+  'الحلويات الشرقية': 'img/en/banner/anwar-banner-sharqiya-en-1600x680.png',
+  'فطير مشلتت': 'img/en/banner/anwar-banner-fatayer-en-1600x680.png'
+};
 const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };
 function promoRotSlides() {
   const out = [];
   (liveState.categories || []).forEach(c => {
     const name = String((c && c.name) || '').trim();
-    const plate = PROMO_PLATES[name];
+    const plate = (_isEn() && PROMO_PLATES_EN[name]) || PROMO_PLATES[name];
     if (!plate) return;
     out.push({ name, plate, tag: HERO_TAGLINES[name] || '' });
   });
@@ -2039,12 +2104,26 @@ const PAGE_HERO_ART = {
   catering: 'img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.png',
   social: 'img/pages/anwar-hero-social-1600x680-428e00ae.png'
 };
+/* النسخة الإنجليزية من بانرات الصفحات — نفس التصميم على خلفية فاتحة (Moo، ٨ ديسمبر ٢٠٢٦) */
+const PAGE_HERO_ART_EN = {
+  home: 'img/pages/anwar-hero-home-en-1600x680.png',
+  branches: 'img/pages/anwar-hero-branches-en-1600x680.png',
+  catering: 'img/pages/anwar-hero-occasions-en-1600x680.png',
+  social: 'img/pages/anwar-hero-social-en-1600x680.png'
+};
+function pageHeroArt(name) {
+  if (_isEn() && PAGE_HERO_ART_EN[name]) return PAGE_HERO_ART_EN[name];
+  return PAGE_HERO_ART[name] || '';
+}
 const PAGE_HERO_NOCOPY = { catering: true }; /* الرسمة فيها اسم الصفحة، فبنخفي الكتابة فوقها ونسيب الـh1 في الـDOM */
 function sitePageCfg(name) {
   const p = sitePagesCfg()[name] || {};
   /* الفروع والكيترنج ظاهرين افتراضيًا لو الحفظ مش مقفّلهم؛ «تابعنا» لازم يتفعّل صراحةً. */
   const base = name === 'social' ? p : Object.assign({ enabled: true }, p);
-  return PAGE_HERO_ART[name] ? Object.assign({}, base, { heroImage: PAGE_HERO_ART[name], hideHeroCopy: !!PAGE_HERO_NOCOPY[name] }) : base;
+  const art = pageHeroArt(name);
+  /* الرسمة الإنجليزية فيها اسم الصفحة كمان، فبنخفي الكتابة فوقها ونسیب الـh1 في الـDOM */
+  const hideCopy = !!PAGE_HERO_NOCOPY[name] || (_isEn() && !!PAGE_HERO_ART_EN[name]);
+  return art ? Object.assign({}, base, { heroImage: art, hideHeroCopy: hideCopy }) : base;
 }
 function sitePageAvailable(name) {
   const p = sitePageCfg(name);
@@ -2632,6 +2711,7 @@ function syncSearchPlaceholder() {
 }
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();
+  try { renderHero(); } catch (e) {}
   try { renderSitePages(); } catch (e) {}
   try { renderHomeGrid(); renderHomeChips(); } catch (e) {}
   try {

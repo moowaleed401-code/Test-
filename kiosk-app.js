@@ -1640,6 +1640,9 @@ function promoRotStart() {
 const promoRotNarrow = window.matchMedia('(max-width:520px)');
 function promoRotFit(tag) {
   if (!tag) return;
+  /* المقاس بقى من الـCSS: سطرين متسنترين، ومفيش تصغير تلقائي */
+  tag.style.fontSize = '';
+  return;
   const box = tag.parentElement;
   if (!box) return;
   const avail = box.clientWidth;

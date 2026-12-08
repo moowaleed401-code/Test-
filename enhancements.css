@@ -7841,3 +7841,25 @@ html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
 
 /* هيرو المناسبات: الرسمة فيها الكلمة، فالكتابة فوقها متخفية بصريًا وموجودة للبحث */
 #pgCatering .pg-hero.hide-copy .pg-copy{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+
+/* ── البانر السفلي: لكل مقاس شاشة حجمه ومكانه، والكتابة أكبر وواضحة ── */
+.pr-tag .pr-l{white-space:nowrap}
+.pr-plate{left:2%!important;width:46%!important;top:-6%!important;height:112%!important}
+.pr-copy{left:50%!important;right:2%!important;top:0!important;bottom:0!important;height:auto!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding-top:0!important}
+.pr-tag{font-size:56px!important;line-height:1.16!important;white-space:normal!important;max-width:none!important;text-wrap:balance}
+html[lang="en"] .pr-copy{left:50%!important;right:2%!important}
+html[lang="en"] .pr-tag{font-size:44px!important;letter-spacing:-0.01em!important}
+@media (max-width:1100px){
+  .pr-plate{left:1%!important;width:48%!important}
+  .pr-copy{left:51%!important;right:2%!important}
+  .pr-tag{font-size:40px!important;line-height:1.18!important}
+  html[lang="en"] .pr-copy{left:51%!important;right:2%!important}
+  html[lang="en"] .pr-tag{font-size:30px!important}
+}
+@media (max-width:520px){
+  .pr-plate{left:0!important;width:46%!important;top:-4%!important;height:108%!important}
+  .pr-copy{left:48%!important;right:2%!important;justify-content:center!important}
+  .pr-tag{font-size:27px!important;line-height:1.2!important}
+  html[lang="en"] .pr-copy{left:48%!important;right:2%!important}
+  html[lang="en"] .pr-tag{font-size:23px!important;letter-spacing:-0.01em!important}
+}

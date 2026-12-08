@@ -184,6 +184,7 @@
     'تمام. قولي اسم الصنف أو القسم اللي تقصده، أو اختار من الأقسام.': 'Sure. Tell me the item or category you mean, or pick from the categories.',
     'الأقسام عندنا': 'Our categories',
     'الكاترينج عندنا للمناسبات.': 'We cater for occasions.',
+    'الكاترينج': 'Catering',
     'درهم': 'AED',
     'على السريع كده: الحد': 'Quick note: the limit',
     'سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني — وهجاوبك دلوقتي من المنيو.': 'questions a minute. Wait half a minute and try again, and I will answer from the menu now.',

@@ -1685,7 +1685,10 @@ function promoRotFitAll(tag) {
   tag.style.fontSize = promoRot.fs;
 }
 function promoTwoLines(str) {
-  const words = String(str || '').trim().split(/\s+/).filter(Boolean);
+  let src = String(str || '');
+  /* في الإنجليزي نترجم الجملة الأول وبعدين نقسمها، لأن الترجمة بتتم على الجملة كاملة */
+  try { if (_isEn() && window.AnwarI18n && window.AnwarI18n.t) src = window.AnwarI18n.t(src) || src; } catch (e) {}
+  const words = src.trim().split(/\s+/).filter(Boolean);
   if (words.length < 3) return escapeHtml(words.join(' '));
   const lens = words.map(w => w.length);
   const sum = lens.reduce((a, b) => a + b, 0) + words.length - 1;

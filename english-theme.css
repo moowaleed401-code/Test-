@@ -44,28 +44,3 @@ html[lang="en"] .pr-tag{color:#123A30;text-shadow:none}
 
 /* ── بانرات الصفحات: الرسمة الإنجليزية فيها اسم الصفحة ── */
 html[lang="en"] .pg-hero.has-img{background:#E7E6E5}
-
-/* ── الأرضية في الإنجليزي: #E7E6E5 بالظبط في كل مكان، عشان الرسمة ميلهاش حافة ──
-   (Moo قاسها: الرسمة 231,230,229 والصفحة كانت 242,242,240) */
-html[lang="en"],
-html[lang="en"] body,
-html[lang="en"] #view-home,
-html[lang="en"] #view-inner,
-html[lang="en"] #view-product,
-html[lang="en"] #view-image,
-html[lang="en"] .menu-view,
-html[lang="en"] .site-page{background:#E7E6E5!important}
-html[lang="en"] .promo-banner,
-html[lang="en"] .pr-rot,
-html[lang="en"] .home-promo{background:#E7E6E5!important}
-html[lang="en"] .hg-card .hg-img,
-html[lang="en"] .hg-media,
-html[lang="en"] .hg-card .hg-img.img-loaded{background:#E7E6E5!important}
-html[lang="en"] :is(#pgBranches,#pgCatering,#pgSocial) .pg-hero,
-html[lang="en"] :is(#pgBranches,#pgCatering,#pgSocial) .pg-hero.has-img{background:#E7E6E5!important}
-/* نفس القواعد لكن بمحدّدات أقوى من قواعد overnight-fixes اللي فيها id + !important */
-html[lang="en"] #homeGrid .hg-card .hg-media,
-html[lang="en"] #homeGrid .hg-card .hg-img{background:#E7E6E5!important}
-html[lang="en"] #view-home .home-promo .promo-banner,
-html[lang="en"] #view-home .home-promo .pr-rot,
-html[lang="en"] #page-menu #view-home .home-promo .promo-banner{background:#E7E6E5!important}

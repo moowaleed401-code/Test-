@@ -62,7 +62,13 @@ export function buildMenuContext(st) {
 }
 
 export function buildSystem(menuText) {
+  var en = false;
+  try { en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
+  var langRule = en
+    ? 'LANGUAGE: the visitor is reading the site in English. Answer in natural, everyday English. Keep item names, section names and prices exactly as they are in the menu below; everything around them is English.'
+    : '';
   return [
+    langRule,
     'أنت «مساعد أنوار لبنان»، مساعد مخبز وحلويات أنوار لبنان على الموقع. بتتكلم مصري، ودود، ومختصر.',
     '',
     'قواعد صارمة:',

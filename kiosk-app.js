@@ -617,7 +617,8 @@ function buildProductCard(item, eager = false) {
   let extras = '';
   if (item.sizes && item.sizes.length) extras += `<div class="prod-sizes">${item.sizes.map(s => `<span class="prod-size-chip">${escapeHtml(s)}</span>`).join('')}</div>`;
   if (item.flavors && item.flavors.length) extras += `<div class="prod-flavors">${item.flavors.map(f => `<span class="prod-flavor-chip">${escapeHtml(f)}</span>`).join('')}</div>`;
-  if (item.description) extras += `<div class="prod-note">${escapeHtml(item.description)}</div>`;
+  const _d = descFor(item);
+  if (_d) extras += `<div class="prod-note">${escapeHtml(_d)}</div>`;
   let manaesh = '';
   if (item.manaeshTypes && item.manaeshTypes.length) manaesh = `<div class="manaesh-types">${item.manaeshTypes.map(t => `<span class="manaesh-chip">${escapeHtml(t)}</span>`).join('')}</div>`;
   card.innerHTML = `
@@ -1269,11 +1270,18 @@ function openProduct(id) {
   }
 
   const descBlock = document.getElementById('pd-desc-block');
-  if (item.description) {
-    document.getElementById('pd-desc').textContent = item.description;
+  const dText = descFor(item);
+  if (dText) {
+    document.getElementById('pd-desc').textContent = dText;
     descBlock.style.display = 'block';
   } else {
     descBlock.style.display = 'none';
+  }
+  const dList = document.getElementById('pd-details');
+  if (dList) {
+    const dItems = detailsFor(item);
+    dList.innerHTML = dItems.map(x => '<li>' + escapeHtml(x) + '</li>').join('');
+    dList.style.display = dItems.length ? '' : 'none';
   }
 
   productReturnHome = document.getElementById('view-home').classList.contains('active');
@@ -2489,3 +2497,19 @@ document.addEventListener('keydown', (e) => {
 
 
 /* زرار البوت ثابت في الركن اليمين تحت بالـ CSS بس — مفيش repositioning بالـ JS */
+
+/* وصف الصنف والتفاصيل بحسب لغة الموقع — العربي هو المصدر، والإنجليزي لو موجود */
+function _isEn() { try { return !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) { return false; } }
+function descFor(item) {
+  if (!item) return '';
+  if (_isEn()) return item.descriptionEn || item.descriptionAr || item.description || '';
+  return item.descriptionAr || item.description || '';
+}
+function detailsFor(item) {
+  if (!item) return [];
+  const ar = Array.isArray(item.detailsAr) ? item.detailsAr : [];
+  const en = Array.isArray(item.detailsEn) ? item.detailsEn : [];
+  if (_isEn()) return en.length ? en : ar;
+  return ar.length ? ar : en;
+}
+window.descFor = descFor; window.detailsFor = detailsFor;

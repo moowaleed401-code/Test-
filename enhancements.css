@@ -7779,3 +7779,9 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 #pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) .ds-btn.is-pending{
   margin-top:0!important; margin-inline-start:auto!important; flex:0 0 auto;
 }
+
+/* ── تفاصيل الصنف: سطور قصيرة تحت الوصف (عربي/إنجليزي) ── */
+.pd-details{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.pd-details li{position:relative;padding-inline-start:17px;font-size:13.5px;line-height:1.65;color:#2a3a35}
+.pd-details li::before{content:'';position:absolute;inset-inline-start:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#8c0f14;opacity:.5}
+html[lang="en"] .pd-details li{font-size:14px;line-height:1.55;letter-spacing:.005em}

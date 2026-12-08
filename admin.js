@@ -2036,7 +2036,10 @@ function openProductDrawer(id) {
     <div class="field"><label>الأحجام (اختياري — مفصولة بفاصلة، زي: صغير, كبير)</label><input id="dSizes" value="${escAttr((item?.sizes || []).join(', '))}"/></div>
     <div class="field"><label>النكهات (اختياري — مفصولة بفاصلة)</label><input id="dFlavors" value="${escAttr((item?.flavors || []).join(', '))}"/></div>
     <div class="field"><label>أنواع المناقيش (اختياري — مفصولة بفاصلة)</label><input id="dManaesh" value="${escAttr((item?.manaeshTypes || []).join(', '))}"/></div>
-    <div class="field"><label>الوصف</label><textarea id="dDesc" rows="3">${escAttr(item?.description || '')}</textarea></div>
+    <div class="field"><label>الوصف (عربي)</label><textarea id="dDescAr" rows="3">${escAttr(item?.descriptionAr || item?.description || '')}</textarea></div>
+    <div class="field"><label>Description (English)</label><textarea id="dDescEn" rows="3" dir="ltr">${escAttr(item?.descriptionEn || '')}</textarea></div>
+    <div class="field"><label>تفاصيل — سطر لكل سطر (عربي)</label><textarea id="dDetailsAr" rows="3">${escAttr((item?.detailsAr || []).join('\n'))}</textarea></div>
+    <div class="field"><label>Details — one per line (English)</label><textarea id="dDetailsEn" rows="3" dir="ltr">${escAttr((item?.detailsEn || []).join('\n'))}</textarea></div>
     <div class="field">
       <label>القيمة الغذائية</label>
       <div class="field-row">
@@ -2146,7 +2149,11 @@ function openProductDrawer(id) {
         flavors: parseCsvList($('#dFlavors').value),
         manaeshTypes: parseCsvList($('#dManaesh').value),
         rating: num($('#dRating').value),
-        description: $('#dDesc').value.trim(),
+        description: $('#dDescAr').value.trim(),
+        descriptionAr: $('#dDescAr').value.trim(),
+        descriptionEn: $('#dDescEn').value.trim(),
+        detailsAr: $('#dDetailsAr').value.split('\n').map(s => s.trim()).filter(Boolean),
+        detailsEn: $('#dDetailsEn').value.split('\n').map(s => s.trim()).filter(Boolean),
         nutrition: { calories: num($('#dCal').value), protein: num($('#dProt').value), fat: num($('#dFat').value), carb: num($('#dCarb').value) },
         wide: $('#dWide').checked,
         tall: $('#dTall').checked,

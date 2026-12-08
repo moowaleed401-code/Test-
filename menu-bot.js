@@ -16,6 +16,10 @@
   var DEBUG = !!window.ANWAR_BOT_DEBUG;
   var CURRENCY = 'درهم';
   var SITE_NAME = 'أنوار لبنان';
+  var SITE_NAME_EN = 'Anwar Lebanon';
+  /* اللغة: نفس مفتاح i18n اللي الموقع بيستخدمه */
+  function isEn() { try { return !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) { return false; } }
+  function T(ar, en) { return isEn() ? en : ar; }
 
   function log() { if (DEBUG) { try { console.log.apply(console, ['[menu-bot]'].concat([].slice.call(arguments))); } catch (e) {} } }
 
@@ -637,7 +641,7 @@
   var aiM = null;
   function aiModule() {
     if (aiM) return Promise.resolve(aiM);
-    return import('./menu-bot-ai.js?v=3').then(function (m) { aiM = m; return m; });
+    return import('./menu-bot-ai.js?v=4').then(function (m) { aiM = m; return m; });
   }
 
   function updateUsage(u) {
@@ -646,13 +650,15 @@
       aiModule().then(function (m) {
         try { updateUsage(m.usageState()); } catch (e) {}
       }).catch(function () {
-        els.usageTxt.textContent = 'بجاوب من المنيو';
+        els.usageTxt.textContent = T('بجاوب من المنيو', 'Answering from the menu');
         if (els.usageBox) els.usageBox.className = 'anwar-bot-usage is-off';
       });
       return;
     }
     var lim = u.limits || {};
-    els.usageTxt.textContent = 'اليوم ' + u.day + '/' + lim.rpd + ' · الدقيقة ' + u.minute + '/' + lim.rpm;
+    els.usageTxt.textContent = isEn()
+      ? ('Today ' + u.day + '/' + lim.rpd + ' · minute ' + u.minute + '/' + lim.rpm)
+      : ('اليوم ' + u.day + '/' + lim.rpd + ' · الدقيقة ' + u.minute + '/' + lim.rpm);
     if (els.usageFill) els.usageFill.style.width = Math.max(u.dayPct || 0, 2) + '%';
     var full = (u.dayLeft <= 0) || (u.minLeft <= 0);
     var near = !full && ((u.dayPct || 0) >= 80 || (u.minPct || 0) >= 80);
@@ -660,10 +666,15 @@
       els.usageBox.className = 'anwar-bot-usage' + (full ? ' is-full' : near ? ' is-near' : '');
       var reset = '';
       try { reset = aiM && aiM.resetIn ? aiM.resetIn() : ''; } catch (e) {}
-      els.usageBox.title = 'أسئلة المساعد الذكي على الطبقة المجانية — الموديل ' + (lim.model || '') +
-        '\nالحد: ' + lim.rpm + ' سؤال/دقيقة و' + lim.rpd + ' سؤال/يوم' +
-        (reset ? '\nالحد اليومي بيتجدد بعد ' + reset : '') +
-        '\nلو خلص الحد، البوت بيرجع يجاوب من المنيو على طول.';
+      els.usageBox.title = isEn()
+        ? ('Smart-assistant questions on the free tier — model ' + (lim.model || '') +
+           '\nLimit: ' + lim.rpm + ' a minute and ' + lim.rpd + ' a day' +
+           (reset ? '\nDaily limit resets in ' + reset : '') +
+           '\nWhen the limit runs out the bot answers from the menu instead.')
+        : ('أسئلة المساعد الذكي على الطبقة المجانية — الموديل ' + (lim.model || '') +
+           '\nالحد: ' + lim.rpm + ' سؤال/دقيقة و' + lim.rpd + ' سؤال/يوم' +
+           (reset ? '\nالحد اليومي بيتجدد بعد ' + reset : '') +
+           '\nلو خلص الحد، البوت بيرجع يجاوب من المنيو على طول.');
     }
   }
 
@@ -684,7 +695,7 @@
       var cat = catalog(st);
       if (!cat.cats.length && !cat.items.length) {
         typing(false);
-        bubble('المنيو لسه بيحمّل عندي. استنى ثانية وجرّب تاني.');
+        bubble(T('المنيو لسه بيحمّل عندي. استنى ثانية وجرّب تاني.', 'The menu is still loading. Give it a second and try again.'));
         return;
       }
       /* القواعد = شبكة الأمان: بترد دايمًا لو الموديل اتأخر أو خلص الحد */
@@ -692,6 +703,12 @@
         var out = reply(text, cat);
         typing(false);
         if (note) bubble(note, 'bot');
+        if (isEn()) {
+          /* ردود القواعد عربي، فالإنجليزي بياخد سطر إنجليزي + الأقسام */
+          bubble('The smart assistant is busy right now. Ask me again in a minute, or pick a section below.', 'bot');
+          setChips(aiChips(st));
+          return;
+        }
         bubble(out.text, 'bot');
         setChips(out.chips);
       }
@@ -705,16 +722,16 @@
             return;
           }
           var lim = (r.usage && r.usage.limits) || {};
-          if (r.limited === 'day') return useRules('خلص حد النهاردة (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). بيتجدد بعد ' + ai.resetIn() + '. هجاوبك من المنيو على طول.');
-          if (r.limited === 'minute') return useRules('على السريع كده: الحد ' + lim.rpm + ' سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني — وهجاوبك دلوقتي من المنيو.');
-          if (r.limited === 'quota') return useRules('الخدمة الذكية مشغولة دلوقتي، هجاوبك من المنيو.');
+          if (r.limited === 'day') return useRules(T('خلص حد النهاردة (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). بيتجدد بعد ' + ai.resetIn() + '. هجاوبك من المنيو على طول.', 'That is today\'s free limit of ' + lim.rpd + ' questions. It resets in ' + ai.resetIn() + '.'));
+          if (r.limited === 'minute') return useRules(T('على السريع كده: الحد ' + lim.rpm + ' سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني — وهجاوبك دلوقتي من المنيو.', 'One at a time: the limit is ' + lim.rpm + ' questions a minute. Give it half a minute and try again.'));
+          if (r.limited === 'quota') return useRules(T('الخدمة الذكية مشغولة دلوقتي، هجاوبك من المنيو.', 'The smart service is busy right now.'));
           return useRules(null);
         }).catch(function (e) { log('ai failed', e); useRules(null); });
       }).catch(function (e) { log('ai module failed', e); useRules(null); });
     }).catch(function (err) {
       typing(false);
       log(err);
-      bubble('مش قادر أوصل لداتا المنيو دلوقتي. جرّب تحدّث الصفحة.');
+      bubble(T('مش قادر أوصل لداتا المنيو دلوقتي. جرّب تحدّث الصفحة.', 'I cannot reach the menu data right now. Try refreshing the page.'));
     });
   }
 
@@ -761,7 +778,9 @@
     updateUsage(null);
     if (!greeted) {
       greeted = true;
-      bubble('أهلاً بيك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم.', 'bot');
+      bubble(isEn()
+        ? ('Welcome to ' + SITE_NAME_EN + '. Ask me about any item, price or section.')
+        : ('أهلاً بيك في ' + SITE_NAME + '. اسألني عن أي صنف أو سعر أو قسم.'), 'bot');
       appModule().then(function (m) { setChips(startChips(catalog(m.liveState || {}))); }).catch(function () {});
     }
   }

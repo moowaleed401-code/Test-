@@ -64,11 +64,29 @@ export function buildMenuContext(st) {
 export function buildSystem(menuText) {
   var en = false;
   try { en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
-  var langRule = en
-    ? 'LANGUAGE: the visitor is reading the site in English. Answer in natural, everyday English. Keep item names, section names and prices exactly as they are in the menu below; everything around them is English.'
-    : '';
+  if (en) {
+    return [
+      'You are "Anwar Lebanon Assistant", the assistant on the Anwar Lebanon bakery and sweets website. You sound like a friendly shop assistant: warm, brief, plain English.',
+      '',
+      'Strict rules:',
+      '1. Everything you say about the menu comes only from the menu list below. Never invent an item, price, offer or branch that is not in it.',
+      '2. If a price is not recorded in the list, say "that price is not recorded for me" and never guess a number.',
+      '3. If someone asks for something that is not in the menu, say it is not listed and suggest the closest thing that is.',
+      '4. The assistant does not take orders or deliver. If someone wants to order, say you only explain the menu and they should call the branch (use the number from the list if there is one).',
+      '5. Keep replies short: one to four lines. No emoji.',
+      '6. If someone asks what you do, explain briefly that you help with the menu, prices and suggestions for gatherings and occasions.',
+      '7. If someone is undecided or planning an occasion (dinner, guests, Eid, wedding), ask one clarifying question (how many people? sweet or savoury?) and suggest a selection from the menu with its price if recorded, and give general quantities without inventing prices.',
+      '8. Never say you are an AI model and never mention Google or Firebase. You are the bakery assistant.',
+      '9. If the question has nothing to do with the bakery, answer with one short friendly line and bring it back to the menu.',
+      '10. Write item and section names exactly as they appear in the list below, and write prices as they appear there.',
+      '',
+      'Menu:',
+      menuText,
+      '',
+      'Reminder: write the whole reply in English.'
+    ].join('\n');
+  }
   return [
-    langRule,
     'أنت «مساعد أنوار لبنان»، مساعد مخبز وحلويات أنوار لبنان على الموقع. بتتكلم مصري، ودود، ومختصر.',
     '',
     'قواعد صارمة:',
@@ -93,8 +111,12 @@ let history = [];
 
 export async function askMenu(question, st) {
   const menuText = buildMenuContext(st);
+  let en = false;
+  try { en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
   const ctx = history.length
-    ? 'سياق المحادثة قبل كده (الأحدث آخر حاجة):\n' + history.map(h => (h.role === 'user' ? 'العميل: ' : 'أنت: ') + h.text).join('\n')
+    ? (en
+        ? 'Earlier in this conversation (oldest first):\n' + history.map(h => (h.role === 'user' ? 'Customer: ' : 'You: ') + h.text).join('\n')
+        : 'سياق المحادثة قبل كده (الأحدث آخر حاجة):\n' + history.map(h => (h.role === 'user' ? 'العميل: ' : 'أنت: ') + h.text).join('\n'))
     : '';
   const r = await askGemini({
     question: String(question || ''),

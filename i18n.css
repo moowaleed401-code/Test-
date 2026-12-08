@@ -1,0 +1,57 @@
+/* أنوار لبنان — language switch and the English typesetting.
+   Everything here is scoped to html[lang="en"] or to the switch itself, so the
+   Arabic site renders exactly as it did before. */
+
+/* ── the switch, next to the menu button ── */
+.lang-toggle{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:38px; height:34px; padding:0 10px;
+  border-radius:999px;
+  border:1px solid rgba(23,70,72,.22);
+  background:#fff;
+  color:#174648;
+  font:700 12.5px/1 'Cairo',system-ui,sans-serif;
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition:border-color .2s, background .2s, color .2s, box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.lang-toggle:hover{ border-color:rgba(254,199,78,.85); box-shadow:0 0 0 3px rgba(254,199,78,.16); }
+.lang-toggle:active{ transform:scale(.96); }
+.lang-toggle:focus-visible{ outline:none; border-color:#FEC74E; box-shadow:0 0 0 3px rgba(254,199,78,.35); }
+.lang-toggle[lang="ar"]{ font-family:'Aref Ruqaa','Cairo',serif; font-size:15px; padding:0 11px; }
+
+/* keep the header's left cluster tidy on the small screen */
+@media (max-width:600px){
+  .lang-toggle{ min-width:34px; height:30px; padding:0 8px; font-size:11.5px; }
+}
+
+/* ── English ── */
+html[lang="en"] body{ direction:ltr; }
+html[lang="en"] [dir="rtl"],
+html[lang="en"] [data-ar]{ direction:rtl; unicode-bidi:isolate; }
+
+/* Latin type: no calligraphic Arabic face, tighter display tracking */
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] .pg-sc h3,
+html[lang="en"] .pg-rq h2,
+html[lang="en"] .pg-copy h1,
+html[lang="en"] .hero-title,
+html[lang="en"] .promo-line{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+  font-weight:700 !important;
+  letter-spacing:-.012em;
+  line-height:1.22;
+}
+html[lang="en"] .sh-nav a{ letter-spacing:.005em; }
+html[lang="en"] .ds-btn,
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] textarea{ font-family:'Cairo',system-ui,sans-serif; }
+
+/* Latin runs read better a touch wider in the small caps labels */
+html[lang="en"] .pg-hd,
+html[lang="en"] .pg-bsub{ letter-spacing:.01em; }

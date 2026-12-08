@@ -589,7 +589,7 @@
     'منتج. الصور والبيانات في مشروع فاير الخاص بالموقع.': 'products. The photos and data live in the site\u2019s Firebase project.',
     'مكتوبش الاسم الجديد. مثال: «غيّر اسم': 'No new name given. Example: "rename',
     'مكتوبش السعر الجديد. مثال: «غيّر سعر': 'No new price given. Example: "change the price of',
-    '📌': '📌'
+    '📌': '📌',
     'الأقسام الرئيسية': "Main categories",
     '🖼️ رتّب زي شكل المنيو': "🖼️ Arrange it like the menu",
     '+ قسم جديد': "+ New category",

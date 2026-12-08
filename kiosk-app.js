@@ -1712,43 +1712,26 @@ function promoRotPaint(i, instant) {
   tag.classList.remove('is-in');
   promoRot.textTimer = setTimeout(apply, 280);
 }
-async function promoRotShow(i) {
+function promoRotShow(i) {
   const root = promoRot.root;
-  if (!root || !promoRot.slides.length) return;
+  if (!root || promoRot.slides.length < 2) return;
   const n = promoRot.slides.length;
   const k = ((i % n) + n) % n;
-  const s = promoRot.slides[k];
-  const imgs = root.querySelectorAll('.pr-plate img');
-  if (imgs.length < 2) return;
-  const next = imgs[1 - promoRot.front], cur = imgs[promoRot.front];
-  promoRot.busy = true;
-  try {
-    /* ١) الصورة الجديدة تتحمّل وتتفكّ قبل أي حركة، فمفيش لحظة صورة ناقصة */
-    if (next.getAttribute('src') !== s.plate) {
-      next.classList.remove('is-on');
-      next.src = s.plate;
-      if (next.decode) {
-        try { await next.decode(); } catch (e) {}
-      } else if (!next.complete) {
-        await new Promise((res) => { next.onload = res; next.onerror = res; });
-      }
-    }
-    /* ٢) الشريحة كلها (الطبق والنص) تختفي مع بعض فورًا — قطع، مش تلاشي */
-    root.classList.add('is-fading');
-    await new Promise((r) => setTimeout(r, 110));
-    /* ٣) والاتنين مخفيين: تبديل واحد. مستحيل يبان طبقين أو جملتين */
-    next.style.zIndex = '2';
-    cur.style.zIndex = '1';
-    next.classList.add('is-on');
-    cur.classList.remove('is-on');
-    promoRot.front = 1 - promoRot.front;
-    promoRot.idx = k;
-    promoRotPaint(k, true);
-    void root.offsetWidth;
-    /* ٤) الشريحة الجديدة تظهر مع بعض فورًا */
-    root.classList.remove('is-fading');
-    await new Promise((r) => setTimeout(r, 110));
-  } finally { promoRot.busy = false; }
+  const layers = root.querySelectorAll('.pr-plate img');
+  if (!layers.length) return;
+  const cur = layers[promoRot.front], next = layers[k];
+  if (!next) { promoRot.idx = k; return; }
+  if (next === cur) { promoRot.idx = k; return; }
+  /* الصورة لسه مامحمّلتش؟ مانبدّلش — الطبقات كلها بتتحمّل قبل ما التدوير يبدأ */
+  if (!next.complete || next.naturalWidth === 0) { promoRot.idx = k; return; }
+  /* كل حاجة في نفس الفريم الواحد: الطبقة اللي كانت ظاهرة تختفي واللي بعدها تظهر،
+     والنص بيتغيّر معاهم. مفيش transition ومفيش انتظار، فالطبق بيفضل ظاهر طول الوقت
+     والأكل بس هو اللي بيتغيّر في لحظة واحدة. */
+  promoRotPaint(k, true);
+  next.classList.add('is-on');
+  cur.classList.remove('is-on');
+  promoRot.front = k;
+  promoRot.idx = k;
 }
 function promoRotBuild(el, slides) {
   promoRotStop();
@@ -1759,11 +1742,10 @@ function promoRotBuild(el, slides) {
   const root = el.querySelector('.pr-rot');
   if (!root) return;
   promoRot.root = root;
-  const buf = root.querySelectorAll('.pr-plate img');
-  buf[0].src = slides[0].plate;
-  const reveal = () => buf[0].classList.add('is-on');
-  if (buf[0].decode) { buf[0].decode().then(reveal, reveal); } else { reveal(); }
-  if (buf[1]) buf[1].src = (slides[1] || slides[0]).plate;
+  /* الـ١٢ طبقة موجودين في الـDOM من الأول، كلهم على نفس الإطار بالظبط.
+     وحدة بس opacity 1 والباقي 0. مفيش تبديل src وقت التشغيل خالص. */
+  const buf = Array.prototype.slice.call(root.querySelectorAll('.pr-plate img'));
+  buf.forEach((im, i) => { im.classList.toggle('is-on', i === 0); });
   promoRotFitAll(root.querySelector('.pr-tag'));
   promoRotPaint(0, true);
   if (!root.dataset.wired) {
@@ -1774,7 +1756,10 @@ function promoRotBuild(el, slides) {
     root.addEventListener('focusout', () => { promoRot.paused = false; });
     window.addEventListener('resize', () => { if (promoRot.root) promoRotFitAll(promoRot.root.querySelector('.pr-tag')); });
   }
-  promoRotStart();
+  /* بنستنى الطبقات كلها تتحمّل وتتفكّ، وبعدين نبدأ التدوير — كده التبديل فريم واحد
+     من غير أي وميض decode. */
+  Promise.all(buf.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())))
+    .then(() => { promoRotStart(); });
 }
 function renderPromoBanner() {
   const el = document.getElementById('homePromo');
@@ -1786,7 +1771,7 @@ function renderPromoBanner() {
   if (pSlides.length) {
     const inner =
       `<div class="pr-bg" style="background-image:url('${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}')"></div>` +
-      '<div class="pr-plate"><img alt="" decoding="async" fetchpriority="high"><img alt="" decoding="async"></div>' +
+      `<div class="pr-plate">${pSlides.map((sl, li) => `<img alt="" decoding="async"${li === 0 ? ' fetchpriority="high" class="is-on"' : ' fetchpriority="low"'} src="${escapeHtml(sl.plate)}">`).join('')}</div>` +
       '<div class="pr-copy"><div class="pr-tag" aria-live="polite"></div></div>';
     el.innerHTML = href
       ? `<a class="promo-banner pr-rot" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="عرض ترويجي">${inner}</a>`

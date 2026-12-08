@@ -7895,14 +7895,12 @@ html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
 /* الظل بقى ظل تلامس محسوب جوه صور الأطباق نفسها، فمفيش فلتر هنا */
 .promo-banner.pr-rot .pr-plate img{filter:none!important}
 
-/* الانتقالة: قطع نضيف، مش تلاشي. الشريحة القديمة (الطبق + النص) بتختفي فورًا، المنديل
-   بيفضل لوحده ١٠٠ms، والشريحة الجديدة بتظهر فورًا (إجمالي ٢٠٠ms). مفيش أي لحظة شفافية
-   فمستحيل الطبق يبان المنديل من وراه، ومستحيل يبان طبقين أو جملتين. */
+/* الطبقات: الـ١٢ صورة فوق بعض في نفس الإطار بالظبط، ووحدة بس opacity 1. التبديل فوري
+   (transition: none) في نفس الفريم بالظبط — الطبقة والنص مع بعض. فالطبق بيفضل ظاهر طول
+   الوقت والأكل بس هو اللي بيتغيّر: صفر شبح، صفر فراغ، وصفر وميض decode. */
 .promo-banner.pr-rot .pr-plate img{transition:none!important}
 .promo-banner.pr-rot .pr-copy{transition:none!important}
-.promo-banner.pr-rot.is-fading .pr-plate img,
-.promo-banner.pr-rot.is-fading .pr-copy{opacity:0!important}
-.promo-banner.pr-rot.is-fading .pr-tag{transition:none!important}
+.promo-banner.pr-rot .pr-tag{transition:none!important;opacity:1!important}
 
 /* الزراير العايمة (الشات وطلوع لفوق) بترتفع قد الحاجة وقت ما شريط البرومو يبقى تحتها،
    عشان ما يغطوش النص ولا الطبق ولا المنديل. شكلهم ومكانهم في الصفحة زي ما هو. */

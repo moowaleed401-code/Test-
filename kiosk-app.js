@@ -2037,6 +2037,7 @@ function siteSocials() {
     return { kind, name: SOCIAL_NAMES[kind] || label, handle: label, href: a.href, icon: icon ? icon.outerHTML : '' };
   });
 }
+function L2(en, ar) { return _isEn() ? en : ar; }
 function pgHero(p) {
   return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" decoding="async"/>` : ''}
     <div class="pg-copy">${p.eyebrow ? `<p class="pg-eyebrow">${escapeHtml(p.eyebrow)}</p>` : ''}${p.title ? `<h1>${escapeHtml(p.title)}</h1>` : ''}${p.sub ? `<p class="pg-sub">${escapeHtml(p.sub)}</p>` : ''}</div></section>`;
@@ -2046,14 +2047,14 @@ const PG_MAP_ART = '<svg class="pg-mapart" viewBox="0 0 400 300" preserveAspectR
 function pgBottom(p) {
   const img = p.bottomImage || p.heroImage || '';
   return `<section class="pg-bottom${img ? ' has-img' : ''}">${img ? `<img src="${escapeHtml(cldOptimize(img, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
-    <div class="pg-copy"><h2>Can’t visit us today?</h2><p>Get our fresh baked goods and sweets delivered straight to your door.</p></div></section>`;
+    <div class="pg-copy"><h2>${L2('Can’t visit us today?', 'مش هتقدر تزورنا النهاردة؟')}</h2><p>${L2('Get our fresh baked goods and sweets delivered straight to your door.', 'اطلب منتجاتنا الطازجة والحلويات وتوصلك لحد باب البيت.')}</p></div></section>`;
 }
 function renderBranchesPage(p) {
   const items = p.items || [];
   const card = (b, feat) => {
-    const st = b.status === 'open' ? '<span class="pg-bst o">Open now</span>' : b.status === 'closed' ? '<span class="pg-bst c">Closed now</span>' : '';
+    const st = b.status === 'open' ? `<span class="pg-bst o">${L2('Open now', 'مفتوح الآن')}</span>` : b.status === 'closed' ? `<span class="pg-bst c">${L2('Closed now', 'مغلق الآن')}</span>` : '';
     const sv = String(b.services || '').split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
-    const tag = feat && items.length > 1 ? '<span class="pg-tag">MAIN BRANCH</span>' : '';
+    const tag = feat && items.length > 1 ? `<span class="pg-tag">${L2('MAIN BRANCH', 'الفرع الرئيسي')}</span>` : '';
     const map = b.image ? `<img src="${escapeHtml(cldOptimize(b.image, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async"/>` : PG_MAP_ART;
     return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap">${map}${tag}</div>
       <div class="pg-binfo">${st}<h3 dir="auto">${escapeHtml(b.name)}</h3>${b.area ? `<p class="pg-bsub" dir="auto">${escapeHtml(b.area)}</p>` : ''}
@@ -2061,9 +2062,9 @@ function renderBranchesPage(p) {
       ${b.phone ? `<p class="pg-brow">${PG_ICON.ph}<span dir="ltr">${escapeHtml(b.phone)}</span></p>` : ''}
       ${b.hours ? `<p class="pg-brow">${PG_ICON.cl}<span dir="auto">${escapeHtml(b.hours)}</span></p>` : ''}
       ${sv.length ? `<div class="pg-bsv">${sv.map(x => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : ''}
-      ${(b.mapUrl || b.phone) ? `<div class="pg-bbt">${b.mapUrl ? `<a class="p" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">Get directions</a>` : ''}${b.phone ? `<a class="s" href="tel:${escapeHtml(b.phone)}">Call</a>` : ''}</div>` : ''}</div></article>`;
+      ${(b.mapUrl || b.phone) ? `<div class="pg-bbt">${b.mapUrl ? `<a class="p" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">${L2('Get directions', 'الاتجاهات')}</a>` : ''}${b.phone ? `<a class="s" href="tel:${escapeHtml(b.phone)}">${L2('Call', 'اتصل')}</a>` : ''}</div>` : ''}</div></article>`;
   };
-  const stats = (p.stats && p.stats.length ? p.stats : [{ value: String(items.length), label: items.length === 1 ? 'Branch' : 'Branches' }]);
+  const stats = (p.stats && p.stats.length ? p.stats : [{ value: String(items.length), label: items.length === 1 ? L2('Branch', 'فرع') : L2('Branches', 'فروع') }]);
   return pgHero(p) + `<div class="pg-wrap"><div class="pg-stats">${stats.map(s => `<div><b>${escapeHtml(s.value)}</b><span>${escapeHtml(s.label)}</span></div>`).join('')}</div>
     ${card(items[0], true)}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => card(b, false)).join('')}</div>` : ''}
   </div>${pgBottom(p)}`;
@@ -2071,8 +2072,8 @@ function renderBranchesPage(p) {
 function pgSection2(eyebrow, title) { return `<div class="pg-sh"><p class="pg-eyebrow">— ${escapeHtml(eyebrow)} —</p><h2>${escapeHtml(title)}</h2></div>`; }
 function renderCateringPage(p) {
   let h = pgHero(p) + '<div class="pg-wrap">';
-  if ((p.occasions || []).length) h += pgSection2('OCCASIONS', 'We cater to every moment') + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
-  if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
+  if ((p.occasions || []).length) h += pgSection2(L2('OCCASIONS', 'المناسبات'), L2('We cater to every moment', 'نهتم بكل مناسبة')) + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
+  if ((p.packages || []).length) h += pgSection2(L2('PACKAGES', 'الباقات'), L2('Choose your tray', 'اختر الصينية')) + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? `<span class="pg-tag">${L2('MOST POPULAR', 'الأكثر طلباً')}</span>` : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   return h + '</div>';
 }
 /* لينكات المومو نفسه — بتتستخدم زي ما هي على الصفحة */
@@ -2550,6 +2551,8 @@ function syncSearchPlaceholder() {
 }
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();
+  try { renderSitePages(); } catch (e) {}
+  try { if (document.getElementById('view-home') && document.getElementById('view-home').classList.contains('active')) { renderHomeGrid(); renderHomeChips(); } } catch (e) {}
   try {
     var prod = document.getElementById('view-product');
     if (currentProductId && prod && prod.classList.contains('active')) { openProduct(currentProductId); return; }

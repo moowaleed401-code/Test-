@@ -55,3 +55,12 @@ html[lang="en"] textarea{ font-family:'Cairo',system-ui,sans-serif; }
 /* Latin runs read better a touch wider in the small caps labels */
 html[lang="en"] .pg-hd,
 html[lang="en"] .pg-bsub{ letter-spacing:.01em; }
+
+/* English header fits the same bar without crowding the brand */
+@media (max-width:600px){
+  html[lang="en"] .sh-nav{ gap:2px !important; }
+  html[lang="en"] .sh-nav a{ font-size:11px !important; padding:4px 5px !important; }
+}
+@media (max-width:430px){
+  html[lang="en"] .brand .bt{ display:none !important; }
+}

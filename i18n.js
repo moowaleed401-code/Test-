@@ -227,8 +227,66 @@
     'firebase-app.js مش موجود في الصفحة': 'firebase-app.js is not on the page'
   };
 
+
+  /* second pass: drawer, occasions, branches, bot panel, clock */
+  var EXTRA = {
+    'القائمة الرئيسية': 'Main menu',
+    'التنقل': 'Navigation',
+    'رجوع': 'Back',
+    'السابق': 'Previous',
+    'التالي': 'Next',
+    'إخفاء': 'Hide',
+    'أقسام المنيو': 'Menu sections',
+    'بحث': 'Search',
+    'سؤالك': 'Your question',
+    'مساعد أنوار لبنان': 'Anwar Lebanon assistant',
+    'بيرد من المنيو بس': 'answers from the menu only',
+    'اكتب اسم صنف أو سعر…': 'Type an item name or a price…',
+    'الفرع الرئيسي': 'Main branch',
+    'دبا': 'Dibba',
+    'فرع مربح': 'Mirbah branch',
+    'فرع الرفاعة': 'Al Rifaah branch',
+    'الأعراس والخطوبة': 'Weddings and engagements',
+    'طاولات حلويات ومقبلات أنيقة ليومك الكبير.': 'Elegant sweet and savoury tables for your big day.',
+    'فعاليات الشركات': 'Corporate events',
+    'بوكسات إفطار وأطباق اجتماعات وضيافة للمكاتب.': 'Breakfast boxes, meeting platters and office catering.',
+    'أعياد الميلاد والحفلات': 'Birthdays and parties',
+    'كيك ومعجنات ومقبلات خفيفة يحبها الجميع.': 'Cakes, pastries and light bites everyone loves.',
+    'التجمعات العائلية': 'Family gatherings',
+    'صواني سخية للمشاركة حول المائدة.': 'Generous trays to share around the table.',
+    'رمضان والعيد': 'Ramadan and Eid',
+    'حلويات العيد وسفرة الإفطار بالصينية.': 'Eid sweets and iftar spreads on the tray.',
+    'طلبات خاصة': 'Special orders',
+    'أخبرنا بما تحتاجه وسنحققه لك.': 'Tell us what you need and we will make it.',
+    'المشروبات والتحلية': 'Drinks and desserts',
+    'التوصيل': 'Delivery',
+    'الموقع': 'Location',
+    'المواعيد': 'Opening hours',
+    'اتصل': 'Call',
+    'مفتوح الآن': 'Open now',
+    'مغلق': 'Closed',
+    'الأسعار': 'Prices',
+    'اختر الحجم': 'Choose a size',
+    'حجم': 'Size',
+    'الأكثر طلباً': 'Most ordered',
+    'جديد': 'New',
+    'الأقسام الفرعية': 'Sub-categories',
+    'عرض الكل': 'View all',
+    'إغلاق': 'Close',
+    'تحميل': 'Loading',
+    'لا يوجد': 'None',
+    'مزيد': 'More',
+    'الأحدث': 'Latest',
+    'الصور': 'Photos'
+  };
+  for (var k in EXTRA) if (!Object.prototype.hasOwnProperty.call(DICT, k)) DICT[k] = EXTRA[k];
+  var MONTHS = { 'يناير': 'January', 'فبراير': 'February', 'مارس': 'March', 'أبريل': 'April', 'ابريل': 'April', 'مايو': 'May', 'يونيو': 'June', 'يوليو': 'July', 'أغسطس': 'August', 'سبتمبر': 'September', 'أكتوبر': 'October', 'نوفمبر': 'November', 'ديسمبر': 'December' };
+
   /* Patterns for text the code composes at render time. */
   var RULES = [
+    [/^(\d{1,2}:\d{2})\s*ص$/, '$1 AM'],
+    [/^(\d{1,2}:\d{2})\s*م$/, '$1 PM'],
+    [/^(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)$/, function (m) { return String(Number(m[1])) + ' ' + MONTHS[m[2]]; }],
     [/^خصم\s+(.+)$/, '$1 off'],
     [/^(\d+)\s*صنف$/, function (m) { return m[1] === '1' ? '1 item' : m[1] + ' items'; }],
     [/^(\d+)\s*أصناف$/, '$1 items'],

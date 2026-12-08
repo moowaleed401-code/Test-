@@ -7838,3 +7838,6 @@ html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
 /* على الموبايل الكلام يطلع لفوق بعيد عن زرار الشات وطبق الصورة */
 @media (max-width:520px){.pr-copy{left:58%;right:4%;top:6px;bottom:auto;height:auto;justify-content:flex-start;padding-top:0}
  html[lang="en"] .pr-copy{left:52%}}
+
+/* هيرو المناسبات: الرسمة فيها الكلمة، فالكتابة فوقها متخفية بصريًا وموجودة للبحث */
+#pgCatering .pg-hero.hide-copy .pg-copy{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}

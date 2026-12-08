@@ -7843,6 +7843,8 @@ html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
 html[lang="ar"] .pr-tag{font-size:56px}
 @media (max-width:1100px){html[lang="ar"] .pr-tag{font-size:46px}}
 @media (max-width:520px){html[lang="ar"] .pr-tag{font-size:30px}}
+/* كل سطر من العنوان يفضل سطر واحد زي ما الجافاسكريبت قاسمه — مفيش لف تالت (عربي بس) */
+html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
 /* على الموبايل العنوان يتسنتر رأسيًا في الشريط الرفيع بدل ما يلزق فوق */
 @media (max-width:520px){html[lang="ar"] .pr-copy{top:0;bottom:0;height:auto;justify-content:center}}
 

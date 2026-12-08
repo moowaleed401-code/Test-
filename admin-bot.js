@@ -569,15 +569,15 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
     box.className = 'anwar-abot-card anwar-abot-answer anwar-abot-ai';
     var head = document.createElement('div');
     head.className = 'anwar-abot-card-title';
-    head.textContent = '🤖 جيميني بيفكر…';
+    head.textContent = '🤖 جيميني يفكر…';
     box.appendChild(head);
     els.log.appendChild(box);
     els.log.scrollTop = els.log.scrollHeight;
 
-    var sys = 'انت مساعد لوحة تحكم مخبز «أنوار لبنان» (موقع + لوحة إدارة). ' +
-      'جاوب بالعامية المصرية في 3 سطور كحد أقصى، وقول له يروح فين بالظبط في اللوحة. ' +
-      'استخدم بس أسماء الشاشات والخانات اللي في القائمة اللي تحت، ومتخترعش أسماء. ' +
-      'لو السؤال مش عن اللوحة أو الموقع أو المخبز، قول إنك مش متأكد ومتقترحش حاجة.';
+    var sys = 'أنت مساعد لوحة تحكم مخبز «أنوار لبنان» (الموقع ولوحة الإدارة). ' +
+      'أجب بالعربية الفصحى في ثلاثة أسطر كحد أقصى، وأخبره أين يذهب بالضبط في اللوحة. ' +
+      'استخدم فقط أسماء الشاشات والخانات الواردة في القائمة أدناه، ولا تخترع أسماء. ' +
+      'إذا لم يكن السؤال عن اللوحة أو الموقع أو المخبز، فقل إنك لست متأكدًا ولا تقترح شيئًا.';
 
     askGemini({ question: q, contextText: aiContext(q), systemText: sys }).then(function (r) {
       refreshUsage();

@@ -229,7 +229,7 @@
 
     /* الحساسية: مفيش بيانات مؤكدة من الفرع، فمفيش تأكيد ولا تخمين */
     if (ALLERGEN.test(nq)) {
-      var ph = String(links.phone || '').trim();
+      var ph = String(links.phone || '').trim() || String((branches[0] && (branches[0].phone || branches[0].tel)) || '').trim();
       return {
         text: T('مش عندي بيانات مؤكدة عن مكونات الأصناف أو مسببات الحساسية، ومش هخمّن. الفرع يقدر يأكدلك ده بالظبط' + (ph ? ' — تليفون ' + ph : '') + '.',
                 'I do not have confirmed ingredient or allergen data, and I will not guess. The branch can tell you for certain' + (ph ? ' — phone ' + ph : '') + '.'),
@@ -652,7 +652,7 @@
   var aiM = null;
   function aiModule() {
     if (aiM) return Promise.resolve(aiM);
-    return import('./menu-bot-ai.js?v=5').then(function (m) { aiM = m; return m; });
+    return import('./menu-bot-ai.js?v=6').then(function (m) { aiM = m; return m; });
   }
 
   function updateUsage(u) {
@@ -707,6 +707,14 @@
       if (!cat.cats.length && !cat.items.length) {
         typing(false);
         bubble(T('المنيو لسه بيحمّل عندي. استنى ثانية وجرّب تاني.', 'The menu is still loading. Give it a second and try again.'));
+        return;
+      }
+      /* الحساسية: رد ثابت قبل الموديل — مفيش تأكيد ولا تخمين ولا استهلاك للحد */
+      if (ALLERGEN.test(norm(strip(text)))) {
+        var safe = reply(text, cat);
+        typing(false);
+        bubble(safe.text, 'bot');
+        setChips(safe.chips);
         return;
       }
       /* القواعد = شبكة الأمان: بترد دايمًا لو الموديل اتأخر أو خلص الحد */

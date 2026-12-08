@@ -793,3 +793,10 @@ body.sheet-open{overflow:hidden}
   #kioskStartOverlay .kiosk-start-btn{min-width:220px;min-height:64px;font-size:20px;padding:18px 48px}
   .item-sheet .is-panel{max-width:680px}
 }
+
+/* هدف اللمس 44px من غير ما الهيدر يتحرك: حشوة + هامش سالب بنفس القيمة */
+.site-header .burger{
+  box-sizing:content-box;
+  padding:15px 12px;
+  margin:-15px -12px;
+}

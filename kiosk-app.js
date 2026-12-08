@@ -1603,18 +1603,18 @@ function renderHeroRotator(hero) {
 /* ── البانر الترويجي (بيظهر بس لو متفعّل وفيه صورة) ── */
 /* ═══ البانر السفلي: نفس خلفية Moo بالظبط + طبق بيتغيّر + كلام حقيقي ═══ */
 const PROMO_PLATES = {
-  'الحلويات الشرقية': 'img/hero/plates/norm/sharqiya.webp?v=20261208n15',
-  'فطير مشلتت': 'img/hero/plates/norm/feteer.webp?v=20261208n15',
-  'قوالب الكيك': 'img/hero/plates/norm/cakes.webp?v=20261208n15',
-  'تشكيلة شوكولاتة': 'img/hero/plates/norm/chocolate.webp?v=20261208n15',
-  'البيتزا': 'img/hero/plates/norm/pizza.webp?v=20261208n15',
-  'نواشف': 'img/hero/plates/norm/nawashif.webp?v=20261208n15',
-  'المكسرات': 'img/hero/plates/norm/nuts.webp?v=20261208n15',
-  'مواد غذائية': 'img/hero/plates/norm/pantry.webp?v=20261208n15',
-  'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n15',
-  'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n15',
-  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n15',
-  'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n15'
+  'الحلويات الشرقية': 'img/hero/plates/norm/sharqiya.webp?v=20261208n16',
+  'فطير مشلتت': 'img/hero/plates/norm/feteer.webp?v=20261208n16',
+  'قوالب الكيك': 'img/hero/plates/norm/cakes.webp?v=20261208n16',
+  'تشكيلة شوكولاتة': 'img/hero/plates/norm/chocolate.webp?v=20261208n16',
+  'البيتزا': 'img/hero/plates/norm/pizza.webp?v=20261208n16',
+  'نواشف': 'img/hero/plates/norm/nawashif.webp?v=20261208n16',
+  'المكسرات': 'img/hero/plates/norm/nuts.webp?v=20261208n16',
+  'مواد غذائية': 'img/hero/plates/norm/pantry.webp?v=20261208n16',
+  'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n16',
+  'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n16',
+  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n16',
+  'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n16'
 };
 const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };

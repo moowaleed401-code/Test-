@@ -462,7 +462,7 @@ function renderHomeChips() {
     const d = isMenuCat(cat) ? pickDish(cat) : null;
     if (!d) return '';
     const pi = (liveState.products[cat.id] || []).indexOf(d);
-    const label = String(d.name || '').trim() || String(cat.name || '').trim();
+    const label = _isEn() ? (String(d.nameEn || d.name || '').trim() || String(cat.nameEn || cat.name || '').trim()) : (String(d.name || d.nameEn || '').trim() || String(cat.name || '').trim());
     if (!label) return '';
     const thumb = d.imageUrl ? `<img class="hb-thumb" src="${escapeHtml(cldOptimize(d.imageUrl, 96))}" alt="" loading="lazy" decoding="async"/>` : '';
     return `<button class="hb-chip hb-prod" type="button" data-cat-idx="${ci}" data-prod-idx="${pi}" title="${escapeHtml(String(cat.name || ''))}">${thumb}<span class="hb-label">${escapeHtml(label)}</span></button>`;

@@ -1224,9 +1224,12 @@ function openProduct(id) {
 
   document.getElementById('pd-name').textContent = nameFor(item);
   const hasSizePrices = item.sizePrices && item.sizePrices.length;
-  document.getElementById('pd-price').innerHTML = hasSizePrices
+  const _pdPrice = document.getElementById('pd-price');
+  const _hasPrice = item.price !== undefined && item.price !== null && String(item.price).trim() !== '';
+  _pdPrice.innerHTML = hasSizePrices
     ? `${item.sizePrices.map(s => `${escapeHtml(sizeNameFor(s))} ${escapeHtml(s.price)}`).join(' / ')} <span class="prod-currency">AED</span>`
-    : ((item.price !== undefined && item.price !== null) ? `${escapeHtml(item.price)}<span class="prod-currency">AED</span>` : '—');
+    : (_hasPrice ? `${escapeHtml(item.price)}<span class="prod-currency">AED</span>` : '');
+  _pdPrice.style.display = (hasSizePrices || _hasPrice) ? '' : 'none';
 
   const sizePricesBlock = document.getElementById('pd-sizeprices-block');
   if (hasSizePrices) {

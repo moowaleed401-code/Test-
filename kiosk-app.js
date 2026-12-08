@@ -1613,7 +1613,7 @@ const PROMO_PLATES = {
   'مواد غذائية': 'img/hero/plates/norm/pantry.webp?v=20261208n18',
   'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n18',
   'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n18',
-  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n18',
+  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n19',
   'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n18'
 };
 const PROMO_ROT_INTERVAL = 7500;

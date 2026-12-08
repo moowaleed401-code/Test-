@@ -7842,9 +7842,12 @@ html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
 /* العربي: عنوان البانر أكبر، سطرين بالظبط، ومتسنتر في عموده اليمين — مقاس مستقل لكل مقاس شاشة */
 html[lang="ar"] .pr-tag{font-size:56px}
 @media (max-width:1100px){html[lang="ar"] .pr-tag{font-size:46px}}
-@media (max-width:520px){html[lang="ar"] .pr-tag{font-size:30px}}
+@media (max-width:520px){html[lang="ar"] .pr-tag{font-size:34px}}
 /* كل سطر من العنوان يفضل سطر واحد زي ما الجافاسكريبت قاسمه — مفيش لف تالت (عربي بس) */
 html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
+/* موبايل: الطبق يتنازل عن شوية عرض للعنوان عشان يفضل كبير وسطرين */
+@media (max-width:520px){html[lang="ar"] .pr-plate{width:48%;max-width:48%}}
+@media (max-width:520px){html[lang="ar"] .pr-copy{left:55%;right:4%}}
 /* على الموبايل العنوان يتسنتر رأسيًا في الشريط الرفيع بدل ما يلزق فوق */
 @media (max-width:520px){html[lang="ar"] .pr-copy{top:0;bottom:0;height:auto;justify-content:center}}
 

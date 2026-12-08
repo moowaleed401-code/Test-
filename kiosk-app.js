@@ -1674,18 +1674,10 @@ function promoRotFit(tag) {
   tag.style.fontSize = size + 'px';
 }
 function promoRotFitAll(tag) {
-  if (!tag || !promoRot.slides.length) return;
-  const keep = tag.textContent;
-  let min = Infinity;
-  promoRot.slides.forEach((s) => {
-    tag.innerHTML = promoTwoLines(s.tag || '');
-    promoRotFit(tag);
-    const fs = parseFloat(tag.style.fontSize) || parseFloat(getComputedStyle(tag).fontSize) || 0;
-    if (fs > 0 && fs < min) min = fs;
-  });
-  tag.textContent = keep;
-  promoRot.fs = isFinite(min) ? Math.round(min * 10) / 10 + 'px' : '';
-  tag.style.fontSize = promoRot.fs;
+  /* المقاس من الـCSS لكل مقاس شاشة. ممنوع نكتب على محتوى العنوان هنا:
+     القياس القديم كان بيمسح تقسيم السطرين ويحط النص خام، فالعنوان كان بيلف تلات سطور */
+  promoRot.fs = '';
+  if (tag) tag.style.fontSize = '';
 }
 function promoTwoLines(str) {
   let src = String(str || '');

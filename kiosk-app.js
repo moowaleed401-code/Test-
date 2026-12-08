@@ -576,7 +576,7 @@ document.getElementById('homeChips')?.addEventListener('click', (e) => {
 function buildPriceHTML(item) {
   if (item.sizePrices && item.sizePrices.length) {
     return `<div class="prod-sizeprice-row">${item.sizePrices.map(s =>
-      `<span class="prod-sizeprice-chip"><span class="sz-val">${escapeHtml(s.price)}</span><span class="sz-name">${escapeHtml(s.name || '')}</span></span></span>`
+      `<span class="prod-sizeprice-chip"><span class="sz-val">${escapeHtml(s.price)}</span><span class="sz-name">${escapeHtml(sizeNameFor(s))}</span></span></span>`
     ).join('')}</div>`;
   }
   if (item.price !== undefined && item.price !== null)
@@ -1167,14 +1167,14 @@ function openItemSheet(id) {
 
   const hasSizePrices = item.sizePrices && item.sizePrices.length;
   el.querySelector('.is-price').innerHTML = hasSizePrices
-    ? item.sizePrices.map(sp => `<span class="is-price-item">${escapeHtml(sp.name || '')} <b>${escapeHtml(sp.price)}</b> <span class="is-cur">AED</span></span>`).join('')
+    ? item.sizePrices.map(sp => `<span class="is-price-item">${escapeHtml(sizeNameFor(sp))} <b>${escapeHtml(sp.price)}</b> <span class="is-cur">AED</span></span>`).join('')
     : ((item.price !== undefined && item.price !== null) ? `<span class="is-price-item"><b>${escapeHtml(item.price)}</b> <span class="is-cur">AED</span></span>` : '');
 
   const priceEl = el.querySelector('.is-price');
   if (priceEl) priceEl.hidden = !!hasSizePrices || !priceEl.innerHTML.trim();
   const sizesEl = el.querySelector('.is-sizes');
   sizesEl.innerHTML = hasSizePrices
-    ? item.sizePrices.map(sp => `<div class="is-size-row"><span>${escapeHtml(sp.name || '')}</span><b>${escapeHtml(sp.price)} <span class="is-cur">AED</span></b></div>`).join('')
+    ? item.sizePrices.map(sp => `<div class="is-size-row"><span>${escapeHtml(sizeNameFor(sp))}</span><b>${escapeHtml(sp.price)} <span class="is-cur">AED</span></b></div>`).join('')
     : '';
 
   let chips = '';
@@ -1227,13 +1227,13 @@ function openProduct(id) {
   document.getElementById('pd-name').textContent = nameFor(item);
   const hasSizePrices = item.sizePrices && item.sizePrices.length;
   document.getElementById('pd-price').innerHTML = hasSizePrices
-    ? `${item.sizePrices.map(s => `${escapeHtml(s.name || '')} ${escapeHtml(s.price)}`).join(' / ')} <span class="prod-currency">AED</span>`
+    ? `${item.sizePrices.map(s => `${escapeHtml(sizeNameFor(s))} ${escapeHtml(s.price)}`).join(' / ')} <span class="prod-currency">AED</span>`
     : ((item.price !== undefined && item.price !== null) ? `${escapeHtml(item.price)}<span class="prod-currency">AED</span>` : '—');
 
   const sizePricesBlock = document.getElementById('pd-sizeprices-block');
   if (hasSizePrices) {
     document.getElementById('pd-sizeprices-list').innerHTML = item.sizePrices.map(s =>
-      `<div class="pd-sizeprice-row"><span class="pd-sizeprice-name">${escapeHtml(s.name || '')}</span><span class="pd-sizeprice-value">${escapeHtml(s.price)} <span class="prod-currency">AED</span></span></div>`
+      `<div class="pd-sizeprice-row"><span class="pd-sizeprice-name">${escapeHtml(sizeNameFor(s))}</span><span class="pd-sizeprice-value">${escapeHtml(s.price)} <span class="prod-currency">AED</span></span></div>`
     ).join('');
     sizePricesBlock.style.display = 'block';
   } else {
@@ -2511,6 +2511,23 @@ function descFor(item) {
   if (!item) return '';
   if (_isEn()) return item.descriptionEn || item.descriptionAr || item.description || '';
   return item.descriptionAr || item.description || '';
+}
+function sizeNameFor(sp) {
+  const raw = (sp && sp.name) ? String(sp.name) : '';
+  if (!_isEn() || !raw) return raw;
+  const n = raw.trim();
+  const m = n.match(/^\u0643\u064a\u0644\u0648\s+([\d.]+)$/);
+  if (m) return m[1] + ' kg';
+  const map = {
+    '\u0643\u064a\u0644\u0648': 'kg',
+    '\u0646\u0635 \u0643\u064a\u0644\u0648': 'half kg',
+    '\u0631\u0628\u0639 \u0643\u064a\u0644\u0648': 'quarter kg',
+    '\u0639\u0644\u0628\u0629': 'box',
+    '\u0642\u0637\u0639\u0629': 'piece',
+    '\u062d\u0628\u0629': 'piece'
+  };
+  if (map[n]) return map[n];
+  return n.replace(/\u0643\u064a\u0644\u0648/g, 'kg').replace(/\u0639\u0644\u0628\u0629/g, 'box').replace(/\u0642\u0637\u0639\u0629/g, 'piece');
 }
 function detailsFor(item) {
   if (!item) return [];

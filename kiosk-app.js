@@ -1685,9 +1685,12 @@ const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };
 function promoRotSlides() {
   const out = [];
+  const en = _isEn();
   (liveState.categories || []).forEach(c => {
     const name = String((c && c.name) || '').trim();
-    const plate = (_isEn() && PROMO_PLATES_EN[name]) || PROMO_PLATES[name];
+    /* في الإنجليزي بندور بس على السلايدات اللي ليها رسمة إنجليزية، عشان مفيش طبق عربي
+       بخط عربي يظهر وسط الصفحة الفاتحة. إضافة طبق جديد = سطر في PROMO_PLATES_EN وبس. */
+    const plate = en ? PROMO_PLATES_EN[name] : PROMO_PLATES[name];
     if (!plate) return;
     out.push({ name, plate, tag: HERO_TAGLINES[name] || '' });
   });

@@ -1676,10 +1676,21 @@ const PROMO_PLATES = {
   'حلويات غربية': 'img/hero/plates/western.webp?v=20261210',
   'فطائر ومعجنات': 'img/hero/plates/fatayer.webp?v=20261210'
 };
-/* أطباق البانر بالإنجليزي (نفس الطبق، الرسمة الإنجليزية) — الباقي بيفضل زي ما هو */
+/* أطباق البانر بالإنجليزي: الـ12 كلهم بنفس التصميم على أرضية #E7E6E5 (Moo، ٨ ديسمبر ٢٠٢٦).
+   إضافة طبق جديد = سطر هنا وبس؛ وفي الإنجليزي السلايد مبيظهرش غير لو ليه طبق إنجليزي. */
 const PROMO_PLATES_EN = {
   'الحلويات الشرقية': 'img/en/banner/anwar-banner-sharqiya-en-1600x680.png',
-  'فطير مشلتت': 'img/en/banner/anwar-banner-fatayer-en-1600x680.png'
+  'فطير مشلتت': 'img/en/banner/anwar-banner-layered-feteer-en-1600x680.png',
+  'فطائر ومعجنات': 'img/en/banner/anwar-banner-fatayer-en-1600x680.png',
+  'قوالب الكيك': 'img/en/banner/anwar-banner-cake-tins-en-1600x680.png',
+  'تشكيلة شوكولاتة': 'img/en/banner/anwar-banner-chocolate-selection-en-1600x680.png',
+  'البيتزا': 'img/en/banner/anwar-banner-pizza-en-1600x680.png',
+  'نواشف': 'img/en/banner/anwar-banner-dry-goods-en-1600x680.png',
+  'المكسرات': 'img/en/banner/anwar-banner-nuts-en-1600x680.png',
+  'مواد غذائية': 'img/en/banner/anwar-banner-groceries-en-1600x680.png',
+  'عروضنا': 'img/en/banner/anwar-banner-our-offers-en-1600x680.png',
+  'المشروبات والتحلية': 'img/en/banner/anwar-banner-drinks-and-desserts-en-1600x680.png',
+  'حلويات غربية': 'img/en/banner/anwar-banner-western-sweets-en-1600x680.png'
 };
 const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };

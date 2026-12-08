@@ -7828,3 +7828,5 @@ html[lang="en"] .pd-allergy{font-size:13px;line-height:1.55;letter-spacing:.005e
 /* iOS Safari zooms the page when a tapped field is under 16px. Keep the home search at 16px in both languages. */
 .home-search .home-search-box input,
 .hb-chips .home-search .home-search-box input{font-size:16px !important}
+/* الإنجليزية أطول من العربية: مساحة أوسع وخط أصغر شوية على الموبايل عشان تفضل سطرين */
+@media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(13px,3.4vw,19px);line-height:1.2}}

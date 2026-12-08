@@ -1,0 +1,4987 @@
+{
+ "_meta": {
+  "business": "Anwar Lebanon bakery and sweets, Fujairah, UAE",
+  "source": "Firestore project anwar-lebanon-test, collection products",
+  "product_count": 267,
+  "generated": "2026-12-08",
+  "languages": "ar + en",
+  "arabic_register": "Modern Standard Arabic, UAE bakery menu tone",
+  "no_claims": "No allergen, ingredient-safety, free-from, halal-certification, price, weight or ordering statements in either language.",
+  "confidence_scale": "high = identity certain (named on the site, or brand printed on the pack); medium = identified from the photo with a proposed name; low = not settled",
+  "fields": {
+   "name_ar": "Arabic product name as it appears on the site",
+   "name_en": "English product name",
+   "desc_ar": "Arabic short description",
+   "desc_en": "English short description, written natively",
+   "details_ar": "Arabic detail lines",
+   "details_en": "English detail lines",
+   "confidence": "high | medium | low",
+   "name_source": "existing | existing_renamed | existing_typo_fixed | proposed",
+   "note": "optional, present where something needs flagging"
+  }
+ },
+ "products": {
+  "CBRb7P6vxe5xeKRzh5VL": {
+   "name_ar": "بقلاوة تركية",
+   "name_en": "Turkish Baklava",
+   "desc_ar": "مربعات فيلو بالسمن، بين كل طبقة وأخرى سمن مذاب، والحشوة فستق مطحون يصل إلى طرف القطعة. تُسقى بالقطر وهي ساخنة فتطرى من الداخل وتبقى مقرمشة من الخارج.",
+   "desc_en": "Squares of phyllo brushed with melted butter sheet by sheet, packed with ground pistachio right to the edge. Syrup goes on while they are still hot, so the middle softens and the top stays crisp.",
+   "details_ar": [
+    "رقائق فيلو بالسمن البلدي وفستق حلبي مطحون",
+    "تُخبز حتى تشقر ثم تُسقى بالقطر ساخنة",
+    "تُقدَّم بدرجة حرارة الغرفة مع القهوة"
+   ],
+   "details_en": [
+    "Phyllo with clarified butter and ground Aleppo pistachio",
+    "Baked until golden, then soaked in hot syrup",
+    "Served at room temperature with coffee"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "mxGhk9ok9BhxHqSY9vQf": {
+   "name_ar": "بوكس بقلاوة مشكل",
+   "name_en": "Mixed Baklava Box",
+   "desc_ar": "علبة خشبية مرصوصة صفوفًا: أصابع، وأساور، وعش بلبل، ومربعات بالفستق. تُقدَّم كما هي لبيت الضيوف، فيأخذ كل ضيف الشكل الذي يفضله.",
+   "desc_en": "A wooden box packed in rows: fingers, bracelets, bird's nests and pistachio squares. Comes in half a kilo or a full kilo, ready to carry to someone else's table.",
+   "details_ar": [
+    "أشكال بقلاوة مشكلة في علبة واحدة",
+    "تُحفظ في علبة محكمة بدرجة حرارة الغرفة",
+    "تُقدَّم مع القهوة أو الشاي"
+   ],
+   "details_en": [
+    "Assorted baklava shapes in one box",
+    "Available in 0.5 kg and 1 kg",
+    "Keep in a sealed box at room temperature"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "5ZodcjwJc4xzsrvpTl72": {
+   "name_ar": "معمول",
+   "name_en": "Maamoul",
+   "desc_ar": "معمول سميد يُشكَّل بالقالب ويُحشى فستقًا أو جوزًا أو تمرًا، والسكر البودرة على الوجه. يُطلب بحسب النكهة، ولكل نكهة جمهورها.",
+   "desc_en": "Semolina maamoul pressed in a mould and filled with pistachio, walnut or date, dusted with icing sugar. Ordered by flavour, and every flavour has its own crowd.",
+   "details_ar": [
+    "حشوات: فستق حلبي، جوز، تمر",
+    "يُشكَّل بالقالب ويُخبز حتى يشقر",
+    "سكر بودرة على الوجه"
+   ],
+   "details_en": [
+    "Fillings: Aleppo pistachio, walnut, date",
+    "Moulded and baked until golden",
+    "Dusted with icing sugar"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "OJJHeLSciG7nC9HzVz7M": {
+   "name_ar": "برازق",
+   "name_en": "Barazek",
+   "desc_ar": "أقراص رقيقة مغطاة بالسمسم المحمص، وفي داخلها فستق مجروش. مقرمشة ومالحة قليلًا، وهذا ما يجعل التوقف عند واحدة صعبًا.",
+   "desc_en": "Thin discs covered in toasted sesame with crushed pistachio just under the surface. Crisp and a little savoury, which is why one is never enough.",
+   "details_ar": [
+    "سمسم محمص على الوجه وفستق في الداخل",
+    "تُخبز رقيقة ومقرمشة",
+    "تُحفظ في علبة محكمة"
+   ],
+   "details_en": [
+    "Toasted sesame on top, pistachio inside",
+    "Baked thin and crisp",
+    "Keep in a sealed container"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Jt0Sm7hIA2W54fSpHALS": {
+   "name_ar": "غريبة",
+   "name_en": "Ghraybeh",
+   "desc_ar": "غريبة سمن تذوب في الفم دون حاجة إلى عضّها، تُشكَّل بالماكينة وتُخبز بلون فاتح. الحلوى التي تناسب القهوة العربية.",
+   "desc_en": "Ghee shortbread that melts without needing to be bitten, piped by machine and baked pale. The sweet that belongs next to Arabic coffee.",
+   "details_ar": [
+    "سمن وسكر ودقيق",
+    "تُشكَّل بالماكينة وتُخبز بلون فاتح",
+    "تُقدَّم مع القهوة أو الشاي"
+   ],
+   "details_en": [
+    "Ghee, sugar and flour, no filling",
+    "Piped and baked pale",
+    "Served with coffee or tea"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "2gGVvG9B6z75oD8cj2tK": {
+   "name_ar": "صحن بلح الشام",
+   "name_en": "Balah el-Sham Platter",
+   "desc_ar": "أصابع عجين مقلي غارقة في القطر، منقّشة من الخارج ومقرمشة من أول لقمة إلى آخرها. تُؤكل بسرعة قبل أن يطرى القطر العجين.",
+   "desc_en": "Fried dough fingers soaked in syrup, ridged on the outside and crisp from the first bite to the last. Best eaten before the syrup softens the crust.",
+   "details_ar": [
+    "عجين مقلي بالشكل المضلّع ثم يُغمر في القطر",
+    "يُقدَّم في صحن فردي",
+    "يُفضَّل تناوله في اليوم نفسه"
+   ],
+   "details_en": [
+    "Ridged fried dough dipped in sugar syrup",
+    "Served on an individual plate",
+    "Best eaten the same day"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "qfRpDCz6kNPk8CSFTSUX": {
+   "name_ar": "كنافة",
+   "name_en": "Kunafa",
+   "desc_ar": "كنافة دائرية تُخبز في صينية وتُقلب على وجهها، وفوقها فستق مجروش. تُقطَّع بالسكين وهي ساخنة، ويُصبّ القطر قبل التقديم مباشرة.",
+   "desc_en": "A round kunafa baked in its tray and flipped face up, covered with crushed pistachio. Cut while hot, with the syrup poured on just before it reaches the table.",
+   "details_ar": [
+    "شعر كنافة بالسمن يُخبز في صينية دائرية",
+    "فستق حلبي مجروش على الوجه",
+    "تُقدَّم ساخنة بعد صب القطر"
+   ],
+   "details_en": [
+    "Kunafa threads with butter, baked in a round tray",
+    "Crushed pistachio on top",
+    "Served hot, syrup poured at the table"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "cOPeEY8mINhkRfGRN1ZU": {
+   "name_ar": "أصابع زينب",
+   "name_en": "Asabi Zainab",
+   "desc_ar": "أصابع سميد مقلية، مخططة بخطوط رفيعة من القالب، مغموسة في القطر حتى تلمع. حلاوة قديمة لا تحتاج مقدمة.",
+   "desc_en": "Semolina fingers fried and ridged from the mould, dipped in syrup until they shine. An old sweet that needs no introduction.",
+   "details_ar": [
+    "عجين سميد يُشكَّل بأصابع مضلّعة ثم يُقلى",
+    "يُغمس في القطر بعد التصفية",
+    "يُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Semolina dough shaped in ridged fingers and fried",
+    "Dipped in syrup after draining",
+    "Served at room temperature"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "lFkC4glZoEPqdWXrEpxH": {
+   "name_ar": "مشبك سوري",
+   "name_en": "Syrian Mishbak",
+   "desc_ar": "دوائر عجين مقلي بالشكل الحلزوني، غاطسة في القطر ومغطاة بفستق مجروش. تُكسر باليد وتُقرمش، ولهذا لا تبقى طويلًا.",
+   "desc_en": "Coiled spirals of fried dough, soaked in syrup and covered with crushed pistachio. Broken by hand and eaten crisp, which is why they never last long.",
+   "details_ar": [
+    "عجين سائل يُقلى على شكل حلزوني",
+    "يُغمس في القطر ويُرش بالفستق",
+    "يُقدَّم طازجًا في اليوم نفسه"
+   ],
+   "details_en": [
+    "Thin batter fried into spirals",
+    "Dipped in syrup and sprinkled with pistachio",
+    "Served fresh the same day"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "SZ7LM3p4T2sw7SlVp3HR": {
+   "name_ar": "صحن عش البلبل",
+   "name_en": "Bird's Nest Platter",
+   "desc_ar": "صحن من أعشاش كنافة شعر، كل عش محشي فستقًا ولوزًا ومسقي بقطر بماء الزهر. تُؤكل باليد وتترك أثرًا على الأصابع، وهذا جزء من متعتها.",
+   "desc_en": "A plate of shredded-kunafa nests, each filled with pistachio and almond and soaked in blossom-water syrup. Eaten by hand, and it leaves your fingers sticky, which is part of it.",
+   "details_ar": [
+    "كنافة شعر مكوَّرة على شكل عش",
+    "حشوة فستق ولوز",
+    "قطر بماء الزهر"
+   ],
+   "details_en": [
+    "Shredded kunafa coiled into nests",
+    "Pistachio and almond filling",
+    "Blossom-water syrup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "BcF9zc6UdbTttPoLMzzF": {
+   "name_ar": "صحن هريسة",
+   "name_en": "Harissa Semolina Cake",
+   "desc_ar": "هريسة سميد مقطعة مربعات، مسقية بالقطر وعلى كل مربع لوزة. تُؤكل باردة أو بدرجة حرارة الغرفة مع الشاي.",
+   "desc_en": "Semolina harissa cut into squares, syruped, with an almond on each piece. Eaten cold or at room temperature with tea.",
+   "details_ar": [
+    "سميد مسقي بالقطر ومقطَّع مربعات",
+    "لوز على وجه كل مربع",
+    "يُقدَّم في صحن فردي"
+   ],
+   "details_en": [
+    "Semolina cake, syruped and cut into squares",
+    "An almond on each square",
+    "Served on an individual plate"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "9bVzvHMhig1MSKXXA7EO": {
+   "name_ar": "بقلاوة مثلثة",
+   "name_en": "Baklava Triangles",
+   "desc_ar": "مثلثات مطوية باليد، والفستق ظاهر من الطرف المفتوح. تُؤخذ باليد فلا تسيل على الصحن، ولهذا هي أول ما ينتهي من الصينية.",
+   "desc_en": "Hand-folded triangles with the pistachio showing at the open edge. They hold together in the hand without dripping, which is why the plate empties fast.",
+   "details_ar": [
+    "مثلثات فيلو محشية فستق حلبي",
+    "تُسقى بالقطر بعد الخروج من الفرن",
+    "تُقدَّم في صحن للتقديم المباشر"
+   ],
+   "details_en": [
+    "Phyllo triangles filled with pistachio",
+    "Syruped straight out of the oven",
+    "Served on a plate for the table"
+   ],
+   "confidence": "high",
+   "name_source": "existing_renamed",
+   "note": "Site name was just بقلاوة; the photo shows triangles, so the name now says so."
+  },
+  "ZnQAOjXfp7i0GQpS5xBz": {
+   "name_ar": "بقلاوة أساور الست",
+   "name_en": "Asawer el-Sitt (Lady's Bracelets)",
+   "desc_ar": "شرائح فيلو ملفوفة على شكل أسورة، محشية جوزًا مجروشًا، ومقرمشة من الطرفين. شكل يدفع من يراه إلى السؤال عن اسمه قبل تذوقه.",
+   "desc_en": "Phyllo strips rolled into bracelets, filled with crushed walnut, crisp at both ends. The shape people ask about before they taste it.",
+   "details_ar": [
+    "شرائح فيلو ملفوفة ومحشية جوز",
+    "تُخبز بالسمن وتُسقى بالقطر",
+    "تُقدَّم في صحن أو علبة"
+   ],
+   "details_en": [
+    "Rolled phyllo strips filled with walnut",
+    "Baked in butter and syruped",
+    "Served on a plate or boxed"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "nNB8kjZ0lm1px9RKa59K": {
+   "name_ar": "غريبة بالكاكاو",
+   "name_en": "Cocoa Ghraybeh",
+   "desc_ar": "غريبة بالكاكاو بلون بني غامق، في كل واحدة غمازة مملوءة بفستق مجروش. طعم الكاكاو مرّ قليلًا فيقابله حلاوة السكر.",
+   "desc_en": "Dark cocoa shortbread, each with a thumbprint filled with crushed pistachio. The cocoa runs slightly bitter, which the sugar answers.",
+   "details_ar": [
+    "غريبة بالكاكاو مع فستق في الغمازة",
+    "تُشكَّل بالماكينة وتُخبز",
+    "تُحفظ في علبة محكمة"
+   ],
+   "details_en": [
+    "Cocoa shortbread with pistachio in the centre",
+    "Piped and baked",
+    "Keep in a sealed container"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "zeuLPj5Baphf2YsqxvCl": {
+   "name_ar": "كنافة اللوتس",
+   "name_en": "Lotus Kunafa",
+   "desc_ar": "كنافة مغطاة بعجينة لوتس وبسكويت لوتس كامل على الوجه، والقطر خفيف كي لا يغرقها. حلوة ومالحة في اللقمة نفسها.",
+   "desc_en": "Kunafa under a layer of Lotus spread with whole Lotus biscuits on top, and only a light syrup so it does not drown. Sweet and salted in the same bite.",
+   "details_ar": [
+    "كنافة شعر مع عجينة لوتس",
+    "بسكويت لوتس كامل على الوجه",
+    "قطر خفيف"
+   ],
+   "details_en": [
+    "Kunafa with Lotus biscoff spread",
+    "Whole Lotus biscuits on top",
+    "Light syrup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "hMwd6miJJmo0eycjyQWK": {
+   "name_ar": "عش البلبل",
+   "name_en": "Bird's Nest Sweets",
+   "desc_ar": "أعشاش كنافة صغيرة محشية فستقًا، تُسقى بالقطر وتُزيَّن بلوزة أو فستقة على الوجه. بحجم اللقمة، وتوضع إلى جانب القهوة.",
+   "desc_en": "Small kunafa nests filled with pistachio, syruped and finished with an almond or a pistachio on top. Bite-sized, made to sit beside coffee.",
+   "details_ar": [
+    "كنافة شعر محشية فستق",
+    "تزيين بلوز أو فستق على الوجه",
+    "تُسقى بقطر بماء الزهر"
+   ],
+   "details_en": [
+    "Shredded kunafa filled with pistachio",
+    "Topped with almond or pistachio",
+    "Blossom-water syrup"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "The photo currently attached to this entry shows date-and-walnut tartlets, not nests. Check which is right."
+  },
+  "Vn0Mjwpmyov8p8A6xcgg": {
+   "name_ar": "البقلاوة الشرقية",
+   "name_en": "Levantine Baklava",
+   "desc_ar": "بقلاوة تُخبز في صينية كاملة ثم تُقطَّع أنصاف أقطار قبل الخبز. سمن عربي وقطر خفيف بماء الزهر، فتبقى جافة ومقرمشة أيامًا بدل أن تطرى.",
+   "desc_en": "Baked as one whole round tray, scored into wedges before it goes in. Arab ghee and a light blossom-water syrup keep it dry and crisp for days instead of going soft.",
+   "details_ar": [
+    "صينية كاملة تُقطَّع أنصاف أقطار قبل الخبز",
+    "سمن عربي وقطر بماء الزهر",
+    "تبقى مقرمشة أيامًا في علبة محكمة"
+   ],
+   "details_en": [
+    "Whole tray scored into wedges before baking",
+    "Arab ghee and blossom-water syrup",
+    "Stays crisp for days in a sealed box"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "KgLW2P4YKHfFAGML08KV": {
+   "name_ar": "بقلاوة تركي بالفستق الحلبي",
+   "name_en": "Turkish Baklava with Aleppo Pistachio",
+   "desc_ar": "طبقات الفيلو التركية نفسها، لكن الحشوة فستق حلبي عريض وطري بطبقة سميكة تُرى من الجانب. الفستق هنا هو النكهة، لا زينة على الوجه.",
+   "desc_en": "The same Turkish phyllo layers, but filled with whole Aleppo pistachio in a thick band you can see from the side. The pistachio is the flavour here, not a garnish.",
+   "details_ar": [
+    "فيلو تركي بالسمن وفستق حلبي كامل",
+    "طبقة حشوة سميكة بين الطبقات",
+    "تُسقى بقطر خفيف"
+   ],
+   "details_en": [
+    "Turkish phyllo with butter and whole Aleppo pistachio",
+    "Thick filling layer between the sheets",
+    "Light syrup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "vDhLQHqY7YoWbRHmvjvH": {
+   "name_ar": "بقلاوة بالفستق",
+   "name_en": "Pistachio Baklava",
+   "desc_ar": "معينات مقطوعة على شكل ماسة، طبقاتها قليلة وحشوتها فستق سميكة. لقمة واحدة تكفي لتعرف أن الفستق حقيقي لا نكهة.",
+   "desc_en": "Cut into diamonds, few layers and a thick pistachio filling. One piece is enough to tell the nut is real and not a flavouring.",
+   "details_ar": [
+    "معينات فيلو محشية فستق حلبي مطحون",
+    "تُقطَّع قبل الخبز وتُسقى بعده",
+    "تُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Phyllo diamonds filled with ground Aleppo pistachio",
+    "Cut before baking, syruped after",
+    "Served at room temperature"
+   ],
+   "confidence": "high",
+   "name_source": "existing_typo_fixed",
+   "note": "Site name read بالفصدق; corrected to بالفستق."
+  },
+  "b19mfzn12vfr1okTSUK0": {
+   "name_ar": "بقلاوة بالفستق والمكسرات",
+   "name_en": "Pistachio and Mixed Nut Baklava",
+   "desc_ar": "فستق مع جوز ولوز مجروشين في الحشوة نفسها. طعم أعمق من البقلاوة بالفستق وحدها، والقرمشة تدوم أطول لأن الجوز يتماسك بالقطر.",
+   "desc_en": "Pistachio, walnut and almond crushed into the same filling. A deeper taste than pistachio alone, and it stays crisp longer because the walnut holds the syrup.",
+   "details_ar": [
+    "حشوة فستق وجوز ولوز مجروش",
+    "معينات فيلو بالسمن",
+    "تُسقى بالقطر بعد الخبز"
+   ],
+   "details_en": [
+    "Pistachio, walnut and almond filling",
+    "Phyllo diamonds baked in butter",
+    "Syruped after baking"
+   ],
+   "confidence": "high",
+   "name_source": "existing_typo_fixed",
+   "note": "Site name read بالفصدق والمكسرات; corrected."
+  },
+  "aNONHKpxeeLswWHVIeAR": {
+   "name_ar": "مشكل حلويات شرقية",
+   "name_en": "Mixed Oriental Sweets",
+   "desc_ar": "صينية مشكلة: بقلاوة وأساور وأعشاش ومبرومة مرصوصة بشكل دائري. تُطلب حين تختلف الأذواق، لأن فيها كل شيء.",
+   "desc_en": "A mixed tray of baklava, bracelets, nests and rolls arranged in circles. Ordered when nobody can agree on a flavour, because everything is on it.",
+   "details_ar": [
+    "تشكيلة بقلاوة وأساور وأعشاش",
+    "فستق وجوز",
+    "تُقدَّم في صينية تقديم"
+   ],
+   "details_en": [
+    "Baklava, bracelets and nests together",
+    "Pistachio and walnut",
+    "Served on a presentation tray"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "L4r4X1H7FKuaei61J559": {
+   "name_ar": "كنافة بالنوتيلا والمكسرات",
+   "name_en": "Nutella and Nut Kunafa",
+   "desc_ar": "صينية كنافة مغطاة بالنوتيلا، مخططة بالشوكولاتة ومزروعة بالكاجو والجوز. تُقطَّع مربعات، وفي كل مربع مكسرات.",
+   "desc_en": "A tray of kunafa covered in Nutella, striped with chocolate and set with cashews and walnut. Cut into squares, and every square gets nuts.",
+   "details_ar": [
+    "كنافة شعر مغطاة بالنوتيلا",
+    "كاجو وجوز على الوجه",
+    "تُقدَّم بعد التقطيع مربعات"
+   ],
+   "details_en": [
+    "Kunafa covered with Nutella",
+    "Cashew and walnut on top",
+    "Cut into squares to serve"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "G6mMZlWMhGeLlnnr2nJe": {
+   "name_ar": "أصابع البقلاوة المبرومة",
+   "name_en": "Rolled Baklava Fingers",
+   "desc_ar": "أصابع رفيعة ملفوفة بإحكام ومرصوصة متلاصقة في الصينية، وكل صبع محشي مكسرات. تُقطَّع بالطول وتُؤكل من الطرف كي لا تتفتت الطبقات.",
+   "desc_en": "Thin fingers rolled tight and packed shoulder to shoulder on the tray, each one filled with nuts. Eaten from the end so the layers hold.",
+   "details_ar": [
+    "أصابع فيلو ملفوفة بإحكام ومحشية مكسرات",
+    "تُرص في الصينية وتُخبز بالسمن",
+    "تُسقى بالقطر ساخنة"
+   ],
+   "details_en": [
+    "Tightly rolled phyllo fingers with nut filling",
+    "Packed on the tray and baked in butter",
+    "Syruped while hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "87Yh4e9S2RODnHql7wNf": {
+   "name_ar": "بقلاوة عش البلبل",
+   "name_en": "Bird's Nest Baklava",
+   "desc_ar": "عش بلبل مبني بطبقات الفيلو بدل الكنافة، مفتوح من الأعلى وفي وسطه فستق. يدخل القطر من الفتحة فتتشربه الطبقات الداخلية كلها.",
+   "desc_en": "A bird's nest built from phyllo layers instead of kunafa thread, open at the top with pistachio in the hollow. The syrup runs into that opening and soaks every inner layer.",
+   "details_ar": [
+    "فيلو مكوَّر على شكل عش ومحشي فستق",
+    "الفتحة العلوية تُدخل القطر إلى الداخل",
+    "يُقدَّم في صحن أو علبة"
+   ],
+   "details_en": [
+    "Phyllo coiled into a nest and filled with pistachio",
+    "The open top takes the syrup",
+    "Served on a plate or boxed"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "6CFXLTiVfMjLpHQKoOA1": {
+   "name_ar": "بقلاوة أساور الست",
+   "name_en": "Asawer el-Sitt (Lady's Bracelets)",
+   "desc_ar": "شرائح فيلو ملفوفة على شكل أسورة، محشية جوزًا مجروشًا، ومقرمشة من الطرفين. شكل يدفع من يراه إلى السؤال عن اسمه قبل تذوقه.",
+   "desc_en": "Phyllo strips rolled into bracelets, filled with crushed walnut, crisp at both ends. The shape people ask about before they taste it.",
+   "details_ar": [
+    "شرائح فيلو ملفوفة ومحشية جوز",
+    "تُخبز بالسمن وتُسقى بالقطر",
+    "تُقدَّم في صحن أو علبة"
+   ],
+   "details_en": [
+    "Rolled phyllo strips filled with walnut",
+    "Baked in butter and syruped",
+    "Served on a plate or boxed"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as another product; the photo on this one shows pistachio squares rather than bracelets."
+  },
+  "BdX16ZeJ73uBgh1V5AtZ": {
+   "name_ar": "أصابع البقلاوة المبرومة",
+   "name_en": "Rolled Baklava Fingers",
+   "desc_ar": "أصابع رفيعة ملفوفة بإحكام ومرصوصة متلاصقة في الصينية، وكل صبع محشي مكسرات. تُقطَّع بالطول وتُؤكل من الطرف كي لا تتفتت الطبقات.",
+   "desc_en": "Thin fingers rolled tight and packed shoulder to shoulder on the tray, each one filled with nuts. Eaten from the end so the layers hold.",
+   "details_ar": [
+    "أصابع فيلو ملفوفة بإحكام ومحشية مكسرات",
+    "تُرص في الصينية وتُخبز بالسمن",
+    "تُسقى بالقطر ساخنة"
+   ],
+   "details_en": [
+    "Tightly rolled phyllo fingers with nut filling",
+    "Packed on the tray and baked in butter",
+    "Syruped while hot"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as another product."
+  },
+  "H5f8gSpF9StJjety8qci": {
+   "name_ar": "بقلاوة عش البلبل",
+   "name_en": "Bird's Nest Baklava",
+   "desc_ar": "عش بلبل مبني بطبقات الفيلو بدل الكنافة، مفتوح من الأعلى وفي وسطه فستق. يدخل القطر من الفتحة فتتشربه الطبقات الداخلية كلها.",
+   "desc_en": "A bird's nest built from phyllo layers instead of kunafa thread, open at the top with pistachio in the hollow. The syrup runs into that opening and soaks every inner layer.",
+   "details_ar": [
+    "فيلو مكوَّر على شكل عش ومحشي فستق",
+    "الفتحة العلوية تُدخل القطر إلى الداخل",
+    "يُقدَّم في صحن أو علبة"
+   ],
+   "details_en": [
+    "Phyllo coiled into a nest and filled with pistachio",
+    "The open top takes the syrup",
+    "Served on a plate or boxed"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as another product."
+  },
+  "CKaZh4fMMJTz6oSP5WwM": {
+   "name_ar": "البقلاوة الشرقية المشكلة",
+   "name_en": "Mixed Levantine Baklava",
+   "desc_ar": "صينية مشكلة بترتيب دائري: أساور في الوسط، وحولها أصابع ومربعات فستق، ولكل صنف لونه. تُطلب للمناسبات لأن فيها من كل شكل.",
+   "desc_en": "A mixed tray laid out in circles: bracelets in the middle, fingers and pistachio squares around them, each kind its own colour. Ordered for occasions because there is a bit of everything.",
+   "details_ar": [
+    "أشكال بقلاوة مشكلة في صينية واحدة",
+    "تُرتَّب يدويًا بشكل دائري",
+    "تُقدَّم مباشرة أو في علبة"
+   ],
+   "details_en": [
+    "Assorted baklava shapes on one tray",
+    "Arranged by hand in a circle",
+    "For the table or boxed to take away"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "EywS9MIo8qVofYOMrJkn": {
+   "name_ar": "حلويات عربية شرقية مشكلة",
+   "name_en": "Mixed Arab Sweets Platter",
+   "desc_ar": "طبق دائري مرصوص بحلقات: أصابع في الوسط، وحولها مربعات وأساور بلونين. الشكل الذي يوضع على الطاولة قبل وصول الطعام.",
+   "desc_en": "A round platter packed in rings: fingers in the centre, squares and two-tone bracelets around them. The thing that lands on the table before the food does.",
+   "details_ar": [
+    "أشكال مشكلة مرتبة بحلقات دائرية",
+    "فستق وجوز وسمسم",
+    "يُقدَّم مباشرة على الطاولة"
+   ],
+   "details_en": [
+    "Assorted shapes arranged in rings",
+    "Pistachio, walnut and sesame",
+    "Served straight to the table"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "PIIrDCzVXJXJxjAVxSzJ": {
+   "name_ar": "بوكس عش البلبل",
+   "name_en": "Bird's Nest Gift Box",
+   "desc_ar": "علبة هدية على شكل قلب، فيها أعشاش كنافة مرصوصة بالشوكولاتة والفستق. هدية تُفتح بمجرد وصولها إلى البيت.",
+   "desc_en": "A heart-shaped gift box of kunafa nests set with chocolate and pistachio. The box gets opened before anyone asks what it cost.",
+   "details_ar": [
+    "علبة هدية على شكل قلب",
+    "أعشاش كنافة بالشوكولاتة والفستق",
+    "تُقدَّم هدية للمناسبات"
+   ],
+   "details_en": [
+    "Heart-shaped gift box",
+    "Kunafa nests with chocolate and pistachio",
+    "Given as an occasion gift"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "The photo shows an assorted chocolate-and-sweets gift box rather than only nests."
+  },
+  "g3gTpfEsslAGYL6r07rl": {
+   "name_ar": "البقلاوة الشرقية المشكلة",
+   "name_en": "Mixed Levantine Baklava",
+   "desc_ar": "طبق مشكل: أساور خضراء بالفستق إلى جانب مربعات بالسمسم وأصابع ملفوفة. كل لقمة شكل مختلف، ولهذا ينتهي الطبق بسرعة.",
+   "desc_en": "A mixed plate: green pistachio bracelets next to sesame squares and rolled fingers. Every bite is a different shape, which is why the plate goes quickly.",
+   "details_ar": [
+    "أشكال بقلاوة مشكلة في طبق واحد",
+    "فستق وسمسم ومكسرات",
+    "يُقدَّم للتقديم المباشر"
+   ],
+   "details_en": [
+    "Assorted baklava on one plate",
+    "Pistachio, sesame and mixed nuts",
+    "Served for the table"
+   ],
+   "confidence": "high",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as three other products; copy kept parallel."
+  },
+  "whdQJs5LY75yka9K5VCW": {
+   "name_ar": "البقلاوة الشرقية المشكلة",
+   "name_en": "Mixed Levantine Baklava",
+   "desc_ar": "صينية ذهبية طويلة مرصوصة صفوفًا طولية، كل صف شكل: أخضر بالفستق، وأصابع، ومربعات بالجوز. الشكل الذي يوضع في وسط الطاولة.",
+   "desc_en": "A long gold tray packed in lengthwise rows, one shape per row: green pistachio, fingers, walnut squares. The kind of platter that goes in the middle of the table.",
+   "details_ar": [
+    "صفوف من أشكال البقلاوة المختلفة",
+    "فستق وجوز وسمسم",
+    "يُقدَّم في صينية تقديم"
+   ],
+   "details_en": [
+    "Rows of different baklava shapes",
+    "Pistachio, walnut and sesame",
+    "Served on a presentation tray"
+   ],
+   "confidence": "high",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as three other products."
+  },
+  "Q4xvHXJ4zBoeXVgXybR8": {
+   "name_ar": "البقلاوة الشرقية المشكلة",
+   "name_en": "Mixed Levantine Baklava",
+   "desc_ar": "صينية مشكلة فيها الأساور والأصابع والأعشاش مع مربعات السمسم. تكفي عزومة صغيرة، وتصلح هدية عند طلبها في علبة.",
+   "desc_en": "A mixed tray of bracelets, fingers and nests with sesame squares. Enough for a small gathering, and it boxes up as a gift.",
+   "details_ar": [
+    "تشكيلة أشكال بقلاوة في صينية واحدة",
+    "مكسرات وسمسم وفستق",
+    "تُقدَّم مباشرة أو في علبة هدية"
+   ],
+   "details_en": [
+    "A range of baklava shapes on one tray",
+    "Nuts, sesame and pistachio",
+    "For the table or a gift box"
+   ],
+   "confidence": "high",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as three other products."
+  },
+  "hDwlI30XenTMxX3CTCDA": {
+   "name_ar": "بقلاوة أساور بالفستق",
+   "name_en": "Pistachio Bracelet Baklava",
+   "desc_ar": "أساور ملفوفة رفيعة بحشوة فستق حلبي، وفوق كل أسورة نقطة كريمة فستق. قرمشة خفيفة وحلاوة معتدلة تناسب الشاي غير المحلّى.",
+   "desc_en": "Thin rolled bracelets filled with Aleppo pistachio, each topped with a dot of pistachio cream. Light crunch, moderate sweetness, made for unsweetened tea.",
+   "details_ar": [
+    "أساور فيلو بحشوة فستق حلبي",
+    "نقطة كريمة فستق على كل قطعة",
+    "تُسقى بقطر خفيف"
+   ],
+   "details_en": [
+    "Phyllo bracelets filled with Aleppo pistachio",
+    "A dot of pistachio cream on each",
+    "Light syrup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "49mY8KF2S5ZTDIjpDYSh": {
+   "name_ar": "بقلاوة دلمة بالفستق الحلبي",
+   "name_en": "Dolma Baklava with Aleppo Pistachio",
+   "desc_ar": "أقراص خضراء من كثرة الفستق، ملفوفة بإحكام وفوقها لوزة. من أغنى أشكال البقلاوة عندنا لأن الفستق فيها حشوة لا نقطة زينة.",
+   "desc_en": "Discs that are green almost to the edge from the pistachio inside, rolled tight with an almond on top. One of the richest baklava shapes we make, because the nut is the filling, not a garnish.",
+   "details_ar": [
+    "أقراص ملفوفة بحشوة فستق حلبي كثيفة",
+    "لوزة على وجه كل قطعة",
+    "تُسقى بالقطر بعد الخبز"
+   ],
+   "details_en": [
+    "Rolled discs with a dense Aleppo pistachio filling",
+    "An almond on each piece",
+    "Syruped after baking"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "SeJZrT3unOwSUPjRyd2H": {
+   "name_ar": "البسبوسة بالمكسرات",
+   "name_en": "Basbousa with Nuts",
+   "desc_ar": "صينية بسبوسة سميد مسقية بالقطر، في كل مربع لوزة، والوجه محمّر بالتساوي. تُقطَّع وهي دافئة ليصل القطر إلى وسطها.",
+   "desc_en": "A tray of semolina basbousa soaked in syrup, an almond in every square, the top browned evenly. Cut while warm so the syrup reaches the middle.",
+   "details_ar": [
+    "بسبوسة سميد بالقطر واللوز",
+    "تُقطَّع مربعات بعد الخبز",
+    "تُقدَّم بالقطعة أو بالصينية"
+   ],
+   "details_en": [
+    "Semolina basbousa with syrup and almond",
+    "Cut into squares after baking",
+    "Served by the piece or the tray"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "kTfqpthm7kESbUlJ5EAw": {
+   "name_ar": "بقلاوة دلمة",
+   "name_en": "Dolma Baklava",
+   "desc_ar": "دلمة ملفوفة على شكل حلقة، حشوتها فستق أخف ولوزة على الوجه. تُؤكل بيد واحدة فلا تتفتت على الثياب.",
+   "desc_en": "A ring-shaped dolma, lighter pistachio filling and an almond on top. Eaten with one hand without crumbling onto your clothes.",
+   "details_ar": [
+    "حلقات فيلو ملفوفة بحشوة فستق",
+    "لوز على الوجه",
+    "تُخبز بالسمن وتُسقى بالقطر"
+   ],
+   "details_en": [
+    "Rolled phyllo rings with pistachio filling",
+    "Almond on top",
+    "Baked in butter and syruped"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "5ghEtFEeQ8CK6jdcWdBi": {
+   "name_ar": "إسبانية",
+   "name_en": "Espagnole Semolina Sweet",
+   "desc_ar": "صينية سميد مسقية بالقطر، مقطعة مربعات ومزينة بالسكر البودرة والفستق. حلوى شامية قديمة، بسيطة المكونات وثقيلة الطعم.",
+   "desc_en": "A syruped semolina tray cut into squares, dusted with icing sugar and pistachio. An old Levantine sweet: simple in ingredients, heavy in taste.",
+   "details_ar": [
+    "سميد مسقي بالقطر يُخبز في صينية",
+    "سكر بودرة وفستق على الوجه",
+    "تُقطَّع مربعات وتُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Syruped semolina baked in a tray",
+    "Icing sugar and pistachio on top",
+    "Cut into squares, served at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Described from the photo (syruped semolina tray with icing sugar and pistachio). Name kept as it is on the site."
+  },
+  "LX7sf8LgA3t7mp7I2GgE": {
+   "name_ar": "أساور الجوز",
+   "name_en": "Walnut Bracelets",
+   "desc_ar": "لفات فيلو على شكل أساور، حشوتها جوز مجروش خشن، والقطر خفيف. تُؤكل مع الشاي بالحليب.",
+   "desc_en": "Phyllo coils shaped like bracelets, filled with coarse crushed walnut and lightly syruped. Goes with tea, hot or with milk.",
+   "details_ar": [
+    "فيلو ملفوف بحشوة جوز مجروش",
+    "يُخبز بالسمن ويُسقى بقطر خفيف",
+    "يُقدَّم في صحن أو علبة"
+   ],
+   "details_en": [
+    "Rolled phyllo with crushed walnut filling",
+    "Baked in butter, lightly syruped",
+    "Served on a plate or boxed"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "6wMyTWVmVp8LZf4286Mf": {
+   "name_ar": "مشبك سوري",
+   "name_en": "Syrian Mishbak",
+   "desc_ar": "دوائر عجين مقلي بالشكل الحلزوني، غاطسة في القطر ومغطاة بفستق مجروش. تُكسر باليد وتُقرمش، ولهذا لا تبقى طويلًا.",
+   "desc_en": "Coiled spirals of fried dough, soaked in syrup and covered with crushed pistachio. Broken by hand and eaten crisp, which is why they never last long.",
+   "details_ar": [
+    "عجين سائل يُقلى على شكل حلزوني",
+    "يُغمس في القطر ويُرش بالفستق",
+    "يُقدَّم طازجًا في اليوم نفسه"
+   ],
+   "details_en": [
+    "Thin batter fried into spirals",
+    "Dipped in syrup and sprinkled with pistachio",
+    "Served fresh the same day"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as another product."
+  },
+  "QWl2yQRZOy488gi7e3lw": {
+   "name_ar": "عش البلبل",
+   "name_en": "Bird's Nest Sweets",
+   "desc_ar": "أعشاش كنافة صغيرة محشية فستقًا، تُسقى بالقطر وتُزيَّن بلوزة أو فستقة على الوجه. بحجم اللقمة، وتوضع إلى جانب القهوة.",
+   "desc_en": "Small kunafa nests filled with pistachio, syruped and finished with an almond or a pistachio on top. Bite-sized, made to sit beside coffee.",
+   "details_ar": [
+    "كنافة شعر محشية فستق",
+    "تزيين بلوز أو فستق على الوجه",
+    "تُسقى بقطر بماء الزهر"
+   ],
+   "details_en": [
+    "Shredded kunafa filled with pistachio",
+    "Topped with almond or pistachio",
+    "Blossom-water syrup"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as two other products."
+  },
+  "ghN157m6Ii9rHPbBGBdB": {
+   "name_ar": "الوربات بالشوكولاتة",
+   "name_en": "Chocolate Warbat",
+   "desc_ar": "مثلثات فيلو مورقة محشية شوكولاتة، مسقية بقطر خفيف ومزينة بفستق مجروش. تتفتح الطبقات في الفرن فتبدو كالمروحة.",
+   "desc_en": "Flaky phyllo triangles filled with chocolate, lightly syruped and finished with crushed pistachio. The layers open in the oven so each one fans out.",
+   "details_ar": [
+    "مثلثات فيلو محشية شوكولاتة",
+    "تُخبز بالسمن وتُسقى بقطر خفيف",
+    "فستق مجروش على الوجه"
+   ],
+   "details_en": [
+    "Phyllo triangles filled with chocolate",
+    "Baked in butter, lightly syruped",
+    "Crushed pistachio on top"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "579WFvwXlSmwHluQFpkS": {
+   "name_ar": "صحن حلويات مشكل",
+   "name_en": "Mixed Sweets Platter",
+   "desc_ar": "صحن دائري فيه من كل شكل: أساور وأعشاش وأصابع ومربعات بالفستق. يُحضَّر حسب المتوفر، فيختلف ترتيبه من يوم إلى آخر.",
+   "desc_en": "A round platter with a bit of everything: bracelets, nests, fingers and pistachio squares. Arranged from what is fresh that day, so it never looks quite the same twice.",
+   "details_ar": [
+    "تشكيلة من أشكال الحلويات الشرقية",
+    "فستق وجوز وقطر",
+    "يُحضَّر حسب المتوفر يوميًا"
+   ],
+   "details_en": [
+    "A mix of oriental sweet shapes",
+    "Pistachio, walnut and syrup",
+    "Assembled from what is fresh that day"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo, which shows an assorted platter."
+  },
+  "YaaaMC0JPaGNynFGtmFR": {
+   "name_ar": "عش البلبل",
+   "name_en": "Bird's Nest Sweets",
+   "desc_ar": "صينية أعشاش كنافة بالجوز والفستق، مرصوصة متلاصقة دون فراغ. تُطلب بالصينية حين يكون العدد كبيرًا.",
+   "desc_en": "A tray of kunafa nests with walnut and pistachio, packed tight with no gaps. Ordered by the tray when the crowd is large.",
+   "details_ar": [
+    "صينية كنافة شعر محشية جوزًا وفستقًا",
+    "تُسقى بقطر بماء الزهر",
+    "تُقدَّم بالصينية أو في علبة"
+   ],
+   "details_en": [
+    "Tray of shredded kunafa filled with walnut and pistachio",
+    "Blossom-water syrup",
+    "Served by the tray or boxed"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Duplicate entry with the same name as two other products."
+  },
+  "2NrhE0Wu6IkDBKqnJB2E": {
+   "name_ar": "بقلاوة أصابع بالفستق الحلبي",
+   "name_en": "Aleppo Pistachio Baklava Fingers",
+   "desc_ar": "صينية كاملة من الأصابع المستقيمة، في كل صبع خط فستق أخضر يمتد من أوله إلى آخره. تُقطَّع بمقاس اللقمة، وهي الأكثر طلبًا في العلب المشكلة.",
+   "desc_en": "A whole tray of straight fingers, each with a green pistachio line running end to end. Cut to one-bite size, and the shape that goes fastest in any mixed box.",
+   "details_ar": [
+    "أصابع فيلو مستقيمة بحشوة فستق حلبي",
+    "تُقطَّع بمقاس اللقمة",
+    "تُسقى بالقطر بعد الخبز"
+   ],
+   "details_en": [
+    "Straight phyllo fingers with Aleppo pistachio",
+    "Cut to one-bite size",
+    "Syruped after baking"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "EQGI9QbTGfFjdDkvM8rE": {
+   "name_ar": "تشكيلة حلويات بالفستق",
+   "name_en": "Pistachio Sweets Assortment",
+   "desc_ar": "صينية مشكلة بالفستق: مربعات وأساور ولفات مبرومة، كلها بلون الفستق الأخضر. للمناسبات التي تحتاج شكلًا قبل الطعم.",
+   "desc_en": "A mixed tray built around pistachio: squares, bracelets and rolled pieces, all in the same green. For occasions where the look matters as much as the taste.",
+   "details_ar": [
+    "مربعات وأساور ولفات بالفستق",
+    "تُرتَّب بشكل دائري في الصينية",
+    "تُقدَّم للتقديم المباشر"
+   ],
+   "details_en": [
+    "Pistachio squares, bracelets and rolls",
+    "Arranged in a circle on the tray",
+    "Served for the table"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "k6HqcAJo7ZlI6D7X14xh": {
+   "name_ar": "تشكيلة أساور وأعشاش",
+   "name_en": "Bracelets and Nests Selection",
+   "desc_ar": "أعشاش كنافة وأساور ملفوفة ومربعات محشية، مرصوصة في صينية واحدة. التنويع الذي يجعل كل واحد يختار الشكل الذي يحبه.",
+   "desc_en": "Kunafa nests, rolled bracelets and filled squares packed onto one tray. Enough variety that everyone takes the shape they like.",
+   "details_ar": [
+    "أعشاش كنافة وأساور ومربعات",
+    "فستق وجوز",
+    "تُقدَّم في صينية أو علبة"
+   ],
+   "details_en": [
+    "Kunafa nests, bracelets and squares",
+    "Pistachio and walnut",
+    "Served on a tray or boxed"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "HS7Yrn6uIqodLWKu9n2t": {
+   "name_ar": "بقلاوة مبرومة بالفستق",
+   "name_en": "Pistachio Rolled Baklava",
+   "desc_ar": "أسطوانات فيلو ملفوفة بإحكام، والفستق الأخضر ظاهر من الطرفين. تُرص في صفوف متلاصقة وتُسقى بعد الخبز.",
+   "desc_en": "Tight phyllo cylinders with the green pistachio showing at both ends. Packed in touching rows and syruped after baking.",
+   "details_ar": [
+    "أسطوانات فيلو بحشوة فستق",
+    "تُرص في صفوف وتُخبز بالسمن",
+    "تُسقى بالقطر بعد الخبز"
+   ],
+   "details_en": [
+    "Phyllo cylinders with pistachio filling",
+    "Packed in rows and baked in butter",
+    "Syruped after baking"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "P0cSvpC5DwrkWckJMGVD": {
+   "name_ar": "عش البلبل بالكنافة",
+   "name_en": "Kunafa Bird's Nests",
+   "desc_ar": "صينية أعشاش كنافة شعر، في كل عش فستق أو لوز، مرصوصة بترتيب منتظم. تُؤكل بالملعقة لأن الكنافة تتفتت.",
+   "desc_en": "A tray of shredded-kunafa nests, each holding pistachio or almond, laid out in neat rows. Eaten with a spoon, because the threads fall apart.",
+   "details_ar": [
+    "كنافة شعر مكوَّرة ومحشية",
+    "فستق أو لوز في كل عش",
+    "تُسقى بقطر بماء الزهر"
+   ],
+   "details_en": [
+    "Coiled shredded kunafa with filling",
+    "Pistachio or almond in each nest",
+    "Blossom-water syrup"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "ilZ24vomSCfCVSW8NCph": {
+   "name_ar": "بقلاوة مبرومة بالجوز",
+   "name_en": "Walnut Rolled Baklava",
+   "desc_ar": "لفات فيلو سميكة محشية جوزًا خشنًا، تُقطَّع شرائح مائلة بعد الخبز. يظهر الجوز قطعًا لا مطحونًا، وهذا ما يفرقها عن البقلاوة العادية.",
+   "desc_en": "Thick phyllo rolls filled with coarse walnut and cut on the slant after baking. The walnut stays in pieces rather than ground, which is what sets it apart from ordinary baklava.",
+   "details_ar": [
+    "فيلو ملفوف بحشوة جوز خشن",
+    "تُقطَّع شرائح مائلة بعد الخبز",
+    "تُسقى بالقطر"
+   ],
+   "details_en": [
+    "Phyllo rolls with coarse walnut filling",
+    "Cut on the slant after baking",
+    "Syruped"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "7B9ucNKcs686M7NHA5BB": {
+   "name_ar": "أصابع بقلاوة مبرومة",
+   "name_en": "Thin Rolled Baklava Fingers",
+   "desc_ar": "أصابع رفيعة جدًا مرصوصة صفوفًا متلاصقة، الوجه ذهبي والقرمشة من أول لقمة. تُطلب بالصينية للمناسبات الكبيرة.",
+   "desc_en": "Very thin fingers laid in tightly packed rows, golden on top and crisp from the first bite. Ordered by the tray for big occasions.",
+   "details_ar": [
+    "أصابع فيلو رفيعة مرصوصة صفوفًا",
+    "تُخبز بالسمن وتُسقى بالقطر",
+    "تُقدَّم في الصينية"
+   ],
+   "details_en": [
+    "Thin phyllo fingers in packed rows",
+    "Baked in butter and syruped",
+    "Ordered by the tray or the kilo"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "0n7Y7nuBvXF8HIUO1dq7": {
+   "name_ar": "بقلاوة أسطوانية قصيرة",
+   "name_en": "Short Baklava Rolls",
+   "desc_ar": "لفات قصيرة بقطر أكبر، والفستق ظاهر من الطرف ومغطى بطبقة سمن لامعة. تُؤكل بلقمة واحدة أو لقمتين.",
+   "desc_en": "Short, fatter rolls with the pistachio showing at the end and a glossy butter finish. One or two bites each.",
+   "details_ar": [
+    "لفات فيلو قصيرة بحشوة فستق",
+    "تُخبز بالسمن وتُسقى بالقطر",
+    "تُقدَّم في صحن أو علبة"
+   ],
+   "details_en": [
+    "Short phyllo rolls with pistachio filling",
+    "Baked in butter and syruped",
+    "Served on a plate or boxed"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "MxYbPL0iEe9aLkSQRhpa": {
+   "name_ar": "بقلاوة بالجوز",
+   "name_en": "Walnut Baklava",
+   "desc_ar": "لفات فيلو بحشوة جوز غامق اللون، تُقطَّع بميل وتُسقى بقطر خفيف. نكهة الجوز هي الأساس هنا.",
+   "desc_en": "Phyllo rolls with a dark walnut filling, cut on the slant and lightly syruped. The walnut is the whole point here; there is no pistachio involved.",
+   "details_ar": [
+    "حشوة جوز كامل أو مجروش خشن",
+    "تُقطَّع بميل وتُسقى بقطر خفيف",
+    "تُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Whole or coarsely crushed walnut filling",
+    "Cut on the slant, lightly syruped",
+    "Served at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "EDqyKRNWgDuj74qGN0b6": {
+   "name_ar": "بقلاوة مثلثة بالفستق",
+   "name_en": "Pistachio Baklava Triangles",
+   "desc_ar": "مثلثات فيلو مطوية بزاوية حادة، والفستق مرصوص في الزاوية. تُرص في الصينية مثلثة إلى جانب مثلثة وتُسقى بعد الخبز.",
+   "desc_en": "Sharply folded phyllo triangles with pistachio packed into the corner. Laid on the tray triangle against triangle, then syruped after baking.",
+   "details_ar": [
+    "مثلثات فيلو بحشوة فستق",
+    "تُرص متلاصقة وتُخبز بالسمن",
+    "تُسقى بالقطر بعد الخبز"
+   ],
+   "details_en": [
+    "Phyllo triangles with pistachio filling",
+    "Packed together and baked in butter",
+    "Syruped after baking"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "DRlCV78OMHnlzxyvJjC9": {
+   "name_ar": "معمول بالفستق",
+   "name_en": "Pistachio Maamoul",
+   "desc_ar": "أقراص معمول مضغوطة بالقالب، في وسطها فستق أخضر ووجهها محمّر. تُقدَّم مع القهوة أو لمن يحب الفستق من الضيوف.",
+   "desc_en": "Maamoul discs pressed in a mould with green pistachio in the middle, browned on top. Served with coffee, or with guests who like pistachio.",
+   "details_ar": [
+    "سميد مضغوط بالقالب بحشوة فستق",
+    "يُخبز حتى يشقر ويُرش بسكر بودرة",
+    "يُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Semolina pressed in a mould with pistachio filling",
+    "Baked golden and dusted with icing sugar",
+    "Served at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "fCcULbOVKLF0iMwdE6ic": {
+   "name_ar": "تشكيلة حلويات شرقية (صورة)",
+   "name_en": "Oriental Sweets Assortment (photo entry)",
+   "desc_ar": "صورة منشورة من حساب المحل، فيها تشكيلة أعشاش وأساور ومربعات بالفستق. تُستخدم للتقديم في المنيو، وليست صنفًا منفردًا.",
+   "desc_en": "An image from the shop's own social post, showing nests, bracelets and pistachio squares. It is a presentation shot rather than a single item.",
+   "details_ar": [
+    "صورة تشكيل من حساب المحل",
+    "أعشاش وأساور ومربعات بالفستق",
+    "غير مخصصة للبيع كصنف منفرد"
+   ],
+   "details_en": [
+    "A group shot from the shop's social account",
+    "Nests, bracelets and pistachio squares",
+    "Not sold as a single item"
+   ],
+   "confidence": "low",
+   "name_source": "proposed",
+   "note": "The photo is a screenshot of the shop's Instagram post, not a product shot. Confirm whether this entry should stay in the menu."
+  },
+  "zMP1KCBoZIHxmGnAUNrj": {
+   "name_ar": "مناقيش",
+   "name_en": "Manakish",
+   "desc_ar": "عجين مفرود رقيق يُخبز على حرارة عالية، وفوقه الحشوة التي تختارها: جبن، وزعتر، ولبنة، وسبانخ، وبطاطا، ومزيج أجبان. يُخبز بعد الطلب ليخرج طريًا من الفرن.",
+   "desc_en": "Thin rolled dough baked hot with the topping you pick: cheese, zaatar, labneh, spinach, potato or a cheese mix. Baked to order so it leaves the oven soft.",
+   "details_ar": [
+    "أنواع الحشوة: جبن، زعتر، جبن حلوم، جبن وزيتون، لبنة وزعتر، جبن حار، لبنة وفلافل، لبنة وفيتا، سبانخ، بطاطا، مزيج أجبان",
+    "عجين مفرود رقيق يُخبز على حرارة عالية",
+    "يُخبز بعد الطلب"
+   ],
+   "details_en": [
+    "Fillings: cheese, zaatar, halloumi, cheese and olive, labneh and zaatar, spicy cheese, labneh and falafel, feta labneh, spinach, potato, mixed cheese",
+    "Thin rolled dough baked at high heat",
+    "Baked to order"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "WngmjkW8ZgeCPWGUdC3B": {
+   "name_ar": "محمرة",
+   "name_en": "Muhammara Manakish",
+   "desc_ar": "فطيرة مدهونة بمحمرة الفلفل الأحمر والجوز، لونها أحمر غامق وطعمها حلو وحار مع زيت زيتون على الوجه. تُؤكل ساخنة وطرفها مقرمش.",
+   "desc_en": "A flatbread spread with red pepper and walnut muhammara, deep red with a sweet-hot edge and olive oil on top. Eaten hot, while the rim is still crisp.",
+   "details_ar": [
+    "محمرة فلفل أحمر وجوز على عجين مفرود",
+    "زيت زيتون على الوجه",
+    "تُخبز بعد الطلب وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Red pepper and walnut muhammara on rolled dough",
+    "Olive oil on top",
+    "Baked to order and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "43oFeM20ZrNoAs4Zvf3s": {
+   "name_ar": "دواري",
+   "name_en": "Dawari Cheese Spiral",
+   "desc_ar": "عجينة ملفوفة على شكل حلزوني، وبين اللفات جبنة تظهر من الأطراف عند التقطيع. الوجه ذهبي، وملمسها طري في الوسط ومقرمش من الخارج.",
+   "desc_en": "Dough coiled into a spiral with cheese between the turns, which shows at the edges when it is cut. Golden on top, soft in the middle, crisp outside.",
+   "details_ar": [
+    "عجين ملفوف حلزونيًا بحشوة جبنة",
+    "يُخبز حتى يشقر الوجه",
+    "يُقدَّم ساخنًا أو بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Spiral-rolled dough with a cheese filling",
+    "Baked until the top is golden",
+    "Served warm or at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Described from the photo, which shows a coiled cheese pastry."
+  },
+  "cZkxjVp7lBYhH3dfgj9y": {
+   "name_ar": "فطائر برجر",
+   "name_en": "Burger Buns",
+   "desc_ar": "ستة أرغفة برجر طرية في كيس واحد، مقطوعة من الوسط وجاهزة للحشو. تُحمّى على المقلاة دقيقة لكل وجه.",
+   "desc_en": "Six soft burger buns in one bag, split and ready to fill. Warm them on a dry pan for a minute a side.",
+   "details_ar": [
+    "أرغفة برجر مقطوعة من النصف",
+    "تُعبَّأ في كيس من ستة",
+    "تُحمّى قبل التقديم"
+   ],
+   "details_en": [
+    "Split burger buns",
+    "Packed six to a bag",
+    "Warm before serving"
+   ],
+   "confidence": "medium",
+   "name_source": "existing_renamed",
+   "note": "Site name was فطائر; the photo shows a six-pack of burger buns. Name adjusted to match the photo."
+  },
+  "ULdC74kWYr56eKToo6wQ": {
+   "name_ar": "فطير مشلتت",
+   "name_en": "Mesltet (Layered Flaky Pie)",
+   "desc_ar": "فطير مشلتت دائري، طبقات عجين بالسمن تتفتح في الفرن وتخرج مورقة. الوجه محمّر ومقرمش، والوسط طري، ويُؤكل مع العسل أو الجبنة.",
+   "desc_en": "A round mesltet of ghee-laminated dough that opens into flaky layers in the oven. Browned and crisp on top, tender inside, eaten with honey or cheese.",
+   "details_ar": [
+    "عجين طبقات بالسمن يُفرد ويُطوى",
+    "يُخبز حتى يشقر الوجه",
+    "يُقدَّم ساخنًا مع العسل أو الجبنة"
+   ],
+   "details_en": [
+    "Ghee-laminated layered dough, rolled and folded",
+    "Baked until the top browns",
+    "Served hot with honey or cheese"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "J7D8PPV2ZMSl7c6WPQ42": {
+   "name_ar": "خبز لبناني",
+   "name_en": "Lebanese Flatbread",
+   "desc_ar": "خبز لبناني رقيق يُخبز على الحجر، ينتفخ في الفرن ثم يهبط قليلًا. يُفتح من الوسط ويُلفّ فيه أي شيء.",
+   "desc_en": "Thin Lebanese flatbread baked on stone, puffing in the oven and settling as it cools. Split it open and wrap anything in it.",
+   "details_ar": [
+    "خبز رقيق من دقيق القمح والماء والخميرة",
+    "يُخبز على حرارة عالية",
+    "يُحفظ في كيس ويُجمَّد عند تأخر الاستخدام"
+   ],
+   "details_en": [
+    "Thin bread of wheat flour, water and yeast",
+    "Baked at high heat",
+    "Keep bagged, freezes well"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "qoqYRmSP3OvlHzjKkKn3": {
+   "name_ar": "صمون عادي",
+   "name_en": "Plain Samoon",
+   "desc_ar": "صمون عادي بشكل مستطيل طويل، قشرة طرية ووسط أبيض. يُقطَّع ويُحشى، أو يُقدَّم إلى جانب أي طبق.",
+   "desc_en": "Plain samoon, long and rectangular with a soft crust and white crumb. Split it for a sandwich or put it next to any dish.",
+   "details_ar": [
+    "أرغفة صمون طويلة تُعبَّأ في كيس",
+    "قشرة طرية ووسط خفيف",
+    "يُحفظ في كيس بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Long samoon rolls, bagged",
+    "Soft crust and light crumb",
+    "Keep bagged at room temperature"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "tjdA9Kdrm6UwrxtKGir4": {
+   "name_ar": "صمون بالحليب",
+   "name_en": "Milk Samoon",
+   "desc_ar": "صمون معمول بالحليب، لونه أغمق ووسطه أطرى وأحلى قليلًا من العادي. يُؤكل وحده أو مع الجبنة.",
+   "desc_en": "Samoon made with milk, darker in colour with a softer, slightly sweeter crumb than the plain one. Good on its own, better with cheese.",
+   "details_ar": [
+    "عجين صمون بالحليب",
+    "وسط أطرى من الصمون العادي",
+    "يُقدَّم في طبق أو كيس"
+   ],
+   "details_en": [
+    "Samoon dough made with milk",
+    "Softer crumb than plain samoon",
+    "Served on a plate or bagged"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "9jUhFL1uOgaHRRWojGZf": {
+   "name_ar": "توست ناشف",
+   "name_en": "Dried Toast Slices",
+   "desc_ar": "شرائح توست ناشفة محمّرة بالفرن، لونها أصفر وطعمها محمّص. تُؤكل مع الشاي أو تُستخدم قاعدة للحلويات.",
+   "desc_en": "Oven-dried toast slices, yellow and toasted through. Eaten with tea or used as a base for sweets.",
+   "details_ar": [
+    "شرائح توست تُحمَّر وتُجفَّف بالفرن",
+    "تبقى مقرمشة أسابيع في علبة محكمة",
+    "تُقدَّم مع الشاي أو الحلويات"
+   ],
+   "details_en": [
+    "Toast slices baked until dried and golden",
+    "Stays crisp for weeks in a sealed tin",
+    "Served with tea or sweets"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "vKDxs5VQgxmgksq0GN0D": {
+   "name_ar": "سلايس",
+   "name_en": "Sliced Toast Loaf",
+   "desc_ar": "توست أبيض مقطَّع شرائح جاهزة، يُستخدم للسندوتش أو للتحميص. القشرة خفيفة والوسط طري.",
+   "desc_en": "A white loaf sliced and ready, for sandwiches or the toaster. Thin crust, soft crumb.",
+   "details_ar": [
+    "رغيف توست أبيض مقطَّع شرائح",
+    "يُحفظ في كيس بدرجة حرارة الغرفة",
+    "مناسب للسندوتش والتحميص"
+   ],
+   "details_en": [
+    "White toast loaf, pre-sliced",
+    "Keep bagged at room temperature",
+    "For sandwiches or toasting"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "oLx7i9BQA9or4uhAcIcu": {
+   "name_ar": "كعك",
+   "name_en": "Sesame Ka'ak",
+   "desc_ar": "أصابع كعك طويلة مغطاة بسمسم محمص، تُكسر باليد وتُقرمش. أكلة الشارع التي تناسب أي وقت من الصباح.",
+   "desc_en": "Long ka'ak fingers covered in toasted sesame, broken by hand and eaten crisp. Street food that works at any hour of the morning.",
+   "details_ar": [
+    "عجين كعك طويل مغطى بالسمسم",
+    "يُخبز حتى يشقر",
+    "يُقدَّم طازجًا أو مع الجبنة"
+   ],
+   "details_en": [
+    "Long ka'ak dough covered in sesame",
+    "Baked until golden",
+    "Served fresh, or with cheese"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "BItAKhYUPyXSPoac0etq": {
+   "name_ar": "صحن فطائر مشكل",
+   "name_en": "Mixed Pastry Plate",
+   "desc_ar": "صحن فيه فطائر صغيرة مشكلة: جبنة، وزعتر، ومحمرة، وسبانخ. تُحضَّر بحجم اللقمة ليأخذ كل واحد ما يحبه دون أن يسأل.",
+   "desc_en": "A plate of small mixed pastries: cheese, zaatar, muhammara and spinach. Made bite-sized so everyone takes what they like without asking.",
+   "details_ar": [
+    "فطائر صغيرة مشكلة في صحن واحد",
+    "جبنة وزعتر ومحمرة وسبانخ",
+    "تُقدَّم للتقديم المباشر"
+   ],
+   "details_en": [
+    "Small mixed pastries on one plate",
+    "Cheese, zaatar, muhammara and spinach",
+    "Served for the table"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "uGbvtxBAPWJlFwiXg9wh": {
+   "name_ar": "خلية النحل",
+   "name_en": "Honeycomb Bread",
+   "desc_ar": "كرات عجين صغيرة مرصوصة في صينية بحيث تتلاصق وتخرج بشكل خلية النحل، وفي وسط كل كرة جبنة سائلة. تُسقى بقطر خفيف بعد الخبز.",
+   "desc_en": "Small dough balls packed in a tray so they bake into a honeycomb, each with melting cheese inside. Brushed with light syrup after baking.",
+   "details_ar": [
+    "كرات عجين مرصوصة بحشوة جبنة",
+    "تُسقى بقطر خفيف بعد الخبز",
+    "تُقدَّم ساخنة من الصينية"
+   ],
+   "details_en": [
+    "Packed dough balls with a cheese filling",
+    "Brushed with light syrup after baking",
+    "Served hot from the tray"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "rmxCQldY0maiUm9hpP68": {
+   "name_ar": "أرغفة بالسمسم",
+   "name_en": "Sesame Topped Loaves",
+   "desc_ar": "أرغفة دائرية صغيرة مغطاة بالسمسم، تُخبز بلون ذهبي وتُعبَّأ في صينية. تُقدَّم مع الجبنة أو تُغمَّس في الزيت.",
+   "desc_en": "Small round loaves covered in sesame, baked golden and packed on a tray. Serve with cheese or dip them in olive oil.",
+   "details_ar": [
+    "أرغفة دائرية بالسمسم",
+    "تُخبز وتُعبَّأ في صينية",
+    "تُقدَّم طازجة"
+   ],
+   "details_en": [
+    "Round sesame-topped loaves",
+    "Baked and tray-packed",
+    "Served fresh"
+   ],
+   "confidence": "medium",
+   "name_source": "existing_renamed",
+   "note": "Site name was فطائر; the photo shows sesame loaves. Name adjusted to match the photo."
+  },
+  "akXtDScPw9MWP1lW008A": {
+   "name_ar": "فطيرة جبن",
+   "name_en": "Cheese Pie",
+   "desc_ar": "فطيرة دائرية ملفوفة حلزونيًا بحشوة جبنة، مغلفة وجاهزة للأخذ. تُسخَّن في الفرن قبل التقديم فيعود الجبن سائلًا.",
+   "desc_en": "A round cheese pie coiled in a spiral, wrapped ready to take away. Warm it in the oven before serving and the cheese runs again.",
+   "details_ar": [
+    "عجين حلزوني بحشوة جبنة",
+    "مغلفة جاهزة",
+    "تُسخَّن قبل التقديم"
+   ],
+   "details_en": [
+    "Spiral dough with a cheese filling",
+    "Wrapped and ready to take away",
+    "Reheat before serving"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "aUkMXaVQ65dAFdyX56Bv": {
+   "name_ar": "مناقيش زعتر",
+   "name_en": "Zaatar Manakish",
+   "desc_ar": "منقوشة زعتر بالزيت، والزعتر مرصوص على العجين من الطرف إلى الطرف. تُخبز حتى يصبح طرفها مقرمشًا ووسطها طريًا.",
+   "desc_en": "Zaatar manakish with olive oil, the herb spread right to the edges. Baked until the rim crisps and the middle stays soft.",
+   "details_ar": [
+    "زعتر بلدي وزيت زيتون على عجين رقيق",
+    "تُخبز بعد الطلب",
+    "تُقدَّم ساخنة أو مغلفة"
+   ],
+   "details_en": [
+    "Zaatar and olive oil on thin dough",
+    "Baked to order",
+    "Served hot or wrapped"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "10LrPf9kb6WW80c4DTmt": {
+   "name_ar": "مناقيش صغيرة مشكلة",
+   "name_en": "Mini Manakish Selection",
+   "desc_ar": "أقراص مناقيش صغيرة بحشوات مختلفة: جبنة بيضاء، وزعتر، ومحمرة، ومزيج أجبان. تُقدَّم في طبق واحد كتشكيلة تبدأ بها الأكل.",
+   "desc_en": "Small manakish rounds with different toppings: white cheese, zaatar, muhammara and a cheese mix. Served on one plate as a selection to open a meal.",
+   "details_ar": [
+    "أقراص صغيرة بحشوات مشكلة",
+    "تُخبز بعد الطلب",
+    "تُقدَّم في طبق للتقديم المباشر"
+   ],
+   "details_en": [
+    "Small rounds with assorted toppings",
+    "Baked to order",
+    "Served on a plate for the table"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "ApmEyEh6ruZT5c9MSCxR": {
+   "name_ar": "لبنة زعتر",
+   "name_en": "Labneh and Zaatar Flatbread",
+   "desc_ar": "لبنة باردة على منقوشة زعتر ساخنة، والتباين بين البارد والساخن هو ما يميزها. تُؤكل في اليوم نفسه.",
+   "desc_en": "Cold labneh on a hot zaatar flatbread; the contrast between the two is the whole point. Eat it the same day.",
+   "details_ar": [
+    "منقوشة زعتر تُغطى بلبنة بعد الخبز",
+    "تُقدَّم في كيس مغلف",
+    "تُؤكل في اليوم نفسه"
+   ],
+   "details_en": [
+    "Zaatar flatbread topped with labneh after baking",
+    "Bagged for takeaway",
+    "Eat the same day"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "gR8CDB0Ri85viYds79sk": {
+   "name_ar": "فطائر الزعتر",
+   "name_en": "Zaatar Pies",
+   "desc_ar": "فطائر دائرية بالزعتر، مغلفة واحدة واحدة. تُخبز بحيث يبقى طرف العجين رقيقًا ومقرمشًا.",
+   "desc_en": "Round zaatar pies, wrapped one by one. Baked so the edge of the dough stays thin and crisp.",
+   "details_ar": [
+    "فطائر دائرية بحشوة زعتر",
+    "مغلفة فرديًا",
+    "تُخبز بعد الطلب"
+   ],
+   "details_en": [
+    "Round pies with zaatar",
+    "Wrapped individually",
+    "Baked to order"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "MZ4ddog4kRSNSImJwH8e": {
+   "name_ar": "مناقيش محمرة",
+   "name_en": "Muhammara Mini Manakish",
+   "desc_ar": "أقراص صغيرة مدهونة بمحمرة الفلفل الأحمر، تُرص في صينية وتُقطَّع مربعات صغيرة للضيافة. حارة قليلًا وحلوة من الفلفل.",
+   "desc_en": "Small rounds spread with red pepper muhammara, laid on a tray and cut into small squares for guests. A little hot, sweet from the pepper.",
+   "details_ar": [
+    "محمرة فلفل أحمر على أقراص عجين صغيرة",
+    "تُرص في صينية وتُقطَّع مربعات",
+    "تُقدَّم ضيافة أو مقبلات"
+   ],
+   "details_en": [
+    "Red pepper muhammara on small dough rounds",
+    "Tray-baked and cut into squares",
+    "Served as bites or starters"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "SLPA2WKeDJlL9KwF6v2r": {
+   "name_ar": "فطائر هوت دوغ",
+   "name_en": "Hot Dog Pastries",
+   "desc_ar": "نقانق هوت دوغ ملفوفة بالعجين ومخبوزة مع زيتون أسود على الوجه، تُرص في صوانٍ بيضاء. طعام الأطفال الذي ينهيه الكبار.",
+   "desc_en": "Hot dog sausages wrapped in dough and baked with black olives on top, laid out on white trays. Kids' food that adults finish first.",
+   "details_ar": [
+    "نقانق ملفوفة بعجين مخبوز",
+    "زيتون أسود على الوجه",
+    "تُقدَّم ساخنة أو بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Sausages wrapped in baked dough",
+    "Black olives on top",
+    "Served warm or at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "VNlNEMZkNJZqwutS1Uq9": {
+   "name_ar": "كرواسون بالزبدة",
+   "name_en": "Butter Croissants (tray)",
+   "desc_ar": "صينية كرواسون طازج من الفرن، لونها ذهبي غامق من الزبدة. تُطلب بالصينية حين يكون هناك ضيوف.",
+   "desc_en": "A tray of croissants fresh from the oven, deep gold from the butter. Ordered by the tray when guests are coming.",
+   "details_ar": [
+    "كرواسون زبدة يُخبز في صينية",
+    "لون ذهبي غامق من الزبدة",
+    "يُقدَّم طازجًا"
+   ],
+   "details_en": [
+    "Butter croissants baked on a tray",
+    "Deep gold from the butter",
+    "Served fresh"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "Q4ZX35LUFzTmGSJZKbT3": {
+   "name_ar": "خبز عربي",
+   "name_en": "Arabic Flatbread",
+   "desc_ar": "خبز عربي طويل مغلف وجاهز للأخذ، قشرته ناعمة ووسطه رطب. يُفتح ويُحشى أو يُقدَّم مع أي طبق.",
+   "desc_en": "Long Arabic flatbread, bagged and ready to take away, smooth crust and moist crumb. Split it for filling or serve it beside any dish.",
+   "details_ar": [
+    "خبز عربي طويل مغلف",
+    "يُحفظ في كيس",
+    "يُفتح ويُحشى"
+   ],
+   "details_en": [
+    "Long Arabic flatbread, bagged",
+    "Keep in the bag",
+    "Split and fill"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "sMH6g5OoAjkU6y1I0yCH": {
+   "name_ar": "لبنة زعتر",
+   "name_en": "Labneh and Zaatar Flatbread",
+   "desc_ar": "لبنة باردة على منقوشة زعتر ساخنة، والتباين بين البارد والساخن هو ما يميزها. تُؤكل في اليوم نفسه.",
+   "desc_en": "Cold labneh on a hot zaatar flatbread; the contrast between the two is the whole point. Eat it the same day.",
+   "details_ar": [
+    "منقوشة زعتر تُغطى بلبنة بعد الخبز",
+    "تُقدَّم في كيس مغلف",
+    "تُؤكل في اليوم نفسه"
+   ],
+   "details_en": [
+    "Zaatar flatbread topped with labneh after baking",
+    "Bagged for takeaway",
+    "Eat the same day"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "Photo and packaging match the existing لبنة زعتر item; this looks like a duplicate entry."
+  },
+  "OfEg6h4HasJY4xiGZEto": {
+   "name_ar": "منقوشة زعتر بالسمسم",
+   "name_en": "Sesame Zaatar Flatbread",
+   "desc_ar": "منقوشة زعتر دائرية مغلفة، زعترها بلون أخضر غامق وسمسم على الطرف. تُسخَّن دقيقتين في الفرن فتعود كما لو خرجت الآن.",
+   "desc_en": "A round zaatar flatbread, bagged, with dark green zaatar and sesame at the rim. Two minutes in the oven brings it back.",
+   "details_ar": [
+    "منقوشة دائرية بالزعتر والسمسم",
+    "مغلفة جاهزة",
+    "تُسخَّن قبل التقديم"
+   ],
+   "details_en": [
+    "Round zaatar flatbread with sesame",
+    "Wrapped and ready",
+    "Reheat before serving"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; the packaging mentions zaatar, so the name follows the label."
+  },
+  "25nMjjip8nzmX3Eqm26D": {
+   "name_ar": "فطيرة جبنة بالفلفل الأخضر",
+   "name_en": "Cheese Pie with Green Pepper",
+   "desc_ar": "فطيرة دائرية بجبنة سائلة وفلفل أخضر مقطَّع، مغلفة جاهزة. تُسخَّن وتُقطَّع أرباعًا.",
+   "desc_en": "A round pie with melting cheese and chopped green pepper, wrapped and ready. Reheat it and cut it into quarters.",
+   "details_ar": [
+    "عجين دائري بحشوة جبنة وفلفل أخضر",
+    "مغلفة جاهزة للأخذ",
+    "تُسخَّن قبل التقديم"
+   ],
+   "details_en": [
+    "Round dough with cheese and green pepper filling",
+    "Wrapped to take away",
+    "Reheat before serving"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "eMy6S3qpT69gQHsrapTF": {
+   "name_ar": "خبز لبناني",
+   "name_en": "Lebanese Flatbread",
+   "desc_ar": "خبز لبناني رقيق مغلف، ينتفخ في الفرن ثم يهبط قليلًا. يُفتح من الوسط ويُلفّ فيه أي شيء.",
+   "desc_en": "Thin Lebanese flatbread, bagged, puffing in the oven and settling as it cools. Split it open and wrap anything in it.",
+   "details_ar": [
+    "خبز رقيق مغلف",
+    "يُخبز على حرارة عالية",
+    "يُحفظ في كيس ويُجمَّد عند تأخر الاستخدام"
+   ],
+   "details_en": [
+    "Thin flatbread, bagged",
+    "Baked at high heat",
+    "Keep bagged, freezes well"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "Photo matches the existing خبز لبناني item; looks like a duplicate entry."
+  },
+  "eXMZJ2QedElR5yIjFkXh": {
+   "name_ar": "محمرة",
+   "name_en": "Muhammara Manakish",
+   "desc_ar": "فطيرة مدهونة بمحمرة الفلفل الأحمر والجوز، مغلفة جاهزة للأخذ. تُؤكل ساخنة وطرفها مقرمش.",
+   "desc_en": "A flatbread spread with red pepper and walnut muhammara, bagged to take away. Eaten hot, while the rim is crisp.",
+   "details_ar": [
+    "محمرة فلفل أحمر وجوز على عجين",
+    "مغلفة جاهزة",
+    "تُسخَّن قبل التقديم"
+   ],
+   "details_en": [
+    "Red pepper and walnut muhammara on dough",
+    "Wrapped and ready",
+    "Reheat before serving"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "Photo matches the existing محمرة item; looks like a duplicate entry."
+  },
+  "AWRmOs5sJjxI8zRXeekP": {
+   "name_ar": "فطيرة سبانخ",
+   "name_en": "Spinach Fatayer",
+   "desc_ar": "مثلثات عجين محشية سبانخ، مطوية بإحكام ومخبوزة حتى يشقر وجهها. الطرف مقرمش والوسط فيه عصارة السبانخ.",
+   "desc_en": "Triangular pastries filled with spinach, folded tight and baked until the top browns. Crisp corners, spinach juices in the middle.",
+   "details_ar": [
+    "مثلثات عجين محشية سبانخ",
+    "تُطوى يدويًا وتُخبز",
+    "تُقدَّم ساخنة أو بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Spinach-filled dough triangles",
+    "Folded by hand and baked",
+    "Served warm or at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "c06sBE6LWECzL0UIun0o": {
+   "name_ar": "فطيرة خضار وزيتون",
+   "name_en": "Vegetable and Olive Pie",
+   "desc_ar": "فطيرة دائرية بحشوة جبنة وخضار وزيتون أسود، تُقطَّع أنصافًا وتُغلف. تُسخَّن وتُقدَّم وجبة خفيفة.",
+   "desc_en": "A round pie with cheese, vegetables and black olives, cut in halves and bagged. Reheat and serve as a light meal.",
+   "details_ar": [
+    "عجين دائري بحشوة جبنة وخضار وزيتون",
+    "مغلفة أنصافًا",
+    "تُسخَّن قبل التقديم"
+   ],
+   "details_en": [
+    "Round dough with cheese, vegetables and olives",
+    "Bagged in halves",
+    "Reheat before serving"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "xFp6JIqLxikBculuV05E": {
+   "name_ar": "كرواسون",
+   "name_en": "Croissant",
+   "desc_ar": "كرواسون زبدة بطبقات مورقة، قشرة مقرمشة تتكسر من أول عضة والوسط طري. يُخبز في اليوم نفسه الذي يُباع فيه.",
+   "desc_en": "A butter croissant with flaky layers, a shell that cracks on the first bite and a soft middle. Baked the day it is sold.",
+   "details_ar": [
+    "عجين مورق بالزبدة",
+    "يُخبز طازجًا يوميًا",
+    "يُقدَّم في كيس"
+   ],
+   "details_en": [
+    "Butter-laminated dough",
+    "Baked fresh daily",
+    "Bagged to take away"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "btKS7eI3Qkh4uDSwpWpO": {
+   "name_ar": "خبز عربي",
+   "name_en": "Arabic Flatbread",
+   "desc_ar": "أرغفة خبز عربي دائرية مغلفة، مرصوصة فوق بعضها وجاهزة للأخذ. تُفتح من الوسط وتُحشى.",
+   "desc_en": "Round Arabic flatbreads, bagged and stacked ready to sell. Split them open and fill them.",
+   "details_ar": [
+    "أرغفة خبز عربي دائرية مغلفة",
+    "تُحفظ في كيس",
+    "تُفتح وتُحشى"
+   ],
+   "details_en": [
+    "Round Arabic flatbreads, bagged",
+    "Keep in the bag",
+    "Split and fill"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo. Likely another entry for the same bread."
+  },
+  "zdwal4CatUDz1BwfkwEK": {
+   "name_ar": "معجنات مشكلة صغيرة",
+   "name_en": "Assorted Mini Pastries",
+   "desc_ar": "صينية معجنات صغيرة: ميني بيتزا، وجبنة، وزعتر، ونقانق ملفوفة. تُقدَّم دافئة، وكل قطعة بلقمة واحدة.",
+   "desc_en": "A tray of small pastries: mini pizza, cheese, zaatar and wrapped sausage. Served warm, one bite each.",
+   "details_ar": [
+    "تشكيلة معجنات صغيرة في صينية",
+    "جبنة وزعتر وميني بيتزا ونقانق",
+    "تُقدَّم دافئة"
+   ],
+   "details_en": [
+    "A tray of assorted small pastries",
+    "Cheese, zaatar, mini pizza and sausage",
+    "Served warm"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "BH8F8AuR2EzoRHFz0Hk6": {
+   "name_ar": "مناقيش مشكلة",
+   "name_en": "Mixed Manakish Plates",
+   "desc_ar": "أطباق مناقيش صغيرة مشكلة، في كل طبق أربع أو خمس حشوات مختلفة. تُرص في طبق دائري للعزومة.",
+   "desc_en": "Plates of small mixed manakish, each with four or five different toppings. Laid on a round plate for a gathering.",
+   "details_ar": [
+    "أطباق مناقيش صغيرة بحشوات مختلفة",
+    "تُخبز بعد الطلب",
+    "تُقدَّم في طبق دائري"
+   ],
+   "details_en": [
+    "Plates of small manakish with assorted toppings",
+    "Baked to order",
+    "Served on a round plate"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "VZCeIhKXDScpWuENIdcZ": {
+   "name_ar": "مناقيش صغيرة بالزعتر والجبنة",
+   "name_en": "Mini Zaatar and Cheese Manakish",
+   "desc_ar": "أقراص صغيرة نصفها زعتر ونصفها جبنة، تُرص في طبق واحد. تُؤكل باليد وتناسب الشاي.",
+   "desc_en": "Small rounds, half zaatar and half cheese, arranged on one plate. Eaten by hand, good with tea.",
+   "details_ar": [
+    "أقراص صغيرة بحشوة زعتر وجبنة",
+    "تُقدَّم في طبق واحد",
+    "تُخبز بعد الطلب"
+   ],
+   "details_en": [
+    "Small rounds with zaatar and cheese",
+    "Served together on one plate",
+    "Baked to order"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "pstQ9U9phTnQLdakxwWd": {
+   "name_ar": "ميني بيتزا",
+   "name_en": "Mini Pizzas",
+   "desc_ar": "أقراص بيتزا صغيرة بجبنة موزاريلا وزيتون أسود وفلفل، مغلفة واحدة واحدة. تُسخَّن وتُقدَّم سناك.",
+   "desc_en": "Small pizza rounds with mozzarella, black olives and pepper, wrapped individually. Reheat and serve as a snack.",
+   "details_ar": [
+    "أقراص بيتزا صغيرة بالجبنة والزيتون",
+    "مغلفة فرديًا",
+    "تُسخَّن قبل التقديم"
+   ],
+   "details_en": [
+    "Small pizza rounds with cheese and olives",
+    "Wrapped individually",
+    "Reheat before serving"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "7SK8243IUnHPvetLLH0L": {
+   "name_ar": "خبز بالسمسم",
+   "name_en": "Sesame Bread",
+   "desc_ar": "أرغفة كبيرة مغطاة بالسمسم، قشرتها مقرمشة ووسطها طري. تُكسر باليد وتُقدَّم مع اللبنة أو الجبنة.",
+   "desc_en": "Large loaves covered in sesame, crisp crust and soft crumb. Broken by hand and served with labneh or cheese.",
+   "details_ar": [
+    "أرغفة مخبوزة مغطاة بالسمسم",
+    "قشرة مقرمشة",
+    "تُقدَّم مع اللبنة أو الجبنة"
+   ],
+   "details_en": [
+    "Baked loaves covered in sesame",
+    "Crisp crust",
+    "Served with labneh or cheese"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "TlWCTqp8r2QbViSN3IEX": {
+   "name_ar": "كرواسون وخبز بالحبة السوداء",
+   "name_en": "Croissants and Nigella Bread",
+   "desc_ar": "صينية فيها كرواسون مورق إلى جانب أرغفة مغطاة بالحبة السوداء. التشكيلة التي تناسب الفطور أو الضيافة مع القهوة.",
+   "desc_en": "A tray of flaky croissants beside loaves topped with nigella seeds. A breakfast spread or something to put out with coffee.",
+   "details_ar": [
+    "كرواسون وأرغفة بالحبة السوداء",
+    "تُخبز طازجة",
+    "تُقدَّم في صينية"
+   ],
+   "details_en": [
+    "Croissants and nigella-topped loaves",
+    "Baked fresh",
+    "Served on a tray"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "lmSHjLNJgqqNXLqid3p1": {
+   "name_ar": "خبز بالحبة السوداء",
+   "name_en": "Nigella Seed Bread",
+   "desc_ar": "أرغفة بيضاوية مغطاة بالحبة السوداء، تُخبز في صينية خشبية. الطعم محمّص قليلًا والحبة السوداء تعطي رائحة قوية.",
+   "desc_en": "Oval loaves covered in nigella seeds, baked on a wooden tray. Slightly toasted flavour, and the seeds carry a strong aroma.",
+   "details_ar": [
+    "أرغفة بيضاوية مغطاة بالحبة السوداء",
+    "تُخبز طازجة",
+    "تُقدَّم مع الجبنة أو الزعتر"
+   ],
+   "details_en": [
+    "Oval loaves topped with nigella seeds",
+    "Baked fresh",
+    "Served with cheese or zaatar"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "SICWkO9XADWLLY68lGV4": {
+   "name_ar": "فطيرة جبنة وزيتون",
+   "name_en": "Cream Cheese and Olive Buns",
+   "desc_ar": "أرغفة صغيرة طرية، فوقها جبنة كريمية وحبة زيتون أسود في الوسط. تُقدَّم سناك أو مع السلطة.",
+   "desc_en": "Small soft buns topped with cream cheese and a black olive in the middle. A snack on its own, or beside a salad.",
+   "details_ar": [
+    "أرغفة صغيرة بجبنة كريمية وزيتون",
+    "تُخبز طازجة",
+    "تُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Small buns with cream cheese and olive",
+    "Baked fresh",
+    "Served at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "rw55Lf6As9oFNWpv2AlS": {
+   "name_ar": "فطيرة جبنة بالحبة السوداء",
+   "name_en": "Cream Cheese Buns with Nigella",
+   "desc_ar": "أرغفة صغيرة مغطاة بجبنة كريمية وحبة سوداء، والوجه محمّر من الفرن. طعم بسيط ووسط طري.",
+   "desc_en": "Small buns topped with cream cheese and nigella seeds, browned in the oven. Simple flavour, soft crumb.",
+   "details_ar": [
+    "أرغفة صغيرة بجبنة كريمية وحبة سوداء",
+    "تُخبز طازجة",
+    "تُقدَّم بدرجة حرارة الغرفة"
+   ],
+   "details_en": [
+    "Small buns with cream cheese and nigella",
+    "Baked fresh",
+    "Served at room temperature"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "AXfVpQ1sDYcnZFmjSL91": {
+   "name_ar": "كيكة الفراولة",
+   "name_en": "Strawberry Cake",
+   "desc_ar": "كعكة مغطاة بكريمة وردية وفراولة طازجة على الوجه، مع شرائط واسم مكتوب بالكريمة. تُطلب للمناسبات لأن الاسم والتاريخ يُكتبان على الجانب.",
+   "desc_en": "A cake under pink cream with fresh strawberries on top, ribbons and a name piped on the side. Ordered for occasions, because the name and date go on it.",
+   "details_ar": [
+    "كريمة وردية وفراولة على الوجه",
+    "الاسم والتاريخ يُكتبان بالكريمة حسب الطلب",
+    "تُحفظ مبردة وتُقدَّم باردة"
+   ],
+   "details_en": [
+    "Pink cream and strawberries on top",
+    "Name and date piped to order",
+    "Keep refrigerated, serve chilled"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "AWLWDGTOUnk2ECvHCTcr": {
+   "name_ar": "كيكة باربي",
+   "name_en": "Barbie Cake",
+   "desc_ar": "كعكة على شكل فستان باربي: الكعكة جسم الفستان والكريمة الوردية تنورته المكشكشة. تُطلب لأعياد ميلاد البنات، والدمية جزء من الشكل.",
+   "desc_en": "A cake built as a Barbie dress: the sponge is the bodice and the piped pink cream is the skirt. Ordered for girls' birthdays, and the doll is part of the shape.",
+   "details_ar": [
+    "كعكة بشكل فستان مع دمية باربي",
+    "كريمة وردية مشكّلة باليد",
+    "تُطلب مسبقًا للمناسبات"
+   ],
+   "details_en": [
+    "Shaped cake with a Barbie doll",
+    "Hand-piped pink cream",
+    "Order ahead for occasions"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "F3q7NcUwOS08TjALTF3N": {
+   "name_ar": "كيكة ماشا والدب",
+   "name_en": "Masha and the Bear Cake",
+   "desc_ar": "كعكة شوكولاتة بحواف من الشوكولاتة المرصوصة، وكريمة سوداء وشريط أحمر، وفوقها مجسمات ماشا والدب. كعكة أطفال من أولها إلى آخرها.",
+   "desc_en": "A chocolate cake with chocolate shards around the side, black icing and a red ribbon, topped with Masha and Bear figures. A children's cake, start to finish.",
+   "details_ar": [
+    "كعكة شوكولاتة بحواف شوكولاتة",
+    "مجسمات ماشا والدب على الوجه",
+    "تُطلب مسبقًا للمناسبة"
+   ],
+   "details_en": [
+    "Chocolate cake with chocolate shard sides",
+    "Masha and Bear figures on top",
+    "Order ahead for the occasion"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "GyzWDOFj6iOOFskKFHmF": {
+   "name_ar": "كيكة شوكولاتة الكرز",
+   "name_en": "Cherry Chocolate Cake",
+   "desc_ar": "كعكة شوكولاتة بكريمة ليلكية مزيّنة، وكرز طازج على الوجه وخطوط شوكولاتة نازلة على الجانبين. حلاوة الشوكولاتة تتوازن مع حموضة الكرز.",
+   "desc_en": "A chocolate cake with lilac piped cream, fresh cherries on top and chocolate drip down the sides. The cherries cut the sweetness of the chocolate.",
+   "details_ar": [
+    "كريمة مزيّنة وكرز طازج على الوجه",
+    "شوكولاتة سائلة على الجانبين",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Piped cream and fresh cherries on top",
+    "Chocolate drip down the sides",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing_typo_fixed",
+   "note": "Site name reads شوكولاتة الخرز; the cake's own label and the photo both say الكرز, so the name now reads كرز."
+  },
+  "f8V3j1oXK5TptRjPbde1": {
+   "name_ar": "كيكة برشلونة",
+   "name_en": "Barcelona Cake",
+   "desc_ar": "كعكة مغطاة بالكريمة البيضاء بتصميم كرة قدم، وشعار فريق برشلونة في الوسط واسم صاحب المناسبة على اللوحة. تُطلب لعشاق الكرة.",
+   "desc_en": "A white-cream cake built as a football, with the Barcelona crest in the middle and the birthday name on the plaque. Ordered by football people.",
+   "details_ar": [
+    "كريمة بيضاء بتصميم كرة قدم",
+    "شعار برشلونة ولوحة اسم",
+    "تُطلب مسبقًا للمناسبة"
+   ],
+   "details_en": [
+    "White cream football design",
+    "Barcelona crest and a name plaque",
+    "Order ahead"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Kozk2I9cEmQ4mJSQIO9J": {
+   "name_ar": "كيكة الغابة السوداء",
+   "name_en": "Black Forest Cake",
+   "desc_ar": "كعكة شوكولاتة بكريمة بيضاء، وكرز على الحافة وشرائح شوكولاتة في الوسط. الطريقة الألمانية الكلاسيكية، والكرز هو ما يميزها.",
+   "desc_en": "Chocolate sponge with white cream, cherries around the rim and chocolate shavings in the middle. The classic German build, and the cherries are what make it.",
+   "details_ar": [
+    "كريمة بيضاء وكرز وشوكولاتة مبشورة",
+    "تُحفظ مبردة",
+    "تُقدَّم باردة"
+   ],
+   "details_en": [
+    "White cream, cherries and grated chocolate",
+    "Keep refrigerated",
+    "Serve chilled"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "V2os9K5F6xvGc3fBIeiZ": {
+   "name_ar": "كيكة الكريمة",
+   "name_en": "Cream Cake",
+   "desc_ar": "كعكة بيضاء مكسية بالكريمة، وفوقها وردات كريمة ومربى فراولة في الوسط. بسيطة من الخارج، وطعمها كله في الكريمة.",
+   "desc_en": "A white cake under cream, with piped cream rosettes and strawberry jam in the middle. Plain from the outside; the cream is the whole point.",
+   "details_ar": [
+    "كريمة مخفوقة ووردات مشكّلة باليد",
+    "مربى فراولة في الوسط",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Whipped cream with hand-piped rosettes",
+    "Strawberry jam in the centre",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ofjdFNo4We2Ec7pJkmG6": {
+   "name_ar": "كيكة الشوكولاتة",
+   "name_en": "Chocolate Cake",
+   "desc_ar": "كعكة شوكولاتة مغطاة بالغاناش، مع كريمة شوكولاتة مشكّلة باليد على الجانبين. لمن يسأل عن كعكة شوكولاتة حقيقية.",
+   "desc_en": "A chocolate cake under ganache, with hand-piped chocolate cream around the edge. For the person who asks for a real chocolate cake.",
+   "details_ar": [
+    "غاناش شوكولاتة وكريمة مشكّلة",
+    "تُحفظ مبردة",
+    "تُقدَّم بعد دقائق من إخراجها من الثلاجة"
+   ],
+   "details_en": [
+    "Chocolate ganache and piped cream",
+    "Keep refrigerated",
+    "Best served slightly out of the fridge"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ZXEYBqMI2FvP7GHn7bzh": {
+   "name_ar": "تشيز كيك",
+   "name_en": "Cheesecake",
+   "desc_ar": "تشيز كعكة بطبقة جبنة كثيفة وقاعدة بسكويت، والوجه مغطى بطبقة كراميل لامعة. يُقطَّع مثلثات ويُقدَّم باردًا.",
+   "desc_en": "Cheesecake with a dense cheese layer over a biscuit base, the top covered in a glossy caramel glaze. Cut into wedges and served cold.",
+   "details_ar": [
+    "طبقة جبنة كريمية على قاعدة بسكويت",
+    "وجه كراميل لامع",
+    "يُقطَّع مثلثات ويُقدَّم باردًا"
+   ],
+   "details_en": [
+    "Cream cheese layer on a biscuit base",
+    "Glossy caramel top",
+    "Cut into wedges, served cold"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "hPq1BXRrGFJLfC3BcOwv": {
+   "name_ar": "كيكة الشوكولاتة والتوت",
+   "name_en": "Chocolate and Berry Cake",
+   "desc_ar": "كعكة مكسية بكريمة بيضاء ومرشوشة بالكامل بشوكولاتة مبشورة، وبين طبقاتها كريمة وتوت. تُقطَّع بالشوكة وتُؤكل ببطء.",
+   "desc_en": "A cake coated in white cream and covered end to end with grated chocolate, with cream and berries between the layers. Cut with a fork, eaten slowly.",
+   "details_ar": [
+    "كريمة بيضاء وشوكولاتة مبشورة على الوجه",
+    "توت بين الطبقات",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "White cream under grated chocolate",
+    "Berries between the layers",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "fLacEZlXXq9bPlIk7fi4": {
+   "name_ar": "كيكة الكرز الملكي",
+   "name_en": "Royal Cherry Cake",
+   "desc_ar": "كعكة شوكولاتة بكريمة ليلكية وكرز طازج على الوجه، وخطوط شوكولاتة نازلة على الجانبين. من أطول الكعكةات في الفترينة.",
+   "desc_en": "Chocolate cake with lilac cream and fresh cherries on top, chocolate lines running down the sides. One of the tallest cakes in the case.",
+   "details_ar": [
+    "كريمة ليلكية وكرز على الوجه",
+    "شوكولاتة نازلة على الجانبين",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Lilac cream and cherries on top",
+    "Chocolate lines down the sides",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "1Auaonv51U2uqhcBxqJl": {
+   "name_ar": "كيكة شوكولاتة بالكريمة",
+   "name_en": "Chocolate Cream Cake",
+   "desc_ar": "كعكة شوكولاتة بطبقة غاناش ناعمة، ورسم بالكريمة على الوجه وحواف من الوردات البيضاء. الشكل المناسب لعيد ميلاد دون مجسمات.",
+   "desc_en": "A chocolate cake with a smooth ganache top, cream piping across it and white rosettes at the base. A birthday cake without any figures on it.",
+   "details_ar": [
+    "غاناش شوكولاتة وتزيين بالكريمة",
+    "وردات كريمة على الحواف",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Chocolate ganache with cream piping",
+    "Cream rosettes around the base",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ygGQ7Wa7h2bDUzL8Q5Gs": {
+   "name_ar": "كيكة كراميل فانيليا",
+   "name_en": "Vanilla Caramel Cake",
+   "desc_ar": "كعكة فانيليا بيضاء بكريمة مخفوقة، وكراميل نازل على الجانبين ووردات كريمة على الوجه. حلاوة هادئة غير ثقيلة.",
+   "desc_en": "A white vanilla cake with whipped cream, caramel running down the sides and cream rosettes on top. Sweet in a quiet way, not heavy.",
+   "details_ar": [
+    "كعكة فانيليا وكريمة مخفوقة",
+    "كراميل على الجانبين",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Vanilla sponge and whipped cream",
+    "Caramel down the sides",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "P4QdgmEoAFZsRjQStMwc": {
+   "name_ar": "كيكة موس الشوكولاتة",
+   "name_en": "Chocolate Mousse Cake",
+   "desc_ar": "طبقات موس شوكولاتة خفيفة فوق بعضها، والوجه مغطى بغاناش لامع. تُؤكل بالملعقة لأنها أطرى من أن تُقطَّع بالسكين.",
+   "desc_en": "Layers of light chocolate mousse stacked up, finished with a glossy ganache top. Eaten with a spoon because it is too soft for a knife.",
+   "details_ar": [
+    "طبقات موس شوكولاتة",
+    "وجه غاناش لامع",
+    "تُحفظ مبردة وتُقدَّم باردة"
+   ],
+   "details_en": [
+    "Chocolate mousse layers",
+    "Glossy ganache finish",
+    "Keep refrigerated, serve cold"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "uKn3z9Q04c5cIPLI6Vvy": {
+   "name_ar": "كيكة فادج ميرور",
+   "name_en": "Fudge Mirror Cake",
+   "desc_ar": "كعكة شوكولاتة مغطاة بطبقة ميرور لامعة تعكس الضوء، وفوقها وردات كريمة شوكولاتة. عند تقطيعها تظهر الطبقات من الجانب.",
+   "desc_en": "A chocolate cake under a mirror glaze that catches the light, topped with chocolate cream rosettes. Cut it and the layers show at the side.",
+   "details_ar": [
+    "طبقة ميرور لامعة على كعكة شوكولاتة",
+    "وردات كريمة شوكولاتة",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Mirror glaze over a chocolate cake",
+    "Chocolate cream rosettes",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "sGPO8LDteHfrYw9LAD1d": {
+   "name_ar": "كيكة قلب الشوكولاتة",
+   "name_en": "Chocolate Heart Cake",
+   "desc_ar": "كعكة شوكولاتة بقلب سائل في وسطها، تُسخَّن قبل التقديم فيسيل القلب على الطبق. تُؤكل بالملعقة مع كريمة أو آيس كريم.",
+   "desc_en": "A chocolate cake with a molten centre, warmed before serving so the middle runs onto the plate. Eaten with a spoon, with cream or ice cream.",
+   "details_ar": [
+    "قلب شوكولاتة سائل داخل الكعكة",
+    "تُسخَّن قبل التقديم",
+    "تُقدَّم في طبق فردي"
+   ],
+   "details_en": [
+    "Molten chocolate centre",
+    "Warmed before serving",
+    "Served on an individual plate"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "vxZU8ROsY9LJctLEkSUe": {
+   "name_ar": "كيكة تهنئة",
+   "name_en": "Celebration Cake",
+   "desc_ar": "كعكة بيضاء بكريمة وقلوب حمراء، وفوقها لوحة تحمل عبارة تهنئة. تُطلب للنجاح والتخرج والمناسبات التي تحتاج كلمة.",
+   "desc_en": "A white cake with cream and red hearts, topped with a message board. Ordered for graduations, promotions and occasions that need words.",
+   "details_ar": [
+    "كريمة بيضاء وقلوب حمراء",
+    "لوحة تهنئة على الوجه",
+    "تُكتب الرسالة حسب الطلب"
+   ],
+   "details_en": [
+    "White cream with red hearts",
+    "A message board on top",
+    "Message written to order"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "JgUuqMQLZfGcyXeFksal": {
+   "name_ar": "كيكة الشوكولاتة بالكرز",
+   "name_en": "Chocolate Cherry Cake",
+   "desc_ar": "كعكة شوكولاتة بكريمة بنية، وكرز على الوجه وخطوط شوكولاتة نازلة. الشكل الكلاسيكي الذي يعرفه كل من يمر على الفترينة.",
+   "desc_en": "Chocolate cake with brown cream, cherries on top and chocolate lines running down. The classic shape everyone recognises in the case.",
+   "details_ar": [
+    "كريمة شوكولاتة وكرز على الوجه",
+    "خطوط شوكولاتة نازلة",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Chocolate cream and cherries on top",
+    "Chocolate drip lines",
+    "Keep refrigerated"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo. Close to the existing cherry chocolate cakes on the menu."
+  },
+  "2JcjldL9EXHifgxKcmPT": {
+   "name_ar": "كيكة ميرور شوكولاتة",
+   "name_en": "Chocolate Mirror Glaze Cake",
+   "desc_ar": "كعكة شوكولاتة مغطاة بغاناش ميرور لامع كالمرآة، وفوقها كريمة شوكولاتة مشكّلة وكرز. تُقطَّع بسكين دافئ ليبقى الوجه نقيًا.",
+   "desc_en": "A chocolate cake under a mirror ganache so shiny you can see the room in it, with piped chocolate cream and a cherry on top. Cut it with a warm knife to keep the surface clean.",
+   "details_ar": [
+    "غاناش ميرور لامع",
+    "كريمة شوكولاتة وكرز على الوجه",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Shiny mirror ganache",
+    "Chocolate cream and cherry on top",
+    "Keep refrigerated"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "QRBjVzBCxuEUfMKy4LTG": {
+   "name_ar": "كيكة الغابة السوداء",
+   "name_en": "Black Forest Cake",
+   "desc_ar": "كعكة شوكولاتة بكريمة بيضاء، وكرز على الحافة وشرائح شوكولاتة في الوسط. الطريقة الألمانية الكلاسيكية، والكرز هو ما يميزها.",
+   "desc_en": "Chocolate sponge with white cream, cherries around the rim and chocolate shavings in the middle. The classic German build, and the cherries are what make it.",
+   "details_ar": [
+    "كريمة بيضاء وكرز وشوكولاتة مبشورة",
+    "تُحفظ مبردة",
+    "تُقدَّم باردة"
+   ],
+   "details_en": [
+    "White cream, cherries and grated chocolate",
+    "Keep refrigerated",
+    "Serve chilled"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "Photo matches the existing Black Forest cake; this looks like a duplicate entry."
+  },
+  "xGxHRewGMuHNSBbWVaoo": {
+   "name_ar": "كيكة الكريمة الحمراء",
+   "name_en": "Red Cream Cake",
+   "desc_ar": "كعكة مغطاة بكريمة حمراء بنقشة متكررة، وفوقها كريمة بيضاء وكرز. شكل واضح، مناسب لعيد ميلاد أو عيد زواج.",
+   "desc_en": "A cake under red cream piped in a repeating pattern, topped with a swirl of white cream and cherries. A bold-looking cake for a birthday or anniversary.",
+   "details_ar": [
+    "كريمة حمراء بنقشة مشكّلة",
+    "كريمة بيضاء وكرز على الوجه",
+    "تُحفظ مبردة"
+   ],
+   "details_en": [
+    "Red cream in a piped pattern",
+    "White cream swirl and cherries on top",
+    "Keep refrigerated"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; proposed from the photo."
+  },
+  "1PvZaFqJdPX8eMIIArQW": {
+   "name_ar": "بوكيه شوكولاتة تخرج",
+   "name_en": "Graduation Chocolate Bouquet",
+   "desc_ar": "ألواح شوكولاتة مغلفة بالأزرق والذهبي مرصوصة على شكل بوكيه، وفوقها مجسم قبعة تخرج ولوحة مباركة، وإلى جانبها ألواح ذهبية مرصوصة على شكل رقم السنة. هدية تخرج جاهزة تُقدَّم باليد.",
+   "desc_en": "Blue and gold wrapped chocolate bars built up like a bouquet, with an acrylic graduation cap and a congratulation plaque above them. Next to it, gold bars stacked into the year. A graduation gift that is ready to hand over.",
+   "details_ar": [
+    "ألواح شوكولاتة مغلفة بالقصدير الأزرق والذهبي",
+    "مجسم قبعة تخرج ولوحة أكريليك",
+    "تُلف وتُقدَّم كبوكيه هدية"
+   ],
+   "details_en": [
+    "Chocolate bars in blue and gold foil",
+    "Acrylic graduation cap and message plaque",
+    "Wrapped and presented as a gift bouquet"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "2P0RR3jOqthdOrhU0Nox": {
+   "name_ar": "طبق شوكولاتة ذهبي",
+   "name_en": "Gold Chocolate Gift Tray",
+   "desc_ar": "مربعات شوكولاتة مغلفة بالذهبي مرصوصة على صينية ذهبية، وفوقها حلوى بنفسجية ووردة بيضاء. تُلف بالسيلوفان وتُربط بشريطة بنفسجية عريضة.",
+   "desc_en": "Gold-wrapped chocolate squares laid out on a gold tray, with purple-wrapped sweets and a white flower on top. Sealed in cellophane and tied with a wide purple ribbon.",
+   "details_ar": [
+    "مربعات شوكولاتة مغلفة بالذهبي",
+    "حلوى بنفسجية ووردة على الوجه",
+    "صينية ذهبية وتغليف سيلوفان بشريطة"
+   ],
+   "details_en": [
+    "Gold foil chocolate squares",
+    "Purple sweets and a flower on top",
+    "Gold tray, cellophane and ribbon"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo. Same arrangement as the tray at the end of this category."
+  },
+  "VdEBckMawOZmHnTlaBbK": {
+   "name_ar": "بوكيه ورد وشوكولاتة تخرج",
+   "name_en": "Graduation Roses and Chocolate Bouquet",
+   "desc_ar": "بوكيه من الورد الأحمر والشوكولاتة المغلفة بالأحمر والذهبي، وفوقه لوحة أكريليك تحمل عبارة مباركة بالتخرج مع مجسمات قبعات. الورد والشوكولاتة في هدية واحدة.",
+   "desc_en": "A bouquet of red roses and red-and-gold wrapped chocolates, with an acrylic plaque reading congratulations and small graduation caps above it. Flowers and chocolate in one gift.",
+   "details_ar": [
+    "ورد وشوكولاتة مغلفة بالأحمر والذهبي",
+    "لوحة أكريليك ومجسمات قبعات تخرج",
+    "يُقدَّم كبوكيه جاهز"
+   ],
+   "details_en": [
+    "Roses with red and gold wrapped chocolates",
+    "Acrylic plaque and graduation cap shapes",
+    "Comes assembled as a bouquet"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "3kCKaXjjCFgsxaKZcMRQ": {
+   "name_ar": "طبق شوكولاتة بيبي جيرل",
+   "name_en": "Welcome Baby Girl Chocolate Tray",
+   "desc_ar": "ألواح شوكولاتة ذهبية مرصوصة على درجات، مع صفوف من ألواح المكسرات المغلفة، وورد وردي ولوحة تهنئة بالمولودة. هدية المولودة الجديدة.",
+   "desc_en": "Gold chocolate bars stacked like steps, fronted by rows of wrapped nut bars, with pink roses and a Welcome Baby Girl plaque behind. The gift for a new baby girl.",
+   "details_ar": [
+    "ألواح شوكولاتة ذهبية وألواح مكسرات مغلفة",
+    "ورد وردي ولوحة أكريليك للمولودة",
+    "يُقدَّم كطبق هدية جاهز"
+   ],
+   "details_en": [
+    "Gold chocolate bars and wrapped nut bars",
+    "Pink roses and an acrylic baby plaque",
+    "Arrives as a finished gift tray"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "dM9N4wo7WqKNLWPBr4K8": {
+   "name_ar": "طقم شوكولاتة أزرق وذهبي",
+   "name_en": "Blue and Gold Chocolate Set",
+   "desc_ar": "ألواح شوكولاتة بالأزرق والأسود والذهبي مرصوصة على شكل رقعة شطرنج، وخلفها لوحة أكريليك بخط عربي وتوليب أبيض. طقم مرتب يليق بالمناسبات.",
+   "desc_en": "Chocolate bars in blue, navy and gold laid out like a chessboard, with an acrylic script plaque behind and white tulips beside it. A tidy set that suits an occasion.",
+   "details_ar": [
+    "ألواح شوكولاتة بثلاثة ألوان",
+    "لوحة أكريليك بخط عربي وتوليب",
+    "يُقدَّم كطقم هدية"
+   ],
+   "details_en": [
+    "Chocolate bars in three colours",
+    "Acrylic script plaque and tulips",
+    "Presented as a gift set"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "cfw3mg8bzqP1fxOtNWpD": {
+   "name_ar": "طبق شوكولاتة مشكل بالشريطة",
+   "name_en": "Mixed Chocolate Tray with Ribbon",
+   "desc_ar": "صينية فضية فيها صفوف من الشوكولاتة المغلفة بالأحمر والأبيض والذهبي، مع حبات زرقاء، ووردة وردية وشريطة عريضة. تشكيلة تُفتح فيجد فيها كل ضيف ما يحبه.",
+   "desc_en": "A silver tray of chocolate in red, white and gold wrappers with blue pieces mixed in, finished with a pink carnation and a wide ribbon. Open it and there is something for everyone.",
+   "details_ar": [
+    "شوكولاتة بأغلفة حمراء وبيضاء وذهبية وزرقاء",
+    "صينية فضية وتغليف سيلوفان",
+    "ورد وشريطة على الوجه"
+   ],
+   "details_en": [
+    "Chocolate in red, white, gold and blue wrappers",
+    "Silver tray with cellophane wrap",
+    "Flower and ribbon on top"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "gxSNw1LSHhhO0Jw0dqUI": {
+   "name_ar": "طبق مكسرات منزل مبارك",
+   "name_en": "New Home Nut Sweet Tray",
+   "desc_ar": "ألواح صغيرة مغلفة ومغطاة بالمكسرات مرصوصة على صينية، وفوقها مجسم بيت من الأكريليك مكتوب عليه منزل مبارك. هدية البيت الجديد التي تنتهي بسرعة.",
+   "desc_en": "Small wrapped bars covered in nuts stacked on a tray, with an acrylic house shape reading congratulations on the new home. The new-flat gift that gets eaten fast.",
+   "details_ar": [
+    "ألواح مغلفة مغطاة بالمكسرات",
+    "مجسم بيت أكريليك بمناسبة المنزل الجديد",
+    "تُقدَّم على صينية هدية"
+   ],
+   "details_en": [
+    "Wrapped bars coated in nuts",
+    "Acrylic house topper for a new home",
+    "Comes on a gift tray"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "m7QJhtLHs6t3vxeKZYjz": {
+   "name_ar": "طبق شوكولاتة ذهبي",
+   "name_en": "Gold Chocolate Gift Tray",
+   "desc_ar": "مربعات شوكولاتة مغلفة بالذهبي على صينية ذهبية، مع حلوى بنفسجية ووردة بيضاء وشريطة بنفسجية. تغليف السيلوفان يحفظ الشكل حتى تقديمها.",
+   "desc_en": "Gold-wrapped chocolate squares on a gold tray, with purple sweets, a white flower and a purple ribbon. The cellophane wrap holds the shape until you hand it over.",
+   "details_ar": [
+    "مربعات شوكولاتة مغلفة بالذهبي",
+    "حلوى بنفسجية ووردة على الوجه",
+    "صينية ذهبية وتغليف سيلوفان"
+   ],
+   "details_en": [
+    "Gold foil chocolate squares",
+    "Purple sweets and a flower on top",
+    "Gold tray and cellophane wrap"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; the photo matches the other gold tray in this category, so this looks like a duplicate entry."
+  },
+  "Nvc7eEushdNFZxZ0gBFN": {
+   "name_ar": "طبق شوكولاتة وتمر مشكل",
+   "name_en": "Mixed Chocolate and Date Tray",
+   "desc_ar": "صينية ذهبية فيها ألواح شوكولاتة ذهبية وقطع وردية، مع تمر ومكسرات وألواح مقرمشة، ووردة وشريطة وردية. تشكيلة مناسبة للعزومات.",
+   "desc_en": "A gold tray of gold chocolate bars, pink pieces, dates, nuts and crunchy logs, finished with a rose and a pink ribbon. A mixed platter for when guests come.",
+   "details_ar": [
+    "شوكولاتة وتمر ومكسرات في طبق واحد",
+    "قطع وردية وألواح مقرمشة",
+    "ورد وشريطة على الوجه"
+   ],
+   "details_en": [
+    "Chocolate, dates and nuts on one tray",
+    "Pink pieces and crunchy logs",
+    "Rose and ribbon on top"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "vEI63U7Me0w1155Ndwh2": {
+   "name_ar": "طبق شوكولاتة بنفسجي وذهبي",
+   "name_en": "Purple and Gold Chocolate Bowl",
+   "desc_ar": "حبات شوكولاتة مغلفة بالبنفسجي والذهبي متراكمة في طبق ذهبي، ملفوفة بالسيلوفان ومربوطة بشريطة ذهبية. شكل بسيط وتوزيع مريح للضيوف.",
+   "desc_en": "Purple and gold wrapped chocolates piled in a gold dish, sealed in cellophane and tied with a gold bow. Simple to look at and easy to pass around.",
+   "details_ar": [
+    "حبات شوكولاتة مغلفة بالبنفسجي والذهبي",
+    "طبق ذهبي وتغليف سيلوفان",
+    "شريطة ذهبية على الوجه"
+   ],
+   "details_en": [
+    "Purple and gold wrapped chocolates",
+    "Gold dish with cellophane wrap",
+    "Gold bow on top"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "EtGhwTsIQcu50V5czyeb": {
+   "name_ar": "طبق شوكولاتة وردي بالفضي",
+   "name_en": "Pink and Silver Chocolate Tray",
+   "desc_ar": "حبات شوكولاتة مغلفة بالوردي والفضي مرصوصة في صينية بيضاوية، مع وردة وردية كبيرة وشرائط. ألوانها تناسب عيد ميلاد بنت أو مولودة.",
+   "desc_en": "Pink and silver wrapped chocolates packed into an oval tray, with a large pink rose and ribbon on top. The colours suit a girl's birthday or a new baby.",
+   "details_ar": [
+    "حبات شوكولاتة مغلفة بالوردي والفضي",
+    "صينية بيضاوية وشريطة",
+    "وردة كبيرة على الوجه"
+   ],
+   "details_en": [
+    "Pink and silver wrapped chocolates",
+    "Oval tray with ribbon",
+    "Large rose on top"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "ABhfzjzby1jgcatmlXPE": {
+   "name_ar": "صينية شوكولاتة وردي بالفضي",
+   "name_en": "Pink Chocolate Bar Tray",
+   "desc_ar": "ألواح شوكولاتة مغلفة بالوردي والفضي في صفوف مرتبة، ملفوفة بالسيلوفان ومربوطة بشريطة بيضاء مع وردة. شكل مرتب دون مجسمات أو كتابة.",
+   "desc_en": "Pink and silver wrapped chocolate bars in neat rows, sealed in cellophane and tied with a white ribbon and a rose. Tidy, with no figures or lettering on it.",
+   "details_ar": [
+    "ألواح شوكولاتة مغلفة بالوردي والفضي",
+    "صينية وتغليف سيلوفان",
+    "شريطة بيضاء ووردة"
+   ],
+   "details_en": [
+    "Pink and silver wrapped bars",
+    "Tray with cellophane wrap",
+    "White ribbon and a rose"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "Tod0VwyuFWcN2tt0f90q": {
+   "name_ar": "طبق ألواح المكسرات المغلفة",
+   "name_en": "Wrapped Nut Bar Tray",
+   "desc_ar": "ألواح صغيرة مغلفة ومغطاة بالمكسرات مرصوصة على صينية ذهبية، مع ورد أصفر ووردي وشريطة بنية. حلاوة مقرمشة تناسب القهوة.",
+   "desc_en": "Small wrapped bars coated in nuts stacked on a gold tray, with yellow roses and a brown bow. Crunchy sweets that go with coffee.",
+   "details_ar": [
+    "ألواح مغلفة مغطاة بالمكسرات",
+    "صينية ذهبية وتغليف سيلوفان",
+    "ورد وشريطة على الوجه"
+   ],
+   "details_en": [
+    "Wrapped bars coated in nuts",
+    "Gold tray and cellophane wrap",
+    "Flowers and ribbon on top"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; the photo is close to the green-ribbon nut tray in this category."
+  },
+  "tm6oh3H2nstNpqJ7kovU": {
+   "name_ar": "طبق ألواح المكسرات بالأخضر",
+   "name_en": "Green Ribbon Nut Bar Tray",
+   "desc_ar": "ألواح مكسرات مغلفة مرصوصة على صينية ذهبية، ملفوفة بالسيلوفان ومربوطة بشريطة خضراء مع وردة بيضاء. الفكرة نفسها التي في الطبق المجاور بلون مختلف.",
+   "desc_en": "Wrapped nut bars stacked on a gold tray, sealed in cellophane and tied with a green ribbon and a white flower. The same tray as its neighbour, in a different colour.",
+   "details_ar": [
+    "ألواح مغلفة مغطاة بالمكسرات",
+    "صينية ذهبية وتغليف سيلوفان",
+    "شريطة خضراء ووردة بيضاء"
+   ],
+   "details_en": [
+    "Wrapped bars coated in nuts",
+    "Gold tray and cellophane wrap",
+    "Green ribbon and a white flower"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; the photo is close to the brown-ribbon nut tray in this category."
+  },
+  "3qwWCxdBawuPwyaFuCMZ": {
+   "name_ar": "طبق شوكولاتة أزرق وذهبي",
+   "name_en": "Blue and Gold Chocolate Tray",
+   "desc_ar": "ألواح شوكولاتة مغلفة بالأزرق والذهبي في صينية، ملفوفة بالسيلوفان ومربوطة بشريطة بيضاء مع زهرة زرقاء. شكل هادئ يصلح هدية سريعة.",
+   "desc_en": "Blue and gold wrapped chocolate bars on a tray, sealed in cellophane and tied with a white ribbon and a blue flower. A quiet-looking tray for a quick gift.",
+   "details_ar": [
+    "ألواح شوكولاتة مغلفة بالأزرق والذهبي",
+    "صينية وتغليف سيلوفان",
+    "شريطة بيضاء وزهرة زرقاء"
+   ],
+   "details_en": [
+    "Blue and gold wrapped bars",
+    "Tray with cellophane wrap",
+    "White ribbon and a blue flower"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "nA56TgKBJGEYnjtRXOR1": {
+   "name_ar": "شوكولاتة ميزو",
+   "name_en": "Mizu Chocolate",
+   "desc_ar": "شوكولاتة ميزو مغلفة بالقصدير البنفسجي والذهبي، حبات فردية جاهزة للتقديم في طبق الضيوف أو في كيس هدية. الحشوة ناعمة والقشرة شوكولاتة بالحليب.",
+   "desc_en": "Mizu chocolates in purple and gold foil, individually wrapped and ready for a guest tray or a small gift bag. A soft filling under a milk chocolate shell.",
+   "details_ar": [
+    "شوكولاتة ميزو مغلفة فرديًا",
+    "أغلفة بنفسجية وذهبية",
+    "تُقدَّم في أطباق الضيافة أو أكياس الهدايا"
+   ],
+   "details_en": [
+    "Individually wrapped Mizu chocolates",
+    "Purple and gold foil",
+    "For guest trays and gift bags"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "Brand name reads on the wrappers in the photo."
+  },
+  "46sfxiqX1hBBVXnVevCy": {
+   "name_ar": "شوكولاتة مون",
+   "name_en": "Moon Chocolate",
+   "desc_ar": "شوكولاتة مون بأغلفة حمراء وفضية، حبات فردية بحشوة ناعمة. تُقدَّم في العزومات ومع القهوة، ويمكن توزيعها في أكياس صغيرة.",
+   "desc_en": "Moon chocolates in red and silver wrappers, single pieces with a soft centre. Served with coffee and easy to split into small gift bags.",
+   "details_ar": [
+    "شوكولاتة مغلفة فرديًا",
+    "أغلفة حمراء وفضية",
+    "تُقدَّم مع القهوة أو في أكياس الهدايا"
+   ],
+   "details_en": [
+    "Individually wrapped chocolates",
+    "Red and silver foil",
+    "For coffee trays and gift bags"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "Brand name reads on the wrappers in the photo."
+  },
+  "2W4iQ7litfZRCyAkmZ8g": {
+   "name_ar": "شوكولاتة إل إلينا",
+   "name_en": "El Elena Chocolate",
+   "desc_ar": "شوكولاتة إل إلينا بأغلفة كريمية ذهبية وحشوة ناعمة. حبات فردية تُرص في أطباق المناسبات وتُقدَّم مع القهوة.",
+   "desc_en": "El Elena chocolates in cream and gold wrappers with a soft filling. Single pieces that fill an occasion tray and sit well next to coffee.",
+   "details_ar": [
+    "شوكولاتة مغلفة فرديًا",
+    "أغلفة كريمية وذهبية",
+    "تُقدَّم في أطباق المناسبات"
+   ],
+   "details_en": [
+    "Individually wrapped chocolates",
+    "Cream and gold foil",
+    "For occasion trays"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "Brand name reads on the wrappers in the photo."
+  },
+  "s4INomkxvvq7djxHx2fR": {
+   "name_ar": "شوكولاتة تيفاني",
+   "name_en": "Tiffany Chocolate",
+   "desc_ar": "شوكولاتة تيفاني بأغلفة حمراء وخضراء وذهبية، ولكل لون حشوة مختلفة. حبات فردية بحجم اللقمة تُقدَّم في طبق الضيوف فتنتهي سريعًا.",
+   "desc_en": "Tiffany chocolates in red, green and gold foil, each colour a different filling. Bite-sized pieces that go on the guest tray and disappear quickly.",
+   "details_ar": [
+    "شوكولاتة مغلفة فرديًا",
+    "ثلاثة ألوان بثلاث حشوات",
+    "تُقدَّم في أطباق الضيافة"
+   ],
+   "details_en": [
+    "Individually wrapped chocolates",
+    "Three colours, three fillings",
+    "For guest trays"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "Brand name reads on the wrappers in the photo."
+  },
+  "TplChYKhg0zRDjH33EZR": {
+   "name_ar": "حلوى توفيكس",
+   "name_en": "Toffix Chewy Candy",
+   "desc_ar": "حلوى توفيكس الطرية بأغلفة ملونة، بطعم الفواكه وحشوة لزجة تحتاج بعض المضغ. الحلوى التي يسأل عنها الأطفال عند الصندوق.",
+   "desc_en": "Toffix soft chews in bright wrappers, fruit flavoured with a chewy centre. The sweet children ask for at the counter.",
+   "details_ar": [
+    "حلوى طرية بنكهات فواكه",
+    "مغلفة فرديًا",
+    "تُقدَّم للأطفال وفي أكياس الحلويات"
+   ],
+   "details_en": [
+    "Soft fruit-flavoured chews",
+    "Individually wrapped",
+    "For children and sweet bags"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "Brand name reads on the wrappers in the photo."
+  },
+  "0L2MN09OfZYJTE22OOnT": {
+   "name_ar": "حلويات مغلفة بالورد",
+   "name_en": "Rose Wrapped Sweets",
+   "desc_ar": "حلويات مغلفة بسيلوفان أخضر مطبوع عليه ورد وردي، حبات فردية بحشوة ناعمة. تُقدَّم في أطباق المناسبات وتصلح للتوزيعات.",
+   "desc_en": "Sweets in green cellophane printed with pink roses, individually wrapped around a soft centre. For occasion trays and small giveaways.",
+   "details_ar": [
+    "حلويات مغلفة فرديًا بسيلوفان أخضر",
+    "طبعة ورد وردي على الغلاف",
+    "تُقدَّم في أطباق المناسبات"
+   ],
+   "details_en": [
+    "Individually wrapped in green cellophane",
+    "Pink rose print on the wrapper",
+    "For occasion trays"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No brand readable on the wrapper; named from the photo."
+  },
+  "SkOqFXJ6pJJa9Rje24pf": {
+   "name_ar": "شوكولاتة ميرسي",
+   "name_en": "Merci Chocolate",
+   "desc_ar": "شوكولاتة ميرسي بأغلفة زرقاء وذهبية، وحشوات مشكلة في العلبة نفسها: حليب وبندق ولوز وقهوة. علبة كلاسيكية تُهدى دون تفكير.",
+   "desc_en": "Merci chocolates in blue and gold foil, a mix of fillings in the same box: milk, hazelnut, almond and coffee. A classic box to give without thinking twice.",
+   "details_ar": [
+    "شوكولاتة ميرسي بحشوات مشكلة",
+    "أغلفة زرقاء وذهبية",
+    "تُقدَّم هدية أو في أطباق الضيافة"
+   ],
+   "details_en": [
+    "Merci chocolates with assorted fillings",
+    "Blue and gold wrappers",
+    "A gift box or a guest tray"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "Brand name reads on the wrappers in the photo."
+  },
+  "VhwMlJgUwvWRVJrOOpUY": {
+   "name_ar": "بيتزا ميكس جبنة",
+   "name_en": "Mixed Cheese Pizza",
+   "desc_ar": "بيتزا بعجينة محضّرة عندنا، مغطاة بطبقة صلصة ومزيج أجبان يسيل على الوجه. أول قضمة فيها شد الجبنة، والقشرة مقرمشة من الطرف.",
+   "desc_en": "Our own dough under a layer of sauce and a mix of cheeses that pulls when you lift a slice. The edge comes out crisp and the middle stays soft.",
+   "details_ar": [
+    "عجينة بيتزا محضّرة في المخبز",
+    "مزيج أجبان وصلصة طماطم",
+    "تُخبز في الفرن وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Dough made in house",
+    "Mixed cheeses and tomato sauce",
+    "Baked to order, served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "SfUyc7gjjI2qZRDGu6ss": {
+   "name_ar": "بيتزا جبنة كيري",
+   "name_en": "Kiri Cheese Pizza",
+   "desc_ar": "بيتزا بجبنة كيري بسماكة جيدة على العجينة، طعمها كريمي ومالح قليلًا دون أن تصبح ثقيلة. تناسب الأطفال ومن يحب الجبنة السادة.",
+   "desc_en": "Kiri cheese spread generously over the dough, creamy and lightly salty without sitting heavy. Good for children, and for anyone who likes their cheese plain.",
+   "details_ar": [
+    "جبنة كيري على عجينة بيتزا",
+    "تُخبز حتى يحمر طرفها",
+    "تُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Kiri cheese on pizza dough",
+    "Baked until the edge browns",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "moBtATQPOIDVV4YyULxh": {
+   "name_ar": "بيتزا لحم مفروم",
+   "name_en": "Minced Beef Pizza",
+   "desc_ar": "لحم مفروم متبل ومحمّر على النار قبل أن يوضع على العجينة، مع صلصة طماطم وبهارات شرقية. طعم اللحم واضح غير مغطى بالجبنة.",
+   "desc_en": "Seasoned minced beef browned in the pan before it goes on the dough, with tomato sauce and Eastern spices. You taste the meat, not just the cheese.",
+   "details_ar": [
+    "لحم مفروم متبل ومحمّر",
+    "صلصة طماطم وبهارات",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Seasoned, browned minced beef",
+    "Tomato sauce and spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "CmNMuUNYy68t3RFQ7cGx": {
+   "name_ar": "بيتزا لحم مفروم مع جبنة كيري",
+   "name_en": "Minced Beef and Kiri Pizza",
+   "desc_ar": "لحم مفروم محمّر وجبنة كيري فوقه، كلاهما على العجينة نفسها. اللحم يمنح الطعم والجبنة تمنح الطراوة.",
+   "desc_en": "Browned minced beef with Kiri cheese melted over it on the same base. The meat brings the flavour and the cheese brings the softness.",
+   "details_ar": [
+    "لحم مفروم محمّر وجبنة كيري",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Browned minced beef and Kiri cheese",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "YnCGhgU0lGBe3NGsruPc": {
+   "name_ar": "بيتزا لحم وخضار",
+   "name_en": "Beef and Vegetable Pizza",
+   "desc_ar": "لحم مفروم مع فلفل وطماطم وخضار مشوّحة، على عجينة بيتزا بصلصة. بيتزا كاملة فيها اللحم والخضار في اللقمة نفسها.",
+   "desc_en": "Minced beef with peppers, tomato and sautéed vegetables on a saucy base. A full pizza with meat and vegetables in the same bite.",
+   "details_ar": [
+    "لحم مفروم وخضار مشوّحة",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Minced beef and sautéed vegetables",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Uj6Z2iMd8EmShBODQU8W": {
+   "name_ar": "بيتزا لحم مع جبنة كيري",
+   "name_en": "Beef and Kiri Pizza",
+   "desc_ar": "لحم مفروم متبل مغطى بجبنة كيري سائلة، والقشرة محمّرة من الطرف. الطلب الذي يختاره من يريد شيئًا دسمًا ومشبعًا.",
+   "desc_en": "Seasoned minced beef under melted Kiri, the crust browned at the edge. The order for someone who wants something rich and filling.",
+   "details_ar": [
+    "لحم مفروم وجبنة كيري سائلة",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Minced beef and melted Kiri",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Hnf8h8j7PjBEjiH0TFtA": {
+   "name_ar": "بيتزا لحم مدخن مع جبنة كيري",
+   "name_en": "Smoked Beef and Kiri Pizza",
+   "desc_ar": "لحم مدخن بطعم دخان واضح مع جبنة كيري، على صلصة طماطم خفيفة. الطعم المدخن هو الأساس هنا، لا الجبنة.",
+   "desc_en": "Smoked beef with a clear smoke flavour under Kiri, on a light tomato base. The smoke is the point here, not the cheese.",
+   "details_ar": [
+    "لحم مدخن وجبنة كيري",
+    "صلصة طماطم خفيفة",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Smoked beef and Kiri cheese",
+    "Light tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "4eJteWSDmlbrnjUaLcyY": {
+   "name_ar": "بيتزا شاورما لحم",
+   "name_en": "Beef Shawarma Pizza",
+   "desc_ar": "شاورما لحم متبلة بالبهارات الشرقية على عجينة بيتزا، مع صلصة وطرف مقرمش. طعم الشاورما المعروف، لكن بشكل بيتزا.",
+   "desc_en": "Beef shawarma seasoned with Eastern spices on pizza dough, with sauce and a crisp edge. The shawarma you know, in pizza form.",
+   "details_ar": [
+    "شاورما لحم متبلة",
+    "صلصة وبهارات شرقية",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Seasoned beef shawarma",
+    "Sauce and Eastern spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "EodOhQhPvQitzucrttr6": {
+   "name_ar": "بيتزا فاهيتا لحم",
+   "name_en": "Beef Fajita Pizza",
+   "desc_ar": "شرائح لحم مع فلفل ملون وبصل وبهارات فاهيتا، على عجينة بيتزا. حارة قليلًا ورائحتها قوية بمجرد فتح العلبة.",
+   "desc_en": "Beef strips with coloured peppers, onion and fajita spice on pizza dough. A little hot, and it smells strong the moment the box opens.",
+   "details_ar": [
+    "شرائح لحم وفلفل ملون وبصل",
+    "بهارات فاهيتا",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Beef strips, peppers and onion",
+    "Fajita spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "6tPEtLfqRxKcP9QYotWw": {
+   "name_ar": "بيتزا التحدي",
+   "name_en": "The Challenge Pizza",
+   "desc_ar": "شاورما لحم مع مشروم في بيتزا واحدة، بكمية وافرة من كل منهما. اسمها التحدي لأنها تنتهي بسرعة قبل أن يأخذ منها أحد مرة أخرى.",
+   "desc_en": "Beef shawarma and mushrooms on one pizza, generous with both. It is called the challenge because it disappears before anyone gets a second slice.",
+   "details_ar": [
+    "شاورما لحم ومشروم",
+    "صلصة وبهارات",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Beef shawarma and mushrooms",
+    "Sauce and spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "10wtwnPNKjtISeNR7527": {
+   "name_ar": "بيتزا ناجتس دجاج",
+   "name_en": "Chicken Nuggets Pizza",
+   "desc_ar": "قطع ناجتس دجاج على عجينة بيتزا مع صلصة وجبنة، الطلب المضمون مع الأطفال. القطع محمّرة ومقرمشة من الخارج.",
+   "desc_en": "Chicken nugget pieces over pizza dough with sauce and cheese, the safe order with children. The pieces are browned and crisp outside.",
+   "details_ar": [
+    "قطع ناجتس دجاج",
+    "صلصة وجبنة",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Chicken nugget pieces",
+    "Sauce and cheese",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "DrcfKbopm3pUaaaMXFhc": {
+   "name_ar": "بيتزا فاهيتا دجاج",
+   "name_en": "Chicken Fajita Pizza",
+   "desc_ar": "دجاج مقطّع شرائح مع فلفل ملون وبصل وبهارات فاهيتا. دجاج طري وفلفل محمّر، والطرف مقرمش.",
+   "desc_en": "Sliced chicken with coloured peppers, onion and fajita spice. Tender chicken, browned peppers and a crisp edge.",
+   "details_ar": [
+    "شرائح دجاج وفلفل ملون وبصل",
+    "بهارات فاهيتا",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Chicken strips, peppers and onion",
+    "Fajita spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ZU1BZTwsXNMsve4MmtGa": {
+   "name_ar": "بيتزا شاورما دجاج",
+   "name_en": "Chicken Shawarma Pizza",
+   "desc_ar": "شاورما دجاج متبلة على عجينة بيتزا مع صلصة ثوم خفيفة. الطعم الذي يحبه الجميع، لكن بشكل بيتزا قابلة للتقسيم.",
+   "desc_en": "Seasoned chicken shawarma on pizza dough with a light garlic sauce. The flavour everyone agrees on, in a shape that can be shared.",
+   "details_ar": [
+    "شاورما دجاج متبلة",
+    "صلصة ثوم خفيفة",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Seasoned chicken shawarma",
+    "Light garlic sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "cTsm0CiAptxmQA8EBMet": {
+   "name_ar": "بيتزا سجق مع خضار",
+   "name_en": "Sausage and Vegetable Pizza",
+   "desc_ar": "شرائح سجق مع خضار مشوّحة على عجينة بيتزا، بصلصة طماطم وبهارات. وجبة كاملة في بيتزا واحدة.",
+   "desc_en": "Sausage slices with sautéed vegetables on pizza dough, tomato sauce and spice. A whole meal in one pizza.",
+   "details_ar": [
+    "شرائح سجق وخضار",
+    "صلصة طماطم وبهارات",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Sausage slices and vegetables",
+    "Tomato sauce and spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "uEvbp83qknYEAynhYl2q": {
+   "name_ar": "بيتزا سجق مع فلفل حار",
+   "name_en": "Sausage and Chilli Pizza",
+   "desc_ar": "سجق مع فلفل حار على عجينة بيتزا، والحرارة تزيد قليلًا مع كل قضمة. لمن يحب الحار دون مبالغة.",
+   "desc_en": "Sausage with hot chilli on pizza dough, the heat building a little with each bite. For people who like it spicy without going over.",
+   "details_ar": [
+    "سجق وفلفل حار",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Sausage and hot chilli",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "D0SEYlg4g3Lxj2gj4VFO": {
+   "name_ar": "بيتزا بسترمة مع خضار وزيتون",
+   "name_en": "Pastirma, Vegetable and Olive Pizza",
+   "desc_ar": "بسترمة بطعمها المتبل مع خضار وزيتون أسود، على عجينة بيتزا. الطعم مالح ومتبل، ولا يشبه أي بيتزا أخرى في المنيو.",
+   "desc_en": "Pastirma with its cured spice, vegetables and black olives on pizza dough. Salty and seasoned, and unlike anything else on the menu.",
+   "details_ar": [
+    "بسترمة وخضار وزيتون",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Pastirma, vegetables and olives",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "zPyaTBNJrU4733nn1ZXm": {
+   "name_ar": "بيتزا بيبروني",
+   "name_en": "Pepperoni Pizza",
+   "desc_ar": "شرائح بيبروني مرصوصة على وجه البيتزا، تتقرمش من الطرف وتنزل دهنها على الجبنة. الكلاسيكي الذي لا يرفضه أحد.",
+   "desc_en": "Pepperoni slices laid across the top, crisping at the edges and running their fat into the cheese. The classic nobody turns down.",
+   "details_ar": [
+    "شرائح بيبروني وجبنة",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Pepperoni slices and cheese",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "kT3K4iKvp24xhEDZGeco": {
+   "name_ar": "بيتزا مرتديلا",
+   "name_en": "Mortadella Pizza",
+   "desc_ar": "مرتديلا مقطعة على عجينة بيتزا مع جبنة وصلصة، بسيطة وسريعة وتصلح سندوتشًا أو وجبة خفيفة.",
+   "desc_en": "Sliced mortadella over pizza dough with cheese and sauce. Simple, quick, and good as a light meal.",
+   "details_ar": [
+    "مرتديلا وجبنة",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Mortadella and cheese",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "e0qMDtQ6JUGVH630QAev": {
+   "name_ar": "بيتزا سجق مع جبنة كيري",
+   "name_en": "Sausage and Kiri Pizza",
+   "desc_ar": "سجق مع جبنة كيري سائلة، كلاهما على عجينة بيتزا بصلصة طماطم. الطلب الذي يجمع اللحم والجبنة في اللقمة نفسها.",
+   "desc_en": "Sausage under melted Kiri on a tomato-sauced base. The order that gets meat and cheese into the same mouthful.",
+   "details_ar": [
+    "سجق وجبنة كيري",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Sausage and Kiri cheese",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Prfd37YIdjrj5qyGOGRR": {
+   "name_ar": "بيتزا سجق مع جبنة رومي",
+   "name_en": "Sausage and Roumi Cheese Pizza",
+   "desc_ar": "سجق مع جبنة رومي مملحة وحادة، على عجينة بيتزا بصلصة. الجبنة الرومي تمنح طعمًا قويًا ومالحًا، لا ناعمًا كالموزاريلا.",
+   "desc_en": "Sausage with salty, sharp Roumi cheese on a saucy base. Roumi gives a strong savoury edge rather than the softness of mozzarella.",
+   "details_ar": [
+    "سجق وجبنة رومي",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Sausage and Roumi cheese",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "tGeTfQfE4OgdxsYUnDaV": {
+   "name_ar": "بيتزا بسترمة مع سجق",
+   "name_en": "Pastirma and Sausage Pizza",
+   "desc_ar": "بسترمة وسجق في البيتزا نفسها، بطعم متبل ومالح من كليهما. ثقيلة قليلًا، وهذا ما يجعلها مطلوبة.",
+   "desc_en": "Pastirma and sausage on one pizza, seasoned and salty from both. It sits a little heavy, which is exactly why people order it.",
+   "details_ar": [
+    "بسترمة وسجق",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Pastirma and sausage",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "RRup2D5DUSBH4t2yaPNu": {
+   "name_ar": "بيتزا سي فود وربيان",
+   "name_en": "Seafood and Shrimp Pizza",
+   "desc_ar": "سي فود مع ربيان على عجينة بيتزا بصلصة، والربيان ظاهر في كل قضمة. تُقدَّم ساخنة، وطعم البحر فيها واضح.",
+   "desc_en": "Seafood with shrimp on a sauced base, the shrimp showing in every bite. Served hot, with the sea taste left alone.",
+   "details_ar": [
+    "سي فود وربيان",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Seafood and shrimp",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "C2SszXrtv0pgZPT3VHE5": {
+   "name_ar": "بيتزا سي فود",
+   "name_en": "Seafood Pizza",
+   "desc_ar": "سي فود مشكل على عجينة بيتزا بصلصة طماطم خفيفة، دون أن تغطي البهارات طعم البحر. تُؤكل ساخنة مباشرة.",
+   "desc_en": "Mixed seafood on pizza dough under a light tomato sauce, without spices covering the taste of the sea. Eaten hot, straight away.",
+   "details_ar": [
+    "سي فود مشكل",
+    "صلصة طماطم خفيفة",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Mixed seafood",
+    "Light tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "yQF1BT5pZPyhfpl2bmEl": {
+   "name_ar": "بيتزا خضار مع هوت دوغ",
+   "name_en": "Vegetable and Hot Dog Pizza",
+   "desc_ar": "خضار مشوّحة مع قطع هوت دوغ على عجينة بيتزا. بيتزا أخف نسبيًا وفيها بروتين، وتناسب العزومات التي فيها أطفال.",
+   "desc_en": "Sautéed vegetables with hot dog pieces on pizza dough. Lighter than most, with some protein in it, and easy at gatherings with children.",
+   "details_ar": [
+    "خضار مشوّحة وهوت دوغ",
+    "صلصة طماطم",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Sautéed vegetables and hot dog",
+    "Tomato sauce",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "QrX8IR6Kpe23FkpvfHsM": {
+   "name_ar": "بيتزا خضار مشكل",
+   "name_en": "Mixed Vegetable Pizza",
+   "desc_ar": "خضار مشكل مشوّح على عجينة بيتزا بصلصة طماطم وبهارات خفيفة. خيار النباتيين على المنيو، ولا تخرج جافة.",
+   "desc_en": "Mixed sautéed vegetables on pizza dough with tomato sauce and light spice. The vegetarian option on the menu, and it does not come out dry.",
+   "details_ar": [
+    "خضار مشكل مشوّح",
+    "صلصة طماطم وبهارات خفيفة",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Mixed sautéed vegetables",
+    "Tomato sauce and light spice",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "0wZjmlxpIcPOuWUbLWLA": {
+   "name_ar": "بيتزا المجموعة",
+   "name_en": "Four Flavour Pizza",
+   "desc_ar": "بيتزا واحدة بأربع نكهات، لكل ربع نكهته، تُوضع على السفرة فيأخذ كل واحد ما يحبه. الحل حين لا يتفق الجميع على طلب واحد.",
+   "desc_en": "One pizza, four flavours, a different one in each quarter. It goes on the table and everyone takes what they like, which solves the argument about one order.",
+   "details_ar": [
+    "أربع نكهات في بيتزا واحدة",
+    "لكل ربع نكهة مختلفة",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Four flavours in one pizza",
+    "A different flavour in each quarter",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "PUNWOKMMdl3G1GzxZaGM": {
+   "name_ar": "بيتزا سوبر سوبريم",
+   "name_en": "Super Supreme Pizza",
+   "desc_ar": "بيتزا محمّلة بكل شيء: لحوم وخضار وجبنة وبهارات، الطلب الذي يُقسم على أربعة ويكفي. ثقيلة، ولا تناسب من يحب الأطباق البسيطة.",
+   "desc_en": "Loaded with everything: meats, vegetables, cheese and spice. The pizza that feeds four and then some. Heavy, and not for anyone who likes things plain.",
+   "details_ar": [
+    "لحوم وخضار وجبنة",
+    "صلصة طماطم وبهارات",
+    "تُخبز وتُقدَّم ساخنة"
+   ],
+   "details_en": [
+    "Meats, vegetables and cheese",
+    "Tomato sauce and spices",
+    "Baked and served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "FbT6KqmzBkSvX6hX60zk": {
+   "name_ar": "بيتزا عش البلبل باللبنة والعسل",
+   "name_en": "Bird's Nest Pizza with Labneh and Honey",
+   "desc_ar": "بيتزا حلوة على شكل عش البلبل، تُضاف إليها اللبنة والعسل بعد الخبز. الحلاوة من العسل واللبنة، والعجينة مقرمشة من الطرف.",
+   "desc_en": "A sweet pizza shaped like a bird's nest, with labneh and honey added after baking. The sweetness comes from the honey and labneh, and the edge stays crisp.",
+   "details_ar": [
+    "عجينة على شكل عش البلبل",
+    "لبنة وعسل يُضافان بعد الخبز",
+    "تُقدَّم حلوى في آخر الوجبة"
+   ],
+   "details_en": [
+    "Dough shaped like a bird's nest",
+    "Labneh and honey added after baking",
+    "Served as a sweet at the end of a meal"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "OniB8M2e2984WF0d9cVL": {
+   "name_ar": "فطير سادة",
+   "name_en": "Plain Feteer Meshaltet",
+   "desc_ar": "فطير مشلتت سادة بطبقات رقيقة مدهونة، يخرج من الفرن ذهبيًا ومقرمشًا من الخارج وطريًا من الداخل. يُؤكل مع الجبنة أو العسل أو وحده مع كوب شاي.",
+   "desc_en": "Plain feteer meshaltet, thin layers brushed and baked to gold, crisp outside and tender within. Eaten with cheese or honey, or on its own with tea.",
+   "details_ar": [
+    "طبقات عجين رقيقة مدهونة",
+    "مخبوز في الفرن بلون ذهبي",
+    "يُقدَّم ساخنًا ويُقطَّع مثلثات"
+   ],
+   "details_en": [
+    "Thin brushed layers of dough",
+    "Baked golden in the oven",
+    "Served hot, cut into wedges"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "7zEs5FGdsTi3EZIGYb3T": {
+   "name_ar": "فطير لوتس",
+   "name_en": "Lotus Feteer",
+   "desc_ar": "فطير مشلتت محشو بكريمة اللوتس بيسكوف، والحشوة سائلة قليلًا وبلون الكراميل. حلو وقوي، ويُقطَّع صغيرًا ليأخذ منه أكبر عدد.",
+   "desc_en": "Feteer filled with Lotus Biscoff spread, soft and caramel dark. Sweet and assertive, and cut small so it goes further.",
+   "details_ar": [
+    "حشوة كريمة لوتس بيسكوف",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا مقطعًا"
+   ],
+   "details_en": [
+    "Lotus Biscoff spread filling",
+    "Layered meshaltet dough",
+    "Served hot and cut"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "TKz1jR45RzEzlbxmHgRi": {
+   "name_ar": "فطير لوتس وموز",
+   "name_en": "Lotus and Banana Feteer",
+   "desc_ar": "فطير مشلتت باللوتس وشرائح الموز، والموز يخفف حلاوة اللوتس ويضيف طعمًا فاكهيًا. يُقدَّم ساخنًا والموز طري من الداخل.",
+   "desc_en": "Feteer with Lotus spread and sliced banana, the fruit softening the sweetness. Served hot, with the banana soft inside.",
+   "details_ar": [
+    "كريمة لوتس وشرائح موز",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Lotus spread and sliced banana",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "o0tjQWQLLWd4ctyFEdSh": {
+   "name_ar": "فطير لوتس ومكسرات",
+   "name_en": "Lotus and Nut Feteer",
+   "desc_ar": "فطير مشلتت باللوتس والمكسرات المفرومة، القرمشة من المكسرات والحلاوة من اللوتس. ثقيل قليلًا، وهذا ما يجعله مطلوبًا.",
+   "desc_en": "Feteer with Lotus spread and chopped nuts, crunch from the nuts and sweetness from the spread. A little heavy, which is why it gets ordered.",
+   "details_ar": [
+    "كريمة لوتس ومكسرات مفرومة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Lotus spread and chopped nuts",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "LEpzfIHhGLAFvG1MPq6s": {
+   "name_ar": "فطير مربى",
+   "name_en": "Jam Feteer",
+   "desc_ar": "فطير مشلتت محشو مربى، حلو وحامض قليلًا بحسب نوع المربى. بسيط ويصلح مع الشاي أو حلوى بعد الأكل.",
+   "desc_en": "Feteer filled with jam, sweet with a little tang depending on the jam. Simple, and it works with tea or as an after-meal sweet.",
+   "details_ar": [
+    "حشوة مربى",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Jam filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ZiNgBNvNGBzmap2JMt2H": {
+   "name_ar": "فطير مربى وقشطة",
+   "name_en": "Jam and Cream Feteer",
+   "desc_ar": "فطير مشلتت بمربى وقشطة، القشطة تمنح طعمًا لبنيًا وطراوة والمربى يمنح الحلاوة. الطلب الذي يُؤكل في الفطور.",
+   "desc_en": "Feteer with jam and cream, the cream bringing milk richness and the jam the sweetness. The one that gets eaten at breakfast.",
+   "details_ar": [
+    "حشوة مربى وقشطة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Jam and cream filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "LQpPdthZUv4JxWAZX47I": {
+   "name_ar": "فطير جبنة فيتا",
+   "name_en": "Feta Cheese Feteer",
+   "desc_ar": "فطير مشلتت محشو جبنة فيتا مملحة، تسيح من الداخل وتظهر مع القضمة الأولى. الطعم مالح لا حلو، ويصلح فطورًا أو عشاء.",
+   "desc_en": "Feteer filled with salty feta that runs when you pull it apart. Savoury rather than sweet, and it works for breakfast or dinner.",
+   "details_ar": [
+    "حشوة جبنة فيتا",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Feta cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "pV724mgD1Y5fB0biGBsX": {
+   "name_ar": "فطير جبنة رومي",
+   "name_en": "Roumi Cheese Feteer",
+   "desc_ar": "فطير مشلتت بجبنة رومي حادة ومملحة، طعمها قوي ويظهر من أول قضمة. لا يناسب من يحب الطعم الهادئ.",
+   "desc_en": "Feteer with sharp, salty Roumi cheese that announces itself in the first bite. Not for anyone who wants a quiet filling.",
+   "details_ar": [
+    "حشوة جبنة رومي",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Roumi cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "UE418vmVOAhWkxDDWbuu": {
+   "name_ar": "فطير جبنة كرافت",
+   "name_en": "Kraft Cheese Feteer",
+   "desc_ar": "فطير مشلتت بجبنة كرافت سائلة، طعم لبني ناعم وملح خفيف. الطلب المضمون مع الأطفال ومع من لا يحب الجبنة الحادة.",
+   "desc_en": "Feteer with melted Kraft cheese, milky and lightly salted. The safe order for children, and for anyone who avoids sharp cheese.",
+   "details_ar": [
+    "حشوة جبنة كرافت سائلة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Melted Kraft cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "MlT4AvHsM2e9ue0dvmB0": {
+   "name_ar": "فطير جبنة وزيتون",
+   "name_en": "Cheese and Olive Feteer",
+   "desc_ar": "فطير مشلتت بجبنة وزيتون مقطَّع، والمالح يوازن الجبنة والقرمشة تأتي من الزيتون. يُقدَّم ساخنًا ومقطَّعًا مربعات.",
+   "desc_en": "Feteer with cheese and chopped olives, the salt balancing the cheese and the olives adding texture. Served hot and cut into squares.",
+   "details_ar": [
+    "حشوة جبنة وزيتون",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Cheese and olive filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "JtlgQBKpzrVEb6s41ec7": {
+   "name_ar": "فطير جبنة وفلفل",
+   "name_en": "Cheese and Pepper Feteer",
+   "desc_ar": "فطير مشلتت بجبنة وفلفل، والفلفل يمنح حرارة خفيفة وطعمًا أخضر للجبنة. يصلح فطورًا أو عشاء خفيفًا.",
+   "desc_en": "Feteer with cheese and pepper, a light heat and a green edge against the cheese. Good for breakfast or a light dinner.",
+   "details_ar": [
+    "حشوة جبنة وفلفل",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Cheese and pepper filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "zNcrxvLeAeWuR6ZHfqxA": {
+   "name_ar": "فطير جبنة ومشروم",
+   "name_en": "Cheese and Mushroom Feteer",
+   "desc_ar": "فطير مشلتت بجبنة ومشروم مشوّح، المشروم يمنح طعمًا أرضيًا والجبنة تتماسكه. يُقدَّم ساخنًا ومقطَّعًا.",
+   "desc_en": "Feteer with cheese and sautéed mushrooms, the mushrooms earthy and the cheese holding them together. Served hot and cut.",
+   "details_ar": [
+    "حشوة جبنة ومشروم",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Cheese and mushroom filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "HIcmqne2Razmqg16yADF": {
+   "name_ar": "فطير زعتر وجبنة",
+   "name_en": "Zaatar and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بزعتر وجبنة، ورائحة الزعتر تخرج من الفرن وتسبق الطبق. الطلب الذي يقع بين الفطور والعشاء.",
+   "desc_en": "Feteer with zaatar and cheese, the zaatar smell arriving before the plate does. It sits somewhere between breakfast and dinner.",
+   "details_ar": [
+    "حشوة زعتر وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Zaatar and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "2UD6yc6UDrknLyxHax8E": {
+   "name_ar": "فطير مكس أجبان",
+   "name_en": "Mixed Cheese Feteer",
+   "desc_ar": "فطير مشلتت بأكثر من نوع جبنة، وكل نوع يضيف طعمًا مختلفًا: ملوحة وطراوة وحدّة خفيفة. الخيار الذي يرضي كل الأذواق.",
+   "desc_en": "Feteer with more than one cheese, each adding something different: salt, softness, a little sharpness. The choice that suits everyone at the table.",
+   "details_ar": [
+    "أكثر من نوع جبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "More than one type of cheese",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Rt2fVPdR0dODs1UUXlJB": {
+   "name_ar": "فطير لبنة وفلافل",
+   "name_en": "Labneh and Falafel Feteer",
+   "desc_ar": "فطير مشلتت باللبنة والفلافل، اللبنة باردة والفلافل مقرمشة، وكلاهما داخل فطيرة ساخنة. فطور شعبي بمعناه الحقيقي.",
+   "desc_en": "Feteer with labneh and falafel, the labneh cool and the falafel crisp inside hot pastry. A proper everyday breakfast.",
+   "details_ar": [
+    "حشوة لبنة وفلافل",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Labneh and falafel filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "3WOCK5tCAHlQIhNgRWvw": {
+   "name_ar": "فطير لحمة مفرومة",
+   "name_en": "Minced Beef Feteer",
+   "desc_ar": "فطير مشلتت محشو لحمًا مفرومًا متبلًا ومحمّرًا، والعصارة تدخل في العجين من الداخل. يُقدَّم ساخنًا ومقطَّعًا، ويشبع فعلًا.",
+   "desc_en": "Feteer filled with seasoned browned minced beef, the juices soaking into the layers. Served hot and cut, and it properly fills you.",
+   "details_ar": [
+    "حشوة لحم مفروم متبل",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا مقطعًا"
+   ],
+   "details_en": [
+    "Seasoned minced beef filling",
+    "Layered meshaltet dough",
+    "Served hot and cut"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "aot6etPC8SDBNVQ7xDKm": {
+   "name_ar": "فطير لحمة وجبنة",
+   "name_en": "Beef and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بلحم مفروم وجبنة سائلة فوق بعضهما، اللحم من الأسفل والجبنة تتماسك مع الطعم. الطلب الذي يُقسَّم بسرعة.",
+   "desc_en": "Feteer with minced beef and melted cheese layered together, meat underneath and cheese holding it. The one that gets shared fast.",
+   "details_ar": [
+    "حشوة لحم مفروم وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Minced beef and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "e5OLiashKuvxFCgHYChj": {
+   "name_ar": "فطير لحم وفلفل وبصل",
+   "name_en": "Beef, Pepper and Onion Feteer",
+   "desc_ar": "فطير مشلتت بلحم وفلفل وبصل مشوّحين، البصل يمنح حلاوة والفلفل حرارة خفيفة. طعم قريب من الفطير البلدي.",
+   "desc_en": "Feteer with beef, peppers and sautéed onion, the onion sweet and the pepper gently hot. Close to the village version.",
+   "details_ar": [
+    "حشوة لحم وفلفل وبصل",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Beef, pepper and onion filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "yHeaLwCPGa7NzUa8etXu": {
+   "name_ar": "فطير شاورما لحم",
+   "name_en": "Beef Shawarma Feteer",
+   "desc_ar": "فطير مشلتت بشاورما لحم متبلة، والبهارات تخرج مع البخار عند تقطيعه. طعم الشاورما داخل فطيرة ساخنة.",
+   "desc_en": "Feteer with seasoned beef shawarma, the spice rising with the steam when you cut it. Shawarma flavour inside hot pastry.",
+   "details_ar": [
+    "حشوة شاورما لحم متبلة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Seasoned beef shawarma filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "IocFLh07V6ps6L1G2Yjz": {
+   "name_ar": "فطير شاورما لحم وجبنة",
+   "name_en": "Beef Shawarma and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بشاورما لحم وجبنة سائلة، الجبنة تربط اللحم بالعجين وتمنح طعمًا لبنيًا. ثقيل ومشبع.",
+   "desc_en": "Feteer with beef shawarma and melted cheese, the cheese binding the meat to the layers. Rich and filling.",
+   "details_ar": [
+    "حشوة شاورما لحم وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Beef shawarma and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "euSBhgCe5NB6eXZ3RQrO": {
+   "name_ar": "فطير بسطرمة وجبنة",
+   "name_en": "Pastirma and Cheese Feteer",
+   "desc_ar": "فطير مشلتت ببسطرمة وجبنة، البسطرمة متبلة ومالحة والجبنة تخفف حدتها. طعم قوي ومختلف عن بقية الفطائر.",
+   "desc_en": "Feteer with pastirma and cheese, the cured beef spiced and salty, the cheese softening it. A strong taste, different from the rest of the range.",
+   "details_ar": [
+    "حشوة بسطرمة وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Pastirma and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Sqx0RXFFBCLXNc8mZTpY": {
+   "name_ar": "فطير سجق",
+   "name_en": "Sausage Feteer",
+   "desc_ar": "فطير مشلتت بسجق مقطَّع ومحمّر، والبهارات تظهر مع كل قضمة. يُقدَّم ساخنًا ومقطَّعًا، ويصلح عشاء سريعًا.",
+   "desc_en": "Feteer with sliced browned sausage, the spice coming through each bite. Served hot and cut, and quick to put on the table for dinner.",
+   "details_ar": [
+    "حشوة سجق محمّر",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Browned sausage filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Mc0OR0D6dEDfidzoClMf": {
+   "name_ar": "فطير سجق وجبنة",
+   "name_en": "Sausage and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بسجق وجبنة سائلة، مالح ودسم ومعطر بالبهارات. الطلب الذي يُؤكل مباشرة وهو ساخن.",
+   "desc_en": "Feteer with sausage and melted cheese, salty, rich and fragrant with spice. The one that gets eaten while it is still hot.",
+   "details_ar": [
+    "حشوة سجق وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Sausage and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "zt97gVNUZaCFppFgZoIy": {
+   "name_ar": "فطير نقانق وجبنة",
+   "name_en": "Hot Dog and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بنقانق مقطعة وجبنة، طعم بسيط ومضمون مع الأطفال. يُقطَّع مربعات ويُقدَّم ساخنًا.",
+   "desc_en": "Feteer with sliced hot dog sausages and cheese, simple and reliable with children. Cut into squares and served hot.",
+   "details_ar": [
+    "حشوة نقانق وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Hot dog and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "72jinvZn0j5DQN45OhwT": {
+   "name_ar": "فطير مكس لحوم",
+   "name_en": "Mixed Meat Feteer",
+   "desc_ar": "فطير مشلتت بأكثر من نوع من اللحوم، بكمية وافرة ومتبلة. الطلب الذي يكفي أكثر من واحد ويشبعه.",
+   "desc_en": "Feteer with more than one kind of meat, generous and seasoned. It feeds more than one person and it fills them.",
+   "details_ar": [
+    "أكثر من نوع من اللحوم",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا مقطعًا"
+   ],
+   "details_en": [
+    "More than one type of meat",
+    "Layered meshaltet dough",
+    "Served hot and cut"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "t5wDRHHQAAXbWM3bslek": {
+   "name_ar": "فطير أجبان ولحوم",
+   "name_en": "Cheese and Meat Feteer",
+   "desc_ar": "فطير مشلتت بنصف أجبان ونصف لحوم، لمن لا يستطيع الاختيار. الطعم متوازن دون أن يغرق في مكون واحد.",
+   "desc_en": "Feteer half cheese, half meat, for anyone who cannot decide. Balanced, without either half taking over.",
+   "details_ar": [
+    "حشوة أجبان ولحوم",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Cheese and meat filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "TW2LoYUA9wmrQ3RjdfNL": {
+   "name_ar": "فطير دجاج",
+   "name_en": "Chicken Feteer",
+   "desc_ar": "فطير مشلتت بدجاج متبل ومشوّح، مقطَّع صغيرًا ليتوزع في كل قضمة. يُقدَّم ساخنًا، وطعمه أخف من اللحوم.",
+   "desc_en": "Feteer with seasoned sautéed chicken, cut small so every bite gets some. Served hot, and lighter than the meat versions.",
+   "details_ar": [
+    "حشوة دجاج متبل",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Seasoned chicken filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "BDsNp54HilcPH21pEQST": {
+   "name_ar": "فطير دجاج وجبنة",
+   "name_en": "Chicken and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بدجاج وجبنة سائلة، الجبنة تتماسك مع الدجاج في العجين. الطلب الذي يُؤكل دون أن يُسأل عن محتواه.",
+   "desc_en": "Feteer with chicken and melted cheese, the cheese holding the chicken to the layers. The order that gets eaten without anyone asking what is inside.",
+   "details_ar": [
+    "حشوة دجاج وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Chicken and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ZZVhMSO4vvSPJH6kfmxL": {
+   "name_ar": "فطير شاورما دجاج",
+   "name_en": "Chicken Shawarma Feteer",
+   "desc_ar": "فطير مشلتت بشاورما دجاج متبلة، والبهارات والثوم يخرجان مع البخار. يُقدَّم ساخنًا ومقطَّعًا، ورائحته تسبقه.",
+   "desc_en": "Feteer with seasoned chicken shawarma, the spice and garlic rising with the steam. Served hot and cut, and it announces itself before it arrives.",
+   "details_ar": [
+    "حشوة شاورما دجاج",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Chicken shawarma filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "cLPv6hDYPEJfY0kScOGm": {
+   "name_ar": "فطير شاورما دجاج وجبنة",
+   "name_en": "Chicken Shawarma and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بشاورما دجاج وجبنة، متبل ودسم في الوقت نفسه. ثقيل قليلًا، وهذا ما يجعله طلبًا ثابتًا.",
+   "desc_en": "Feteer with chicken shawarma and cheese, seasoned and rich at once. A little heavy, and that is why it is a steady order.",
+   "details_ar": [
+    "حشوة شاورما دجاج وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Chicken shawarma and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "FUYy670f5xO5iQj1LzJU": {
+   "name_ar": "فطير دجاج ومشروم وجبنة",
+   "name_en": "Chicken, Mushroom and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بدجاج ومشروم وجبنة، ثلاث حشوات يجمعها العجين. طعم أرضي من المشروم ودسم من الجبنة.",
+   "desc_en": "Feteer with chicken, mushrooms and cheese, three fillings held by the layers. Earthy from the mushrooms, rich from the cheese.",
+   "details_ar": [
+    "حشوة دجاج ومشروم وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Chicken, mushroom and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "H7rydIq3B2Xaynngabvr": {
+   "name_ar": "فطير مكس فراخ ولحوم",
+   "name_en": "Mixed Chicken and Meat Feteer",
+   "desc_ar": "فطير مشلتت بدجاج ولحوم معًا، نصف ونصف. الطلب الذي يوضع في وسط الطاولة فيأخذ منه الجميع.",
+   "desc_en": "Feteer with chicken and meat together, half and half. It goes in the middle of the table and everyone helps themselves.",
+   "details_ar": [
+    "حشوة دجاج ولحوم",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا مقطعًا"
+   ],
+   "details_en": [
+    "Chicken and meat filling",
+    "Layered meshaltet dough",
+    "Served hot and cut"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "GUEIg1oN0FSQFfV9fRxd": {
+   "name_ar": "فطير تونة",
+   "name_en": "Tuna Feteer",
+   "desc_ar": "فطير مشلتت بتونة متبلة بالليمون والزيت، طعمها مالح وقوي. يُقدَّم ساخنًا ويُقطَّع مربعات، ويصلح عشاء سريعًا.",
+   "desc_en": "Feteer with tuna seasoned with lemon and oil, salty and assertive. Served hot and cut into squares, and quick for dinner.",
+   "details_ar": [
+    "حشوة تونة بالليمون والزيت",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Tuna with lemon and oil",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "3ET0a7Iw0nJtfgaaN0za": {
+   "name_ar": "فطير تونة وجبنة",
+   "name_en": "Tuna and Cheese Feteer",
+   "desc_ar": "فطير مشلتت بتونة وجبنة سائلة، والجبنة تخفف ملوحة التونة. طعم متوازن، ويُقدَّم ساخنًا ومقطَّعًا.",
+   "desc_en": "Feteer with tuna and melted cheese, the cheese easing the salt of the fish. Balanced, and served hot and cut.",
+   "details_ar": [
+    "حشوة تونة وجبنة",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Tuna and cheese filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "20znKBZK87jfNNoSpuuN": {
+   "name_ar": "فطير تونة وزيتون",
+   "name_en": "Tuna and Olive Feteer",
+   "desc_ar": "فطير مشلتت بتونة وزيتون مقطَّع، والملوحة من كليهما والقرمشة من الزيتون. طعم بحري واضح.",
+   "desc_en": "Feteer with tuna and chopped olives, salt from both and texture from the olives. A clear taste of the sea.",
+   "details_ar": [
+    "حشوة تونة وزيتون",
+    "طبقات عجين مشلتت",
+    "يُقدَّم ساخنًا"
+   ],
+   "details_en": [
+    "Tuna and olive filling",
+    "Layered meshaltet dough",
+    "Served hot"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "EgupSm8Fniqrgw3ky8VM": {
+   "name_ar": "بيتي فور مشكل",
+   "name_en": "Assorted Petits Fours",
+   "desc_ar": "بيتي فور مشكل في علب شفافة: حبات مغموسة في الشوكولاتة، وحبات مرشوشة بالمكسرات والملون، وأشكال مشكّلة باليد. تُقدَّم مع القهوة أو الشاي وتبقى مقرمشة.",
+   "desc_en": "Assorted petits fours in clear tubs: some dipped in chocolate, some rolled in nuts and sprinkles, each one piped by hand. Serve them with coffee or tea while they are still crisp.",
+   "details_ar": [
+    "تشكيلة أشكال بيتي فور مشكّلة باليد",
+    "شوكولاتة ومكسرات ومرشوشات",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Hand-piped petits fours in mixed shapes",
+    "Chocolate, nuts and sprinkles",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "v87sSOHWUdZhjdfBiogS": {
+   "name_ar": "كوكيز بالزبدة",
+   "name_en": "Butter Cookies",
+   "desc_ar": "كوكيز زبدة دائري مشكّل باليد، وفي وسط كل حبة نقطة واحدة. لونه ذهبي فاتح وطعمه زبدة صافية، خفيف على القهوة.",
+   "desc_en": "Round butter cookies piped by hand, each with a single dot in the middle. Pale gold, tasting of real butter, and light enough for a coffee tray.",
+   "details_ar": [
+    "كوكيز زبدة مشكّل باليد",
+    "نقطة في وسط كل حبة",
+    "يُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Hand-piped butter cookies",
+    "A dot in the centre of each",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo. Centre dot reads as jam or chocolate in the photo."
+  },
+  "P47ycbyLmzU4A2HJ39ni": {
+   "name_ar": "طبق بيتي فور بالمكسرات",
+   "name_en": "Petits Fours Platter with Nuts",
+   "desc_ar": "طبق بيتي فور مرصوص بعناية: حبات كريمية عليها لوز، وحبات شوكولاتة، وحبات بفستق أخضر. يُقدَّم جاهزًا على الطبق للعزومة.",
+   "desc_en": "A platter of petits fours laid out by type: cream ones topped with almonds, chocolate ones, and a few with green pistachio. Comes ready on the plate for a gathering.",
+   "details_ar": [
+    "حبات كريمية بلوز على الوجه",
+    "حبات شوكولاتة وفستق أخضر",
+    "يُقدَّم على طبق بلاستيك جاهز"
+   ],
+   "details_en": [
+    "Cream cookies topped with almonds",
+    "Chocolate cookies and pistachio",
+    "Comes on a ready-to-serve plate"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "ffVN3AxgZACOvoBdQjjT": {
+   "name_ar": "تشكيلة كوكيز مشكلة",
+   "name_en": "Mixed Cookie Selection",
+   "desc_ar": "تشكيلة علب فيها أنواع النواشف: أقراص زبدة، وكوكيز سمسم، ولفائف، ومثلثات مقرمشة. مناسبة لمن يحب أن يجرب قليلًا من كل نوع.",
+   "desc_en": "A spread of tubs covering the whole dry-cookie range: butter rounds, sesame cookies, rolls and crunchy triangles. Good when you want a little of everything.",
+   "details_ar": [
+    "أكثر من نوع كوكيز في التشكيلة نفسها",
+    "أقراص ولفائف ومثلثات",
+    "تُعبَّأ في علب بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Several cookie types in one selection",
+    "Rounds, rolls and triangles",
+    "Packed in clear plastic tubs"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "JocIZkwtlmz1aU5k7ZD9": {
+   "name_ar": "طبق بيتي فور مشكل",
+   "name_en": "Assorted Petits Fours Platter",
+   "desc_ar": "طبق بيتي فور فيه كل الألوان: كريمة صفراء، وشوكولاتة، وفستق أخضر، ولوز في الوسط. الشكل الذي يوضع على الطاولة فينتهي قبل القهوة.",
+   "desc_en": "A petits fours platter in every colour: yellow cream, chocolate, green pistachio and almonds in the middle. The plate that empties before the coffee does.",
+   "details_ar": [
+    "بيتي فور بأشكال وألوان مشكلة",
+    "لوز وفستق وشوكولاتة",
+    "يُقدَّم على طبق جاهز"
+   ],
+   "details_en": [
+    "Petits fours in mixed shapes and colours",
+    "Almonds, pistachio and chocolate",
+    "Comes on a ready plate"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; the photo is close to the nut petits fours platter in this category."
+  },
+  "8hiUTyCJfT6XOu7DaFKL": {
+   "name_ar": "أصابع الست",
+   "name_en": "Ladyfingers",
+   "desc_ar": "أصابع الست المخططة، طويلة وخفيفة ومقرمشة من الخارج وطرية من الداخل. تُؤكل مع الشاي، وتصلح أساسًا للتيراميسو.",
+   "desc_en": "Ridged ladyfingers, long and light, crisp outside and soft within. Eaten with tea, and good as the base of a tiramisu.",
+   "details_ar": [
+    "أصابع مخططة مشكّلة باليد",
+    "خفيفة ومقرمشة",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Hand-piped ridged fingers",
+    "Light and crisp",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "V99lFlx8J00UEYhoQ9N3": {
+   "name_ar": "غريبة مشكلة",
+   "name_en": "Assorted Ghorayeba",
+   "desc_ar": "علب غريبة فيها حبات مدورة صغيرة وحبات ملفوفة بشكل حلزوني، كلها زبدة وطرية تذوب في الفم. النوع الذي ينتهي دون أن تشعر.",
+   "desc_en": "Tubs of ghorayeba: small rounds and spiral-piped pieces, all butter and short enough to melt. The kind that goes without you noticing.",
+   "details_ar": [
+    "غريبة مدورة وملفوفة بشكل حلزوني",
+    "زبدة وطرية تذوب في الفم",
+    "تُعبَّأ في علب بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Rounds and spiral-piped ghorayeba",
+    "Buttery and short",
+    "Packed in clear plastic tubs"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "QTwb7qe22zHthQaeJJBa": {
+   "name_ar": "طبق بيتي فور باللوز",
+   "name_en": "Almond Petits Fours Platter",
+   "desc_ar": "طبق بيتي فور بحبات كريمية عليها لوز كامل، وإلى جانبها حبات شوكولاتة ولون أخضر من الفستق. مرتب بشكل دائري على الطبق.",
+   "desc_en": "A platter of cream petits fours each topped with a whole almond, with chocolate pieces and green pistachio alongside. Laid out in a ring on the plate.",
+   "details_ar": [
+    "حبات كريمية بلوز كامل على الوجه",
+    "حبات شوكولاتة وفستق",
+    "يُقدَّم على طبق جاهز"
+   ],
+   "details_en": [
+    "Cream cookies with a whole almond",
+    "Chocolate and pistachio pieces",
+    "Comes on a ready plate"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "kZjmaV4mg5Cbdg8GZqKD": {
+   "name_ar": "أصابع الست بالسكر البودرة",
+   "name_en": "Powdered Sugar Ladyfingers",
+   "desc_ar": "أصابع الست مرشوشة بسكر بودرة كثير، طويلة ومخططة وطرية من الداخل. تُمسك من الطرف كي لا يسقط السكر.",
+   "desc_en": "Ladyfingers under a heavy dusting of icing sugar, long, ridged and soft inside. Hold them by the end so the sugar stays on.",
+   "details_ar": [
+    "أصابع مخططة مرشوشة بسكر بودرة",
+    "طرية من الداخل",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Ridged fingers dusted with icing sugar",
+    "Soft inside",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "mX68RxgE9W9NcLosLpf9": {
+   "name_ar": "معمول",
+   "name_en": "Maamoul",
+   "desc_ar": "معمول صغير مضلع بالشكل الكلاسيكي، مخبوز حتى اللون الذهبي. يُقدَّم مع القهوة العربية، وحجمه يناسب اللقمة الواحدة.",
+   "desc_en": "Small maamoul in the classic pleated shape, baked to a light gold. Served with Arabic coffee, and sized for one bite.",
+   "details_ar": [
+    "معمول مضلع مشكّل يدويًا",
+    "مخبوز بلون ذهبي",
+    "يُقدَّم مع القهوة العربية"
+   ],
+   "details_en": [
+    "Pleated maamoul, hand shaped",
+    "Baked to a golden colour",
+    "Served with Arabic coffee"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo. The filling is not visible in the photo, so it is not stated."
+  },
+  "XtOdp5bs9gn45gvKFEi5": {
+   "name_ar": "برازق",
+   "name_en": "Barazek",
+   "desc_ar": "برازق سوري رقيق مغطى بالسمسم المحمص من الوجهين، وفيه حبات عليها فستق. مقرمش وسمسمي، وأفضل ما يُقدَّم مع الشاي.",
+   "desc_en": "Thin Syrian barazek covered in toasted sesame on both sides, a few pieces finished with pistachio. Crisp and nutty, the best thing next to a glass of tea.",
+   "details_ar": [
+    "أقراص رقيقة مغطاة بالسمسم المحمص",
+    "بعض الحبات بفستق",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Thin discs covered in toasted sesame",
+    "Some pieces with pistachio",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "f70iJEJAdNLO5QDhXWEw": {
+   "name_ar": "غريبة بالسكر البودرة",
+   "name_en": "Powdered Sugar Ghorayeba",
+   "desc_ar": "غريبة مدورة مرشوشة بسكر بودرة، تتفتت في الفم من أول قضمة. حلاوة هادئة وطعم زبدة واضح.",
+   "desc_en": "Round ghorayeba under icing sugar that crumbles at the first bite. Quiet sweetness with a clear butter taste.",
+   "details_ar": [
+    "حبات مدورة مرشوشة بسكر بودرة",
+    "تتفتت في الفم",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Round cookies dusted with icing sugar",
+    "Short and crumbly",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "VwZOeiOe5I5mUe2tKU8k": {
+   "name_ar": "كوكيز بالشوكولاتة",
+   "name_en": "Chocolate Centre Butter Cookies",
+   "desc_ar": "كوكيز زبدة أصفر مشكّل بشكل وردة، وفي وسط كل حبة نقطة شوكولاتة. يخرج من الفرن بلون ذهبي ويُعبَّأ في علبة شفافة.",
+   "desc_en": "Yellow butter cookies piped like little flowers, each with a dot of chocolate in the middle. They come out of the oven gold and go straight into a clear tub.",
+   "details_ar": [
+    "كوكيز زبدة بشكل وردة",
+    "نقطة شوكولاتة في الوسط",
+    "يُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Butter cookies piped like flowers",
+    "A dot of chocolate in the centre",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "bH62H2qgVKcIqcr63eyE": {
+   "name_ar": "أصابع الزبدة",
+   "name_en": "Butter Fingers",
+   "desc_ar": "أصابع طويلة مخططة بلون أصفر ذهبي، زبدة وطرية من الداخل ومقرمشة من الخارج. تُقدَّم مع القهوة وتناسب من يحب الحلو الهادئ.",
+   "desc_en": "Long ridged fingers, gold outside, buttery and tender inside. Served with coffee and good for guests who like their sweets quiet.",
+   "details_ar": [
+    "أصابع طويلة مخططة",
+    "زبدة وطرية من الداخل",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Long ridged fingers",
+    "Buttery and tender inside",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "0JBUukcHGnSn20Lk8bPX": {
+   "name_ar": "كعك بالسمسم",
+   "name_en": "Sesame Ring Cookies",
+   "desc_ar": "كعك على شكل حلقات مغطى بالسمسم المحمص من الأعلى، مخبوز حتى يصبح لونه بنيًا فاتحًا. مقرمش، وحجمه يناسب صينية الضيوف.",
+   "desc_en": "Ring-shaped cookies covered with toasted sesame, baked to a light brown. Crisp, and sized to fill a guest tray.",
+   "details_ar": [
+    "حلقات كعك مغطاة بالسمسم",
+    "مخبوزة بلون بني فاتح",
+    "تُعبَّأ على صينية أو في علبة"
+   ],
+   "details_en": [
+    "Sesame-covered rings",
+    "Baked to a light brown",
+    "Sold on a tray or in a tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "WtNCxgFR985SAEC1duSk": {
+   "name_ar": "أقراص السمسم",
+   "name_en": "Sesame Flat Cookies",
+   "desc_ar": "أقراص سمسم رقيقة مقرمشة، مغطاة بالسمسم بالكامل ومخبوزة حتى اللون الذهبي. خفيفة، تُؤكل حبة بعد حبة.",
+   "desc_en": "Thin crisp sesame discs, covered all over and baked to gold. Light and crunchy, one after another.",
+   "details_ar": [
+    "أقراص رقيقة مغطاة بالسمسم",
+    "مقرمشة ومخبوزة بلون ذهبي",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Thin discs covered in sesame",
+    "Crisp and baked gold",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "XV3pN4q1pYvVoLMjeNL2": {
+   "name_ar": "لفائف السمسم",
+   "name_en": "Sesame Rolls",
+   "desc_ar": "لفائف صغيرة ملفوفة على نفسها ومغطاة بالسمسم، وفي بعضها حشوة ظاهرة من الجانب. تُقدَّم مع القهوة، مقرمشة من الخارج وطرية من الداخل.",
+   "desc_en": "Small rolled cookies covered in sesame, the filling showing at the ends of some. Crisp outside, soft within, and made for coffee.",
+   "details_ar": [
+    "لفائف صغيرة مغطاة بالسمسم",
+    "حشوة ظاهرة في بعض الحبات",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Small sesame-covered rolls",
+    "Filling visible at the ends",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "BxyHFWMjwSCtH9MRQIS7": {
+   "name_ar": "كعك السمسم البيضاوي",
+   "name_en": "Oval Sesame Cookies",
+   "desc_ar": "أقراص سمسم سميكة بشكل بيضاوي، مغطاة بالسمسم بالكامل ومخبوزة بلون بني فاتح. تُقدَّم في العزومات ومع الشاي.",
+   "desc_en": "Thick oval sesame cookies, sesame all over and baked to a light brown. For gatherings and glasses of tea.",
+   "details_ar": [
+    "أقراص سمسم بيضاوية سميكة",
+    "مغطاة بالسمسم بالكامل",
+    "تُعبَّأ في علبة بلاستيك شفافة"
+   ],
+   "details_en": [
+    "Thick oval sesame cookies",
+    "Covered all over in sesame",
+    "Packed in a clear plastic tub"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "Lwct4KniEWiZbgVK0YhP": {
+   "name_ar": "كاجو مملح محمص",
+   "name_en": "Roasted Salted Cashews",
+   "desc_ar": "كاجو محمص على النار ومرشوش بالملح، حبات كاملة كبيرة ولونها ذهبي. يُقدَّم في طبق الضيوف أو يُؤكل مع المشروبات.",
+   "desc_en": "Cashews roasted over heat and salted, whole and large, gold all over. Put them out for guests or eat them with a drink.",
+   "details_ar": [
+    "حبات كاجو كاملة محمصة",
+    "مرشوش بالملح",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Whole roasted cashews",
+    "Salted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "A2zmRwPqR6SanX6uo9Du": {
+   "name_ar": "لوز محمص",
+   "name_en": "Roasted Almonds",
+   "desc_ar": "لوز محمص بالقشرة، مقرمش وطعمه محمّص جيدًا. يُقدَّم مع القهوة أو يُؤكل سناك بين الوجبات.",
+   "desc_en": "Almonds roasted in their skins, crisp and properly toasted. Served with coffee or eaten as a snack between meals.",
+   "details_ar": [
+    "لوز كامل محمص بالقشرة",
+    "مقرمش وطعمه محمّص",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Whole almonds roasted in their skins",
+    "Crisp and toasted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "gofqVrKQAylX7LWiH1ay": {
+   "name_ar": "حمص محمص",
+   "name_en": "Roasted Chickpeas",
+   "desc_ar": "حمص محمص حتى يصبح مقرمشًا من الخارج وطريًا من الداخل، بلون ذهبي فاتح. سناك شعبي يناسب أي وقت.",
+   "desc_en": "Chickpeas roasted until crisp outside and tender within, pale gold. An everyday snack that works at any hour.",
+   "details_ar": [
+    "حمص محمص بلون ذهبي",
+    "مقرمش من الخارج",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Roasted chickpeas, pale gold",
+    "Crisp outside",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "7wytDuYkyBO30WBR8yGD": {
+   "name_ar": "كاجو بالبهارات",
+   "name_en": "Spiced Cashews",
+   "desc_ar": "كاجو مغطى بطبقة بهارات بلون برتقالي، حار قليلًا ومملح. الطعم القوي الذي يدفعك إلى مد اليد مرة أخرى.",
+   "desc_en": "Cashews in an orange spice coating, lightly hot and salted. The bold one that has you reaching back into the bowl.",
+   "details_ar": [
+    "كاجو مغطى ببهارات حارة",
+    "مملح ومحمص",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Cashews in a spiced coating",
+    "Salted and roasted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "bw5NLa93zuWnLEyStQPf": {
+   "name_ar": "فول سوداني ملون",
+   "name_en": "Colour-Coated Peanuts",
+   "desc_ar": "فول سوداني مغطى بطبقة سكرية ملونة بالأزرق والوردي، مقرمش وحلو. الخيار الذي يختاره الأطفال من الفترينة.",
+   "desc_en": "Peanuts in a blue and pink sugar coating, crunchy and sweet. The thing children pick out of the display.",
+   "details_ar": [
+    "فول سوداني بطبقة سكرية ملونة",
+    "مقرمش وحلو",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Peanuts in a coloured sugar shell",
+    "Crunchy and sweet",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "BZK5wIk41BaFQdPcUCMu": {
+   "name_ar": "لوز مقشر",
+   "name_en": "Blanched Almond Kernels",
+   "desc_ar": "لوز مقشر من القشرة، حبات كاملة بلون أبيض فاتح. يصلح للحلويات والكعكة، ويُقدَّم سناك محمصًا خفيفًا.",
+   "desc_en": "Almonds with the skin removed, whole and pale. For baking and sweets, or as a light snack on their own.",
+   "details_ar": [
+    "حبات لوز كاملة مقشرة",
+    "بلون أبيض فاتح",
+    "تُستخدم في الحلويات والتزيين"
+   ],
+   "details_en": [
+    "Whole blanched almonds",
+    "Pale cream colour",
+    "For sweets and decoration"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "KiV2sDmqkS6IZw2OKZ8w": {
+   "name_ar": "لب أبيض محمص",
+   "name_en": "Roasted Pumpkin Seeds",
+   "desc_ar": "لب أبيض محمص ومملح، حبات كبيرة مقرمشة. يُقدَّم في طبق صغير مع المشروبات، ويناسب السلطات.",
+   "desc_en": "White pumpkin seeds, roasted and salted, large and crisp. Served in a small dish with drinks, and good over salads.",
+   "details_ar": [
+    "بذور قرع بيضاء محمصة",
+    "مملحة ومقرمشة",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Roasted white pumpkin seeds",
+    "Salted and crisp",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "m8UGaCaCKlayvoCQJys8": {
+   "name_ar": "لب سوداني بقشره",
+   "name_en": "Sunflower Seeds in Shell",
+   "desc_ar": "بزر عباد الشمس بقشره الأسود المخطط، محمص ومملح. سناك يُؤكل على مهل ويأخذ وقته.",
+   "desc_en": "Sunflower seeds in their black striped shells, roasted and salted. The snack that takes its time.",
+   "details_ar": [
+    "بزر عباد الشمس بقشره",
+    "محمص ومملح",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Sunflower seeds in shell",
+    "Roasted and salted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "4TLDcQfgrr5eSHfduKA6": {
+   "name_ar": "ذرة محمصة",
+   "name_en": "Roasted Corn",
+   "desc_ar": "حبات ذرة صفراء محمصة ومملحة، مقرمشة وطعمها محمّص قوي. سناك شعبي يُقدَّم في طبق صغير.",
+   "desc_en": "Yellow corn kernels roasted and salted, crisp with a deep toasted taste. An everyday snack, served in a small dish.",
+   "details_ar": [
+    "حبات ذرة صفراء محمصة",
+    "مملحة ومقرمشة",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Roasted yellow corn kernels",
+    "Salted and crisp",
+    "Keep sealed after opening"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo. Close to the other roasted corn entry in this category."
+  },
+  "iPVxiW5janZ6ZOEY1rmY": {
+   "name_ar": "ذرة محمصة",
+   "name_en": "Roasted Corn",
+   "desc_ar": "حبات ذرة صفراء محمصة ومملحة، مقرمشة وطعمها محمّص. تُقدَّم مع المشروبات أو تُؤكل سناك في أي وقت.",
+   "desc_en": "Roasted salted corn kernels, crisp and toasted. Served with drinks or eaten as a snack any time.",
+   "details_ar": [
+    "حبات ذرة صفراء محمصة",
+    "مملحة ومقرمشة",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Roasted yellow corn kernels",
+    "Salted and crisp",
+    "Keep sealed after opening"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; the photo matches the other roasted corn entry, so this looks like a duplicate."
+  },
+  "GDs8ngE9kDdZ8SN1ij2U": {
+   "name_ar": "فول سوداني محمص",
+   "name_en": "Roasted Peanuts",
+   "desc_ar": "فول سوداني محمص بالقشرة الحمراء، مقرمش ومملح. يُقدَّم في طبق مع المشروبات ويناسب السلطات.",
+   "desc_en": "Peanuts roasted in their red skins, crisp and salted. Served with drinks, and good scattered over a salad.",
+   "details_ar": [
+    "فول سوداني محمص بالقشرة",
+    "مملح ومقرمش",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Peanuts roasted in their skins",
+    "Salted and crisp",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "c4NLSwuy96iDiWlOninf": {
+   "name_ar": "مكسرات مشكلة",
+   "name_en": "Mixed Nuts",
+   "desc_ar": "تشكيلة مكسرات في طبق واحد: كاجو ولوز وفستق وجوز وبقان. كل حبة بحجمها وطعمها، والطبق يناسب العزومة.",
+   "desc_en": "Mixed nuts in one bowl: cashews, almonds, pistachios, walnuts and pecans. Every piece with its own size and taste, and enough for a table of guests.",
+   "details_ar": [
+    "كاجو ولوز وفستق وجوز وبقان",
+    "محمصة ومملحة",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Cashews, almonds, pistachios, walnuts and pecans",
+    "Roasted and salted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "26IS5t6TP0G4p4fUBQ5e": {
+   "name_ar": "كاجو محمص",
+   "name_en": "Roasted Cashews",
+   "desc_ar": "كاجو محمص بلون ذهبي فاتح، حبات كاملة. طعمه طبيعي ومقرمش، ويصلح للطبخ والحلويات أيضًا.",
+   "desc_en": "Cashews roasted to a light gold, whole and plain. A clean, crunchy taste that also works in cooking and sweets.",
+   "details_ar": [
+    "حبات كاجو كاملة محمصة",
+    "يُحفظ في علبة محكمة بعد الفتح",
+    "يصلح للطبخ والحلويات"
+   ],
+   "details_en": [
+    "Whole roasted cashews",
+    "Keep sealed after opening"
+   ],
+   "confidence": "medium",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo. Close to the salted cashews entry in this category."
+  },
+  "MvdkiTj4dL9ejNICfeQn": {
+   "name_ar": "فول سوداني بقشره",
+   "name_en": "Peanuts in Shell",
+   "desc_ar": "فول سوداني بقشره، محمص ومملح، يُكسر بالأصابع فتخرج الحبة كاملة. سناك الشتاء الكلاسيكي مع الشاي.",
+   "desc_en": "Peanuts still in their shells, roasted and salted, cracked open with your fingers. The classic winter snack with tea.",
+   "details_ar": [
+    "فول سوداني بقشره محمص",
+    "مملح",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Roasted peanuts in shell",
+    "Salted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "oNVh9HZefFPWaeRs2xkR": {
+   "name_ar": "فسدق بقشره",
+   "name_en": "Pistachios in Shell",
+   "desc_ar": "فستق بقشره مفتوح قليلًا، محمص ومملح، ولونه أخضر من الداخل. يُقدَّم في طبق الضيوف ويأخذ وقته في التقشير.",
+   "desc_en": "Pistachios in shells that open at the seam, roasted and salted, green inside. Put them out for guests and let people take their time.",
+   "details_ar": [
+    "فستق بقشره محمص",
+    "مملح",
+    "يُحفظ في علبة محكمة بعد الفتح"
+   ],
+   "details_en": [
+    "Pistachios in shell, roasted",
+    "Salted",
+    "Keep sealed after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; identified from the photo."
+  },
+  "fvzqntNcEF3h8nZhDzGW": {
+   "name_ar": "ورق عنب يامال الشام",
+   "name_en": "Yamal Alsham Grape Leaves",
+   "desc_ar": "برطمان ورق عنب مخلل جاهز للف. الورق رقيق وأخضر ولونه ثابت، يُصفى من المحلول ويُحشى بالأرز واللحم أو بالزيت. الأساس لأي ورق عنب على السفرة.",
+   "desc_en": "A jar of vine leaves in brine, ready to roll. Thin, green and even, drained and stuffed with rice and meat or with oil. The start of any stuffed vine leaf plate.",
+   "details_ar": [
+    "ورق عنب مخلل في برطمان زجاجي",
+    "يُصفى ويُشطف قبل الحشو",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Vine leaves in brine, glass jar",
+    "Drain and rinse before stuffing",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "9IBimFGWBLH3n7Qvo6FE": {
+   "name_ar": "مخلل خيار يامال الشام",
+   "name_en": "Yamal Alsham Cucumber Pickles",
+   "desc_ar": "خيار صغير مخلل في برطمان، حبات كاملة مقرمشة بلون أصفر مخضر. يُقدَّم مع المشاوي والمقبلات، ويُقطَّع طوليًا مع الطماطم والخس.",
+   "desc_en": "Small cucumbers pickled whole in the jar, crisp and yellow-green. Served with grills and mezze, or split lengthwise next to tomato and lettuce.",
+   "details_ar": [
+    "خيار صغير مخلل حبات كاملة",
+    "مقرمش ومملح",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Whole small pickled cucumbers",
+    "Crisp and salty",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "WmUbbSF1M6l45Q79TENa": {
+   "name_ar": "خل تفاح يامال الشام",
+   "name_en": "Yamal Alsham Apple Vinegar",
+   "desc_ar": "خل تفاح في زجاجة، لونه بني فاتح وطعمه حامض صافٍ. يُستخدم في السلطات والتتبيلات والمخللات، أو ملعقة منه في ماء دافئ.",
+   "desc_en": "Apple vinegar in a bottle, light brown with a clean sharpness. For dressings, marinades and pickling, or a spoonful in warm water.",
+   "details_ar": [
+    "خل تفاح في زجاجة زجاجية",
+    "حامض بطعم صافٍ",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "يُخفف عند استخدامه في التتبيلات"
+   ],
+   "details_en": [
+    "Apple vinegar in a glass bottle",
+    "Sharp and clean tasting",
+    "Store somewhere dry, away from sun",
+    "Dilute when using in dressings"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the bottle label in the photo."
+  },
+  "mFD7lH7F4KT1BDbApO0X": {
+   "name_ar": "زيتون أخضر يامال الشام",
+   "name_en": "Yamal Alsham Green Olives",
+   "desc_ar": "زيتون أخضر في برطمان، حبات كبيرة محشية بالفلفل الأحمر. طعمه مالح قليلًا وطري، ويُقدَّم في طبق المقبلات مع الخبز والزعتر.",
+   "desc_en": "Green olives in a jar, large and stuffed with red pepper. A little salty and tender, for the mezze table with bread and zaatar.",
+   "details_ar": [
+    "زيتون أخضر محشي بالفلفل",
+    "حبات كبيرة في برطمان زجاجي",
+    "يُصفى ويُقدَّم في طبق مقبلات",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Green olives stuffed with pepper",
+    "Large olives in a glass jar",
+    "Drained and served as mezze",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "8RTpKxtIUoKRJvEiGMjG": {
+   "name_ar": "خلطة فلافل اكسترا قبرصي",
+   "name_en": "Kubrsi Extra Falafel Mix",
+   "desc_ar": "خلطة فلافل جاهزة من البقول والتوابل الحلبية، تُعجن بالماء وتُشكَّل أقراصًا وتُقلى. طعمها قريب من فلافل المحلات، والعلبة تكفي أكثر من جلسة.",
+   "desc_en": "A ready falafel mix of ground pulses and Aleppo spices: add water, shape into discs and fry. It tastes close to the shop version, and one box covers more than one sitting.",
+   "details_ar": [
+    "خلطة فلافل جاهزة بالتوابل الحلبية",
+    "تُعجن بالماء وتُشكَّل وتُقلى",
+    "يُحفظ في مكان جاف بعيد عن الشمس"
+   ],
+   "details_en": [
+    "Ready falafel mix with Aleppo spices",
+    "Add water, shape and fry",
+    "Store somewhere dry, away from sun"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the box in the photo."
+  },
+  "TcFv94OGobelGtc73IN4": {
+   "name_ar": "مخلل خيار مقطع يامال الشام",
+   "name_en": "Yamal Alsham Sliced Cucumber Pickles",
+   "desc_ar": "خيار مخلل مقطَّع شرائح في برطمان، جاهز للتقديم دون تقطيع. حامض ومقرمش، يناسب السندوتشات والشاورما.",
+   "desc_en": "Cucumber pickles already sliced in the jar, straight onto the plate. Sour and crisp, and the right thing inside a sandwich or shawarma.",
+   "details_ar": [
+    "خيار مخلل مقطَّع شرائح",
+    "جاهز للتقديم",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Sliced pickled cucumber",
+    "Ready to serve",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "3bDNrEdiYvOvBmxz5EJU": {
+   "name_ar": "مربى يامال الشام",
+   "name_en": "Yamal Alsham Jam",
+   "desc_ar": "مربى في برطمانات بنكهات الورد والفراولة والكرز. قطع الفاكهة ظاهرة في المربى، ويُقدَّم مع الخبز والتوست أو في الحلويات.",
+   "desc_en": "Jam in glass jars in rose, strawberry and cherry. The fruit shows in the jam, and it goes on bread and toast or into baking.",
+   "details_ar": [
+    "نكهات الورد والفراولة والكرز",
+    "قطع فاكهة ظاهرة في المربى",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Rose, strawberry and cherry",
+    "Fruit pieces visible in the jam",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and flavours read from the jar labels in the photo."
+  },
+  "mS9IKrkpv6XY8l4yyetZ": {
+   "name_ar": "صوص شطة يامال الشام",
+   "name_en": "Yamal Alsham Chilli Sauce",
+   "desc_ar": "صوص شطة أحمر في زجاجة، حار بدرجة واضحة دون أن يغطي على طعم الطعام. يناسب المشاوي والبيتزا والسندوتشات.",
+   "desc_en": "Red chilli sauce in a bottle, properly hot without burying the food under it. For grills, pizza and sandwiches.",
+   "details_ar": [
+    "صوص شطة أحمر حار",
+    "زجاجة بغطاء ضغط",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Hot red chilli sauce",
+    "Squeeze-cap bottle",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the bottle labels in the photo."
+  },
+  "KLR0DTBwItLPG9GcyOgg": {
+   "name_ar": "عصير يامال الشام",
+   "name_en": "Yamal Alsham Juice",
+   "desc_ar": "عصير في زجاجات بنكهتي الرمان والتوت، لونه غامق وطعمه مركّز. يُقدَّم باردًا أو يُخفف بالماء والسكر حسب الرغبة.",
+   "desc_en": "Juice in bottles, pomegranate and berry, dark and concentrated. Serve it cold, or dilute it with water and sugar to taste.",
+   "details_ar": [
+    "نكهتا الرمان والتوت",
+    "طعم مركّز",
+    "يُقدَّم باردًا",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Pomegranate and berry",
+    "Concentrated",
+    "Serve chilled",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and flavours read from the bottle labels in the photo."
+  },
+  "6OaLE24tZY5wxkEgvLE4": {
+   "name_ar": "مكدوس يامال الشام",
+   "name_en": "Yamal Alsham Makdous",
+   "desc_ar": "مكدوس باذنجان صغير محشي بالجوز والفلفل الأحمر، مغمور في الزيت. طعمه حامض ومالح ودهني قليلًا، وهذا ما يميزه عن أي مقبلات أخرى.",
+   "desc_en": "Makdous: small aubergines stuffed with walnuts and red pepper, kept under oil. Sour, salty and a little rich, and that is what sets it apart from any other mezze.",
+   "details_ar": [
+    "باذنجان صغير محشي بالجوز والفلفل",
+    "مغمور في الزيت داخل برطمان",
+    "يُقدَّم في طبق مقبلات مع الخبز"
+   ],
+   "details_en": [
+    "Small aubergines stuffed with walnuts and pepper",
+    "Kept in oil in a glass jar",
+    "Serve on a mezze plate with bread"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "h9CCnWWYtHcHiZperd4J": {
+   "name_ar": "معجون طماطم يامال الشام",
+   "name_en": "Yamal Alsham Tomato Paste",
+   "desc_ar": "معجون طماطم أحمر غامق في برطمان، كثيف ولونه قوي. ملعقة منه تكفي طنجرة، ويصلح أساسًا للصلصات والشوربة والكشري.",
+   "desc_en": "Dark red tomato paste in a jar, thick with real colour. One spoonful carries a pot, and it is the base for sauces, soup and koshari.",
+   "details_ar": [
+    "معجون طماطم كثيف بلون غامق",
+    "برطمان زجاجي بغطاء محكم",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Thick, dark tomato paste",
+    "Glass jar with a sealed lid",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "iJ1La4ld2xweI3VBQgj0": {
+   "name_ar": "مربى مشمش يامال الشام",
+   "name_en": "Yamal Alsham Apricot Jam",
+   "desc_ar": "مربى مشمش في برطمان، لونه برتقالي وطعمه حلو مع حموضة خفيفة. يُقدَّم مع الخبز أو الجبنة، ويصلح حشوًا للكيك.",
+   "desc_en": "Apricot jam in a jar, orange and sweet with a light tang. For bread or cheese, and good as a cake filling.",
+   "details_ar": [
+    "مربى مشمش بلون برتقالي",
+    "قوام كثيف وطعم حلو حامض",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Orange apricot jam",
+    "Thick, sweet and slightly tart",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "hVFRrFU8fQFjUBynKuPy": {
+   "name_ar": "مخلل لفت يامال الشام",
+   "name_en": "Yamal Alsham Pickled Turnips",
+   "desc_ar": "لفت مخلل بلون وردي فاتح، مقطَّع أصابع ومقرمش. لونه الوردي طبيعي من الشمندر، ويُقدَّم مع الفلافل والشاورما والمشاوي.",
+   "desc_en": "Pickled turnip in a soft pink, cut into fingers and still crunchy. The colour comes from beetroot, and it belongs next to falafel, shawarma and grills.",
+   "details_ar": [
+    "لفت مخلل مقطَّع أصابع",
+    "لونه وردي من الشمندر",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "بعد الفتح يُحفظ في الثلاجة"
+   ],
+   "details_en": [
+    "Pickled turnip in fingers",
+    "Pink from beetroot",
+    "Store somewhere dry, away from sun",
+    "Refrigerate after opening"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the jar label in the photo."
+  },
+  "MLc7dQdDZ1wjWIB50vT9": {
+   "name_ar": "شاي أخضر بالنعناع العطار",
+   "name_en": "Al Attar Green Tea with Mint",
+   "desc_ar": "أكياس شاي أخضر بالنعناع من العطار، معلفة ومحفوظة في علبة. كيس واحد في الكوب، وماء مغلي، وثلاث دقائق، فينزل بلون أخضر ونعناع واضح.",
+   "desc_en": "Al Attar green tea with mint in enveloped bags inside a box. One bag, boiling water, three minutes, and it comes out green with clear mint.",
+   "details_ar": [
+    "شاي أخضر بالنعناع في أكياس معلفة",
+    "علبة كرتون محكمة",
+    "يُحفظ في مكان جاف بعيد عن الشمس"
+   ],
+   "details_en": [
+    "Green tea with mint in enveloped bags",
+    "Sealed carton box",
+    "Store somewhere dry, away from sun"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the box in the photo."
+  },
+  "mNOlrSJfplShEX8hxaCQ": {
+   "name_ar": "ينسون العطار",
+   "name_en": "Al Attar Aniseed",
+   "desc_ar": "ينسون في أكياس معلفة، بذور كاملة ورائحته قوية بمجرد فتح الكيس. يُشرب بعد الأكل أو مع العسل.",
+   "desc_en": "Aniseed in enveloped bags, whole seeds with a strong smell the moment the sachet opens. Drunk after a meal or with honey.",
+   "details_ar": [
+    "ينسون بذور كاملة في أكياس",
+    "يُحفظ في مكان جاف بعيد عن الشمس",
+    "يُشرب بعد الأكل أو مع العسل"
+   ],
+   "details_en": [
+    "Whole aniseed in bags",
+    "Store somewhere dry, away from sun"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the box in the photo."
+  },
+  "nk5ZjPtLWhYkxi6fYZld": {
+   "name_ar": "شاي كمون وليمون العطار",
+   "name_en": "Al Attar Cumin and Lemon Tea",
+   "desc_ar": "شاي كمون بالليمون في أكياس، طعمه دافئ وليس شديد الحموضة. يُشرب بعد الأكل الدسم أو في الليل، ورائحة الكمون فيه واضحة.",
+   "desc_en": "Cumin tea with lemon in bags, warm tasting without a sharp sour edge. Drunk after a heavy meal or at night, with cumin up front.",
+   "details_ar": [
+    "كمون بالليمون في أكياس معلفة",
+    "علبة كرتون محكمة",
+    "يُحفظ في مكان جاف بعيد عن الشمس"
+   ],
+   "details_en": [
+    "Cumin and lemon in enveloped bags",
+    "Sealed carton box",
+    "Store somewhere dry, away from sun"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the box in the photo."
+  },
+  "YW8ohy7qDNZmUmyn4uo2": {
+   "name_ar": "زنجبيل العطار",
+   "name_en": "Al Attar Ginger",
+   "desc_ar": "زنجبيل في أكياس معلفة، حار ولاذع كالزنجبيل الطازج. يُشرب مع العسل والليمون في الشتاء، أو بعد الأكل.",
+   "desc_en": "Ginger in enveloped bags, hot and sharp like the fresh root. Drunk with honey and lemon in winter, or after a meal.",
+   "details_ar": [
+    "زنجبيل في أكياس معلفة",
+    "حار ولاذع",
+    "يُحفظ في مكان جاف بعيد عن الشمس"
+   ],
+   "details_en": [
+    "Ginger in enveloped bags",
+    "Hot and sharp",
+    "Store somewhere dry, away from sun"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the box in the photo."
+  },
+  "55okIUK5yT0955LYXq5C": {
+   "name_ar": "شاي رمان العطار",
+   "name_en": "Al Attar Pomegranate Tea",
+   "desc_ar": "شاي رمان في أكياس معلفة، لونه أحمر وطعمه حلو حامض خفيف. يُشرب ساخنًا في الشتاء أو باردًا في الصيف، ورائحته فاكهية.",
+   "desc_en": "Pomegranate tea in enveloped bags, red in the cup with a light sweet-sour taste. Hot in winter or iced in summer, and fruity on the nose.",
+   "details_ar": [
+    "شاي رمان في أكياس معلفة",
+    "طعم حلو حامض",
+    "يُحفظ في مكان جاف بعيد عن الشمس"
+   ],
+   "details_en": [
+    "Pomegranate tea in enveloped bags",
+    "Sweet and lightly tart",
+    "Store somewhere dry, away from sun"
+   ],
+   "confidence": "high",
+   "name_source": "proposed",
+   "note": "No name on the site; brand and product read from the box in the photo."
+  },
+  "1NpAPlwOT2ne0PiHxKbw": {
+   "name_ar": "مياه معدنية",
+   "name_en": "Mineral Water",
+   "desc_ar": "قارورة مياه معدنية باردة، جاهزة على الطاولة قبل أن تُطلب. الخيار الوحيد الذي لا ينافس الحلويات.",
+   "desc_en": "A chilled bottle of mineral water, cold enough to cut through syrup and chocolate. The plainest thing on the menu, and the one most orders start with.",
+   "details_ar": [
+    "مياه معدنية طبيعية تُقدَّم باردة",
+    "قارورة فردية للاستخدام الواحد",
+    "عبوة بلاستيكية تُرمى في حاوية إعادة التدوير"
+   ],
+   "details_en": [
+    "Still natural mineral water, served chilled",
+    "Single-serve bottle",
+    "Plastic bottle, recyclable",
+    "No sugar, no caffeine"
+   ],
+   "confidence": "high",
+   "name_source": "existing_typo_fixed",
+   "note": "Current site name is مياة; corrected spelling."
+  },
+  "k9RSuYovwTwyLdNWOhkY": {
+   "name_ar": "حليب ميلكو",
+   "name_en": "Milco Milk",
+   "desc_ar": "عبوة حليب صغيرة من ميلكو، العلامة الإماراتية المعروفة منذ أيام المدرسة. تُقدَّم باردة مع الكعكة أو القهوة.",
+   "desc_en": "A small carton of Milco milk, the UAE dairy brand that turns up in every school lunchbox. Served cold, next to the coffee or a slice of cake.",
+   "details_ar": [
+    "حليب بقري من إنتاج الشركة الوطنية للمواد الغذائية، الإمارات",
+    "عبوة صغيرة فردية تُقدَّم باردة",
+    "يُخزَّن مبردًا"
+   ],
+   "details_en": [
+    "Cow's milk produced by National Food Products Company (NFPC), UAE",
+    "Small single-serve carton, served chilled",
+    "Keep refrigerated"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Photo shows a plain milk carton; the same brand line also covers yoghurt and labneh, so the exact SKU is worth checking."
+  },
+  "UTA8oDCj8DkIARJK7Nou": {
+   "name_ar": "عصير لاكنور",
+   "name_en": "Lacnor Juice",
+   "desc_ar": "عبوة عصير لاكنور الباردة، بحجم يكفي كأسًا واحدًا. خيار خفيف مع المعجنات المالحة.",
+   "desc_en": "A chilled Lacnor juice carton, one glass worth. Light enough to sit beside a savoury pastry.",
+   "details_ar": [
+    "عصير من إنتاج لاكنور، الشركة الوطنية للمواد الغذائية",
+    "عبوة صغيرة فردية تُقدَّم باردة",
+    "يُخزَّن مبردًا"
+   ],
+   "details_en": [
+    "Juice by Lacnor (National Food Products Company), UAE",
+    "Small single-serve carton, served chilled",
+    "No artificial colours or flavours, per the manufacturer",
+    "Keep refrigerated"
+   ],
+   "confidence": "medium",
+   "name_source": "existing",
+   "note": "Flavour not stated on the site; confirm which Lacnor SKU is stocked."
+  },
+  "TqbN5WPAH02JO1pr3wML": {
+   "name_ar": "كاسات جيلي",
+   "name_en": "Jelly Cups",
+   "desc_ar": "كاسات جيلي صغيرة، طبقات ملوّنة تهتز مع أول حركة للكأس. الحلوى التي يطلبها الأطفال قبل أن يفتحوا المنيو.",
+   "desc_en": "Small cups of set jelly in bright layers, wobbly to the touch. The thing children order before they have finished looking at the menu.",
+   "details_ar": [
+    "طبقات جيلي بنكهات فواكه",
+    "تُقدَّم باردة في كاسات بلاستيكية فردية",
+    "تُحفظ مبردة حتى التقديم"
+   ],
+   "details_en": [
+    "Fruit-flavoured jelly layers",
+    "Served chilled in individual plastic cups",
+    "Keep refrigerated until serving"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "Mvy2GLblWqsyOjJiE6iI": {
+   "name_ar": "كاسات كريمة باللوتس",
+   "name_en": "Lotus Cream Cups",
+   "desc_ar": "كريمة باردة مخفوقة، بينها طبقة من عجينة اللوتس وقطع بسكويت مفتّت على الوجه. حلاوة تعرف متى تتوقف.",
+   "desc_en": "Cold whipped cream layered with salted Lotus spread and broken biscuit on top. Sweet, but the salt in the caramel keeps it from tipping over.",
+   "details_ar": [
+    "طبقات كريمة مخفوقة وعجينة لوتس",
+    "بسكويت لوتس مفتّت على الوجه",
+    "تُقدَّم باردة في كأس فردي"
+   ],
+   "details_en": [
+    "Layers of whipped cream and Lotus biscoff spread",
+    "Crushed Lotus biscuit on top",
+    "Served chilled in a single cup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "7ccKEzlsijE67A2ZFzya": {
+   "name_ar": "كاسات كريمة بالنوتيلا",
+   "name_en": "Nutella Cream Cups",
+   "desc_ar": "كريمة باردة مع طبقة نوتيلا كثيفة تتخللها قطع بسكويت. تُؤكل بالملعقة على مهل.",
+   "desc_en": "Chilled cream under a thick band of Nutella, with biscuit pieces for bite. Eaten with a spoon, slowly.",
+   "details_ar": [
+    "كريمة مخفوقة مع نوتيلا",
+    "قطع بسكويت بين الطبقات",
+    "تُقدَّم باردة في كأس فردي"
+   ],
+   "details_en": [
+    "Whipped cream with Nutella",
+    "Biscuit pieces between the layers",
+    "Served chilled in a single cup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "0eYVWKeWefENlRU2ddPV": {
+   "name_ar": "أم علي",
+   "name_en": "Om Ali",
+   "desc_ar": "أم علي بالحليب الساخن فوق رقائق مقرمشة، مع مكسرات وجوز هند وزبيب وتحمير خفيف على الوجه. الحلوى المصرية التي لا تحتاج تعريفًا.",
+   "desc_en": "Om Ali: flaky pastry soaked in hot milk with nuts, coconut and raisins, browned on top. A pudding that arrives at the table still hot.",
+   "details_ar": [
+    "رقائق عجين محمّرة تحت الحليب الساخن",
+    "مكسرات وجوز هند وزبيب",
+    "تُقدَّم ساخنة في طبق فردي"
+   ],
+   "details_en": [
+    "Baked pastry flakes under hot milk",
+    "Nuts, desiccated coconut and raisins",
+    "Served hot in an individual dish"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "awdXma3BvoQDvleJaBJt": {
+   "name_ar": "رز بالحليب",
+   "name_en": "Rice Pudding",
+   "desc_ar": "أرز بالحليب مطبوخ على نار هادئة حتى يثقل قوامه، مع قشرة كريمية على الوجه ورشة قرفة. حلوى باردة مناسبة بعد الغداء.",
+   "desc_en": "Rice pudding cooked slowly until it thickens, with a skin on top and a dusting of cinnamon. Served cold, in a small bowl.",
+   "details_ar": [
+    "أرز وحليب كامل الدسم مطبوخ ببطء",
+    "يُقدَّم باردًا مع قرفة على الوجه",
+    "يُحفظ مبردًا"
+   ],
+   "details_en": [
+    "Rice and full-fat milk, cooked slowly",
+    "Served cold with cinnamon",
+    "Keep refrigerated"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "PVlhTAF6uu39LUEIsn63": {
+   "name_ar": "كاسات كريمة بالبستاشيو",
+   "name_en": "Pistachio Cream Cups",
+   "desc_ar": "كريمة باردة بطبقة بستاشيو كثيفة، مغطاة بفستق حلبي مجروش. نكهة الفستق الحقيقي، لا مجرد لون أخضر.",
+   "desc_en": "Chilled cream under a thick pistachio layer, finished with crushed Aleppo pistachio. Real nut flavour, not just the colour.",
+   "details_ar": [
+    "كريمة مخفوقة مع كريمة البستاشيو",
+    "فستق حلبي مجروش على الوجه",
+    "تُقدَّم باردة في كأس فردي"
+   ],
+   "details_en": [
+    "Whipped cream with pistachio cream",
+    "Crushed pistachio on top",
+    "Served chilled in a single cup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "5AUz5QRH4U1Tvmzutbp0": {
+   "name_ar": "سحلب",
+   "name_en": "Sahlab",
+   "desc_ar": "سحلب ساخن ثخين بالحليب، عليه قرفة وجوز هند ومكسرات. مشروب الشتاء الذي يدفئ اليدين قبل المعدة.",
+   "desc_en": "Hot, thick sahlab made with milk, topped with cinnamon, coconut and nuts. The drink that warms your hands before it reaches your stomach.",
+   "details_ar": [
+    "حليب ساخن مع مسحوق السحلب",
+    "قرفة وجوز هند ومكسرات على الوجه",
+    "يُقدَّم ساخنًا في كأس"
+   ],
+   "details_en": [
+    "Hot milk thickened with sahlab powder",
+    "Cinnamon, coconut and nuts on top",
+    "Served hot in a cup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "FSxQIUenLogiFBWwSVyC": {
+   "name_ar": "شاي الكرك",
+   "name_en": "Karak Tea",
+   "desc_ar": "شاي كرك بالحليب المبخّر والهيل، مغلي على النار حتى يكتسب لونه الطوبي. يُشرب صغيرًا وساخنًا.",
+   "desc_en": "Karak tea boiled with evaporated milk and cardamom until it turns brick-coloured. Small cup, very hot, drunk in one go.",
+   "details_ar": [
+    "شاي أسود مع حليب مبخّر وهيل",
+    "يُغلى على النار ويُقدَّم ساخنًا",
+    "يُقدَّم في كأس صغير"
+   ],
+   "details_en": [
+    "Black tea with evaporated milk and cardamom",
+    "Boiled and served hot",
+    "Served in a small cup"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "ikott3WUPfWWiPknAvqP": {
+   "name_ar": "قهوة تركي",
+   "name_en": "Turkish Coffee",
+   "desc_ar": "قهوة تركية مطحونة ناعمًا، تُغلى في الكنكة وتُقدَّم برغوتها. مُرّة وثقيلة، وتبقى على الطاولة ساعة.",
+   "desc_en": "Finely ground Turkish coffee, brought to the boil and served with its foam on top. Bitter, thick, and it keeps the table occupied long after the cup is empty.",
+   "details_ar": [
+    "بن مطحون ناعمًا جدًا يُغلى في الكنكة",
+    "تُقدَّم بالرغوة في فنجان صغير",
+    "السكر يُضاف حسب الطلب"
+   ],
+   "details_en": [
+    "Very finely ground coffee, boiled in a small pot",
+    "Served with foam in a small cup",
+    "Unsweetened unless requested"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  },
+  "vfPq63cLp94FkbW9fMjA": {
+   "name_ar": "نسكافيه",
+   "name_en": "Nescafé",
+   "desc_ar": "نسكافيه بالحليب، ساخنًا أو باردًا حسب الطلب. القهوة السريعة لمن لا يريد التفكير في اختيار.",
+   "desc_en": "Nescafé with milk, hot or iced as you like. The quick coffee for when nobody wants to think about it.",
+   "details_ar": [
+    "قهوة سريعة الذوبان مع الحليب",
+    "تُقدَّم ساخنة أو باردة",
+    "تُحلّى حسب الطلب"
+   ],
+   "details_en": [
+    "Instant coffee with milk",
+    "Served hot or iced",
+    "Sweetened to order"
+   ],
+   "confidence": "high",
+   "name_source": "existing"
+  }
+ }
+}

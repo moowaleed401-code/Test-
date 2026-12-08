@@ -1729,7 +1729,7 @@ function promoRotShow(i) {
   /* كل حاجة في نفس الفريم الواحد: الطبقة اللي كانت ظاهرة تختفي واللي بعدها تظهر،
      والنص بيتغيّر معاهم. مفيش transition ومفيش انتظار، فالطبق بيفضل ظاهر طول الوقت
      والأكل بس هو اللي بيتغيّر في لحظة واحدة. */
-  promoRotPaint(k, true);
+  promoRotPaint(k, false);
   next.classList.add('is-on');
   cur.classList.remove('is-on');
   promoRot.front = k;

@@ -12,9 +12,9 @@ SLOTS=LB.SLOTS
 CATS={'top':['sharqiya','feteer','fatayer','pizza'],
       'mid':['cakes','chocolate','western','nawashif'],
       'right':['nuts','pantry','drinks']}
-CUT={'cakes':'/downloads/image-edit-cakes-v3.png','drinks':'/downloads/image-edit-drinks.png'}
-for c in ('sharqiya','feteer','fatayer','pizza','chocolate','western','nawashif','nuts','pantry'):
-    CUT[c]='/downloads/image-edit-%s.png'%c
+CUT={'cakes':'/downloads/topview-cakes-r1.png'}
+for c in ('sharqiya','feteer','fatayer','pizza','chocolate','western','nawashif','nuts','pantry','drinks'):
+    CUT[c]='/downloads/topview-%s.png'%c
 OUTD='/downloads/hero-slots'; os.makedirs(OUTD,exist_ok=True)
 
 def item_arrays(slot,rgb,al,fill=0.92,cat=None):

@@ -19,9 +19,56 @@ function priceOf(p) {
   return money(p && p.price);
 }
 
+/* نسخة إنجليزي من نص المنيو: أسماء إنجليزي لو متسجلة، وأسماء الأقسام من قاموس الموقع. */
+function buildMenuContextEn(st) {
+  const tr = (x) => { try { return window.AnwarI18n.t(String(x || '')); } catch (e) { return String(x || ''); } };
+  const cats = (st.categories || []).filter(c => c && c.displayType !== 'offers');
+  const byCat = st.products || {};
+  const lines = [];
+  cats.forEach(c => {
+    const all = byCat[c.id] || [];
+    const items = all.filter(p => p && String(p.name || p.nameEn || '').trim());
+    lines.push('Section ' + tr(c.name || ''));
+    items.forEach(p => {
+      const nm = p.nameEn || p.name;
+      const pr = priceOf(p);
+      const ds = p.descriptionEn || p.description;
+      lines.push('- ' + nm + (pr ? ' — ' + pr : ' — price not recorded') + (ds ? ' | ' + String(ds).slice(0, 70) : ''));
+    });
+    if (!items.length && all.length) lines.push('  (' + all.length + ' items in this section, names and prices not recorded)');
+  });
+  let offers = (st.offers || []).filter(o => o && o.visible !== false);
+  if (!offers.length) {
+    const oc = (st.categories || []).filter(c => c && (c.displayType === 'offers' || (Array.isArray(c.offers) && c.offersStorage === 'embedded')))[0];
+    if (oc && Array.isArray(oc.offers)) offers = oc.offers;
+  }
+  if (offers.length) {
+    lines.push('Offers:');
+    offers.forEach(o => {
+      const nm = o.titleEn || tr(o.titleAr) || o.title || 'offer';
+      const pr = o.discountPrice ? money(o.discountPrice) : '';
+      const old = o.originalPrice ? money(o.originalPrice) : '';
+      lines.push('- ' + nm + (pr ? ' — ' + pr : '') + (old ? ' (was ' + old + ')' : ''));
+    });
+  }
+  const hero = st.heroSettings || {};
+  const links = hero.drawerLinks || {};
+  if (links.phone || links.whatsapp) {
+    lines.push('Contact: ' + [links.phone ? 'phone ' + links.phone : '', links.whatsapp ? 'whatsapp ' + links.whatsapp : ''].filter(Boolean).join(' — '));
+  }
+  const branches = ((hero.pages || {}).branches || {}).items || [];
+  if (branches.length) {
+    lines.push('Branches: ' + branches.slice(0, 6).map(b => (b.nameEn || b.name || b.title || '') + (b.addressEn || b.address ? ' — ' + (b.addressEn || b.address) : '')).join(' | '));
+  }
+  return lines.join('\n');
+}
+
 /* نص المنيو اللي بيتحط في تعليمات الموديل — من نفس liveState، صفر قراءات. */
 export function buildMenuContext(st) {
   st = st || {};
+  var _en = false;
+  try { _en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
+  if (_en) return buildMenuContextEn(st);
   const cats = (st.categories || []).filter(c => c && c.displayType !== 'offers');
   const byCat = st.products || {};
   const lines = [];

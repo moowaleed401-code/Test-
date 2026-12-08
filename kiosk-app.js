@@ -1992,7 +1992,7 @@ function sitePagesCfg() { return (liveState.heroSettings && liveState.heroSettin
 const PAGE_HERO_ART = {
   branches: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg',
   catering: 'img/pages/anwar-hero-catering-1600x680-2c3a6016.jpg',
-  social: 'img/pages/anwar-hero-social-2200x934-8d5da12a.png'
+  social: 'img/pages/anwar-hero-social-1600x680-428e00ae.png'
 };
 function sitePageCfg(name) {
   const p = sitePagesCfg()[name] || {};

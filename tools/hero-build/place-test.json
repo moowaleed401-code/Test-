@@ -1,0 +1,158 @@
+[
+ {
+  "top": {
+   "slot": "top",
+   "fill": 0.92,
+   "mode": "radius",
+   "item_px": [
+    413,
+    377
+   ],
+   "maxdim": 413,
+   "slot_rx": 424.7,
+   "ratio": 0.972
+  },
+  "mid": {
+   "slot": "mid",
+   "fill": 0.92,
+   "mode": "radius",
+   "item_px": [
+    247,
+    226
+   ],
+   "maxdim": 247,
+   "slot_rx": 257.4,
+   "ratio": 0.96
+  },
+  "right": {
+   "slot": "right",
+   "fill": 0.92,
+   "mode": "radius",
+   "item_px": [
+    297,
+    285
+   ],
+   "maxdim": 297,
+   "slot_rx": 314.3,
+   "ratio": 0.945
+  },
+  "file": "/downloads/place-radius-comp1-1925.png"
+ },
+ {
+  "top": {
+   "slot": "top",
+   "fill": 0.92,
+   "mode": "radius",
+   "item_px": [
+    415,
+    399
+   ],
+   "maxdim": 415,
+   "slot_rx": 424.7,
+   "ratio": 0.977
+  },
+  "mid": {
+   "slot": "mid",
+   "fill": 0.92,
+   "mode": "radius",
+   "item_px": [
+    247,
+    239
+   ],
+   "maxdim": 247,
+   "slot_rx": 257.4,
+   "ratio": 0.96
+  },
+  "right": {
+   "slot": "right",
+   "fill": 0.92,
+   "mode": "radius",
+   "item_px": [
+    297,
+    270
+   ],
+   "maxdim": 297,
+   "slot_rx": 314.3,
+   "ratio": 0.945
+  },
+  "file": "/downloads/place-radius-comp2-1925.png"
+ },
+ {
+  "top": {
+   "slot": "top",
+   "fill": 0.92,
+   "mode": "diameter",
+   "item_px": [
+    823,
+    755
+   ],
+   "maxdim": 823,
+   "slot_rx": 424.7,
+   "ratio": 1.938
+  },
+  "mid": {
+   "slot": "mid",
+   "fill": 0.92,
+   "mode": "diameter",
+   "item_px": [
+    494,
+    450
+   ],
+   "maxdim": 494,
+   "slot_rx": 257.4,
+   "ratio": 1.919
+  },
+  "right": {
+   "slot": "right",
+   "fill": 0.92,
+   "mode": "diameter",
+   "item_px": [
+    594,
+    571
+   ],
+   "maxdim": 594,
+   "slot_rx": 314.3,
+   "ratio": 1.89
+  },
+  "file": "/downloads/place-diameter-comp1-1925.png"
+ },
+ {
+  "top": {
+   "slot": "top",
+   "fill": 0.92,
+   "mode": "diameter",
+   "item_px": [
+    827,
+    798
+   ],
+   "maxdim": 827,
+   "slot_rx": 424.7,
+   "ratio": 1.947
+  },
+  "mid": {
+   "slot": "mid",
+   "fill": 0.92,
+   "mode": "diameter",
+   "item_px": [
+    494,
+    476
+   ],
+   "maxdim": 494,
+   "slot_rx": 257.4,
+   "ratio": 1.919
+  },
+  "right": {
+   "slot": "right",
+   "fill": 0.92,
+   "mode": "diameter",
+   "item_px": [
+    594,
+    539
+   ],
+   "maxdim": 594,
+   "slot_rx": 314.3,
+   "ratio": 1.89
+  },
+  "file": "/downloads/place-diameter-comp2-1925.png"
+ }
+]

@@ -69,3 +69,22 @@ html[lang="en"] #homeGrid .hg-card .hg-img{background:#E7E6E5!important}
 html[lang="en"] #view-home .home-promo .promo-banner,
 html[lang="en"] #view-home .home-promo .pr-rot,
 html[lang="en"] #page-menu #view-home .home-promo .promo-banner{background:#E7E6E5!important}
+
+/* ── صفحة المناسبات: الكارت كان بسكريم غامق وكلام أبيض — في الإنجليزي سكريم فاتح وكلام أخضر ── */
+html[lang="en"] #pgCatering .pg-occ{background:#E7E6E5!important}
+html[lang="en"] #pgCatering .pg-occ::after{background:linear-gradient(to top,rgba(231,230,229,.97) 0%,rgba(231,230,229,.88) 34%,rgba(231,230,229,.45) 66%,rgba(231,230,229,.10) 100%)!important}
+html[lang="en"] #pgCatering .pg-occ h3{color:#123A30!important;text-shadow:none!important}
+html[lang="en"] #pgCatering .pg-occ p{color:#3d5a51!important}
+
+/* ── صفحة تابعنا: كروت السوشيال كانت خضراء غامقة — في الإنجليزي بيضاء وكلام أخضر ── */
+html[lang="en"] #pgSocial .pg-sc{background:#fff!important;border-color:rgba(18,58,48,.18)!important;box-shadow:0 10px 24px rgba(18,58,48,.10)!important}
+html[lang="en"] #pgSocial .pg-sc::before{background:none!important}
+html[lang="en"] #pgSocial .pg-sc::after{border-color:rgba(18,58,48,.10)!important}
+html[lang="en"] #pgSocial .pg-sc h3{color:#123A30!important}
+html[lang="en"] #pgSocial .pg-sc .pg-hd{color:#3d5a51!important}
+/* أيقونات السوشيال: كانت دواير شفافة فاتحة على كارت غامق — على الأبيض بقى ليها قرص أخضر
+   عشان شعارات تيك توك وثريدز البيضة تبان */
+html[lang="en"] #pgSocial .pg-si{background:#123A30!important;border-color:rgba(18,58,48,.28)!important;box-shadow:0 0 0 7px rgba(18,58,48,.05)!important}
+html[lang="en"] #pgSocial .pg-sc a.ds-btn,
+html[lang="en"] #pgSocial .pg-sc .ds-btn.is-pending{color:#123A30!important;border-color:rgba(18,58,48,.55)!important}
+html[lang="en"] #pgSocial .pg-sc a.ds-btn:hover{background:#123A30!important;color:#fff!important;border-color:#123A30!important}

@@ -7879,7 +7879,7 @@ html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
    تمديد ولا باترن مرسوم. المنديل في نص الشمال واليمين فاضي للنص.
    الطبق في img/hero/plates/norm متظبّط على مركز المنديل: مركزه (١٩٩، ١٥٢.٦) في أصل
    ٧٨٠×٢٩٤ = نفس نسبة مركز المنديل في الصورة، فالاتنين بيتحركوا مع بعض في كل مقاس. */
-.promo-banner.pr-rot .pr-plate{background:url(img/promo/napkin.webp?v=20261208c2) no-repeat}
+.promo-banner.pr-rot .pr-plate{background:url(img/promo/napkin.webp?v=20261208c3) no-repeat}
 /* موبايل: الصورة أوسع من الشريط بـ٦px ومزحزحة ٣px يمين، فالمنديل بيبدأ جوه الشريط
    بـ٤px ومابيتقصش. الطبق مزحزح ٤.٥px بنفس المقدار عشان يفضل على مركز المنديل. */
 @media (max-width:520px){
@@ -7894,3 +7894,11 @@ html[lang="ar"] .pr-tag .pr-l{white-space:nowrap}
 }
 /* الظل بقى ظل تلامس محسوب جوه صور الأطباق نفسها، فمفيش فلتر هنا */
 .promo-banner.pr-rot .pr-plate img{filter:none!important}
+
+/* الانتقالة: الطبق والنص وحدة واحدة — ١٨٠ms fade out للاتنين مع بعض، التبديل وهما
+   مخفيين خالص، وبعدها ١٨٠ms fade in. ممنوع في أي لحظة يبان طبقين أو جملتين. */
+.promo-banner.pr-rot .pr-plate img{transition:opacity 180ms linear!important}
+.promo-banner.pr-rot .pr-copy{transition:opacity 180ms linear!important}
+.promo-banner.pr-rot.is-fading .pr-plate img,
+.promo-banner.pr-rot.is-fading .pr-copy{opacity:0!important}
+.promo-banner.pr-rot.is-fading .pr-tag{transition:none!important}

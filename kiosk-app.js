@@ -1603,18 +1603,18 @@ function renderHeroRotator(hero) {
 /* ── البانر الترويجي (بيظهر بس لو متفعّل وفيه صورة) ── */
 /* ═══ البانر السفلي: نفس خلفية Moo بالظبط + طبق بيتغيّر + كلام حقيقي ═══ */
 const PROMO_PLATES = {
-  'الحلويات الشرقية': 'img/hero/plates/norm/sharqiya.webp?v=20261208n16',
-  'فطير مشلتت': 'img/hero/plates/norm/feteer.webp?v=20261208n16',
-  'قوالب الكيك': 'img/hero/plates/norm/cakes.webp?v=20261208n16',
-  'تشكيلة شوكولاتة': 'img/hero/plates/norm/chocolate.webp?v=20261208n16',
-  'البيتزا': 'img/hero/plates/norm/pizza.webp?v=20261208n16',
-  'نواشف': 'img/hero/plates/norm/nawashif.webp?v=20261208n16',
-  'المكسرات': 'img/hero/plates/norm/nuts.webp?v=20261208n16',
-  'مواد غذائية': 'img/hero/plates/norm/pantry.webp?v=20261208n16',
-  'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n16',
-  'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n16',
-  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n16',
-  'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n16'
+  'الحلويات الشرقية': 'img/hero/plates/norm/sharqiya.webp?v=20261208n17',
+  'فطير مشلتت': 'img/hero/plates/norm/feteer.webp?v=20261208n17',
+  'قوالب الكيك': 'img/hero/plates/norm/cakes.webp?v=20261208n17',
+  'تشكيلة شوكولاتة': 'img/hero/plates/norm/chocolate.webp?v=20261208n17',
+  'البيتزا': 'img/hero/plates/norm/pizza.webp?v=20261208n17',
+  'نواشف': 'img/hero/plates/norm/nawashif.webp?v=20261208n17',
+  'المكسرات': 'img/hero/plates/norm/nuts.webp?v=20261208n17',
+  'مواد غذائية': 'img/hero/plates/norm/pantry.webp?v=20261208n17',
+  'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n17',
+  'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n17',
+  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n17',
+  'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n17'
 };
 const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };
@@ -1723,6 +1723,7 @@ async function promoRotShow(i) {
   const next = imgs[1 - promoRot.front], cur = imgs[promoRot.front];
   promoRot.busy = true;
   try {
+    /* ١) الصورة الجديدة تتحمّل وتتفكّ قبل أي حركة، فمفيش لحظة صورة ناقصة */
     if (next.getAttribute('src') !== s.plate) {
       next.classList.remove('is-on');
       next.src = s.plate;
@@ -1732,15 +1733,22 @@ async function promoRotShow(i) {
         await new Promise((res) => { next.onload = res; next.onerror = res; });
       }
     }
+    /* ٢) الشريحة كلها (الطبق والنص) تختفي مع بعض في ١٨٠ms */
+    root.classList.add('is-fading');
+    await new Promise((r) => setTimeout(r, 190));
+    /* ٣) والاتنين مخفيين: تبديل واحد. مستحيل يبان طبقين أو جملتين */
+    next.style.zIndex = '2';
+    cur.style.zIndex = '1';
+    next.classList.add('is-on');
+    cur.classList.remove('is-on');
+    promoRot.front = 1 - promoRot.front;
+    promoRot.idx = k;
+    promoRotPaint(k, true);
+    void root.offsetWidth;
+    /* ٤) ترجع تظهر مع بعض بنفس ١٨٠ms */
+    root.classList.remove('is-fading');
+    await new Promise((r) => setTimeout(r, 190));
   } finally { promoRot.busy = false; }
-  next.style.zIndex = '2';
-  cur.style.zIndex = '1';
-  next.classList.add('is-on');
-  if (promoRot.hideTimer) clearTimeout(promoRot.hideTimer);
-  promoRot.hideTimer = setTimeout(() => { cur.classList.remove('is-on'); }, 1000);
-  promoRot.front = 1 - promoRot.front;
-  promoRot.idx = k;
-  promoRotPaint(k);
 }
 function promoRotBuild(el, slides) {
   promoRotStop();

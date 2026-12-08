@@ -185,6 +185,7 @@
     'الأقسام عندنا': 'Our categories',
     'الكاترينج عندنا للمناسبات.': 'We cater for occasions.',
     'الكاترينج': 'Catering',
+    'الكاترينج': 'Catering',
     'درهم': 'AED',
     'على السريع كده: الحد': 'Quick note: the limit',
     'سؤال في الدقيقة. استنى نص دقيقة وجرّب تاني — وهجاوبك دلوقتي من المنيو.': 'questions a minute. Wait half a minute and try again, and I will answer from the menu now.',

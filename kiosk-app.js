@@ -814,7 +814,7 @@ function renderGalleryView(wrap, images, options = {}) {
 
     if (isOffers && !item.photoOnly) {
       const title = item.titleAr || item.titleEn || '';
-      const desc = item.descriptionAr || item.description || '';
+      const desc = descFor(item);
       const price = item.discountPrice ?? '';
       const old = item.originalPrice ?? '';
       const pct = offerDiscountPercentPublic(item);
@@ -1186,7 +1186,7 @@ function openItemSheet(id) {
   const sizesBox = el.querySelector('.is-sizes');
   if (sizesBox) sizesBox.hidden = !sizesBox.innerHTML.trim();
   const descEl = el.querySelector('.is-desc');
-  const desc = item.description || item.descriptionAr || '';
+  const desc = descFor(item);
   descEl.textContent = desc;
   descEl.hidden = !desc;
 

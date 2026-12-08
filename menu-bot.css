@@ -13,27 +13,28 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 48px;
-  padding: 0 16px 0 14px;
+  height: 42px;
+  padding: 0 13px 0 11px;
+  opacity: .9;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(135deg, #a11a20, #8c0f14);
   color: #fff;
   font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(140, 15, 20, .32), 0 2px 6px rgba(0, 0, 0, .18);
   transition: transform .18s cubic-bezier(.22, .61, .36, 1), box-shadow .18s;
   -webkit-tap-highlight-color: transparent;
 }
-.anwar-bot-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(140, 15, 20, .38); }
+.anwar-bot-btn:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(140, 15, 20, .38); }
 .anwar-bot-btn:active { transform: translateY(0) scale(.98); }
 .anwar-bot-btn:focus-visible { outline: 3px solid rgba(160, 26, 32, .35); outline-offset: 3px; }
 .anwar-bot-btn-ico { display: inline-flex; }
-.anwar-bot-btn-ico svg { width: 22px; height: 22px; }
+.anwar-bot-btn-ico svg { width: 19px; height: 19px; }
 .anwar-bot-btn.is-open .anwar-bot-btn-txt { display: none; }
-.anwar-bot-btn.is-open { padding: 0; width: 48px; justify-content: center; }
+.anwar-bot-btn.is-open { padding: 0; width: 42px; justify-content: center; }
 
 /* نبضة خفيفة أول ما الصفحة تفتح — بتلفت النظر مرة واحدة وبتقف */
 .anwar-bot-btn::after {
@@ -57,7 +58,7 @@
 
 .anwar-bot-panel {
   position: fixed;
-  inset-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
+  inset-block-end: calc(76px + env(safe-area-inset-bottom, 0px));
   inset-inline-start: 16px;
   z-index: 2147482001;
   display: none;

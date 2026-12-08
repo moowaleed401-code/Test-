@@ -1674,7 +1674,12 @@ function promoRotFit(tag) {
   tag.style.fontSize = size + 'px';
 }
 function promoRotFitAll(tag) {
-  if (!tag || !promoRot.slides.length) return;
+  /* المقاس بقى من الـCSS لكل مقاس شاشة، فمفيش تصغير ولا مقاس مكتوب من الجافاسكريبت */
+  if (!tag) return;
+  promoRot.fs = '';
+  tag.style.fontSize = '';
+  return;
+  if (!promoRot.slides.length) return;
   const keep = tag.textContent;
   let min = Infinity;
   promoRot.slides.forEach((s) => {
@@ -1713,6 +1718,13 @@ function promoRotPaint(i, instant) {
   const apply = () => {
     tag.innerHTML = promoTwoLines(s.tag || '');
     tag.style.fontSize = promoRot.fs || '';
+    tag.classList.remove('wrap-natural');
+    /* لو السطر اللي اتقسم مش داخل في العمود، نلغي القسمة ونسيبه يلف طبيعي بدل ما يطلع بره الشاشة */
+    const avail = tag.parentElement ? tag.parentElement.clientWidth : tag.clientWidth;
+    if (avail > 20 && tag.scrollWidth > avail + 2) {
+      tag.innerHTML = tag.innerHTML.replace(/<br>/g, ' ');
+      tag.classList.add('wrap-natural');
+    }
     tag.classList.add('is-in');
   };
   if (promoRot.textTimer) { clearTimeout(promoRot.textTimer); promoRot.textTimer = null; }
@@ -1745,7 +1757,7 @@ async function promoRotShow(i) {
   cur.style.zIndex = '1';
   next.classList.add('is-on');
   if (promoRot.hideTimer) clearTimeout(promoRot.hideTimer);
-  promoRot.hideTimer = setTimeout(() => { cur.classList.remove('is-on'); }, 1000);
+  promoRot.hideTimer = setTimeout(() => { cur.classList.remove('is-on'); }, 520);
   promoRot.front = 1 - promoRot.front;
   promoRot.idx = k;
   promoRotPaint(k);

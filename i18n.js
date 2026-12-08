@@ -665,7 +665,24 @@
     [/^الصورة\s+(\d+)$/, 'Photo $1'],
     [/^(\d+)\s*صورة$/, function (m) { return m[1] === '1' ? '1 photo' : m[1] + ' photos'; }],
     [/^(\d+)\s*يوم\s+(\d{2}:\d{2}:\d{2})$/, '$1d $2'],
-    [/^(.+?)\s*·\s*(\d+)\s*صنف$/, '$1 · $2 items']
+    [/^(.+?)\s*·\s*(\d+)\s*صنف$/, '$1 · $2 items'],
+    [/^(\d+)\s*ظاهر للزوار$/, '$1 visible to visitors'],
+    [/^من\s+(\d+)\s*عرض$/, 'of $1 offers'],
+    [/^منذ\s+(\d+)\s*دقيقة$/, function (m) { return m[1] === '1' ? '1 minute ago' : m[1] + ' minutes ago'; }],
+    [/^منذ\s+(\d+)\s*ساعة$/, function (m) { return m[1] === '1' ? '1 hour ago' : m[1] + ' hours ago'; }],
+    [/^منذ\s+(\d+)\s*يوم$/, function (m) { return m[1] === '1' ? '1 day ago' : m[1] + ' days ago'; }],
+    [/^منذ\s+لحظات$/, 'just now'],
+    [/^قسم أصناف\s*\((\d+)\s*قسم فرعي\)$/, 'Item section ($1 sub-sections)'],
+    [/^صورة\s+(\d+)$/, 'Image $1'],
+    [/^(\d+)\s*صورة مستخدمة حالي\u064bا$/, '$1 images in use'],
+    [/^(\d+)\s*صنف عنده سعر$/, '$1 items have a price'],
+    [/^(\d+)\s*صنف يحتاج مراجعة السعر$/, '$1 items need a price review'],
+    [/^(\d+)\s*قسم$/, function (m) { return m[1] === '1' ? '1 section' : m[1] + ' sections'; }],
+    [/^صنف:\s*(.+)$/, 'Item: $1'],
+    [/^قسم:\s*(.+)$/, 'Section: $1'],
+    [/^بانر:\s*(.+)$/, 'Banner: $1'],
+    [/^معرض:\s*(.+)$/, 'Gallery: $1'],
+    [/^صنف • ظاهر$/, 'Item • visible']
   ];
 
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }

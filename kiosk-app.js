@@ -615,7 +615,7 @@ function buildProductCard(item, eager = false) {
   }
 
   let extras = '';
-  if (item.sizes && item.sizes.length) extras += `<div class="prod-sizes">${item.sizes.map(s => `<span class="prod-size-chip">${escapeHtml(s)}</span>`).join('')}</div>`;
+  if (item.sizes && item.sizes.length) extras += `<div class="prod-sizes">${item.sizes.map(s => `<span class="prod-size-chip">${escapeHtml(sizeNameFor(s))}</span>`).join('')}</div>`;
   if (item.flavors && item.flavors.length) extras += `<div class="prod-flavors">${item.flavors.map(f => `<span class="prod-flavor-chip">${escapeHtml(f)}</span>`).join('')}</div>`;
   const _d = descFor(item);
   if (_d) extras += `<div class="prod-note">${escapeHtml(_d)}</div>`;
@@ -1178,7 +1178,7 @@ function openItemSheet(id) {
     : '';
 
   let chips = '';
-  if (item.sizes && item.sizes.length) chips += `<div class="prod-sizes">${item.sizes.map(x => `<span class="prod-size-chip">${escapeHtml(x)}</span>`).join('')}</div>`;
+  if (item.sizes && item.sizes.length) chips += `<div class="prod-sizes">${item.sizes.map(x => `<span class="prod-size-chip">${escapeHtml(sizeNameFor(x))}</span>`).join('')}</div>`;
   if (item.flavors && item.flavors.length) chips += `<div class="prod-flavors">${item.flavors.map(x => `<span class="prod-flavor-chip">${escapeHtml(x)}</span>`).join('')}</div>`;
   if (item.manaeshTypes && item.manaeshTypes.length) chips += `<div class="manaesh-types">${item.manaeshTypes.map(x => `<span class="manaesh-chip">${escapeHtml(x)}</span>`).join('')}</div>`;
   el.querySelector('.is-chips').innerHTML = chips;
@@ -1251,7 +1251,7 @@ function openProduct(id) {
   }
 
   let chipsHtml = '';
-  if (item.sizes && item.sizes.length) chipsHtml += `<div class="prod-sizes">${item.sizes.map(s => `<span class="prod-size-chip">${escapeHtml(s)}</span>`).join('')}</div>`;
+  if (item.sizes && item.sizes.length) chipsHtml += `<div class="prod-sizes">${item.sizes.map(s => `<span class="prod-size-chip">${escapeHtml(sizeNameFor(s))}</span>`).join('')}</div>`;
   if (item.flavors && item.flavors.length) chipsHtml += `<div class="prod-flavors">${item.flavors.map(f => `<span class="prod-flavor-chip">${escapeHtml(f)}</span>`).join('')}</div>`;
   if (item.manaeshTypes && item.manaeshTypes.length) chipsHtml += `<div class="manaesh-types">${item.manaeshTypes.map(t => `<span class="manaesh-chip">${escapeHtml(t)}</span>`).join('')}</div>`;
   document.getElementById('pd-chips').innerHTML = chipsHtml;
@@ -2513,7 +2513,7 @@ function descFor(item) {
   return item.descriptionAr || item.description || '';
 }
 function sizeNameFor(sp) {
-  const raw = (sp && sp.name) ? String(sp.name) : '';
+  const raw = (typeof sp === 'string') ? sp : ((sp && sp.name) ? String(sp.name) : '');
   if (!_isEn() || !raw) return raw;
   const n = raw.trim();
   const m = n.match(/^\u0643\u064a\u0644\u0648\s+([\d.]+)$/);

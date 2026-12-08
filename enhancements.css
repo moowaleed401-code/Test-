@@ -7667,7 +7667,11 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 /* الكارت */
 #pgSocial .pg-sc{
   position:relative; isolation:isolate;
-  background:var(--fs-g);
+  background:
+    linear-gradient(148deg,
+      color-mix(in srgb, var(--tint,#174648) var(--tint-a,12%), #174648) 0%,
+      #174648 54%,
+      color-mix(in srgb, var(--tint,#174648) 6%, #10393b) 100%);
   border:1px solid rgba(254,199,78,.30);
   border-radius:20px;
   padding:clamp(26px,3.2vw,36px) clamp(14px,1.8vw,22px) clamp(20px,2.4vw,26px);
@@ -7708,7 +7712,8 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   transition:box-shadow .26s, border-color .26s;
 }
 #pgSocial .pg-sc:hover .pg-si{ border-color:rgba(254,199,78,.7); box-shadow:0 0 0 8px rgba(254,199,78,.08); }
-#pgSocial .pg-si svg{ width:30px; height:30px; display:block; stroke:var(--fs-y); }
+#pgSocial .pg-si svg{ width:30px; height:30px; display:block; }
+#pgSocial .pg-si{ background:rgba(255,255,255,.055)!important; }
 
 /* الاسم بالحرف الكاليجرافي، والمعرّف بذهب هادي */
 #pgSocial .pg-sc h3{

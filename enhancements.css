@@ -7842,26 +7842,29 @@ html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
 /* هيرو المناسبات: الرسمة فيها الكلمة، فالكتابة فوقها متخفية بصريًا وموجودة للبحث */
 #pgCatering .pg-hero.hide-copy .pg-copy{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 
-/* ── البانر السفلي: مقاس ومكان لكل مقاس شاشة، ومتسنتر رأسيًا ── */
-.pr-copy{left:42%;right:3%;top:0;bottom:0;height:auto;justify-content:center;align-items:center;text-align:center;padding-top:0}
-.pr-plate{left:0;width:40%;top:-4%;height:108%}
-.pr-tag{font-size:27px;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+/* ── البانر السفلي: الطبق متقفل على عموده، والتكست على وش ירוק هادي ── */
+.promo-banner.pr-rot{position:relative}
+.pr-plate{left:0;width:42%;max-width:42%;top:-6%;height:112%;overflow:hidden}
+.pr-copy{left:46%;right:2%;top:0;bottom:0;height:auto;justify-content:center;align-items:center;text-align:center;padding-top:0;isolation:isolate}
+.pr-copy::before{content:"";position:absolute;inset:-14% -4% -14% -22%;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,54,40,0) 0%,rgba(9,54,40,.45) 26%,rgba(9,54,40,.72) 62%,rgba(9,54,40,.78) 100%)}
+.pr-tag{position:relative;z-index:1;font-size:27px;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
 .pr-tag .pr-l{white-space:nowrap}
 .pr-tag.wrap-natural .pr-l{white-space:normal}
-html[lang="en"] .pr-copy{left:42%;right:3%}
+html[lang="en"] .pr-copy{left:46%;right:2%}
 html[lang="en"] .pr-tag{font-size:23px;letter-spacing:-0.01em}
 @media (max-width:520px){.promo-banner.pr-rot{aspect-ratio:1.45/1}}
 @media (min-width:521px){
-  .pr-copy{left:47%;right:3%}
-  .pr-plate{left:2%;width:44%;top:-6%;height:112%}
-  .pr-tag{font-size:46px}
-  html[lang="en"] .pr-copy{left:47%;right:3%}
-  html[lang="en"] .pr-tag{font-size:34px}
+  .pr-copy{left:52%;right:2%}
+  .pr-plate{width:48%;max-width:48%}
+  .pr-tag{font-size:56px}
+  html[lang="en"] .pr-copy{left:52%;right:2%}
+  html[lang="en"] .pr-tag{font-size:40px}
 }
 @media (min-width:1101px){
   .pr-copy{left:48%;right:2%}
-  .pr-plate{left:2%;width:38%;top:-6%;height:112%}
-  .pr-tag{font-size:64px}
+  .pr-plate{width:44%;max-width:44%}
+  .pr-tag{font-size:72px}
   html[lang="en"] .pr-copy{left:48%;right:2%}
-  html[lang="en"] .pr-tag{font-size:44px}
+  html[lang="en"] .pr-tag{font-size:46px}
 }

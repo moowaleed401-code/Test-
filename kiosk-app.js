@@ -2017,7 +2017,8 @@ const PG_SOCIAL_ART = {
   tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 4v9.6a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14.1 4c.3 2.6 2.1 4.4 4.7 4.6"/></svg>',
   snapchat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.7c-2.9 0-4.5 1.9-4.5 4.5 0 .9.1 1.6.1 2.2-.6.3-1.3.1-1.8-.2-.5-.3-1 .2-.7.8.4.8 1.2 1.4 2.1 1.7.4.2.5.5.3.9-.5 1.1-1.4 1.9-2.7 2.2-.4.1-.4.6 0 .7.6.3 1.3.4 1.9.5.2.5.3.9.8 1 .6.1 1.3-.1 2-.1.6 0 .9.3 1.3.7.4.4 1.2.6 2 .6s1.5-.2 2-.6c.4-.4.7-.7 1.3-.7.7 0 1.4.2 2 .1.5-.1.6-.5.8-1 .6-.1 1.3-.2 1.9-.5.4-.1.4-.6 0-.7-1.3-.3-2.2-1.1-2.7-2.2-.2-.4-.1-.7.3-.9.9-.3 1.7-.9 2.1-1.7.3-.6-.2-1.1-.7-.8-.5.3-1.2.5-1.8.2 0-.6.1-1.3.1-2.2 0-2.6-1.6-4.5-4.5-4.5z"/></svg>,
   threads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.9" cy="12" r="4.2"/><path d="M16.1 12v1.7a2.2 2.2 0 0 0 4.4 0V12a8.6 8.6 0 1 0-3.4 6.9"/></svg>',
-  talabat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><path d="M10.2 7.9v7.2a1.7 1.7 0 0 0 1.7 1.7h1.1"/><path d="M8.3 10.2h5.4"/><circle cx="14.6" cy="8" r=".95" fill="currentColor" stroke="none"/></svg>''
+  talabat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><path d="M10.2 7.9v7.2a1.7 1.7 0 0 0 1.7 1.7h1.1"/><path d="M8.3 10.2h5.4"/><circle cx="14.6" cy="8" r=".95" fill="currentColor" stroke="none"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.8 20.2l1.3-4.2A8.2 8.2 0 1 1 20.2 11.7z"/><path d="M9.3 8.5c.3-.1.6 0 .8.3l.6 1.1c.1.2.1.5-.1.7l-.5.5c.5.9 1.2 1.6 2.1 2.1l.5-.5c.2-.2.5-.2.7-.1l1.1.6c.3.2.4.5.3.8-.2.6-.8 1-1.4 1-2.4 0-4.4-2-4.4-4.4 0-.6.4-1.2 1-1.4z"/>''
 };
 function siteSocials() {
   return Array.from(document.querySelectorAll('#navDrawerSocial a.ds-social')).map(a => {
@@ -2065,19 +2066,35 @@ function renderCateringPage(p) {
   if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   return h + '</div>';
 }
-/* ثريد وطلبات: الكروت جاهزة، واللينكات لسه من المومو — مفيش لينك متخمّن */
+/* لينكات المومو نفسه — بتتستخدم زي ما هي على الصفحة */
+const SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com/share/1GuWtZqcrY/',
+  instagram: 'https://www.instagram.com/anwarlebanon_bakery?igsh=Ynk2NzFobnBjNTB0',
+  tiktok: 'https://www.tiktok.com/@anwarlebanon?_r=1&_t=ZS-93tVNM4qtjp',
+  snapchat: 'https://www.snapchat.com/add/anwarlebanon?share_id=r_ux18DiS8g&locale=ar-EG'
+};
+const SOCIAL_SUBS = {
+  facebook: { text: 'مخبز وحلويات أنوار لبنان', full: 'مخبز وحلويات أنوار لبنان - Anwar Lebanon Bakery & Sweets' },
+  instagram: { text: 'anwarlebanon_bakery' },
+  tiktok: { text: 'anwarlebanon' },
+  snapchat: { text: 'anwarlebanon' }
+};
 const EXTRA_SOCIAL = [
-  { kind: 'threads', name: 'ثريد', handle: '', href: '' },
-  { kind: 'talabat', name: 'طلبات', handle: '', href: '' }
+  { kind: 'talabat', name: 'طلبات', href: 'https://www.talabat.com/ar/uae/restaurant/788269/anwar-lebanon-bakery-and-sweets-qidfa?aid=3899' },
+  { kind: 'threads', name: 'ثريد', handle: 'anwarlebanon_bakery', href: 'https://www.threads.com/@anwarlebanon_bakery', dir: 'ltr' },
+  { kind: 'whatsapp', name: 'واتساب', handle: '+971 50 708 2056', href: 'https://wa.me/971507082056', cta: 'اتصال واتساب', dir: 'ltr' }
 ];
 function socialCard(s) {
   const art = PG_SOCIAL_ART[s.kind];
   const ic = art ? `<div class="pg-si" role="img" aria-label="${escapeHtml(s.name)}">${art}</div>`
                  : `<div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div>`;
-  const cta = s.href
-    ? `<a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a>`
+  const href = SOCIAL_LINKS[s.kind] || s.href || '';
+  const sub = SOCIAL_SUBS[s.kind] || { text: s.handle || '' };
+  const dir = s.dir || (/[\u0600-\u06FF]/.test(sub.text) ? 'rtl' : 'ltr');
+  const cta = href
+    ? `<a class="ds-btn ds-btn--primary" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.cta || 'تابعنا')}</a>`
     : `<span class="ds-btn ds-btn--primary is-pending" aria-disabled="true">تابعنا</span>`;
-  return `<article class="pg-sc"><div class="pg-si-wrap">${ic}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p>${cta}</article>`;
+  return `<article class="pg-sc"><div class="pg-si-wrap">${ic}</div><div class="pg-sc-t"><h3>${escapeHtml(s.name)}</h3><p class="pg-hd" dir="${dir}"${sub.full ? ` title="${escapeHtml(sub.full)}"` : ''}>${escapeHtml(sub.text)}</p></div>${cta}</article>`;
 }
 function renderSocialPage(p) {
   const dl = (liveState.heroSettings || {}).drawerLinks || {};

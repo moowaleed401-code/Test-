@@ -7756,3 +7756,21 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   #pgSocial .pg-sc,#pgSocial .pg-si,#pgSocial .pg-sc::before,#pgSocial .pg-sc::after{ transition:none; }
   #pgSocial .pg-sc:hover{ transform:none; }
 }
+
+/* نص الكارت في عمود، والكارت الأخير لو جه لوحده ياخد السطر كله كشريط تواصل */
+#pgSocial .pg-sc-t{ display:flex; flex-direction:column; align-items:center; min-width:0; width:100%; }
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd){
+  flex:0 0 100%!important;
+  flex-direction:row!important; align-items:center; justify-content:flex-start!important;
+  gap:clamp(12px,1.8vw,20px);
+  padding:clamp(16px,2vw,20px) clamp(16px,2.4vw,26px);
+  text-align:right;
+}
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) .pg-si-wrap{ flex:0 0 auto; }
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) .pg-sc-t{ align-items:flex-start; text-align:right; }
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) h3{ margin:0 0 2px; }
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) .pg-hd{ margin:0!important; text-align:right!important; }
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) a.ds-btn,
+#pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd) .ds-btn.is-pending{
+  margin-top:0!important; margin-inline-start:auto!important; flex:0 0 auto;
+}

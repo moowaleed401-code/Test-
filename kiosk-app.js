@@ -2010,6 +2010,15 @@ function sitePageAvailable(name) {
   if (name === 'catering') return !!((p.occasions || []).length || (p.packages || []).length);
   return true;
 }
+/* أيقونات المنصّات: خطوط ذهبية رفيعة بدل الدواير الملوّنة */
+const PG_SOCIAL_ART = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r=".95" fill="currentColor" stroke="none"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.4 4.5h-1.7a2.9 2.9 0 0 0-2.9 2.9v12.1"/><path d="M8.4 10.2h6.8"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 4v9.6a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14.1 4c.3 2.6 2.1 4.4 4.7 4.6"/></svg>',
+  snapchat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.7c-2.9 0-4.5 1.9-4.5 4.5 0 .9.1 1.6.1 2.2-.6.3-1.3.1-1.8-.2-.5-.3-1 .2-.7.8.4.8 1.2 1.4 2.1 1.7.4.2.5.5.3.9-.5 1.1-1.4 1.9-2.7 2.2-.4.1-.4.6 0 .7.6.3 1.3.4 1.9.5.2.5.3.9.8 1 .6.1 1.3-.1 2-.1.6 0 .9.3 1.3.7.4.4 1.2.6 2 .6s1.5-.2 2-.6c.4-.4.7-.7 1.3-.7.7 0 1.4.2 2 .1.5-.1.6-.5.8-1 .6-.1 1.3-.2 1.9-.5.4-.1.4-.6 0-.7-1.3-.3-2.2-1.1-2.7-2.2-.2-.4-.1-.7.3-.9.9-.3 1.7-.9 2.1-1.7.3-.6-.2-1.1-.7-.8-.5.3-1.2.5-1.8.2 0-.6.1-1.3.1-2.2 0-2.6-1.6-4.5-4.5-4.5z"/></svg>,
+  threads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.9" cy="12" r="4.2"/><path d="M16.1 12v1.7a2.2 2.2 0 0 0 4.4 0V12a8.6 8.6 0 1 0-3.4 6.9"/></svg>',
+  talabat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><path d="M10.2 7.9v7.2a1.7 1.7 0 0 0 1.7 1.7h1.1"/><path d="M8.3 10.2h5.4"/><circle cx="14.6" cy="8" r=".95" fill="currentColor" stroke="none"/></svg>''
+};
 function siteSocials() {
   return Array.from(document.querySelectorAll('#navDrawerSocial a.ds-social')).map(a => {
     const icon = a.querySelector('.social-mini-icon');
@@ -2056,9 +2065,23 @@ function renderCateringPage(p) {
   if ((p.packages || []).length) h += pgSection2('PACKAGES', 'Choose your tray') + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? '<span class="pg-tag">MOST POPULAR</span>' : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   return h + '</div>';
 }
+/* ثريد وطلبات: الكروت جاهزة، واللينكات لسه من المومو — مفيش لينك متخمّن */
+const EXTRA_SOCIAL = [
+  { kind: 'threads', name: 'ثريد', handle: '', href: '' },
+  { kind: 'talabat', name: 'طلبات', handle: '', href: '' }
+];
+function socialCard(s) {
+  const art = PG_SOCIAL_ART[s.kind];
+  const ic = art ? `<div class="pg-si" role="img" aria-label="${escapeHtml(s.name)}">${art}</div>`
+                 : `<div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div>`;
+  const cta = s.href
+    ? `<a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a>`
+    : `<span class="ds-btn ds-btn--primary is-pending" aria-disabled="true">تابعنا</span>`;
+  return `<article class="pg-sc"><div class="pg-si-wrap">${ic}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p>${cta}</article>`;
+}
 function renderSocialPage(p) {
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${siteSocials().map(s => `<article class="pg-sc"><div class="pg-si ds-social" role="img" aria-label="${escapeHtml(s.name)}">${s.icon}</div><h3>${escapeHtml(s.name)}</h3><p class="pg-hd">${escapeHtml(s.handle)}</p><a class="ds-btn ds-btn--primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">تابعنا</a></article>`).join('')}</div>`;
+  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${[...siteSocials(), ...EXTRA_SOCIAL].map(socialCard).join('')}</div>`;
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;
   const rows = [];
   if (dl.phone) rows.push(`<p class="pg-brow">${PG_ICON.ph}<a href="tel:${escapeHtml(dl.phone)}" dir="ltr">${escapeHtml(dl.phone)}</a></p>`);

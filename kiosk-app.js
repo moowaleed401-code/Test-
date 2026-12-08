@@ -2051,8 +2051,33 @@ function pageHeroCopy(name, p) {
   return o;
 }
 function L2(en, ar) { return _isEn() ? en : ar; }
+const SECTION_EN = {
+  'بقلاوة': "Baklava",
+  'عش البلبل': "Bird's Nest",
+  'كنافة': "Kunafa",
+  'حلويات شرقية مقلية': "Fried Levantine sweets",
+  'هريسة وبسبوسة': "Harissa & Basbousa",
+  'مشكل حلويات شرقية': "Mixed Levantine sweets",
+  'بيتزا الجبنة': "Cheese pizza",
+  'بيتزا اللحوم': "Meat pizza",
+  'بيتزا الدجاج': "Chicken pizza",
+  'بيتزا السجق واللحوم الباردة': "Sausage & cold cuts pizza",
+  'بيتزا السي فود': "Seafood pizza",
+  'بيتزا الخضار': "Veggie pizza",
+  'بيتزا مميزة ومشكلة': "Special & mixed pizza",
+  'بيتزا حلوة': "Sweet pizza",
+  'الفطاير السادة والحلوة': "Plain & sweet fateer",
+  'فطاير الأجبان': "Cheese fateer",
+  'فطاير اللحوم': "Meat fateer",
+  'فطاير الدجاج': "Chicken fateer",
+  'فطاير الأسماك': "Fish fateer",
+  'المشروبات': "Drinks",
+  'كاسات الكريمة': "Cream cups",
+  'تحالي شرقية': "Levantine sweets"
+};
 function tr(str) {
   if (!_isEn() || !str) return str;
+  if (SECTION_EN[String(str).trim()]) return SECTION_EN[String(str).trim()];
   try { var v = window.AnwarI18n && window.AnwarI18n.t ? window.AnwarI18n.t(str) : null; return v || str; } catch (e) { return str; }
 }
 function pgHero(p) {

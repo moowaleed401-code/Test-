@@ -250,11 +250,11 @@ html,body{height:auto!important}
 
 /* 20) تجربة (Moo، ٧ ديسمبر): خانة البحث في الشريط بنفس طول الشيبس */
 #view-home .hb-chips .home-search .home-search-box{height:56px!important;border-radius:999px!important}
-#view-home .hb-chips .home-search .home-search-box input{font-size:15px!important;height:100%!important}
+#view-home .hb-chips .home-search .home-search-box input{font-size:16px!important;height:100%!important}
 #view-home .hb-chips .home-search .home-search-box .hsb-ic svg{width:18px!important;height:18px!important}
 @media(max-width:600px){
   #view-home .hb-chips .home-search .home-search-box{height:48px!important}
-  #view-home .hb-chips .home-search .home-search-box input{font-size:14px!important}
+  #view-home .hb-chips .home-search .home-search-box input{font-size:16px!important}
   #view-home .hb-chips .home-search .home-search-box .hsb-ic svg{width:17px!important;height:17px!important}
 }
 
@@ -277,7 +277,7 @@ html,body{height:auto!important}
   #view-home .hb-chip.hb-search{width:48px!important;height:44px!important}
   #view-home .hb-chip.hb-search svg{width:20px!important;height:20px!important}
   #view-home .hb-chips .home-search .home-search-box{height:44px!important}
-  #view-home .hb-chips .home-search .home-search-box input{font-size:14px!important}
+  #view-home .hb-chips .home-search .home-search-box input{font-size:16px!important}
   #view-home .hb-chips .home-search .home-search-box .hsb-ic svg{width:17px!important;height:17px!important}
 }
 

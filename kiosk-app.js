@@ -1608,12 +1608,12 @@ const PROMO_PLATES = {
   'قوالب الكيك': 'img/hero/plates/norm/cakes.webp?v=20261208n18',
   'تشكيلة شوكولاتة': 'img/hero/plates/norm/chocolate.webp?v=20261208n18',
   'البيتزا': 'img/hero/plates/norm/pizza.webp?v=20261208n18',
-  'نواشف': 'img/hero/plates/norm/nawashif.webp?v=20261208n18',
-  'المكسرات': 'img/hero/plates/norm/nuts.webp?v=20261208n18',
+  'نواشف': 'img/hero/plates/norm/nawashif.webp?v=20261208n20',
+  'المكسرات': 'img/hero/plates/norm/nuts.webp?v=20261208n20',
   'مواد غذائية': 'img/hero/plates/norm/pantry.webp?v=20261208n18',
-  'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n18',
+  'عروضنا': 'img/hero/plates/norm/offers.webp?v=20261208n20',
   'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n18',
-  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n19',
+  'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n20',
   'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n18'
 };
 const PROMO_ROT_INTERVAL = 7500;

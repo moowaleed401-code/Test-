@@ -1644,6 +1644,8 @@ function promoRotFit(tag) {
   if (!box) return;
   const avail = box.clientWidth;
   if (!(avail > 20)) return;
+  /* البانر بقى سطرين بخط أكبر من الـCSS، فمفيش تصغير تلقائي لسطر واحد */
+  if (!promoRotNarrow.matches) { tag.style.fontSize = ''; return; }
   tag.style.fontSize = '';
   const base = parseFloat(getComputedStyle(tag).fontSize) || 12;
   if (!promoRotNarrow.matches) {

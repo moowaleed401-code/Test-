@@ -1595,15 +1595,15 @@ const PROMO_PLATES = {
   'الحلويات الشرقية': 'img/hero/plates/sharqiya.webp?v=20261210',
   'فطير مشلتت': 'img/hero/plates/feteer.webp?v=20261210',
   'قوالب الكيك': 'img/hero/plates/cakes.webp?v=20261210',
-  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp',
+  'تشكيلة شوكولاتة': 'img/hero/plates/chocolate.webp?v=20261210',
   'البيتزا': 'img/hero/plates/pizza.webp?v=20261210',
   'نواشف': 'img/hero/plates/nawashif.webp?v=20261210',
-  'المكسرات': 'img/hero/plates/nuts.webp',
-  'مواد غذائية': 'img/hero/plates/pantry.webp',
-  'عروضنا': 'img/hero/plates/offers.webp',
+  'المكسرات': 'img/hero/plates/nuts.webp?v=20261210',
+  'مواد غذائية': 'img/hero/plates/pantry.webp?v=20261210',
+  'عروضنا': 'img/hero/plates/offers.webp?v=20261210',
   'المشروبات والتحلية': 'img/hero/plates/drinks.webp?v=20261210',
-  'حلويات غربية': 'img/hero/plates/western.webp',
-  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp'
+  'حلويات غربية': 'img/hero/plates/western.webp?v=20261210',
+  'فطائر ومعجنات': 'img/hero/plates/fatayer.webp?v=20261210'
 };
 const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };

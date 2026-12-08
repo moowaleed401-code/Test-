@@ -2431,7 +2431,7 @@ window.startKiosk = function () {
   safeInvoke(goHome);
   const el = document.documentElement;
   const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-  if (reqFS) { try { reqFS.call(el); } catch (e) {} }
+  if (reqFS) { try { const _p = reqFS.call(el); if (_p && typeof _p.catch === 'function') _p.catch(() => {}); } catch (e) {} }
 };
 
 const KIOSK_IDLE_MS = 60000;

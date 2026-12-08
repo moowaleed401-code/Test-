@@ -2037,6 +2037,19 @@ function siteSocials() {
     return { kind, name: SOCIAL_NAMES[kind] || label, handle: label, href: a.href, icon: icon ? icon.outerHTML : '' };
   });
 }
+const PAGE_AR_HERO = {
+  branches: { eyebrow: 'زورونا', title: 'فروعنا', sub: 'تلاتة فروع، طعم طازج واحد. اختار الأقرب ليك.' },
+  catering: { eyebrow: 'لكل مناسبة', title: 'المناسبات', sub: 'حلويات ومقبلات لبنانية طازجة، تتجهز لمناسبتك وتوصلك بعناية.' }
+};
+function pageHeroCopy(name, p) {
+  const o = Object.assign({}, p);
+  if (!_isEn()) {
+    const ar = PAGE_AR_HERO[name] || {};
+    const hasAr = v => /[\u0600-\u06FF]/.test(String(v || ''));
+    ['eyebrow', 'title', 'sub'].forEach(k => { if (ar[k] && !hasAr(o[k])) o[k] = ar[k]; });
+  }
+  return o;
+}
 function L2(en, ar) { return _isEn() ? en : ar; }
 function pgHero(p) {
   return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" decoding="async"/>` : ''}
@@ -2050,6 +2063,7 @@ function pgBottom(p) {
     <div class="pg-copy"><h2>${L2('Can’t visit us today?', 'مش هتقدر تزورنا النهاردة؟')}</h2><p>${L2('Get our fresh baked goods and sweets delivered straight to your door.', 'اطلب منتجاتنا الطازجة والحلويات وتوصلك لحد باب البيت.')}</p></div></section>`;
 }
 function renderBranchesPage(p) {
+  p = pageHeroCopy('branches', p);
   const items = p.items || [];
   const card = (b, feat) => {
     const st = b.status === 'open' ? `<span class="pg-bst o">${L2('Open now', 'مفتوح الآن')}</span>` : b.status === 'closed' ? `<span class="pg-bst c">${L2('Closed now', 'مغلق الآن')}</span>` : '';
@@ -2071,6 +2085,7 @@ function renderBranchesPage(p) {
 }
 function pgSection2(eyebrow, title) { return `<div class="pg-sh"><p class="pg-eyebrow">— ${escapeHtml(eyebrow)} —</p><h2>${escapeHtml(title)}</h2></div>`; }
 function renderCateringPage(p) {
+  p = pageHeroCopy('catering', p);
   let h = pgHero(p) + '<div class="pg-wrap">';
   if ((p.occasions || []).length) h += pgSection2(L2('OCCASIONS', 'المناسبات'), L2('We cater to every moment', 'نهتم بكل مناسبة')) + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
   if ((p.packages || []).length) h += pgSection2(L2('PACKAGES', 'الباقات'), L2('Choose your tray', 'اختر الصينية')) + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? `<span class="pg-tag">${L2('MOST POPULAR', 'الأكثر طلباً')}</span>` : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
@@ -2108,6 +2123,7 @@ function socialCard(s) {
   return `<article class="pg-sc" data-kind="${escapeHtml(s.kind||'')}" style="--tint:${TINT[s.kind]||'#174648'};--tint-a:${TINT_A[s.kind]||'12%'}"><div class="pg-si-wrap">${ic}</div><div class="pg-sc-t"><h3>${escapeHtml(s.name)}</h3><p class="pg-hd" dir="${dir}"${sub.full ? ` title="${escapeHtml(sub.full)}"` : ''}>${escapeHtml(sub.text)}</p></div>${cta}</article>`;
 }
 function renderSocialPage(p) {
+  p = pageHeroCopy('social', p);
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
   let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${[...siteSocials(), ...EXTRA_SOCIAL].map(socialCard).join('')}</div>`;
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;

@@ -41,7 +41,7 @@
 
 <!-- Hero image preload target — filled in by kiosk-app.js renderHero() so the
      hero picture starts downloading immediately instead of popping in late. -->
-<link rel="preload" as="image" imagesrcset="./img/hero/hero-base-780.webp?v=20261210b 780w, ./img/hero/hero-base.webp?v=20261210b 1450w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="./img/hero/state-1-owner-780.webp?v=20261210c 780w, ./img/hero/state-1-owner.webp?v=20261210c 1450w" imagesizes="100vw" fetchpriority="high">
 
 
 <style>
@@ -2762,24 +2762,30 @@ img { -webkit-user-drag: none; }
   overflow:hidden;
   background-color:#034432;
 }
-#menuHero .hero-base{
-  position:absolute; inset:0; z-index:0; display:block;
-  width:100%; height:100%; object-fit:fill;
+#menuHero .hero-state{
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:fill; opacity:0;
+  animation-duration:30s; animation-timing-function:linear;
+  animation-iteration-count:infinite; animation-fill-mode:both;
 }
-/* ── نفس ميكانيزم شريط العروض بالظبط ──
-   طبقة أساس ثابتة (أخضر + لوجو + الكلام) ما بتتحركش أبدًا، وفوقها ٤ طبقات أطباق.
-   الطبقات كلها في الـDOM من الأول بصورها، وكلاس is-on هو اللي بيبدّل،
-   والانتقالة opacity .5s ease من الـCSS — زي .pr-plate img في الشريط.
-   حرف الطبقات عند ٣٨.٢٨٪ من العرض بـfeather ٩٠ بكسل على الأخضر المتطابق،
-   فمفيش خط فاصل ظاهر ومفيش لوجو بيتكرر أو بيبهت. */
-#menuHero .hero-plate{
-  position:absolute; top:0; bottom:0; left:38.2759%; width:61.7241%; height:100%;
-  display:block; object-fit:fill; opacity:0; transition:opacity .5s ease;
-  will-change:opacity; z-index:1;
-}
-#menuHero .hero-plate.is-on{opacity:1}
+/* ── الدورة كلها CSS. مفيش جافاسكريبت ولا مؤقتات ولا انتظار تحميل. ──
+   ٣٠ ثانية = ٤ حالات × ٧.٥ ث، وكل انتقالة ٠.٥ ث.
+   الطبقة الجديدة بتعمل fade in فوق القديمة اللي بتفضل معتمة ١٠٠٪ لحد آخر الانتقالة،
+   فاللوجو والكلام (نفس البكسلات في الأربع) ما بيبهتوش ولا بيتكرروا،
+   والأطباق بس هي اللي بتتبادل. الحالة الأخيرة بتعمل fade out فوق الأولى عشان الدورة تلف.
+   لو الـCSS اتحمّل، الهيرو بيلف — حتى لو الجافاسكريبت متعطّل تمامًا. */
+#menuHero .hero-state-1{z-index:1;animation-name:heroPlate1}
+#menuHero .hero-state-4{z-index:2;animation-name:heroPlate2}
+#menuHero .hero-state-5{z-index:3;animation-name:heroPlate3}
+#menuHero .hero-state-6{z-index:4;animation-name:heroPlate4}
+@keyframes heroPlate1{0%{opacity:1}25%{opacity:1}25.001%{opacity:0}98.333%{opacity:0}98.334%{opacity:1}100%{opacity:1}}
+@keyframes heroPlate2{0%{opacity:0}23.333%{opacity:0}25%{opacity:1}50%{opacity:1}50.001%{opacity:0}100%{opacity:0}}
+@keyframes heroPlate3{0%{opacity:0}48.333%{opacity:0}50%{opacity:1}75%{opacity:1}75.001%{opacity:0}100%{opacity:0}}
+@keyframes heroPlate4{0%{opacity:0}73.333%{opacity:0}75%{opacity:1}98.333%{opacity:1}100%{opacity:0}}
+/* تقليل الحركة: الدوران ده تلاشي في العتامة بس (مفيش حركة ولا زووم) فبيفضل شغال */
 @media (prefers-reduced-motion:reduce){
-  #menuHero .hero-plate{transition:none}
+  #menuHero .hero-state{animation-duration:30s!important;animation-iteration-count:infinite!important}
+}
 }
   #menuHero .hero-state-1{opacity:1;}
   #menuHero.hero-cycle-ready .hero-state-1.is-on{opacity:1;}
@@ -3269,21 +3275,18 @@ img { -webkit-user-drag: none; }
 
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
-      <img class="hero-base" id="menuHeroBase" alt="" width="1450" height="616" fetchpriority="high" decoding="async"
-           src="img/hero/hero-base.webp?v=20261210b"
-           srcset="img/hero/hero-base-780.webp?v=20261210b 780w, img/hero/hero-base.webp?v=20261210b 1450w" sizes="100vw">
-      <img class="hero-state hero-plate hero-plate-1 is-on" id="menuHeroState1" alt="" width="895" height="616" decoding="async"
-           src="img/hero/hero-plate-1.webp?v=20261210b"
-           srcset="img/hero/hero-plate-1-780.webp?v=20261210b 481w, img/hero/hero-plate-1.webp?v=20261210b 895w" sizes="62vw">
-      <img class="hero-state hero-plate hero-plate-2" id="menuHeroState2" alt="" width="895" height="616" decoding="async"
-           src="img/hero/hero-plate-2.webp?v=20261210b"
-           srcset="img/hero/hero-plate-2-780.webp?v=20261210b 481w, img/hero/hero-plate-2.webp?v=20261210b 895w" sizes="62vw">
-      <img class="hero-state hero-plate hero-plate-3" id="menuHeroState3" alt="" width="895" height="616" decoding="async"
-           src="img/hero/hero-plate-3.webp?v=20261210b"
-           srcset="img/hero/hero-plate-3-780.webp?v=20261210b 481w, img/hero/hero-plate-3.webp?v=20261210b 895w" sizes="62vw">
-      <img class="hero-state hero-plate hero-plate-4" id="menuHeroState4" alt="" width="895" height="616" decoding="async"
-           src="img/hero/hero-plate-4.webp?v=20261210b"
-           srcset="img/hero/hero-plate-4-780.webp?v=20261210b 481w, img/hero/hero-plate-4.webp?v=20261210b 895w" sizes="62vw">
+      <img class="hero-state hero-state-1 is-on" id="menuHeroState1" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
+           src="img/hero/state-1-owner.webp?v=20261210c"
+           srcset="img/hero/state-1-owner-780.webp?v=20261210c 780w, img/hero/state-1-owner.webp?v=20261210c 1450w" sizes="100vw">
+      <img class="hero-state hero-state-4" id="menuHeroState4" alt="" width="1450" height="616" decoding="async"
+           src="img/hero/state-4-pizza-feteer-v3.webp?v=20261210c"
+           srcset="img/hero/state-4-pizza-feteer-v3-780.webp?v=20261210c 780w, img/hero/state-4-pizza-feteer-v3.webp?v=20261210c 1450w" sizes="100vw">
+      <img class="hero-state hero-state-5" id="menuHeroState5" alt="" width="1450" height="616" decoding="async"
+           src="img/hero/state-5-sharqi.webp?v=20261210c"
+           srcset="img/hero/state-5-sharqi-780.webp?v=20261210c 780w, img/hero/state-5-sharqi.webp?v=20261210c 1450w" sizes="100vw">
+      <img class="hero-state hero-state-6" id="menuHeroState6" alt="" width="1450" height="616" decoding="async"
+           src="img/hero/state-6-western.webp?v=20261210c"
+           srcset="img/hero/state-6-western-780.webp?v=20261210c 780w, img/hero/state-6-western.webp?v=20261210c 1450w" sizes="100vw">
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">
@@ -3916,32 +3919,7 @@ img { -webkit-user-drag: none; }
 </style>
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261210a">
-<script>
-/* نفس ميكانيزم شريط العروض بالظبط (promoRotStart / promoRotShow في kiosk-app.js):
-   كل الطبقات في الـDOM من الأول بصورها، وsetInterval ٧٥٠٠ بيبدّل كلاس is-on،
-   والانتقالة opacity .5s ease جاية من الـCSS. مفيش decode، مفيش IntersectionObserver،
-   مفيش preload gate — ولو الصورة مش جاهزة بنحاول تاني في التكة الجاية زي الشريط. */
-(function(){
-  var root=document.getElementById('menuHero'); if(!root) return;
-  var layers=[].slice.call(root.querySelectorAll('.hero-plate'));
-  if(layers.length<2) return;
-  var i=0, timer=null;
-  function show(k){
-    var next=layers[k];
-    if(!next || next===layers[i]) return;
-    if(!next.complete || next.naturalWidth===0) return;
-    layers[i].classList.remove('is-on');
-    next.classList.add('is-on');
-    i=k;
-  }
-  timer=setInterval(function(){
-    if(document.hidden) return;
-    show((i+1)%layers.length);
-  }, 7500);
-  window.__heroCycle={ HOLD:7500, FADE:500, next:function(){ show((i+1)%layers.length); },
-    state:function(){ return {cur:i, layers:layers.length}; } };
-})();
-</script>
+
 </body>
 </html>
 

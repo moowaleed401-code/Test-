@@ -3923,7 +3923,8 @@ img { -webkit-user-drag: none; }
   var hero=document.getElementById('menuHero'); if(!hero) return;
   var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
   if(layers.length<2) return;
-  var HOLD=4500, FADE=900, cur=0, timer=null, running=false;
+  /* نفس توقيت شريط العروض بالظبط (PROMO_ROT_INTERVAL = 7500، والكروسفيد .9s ease) */
+  var HOLD=7500, FADE=900, cur=0, timer=null, running=false;
   var visible=!document.hidden, onScreen=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   var urls=layers.map(function(l){
@@ -3932,7 +3933,9 @@ img { -webkit-user-drag: none; }
   });
   var loaded=urls.map(function(){ return false; });
   function show(i, animate){
-    var fade = animate && !reduce.matches;
+    /* كروسفيد حقيقي لكل الناس، حتى مع "تقليل الحركة": مفيش سكيل ولا سلايد،
+       بس مش تبديل فوري — ده اللي المومو طلبه. */
+    var fade = animate;
     layers.forEach(function(l,k){
       l.style.transition = fade ? 'opacity '+FADE+'ms linear' : 'none';
       if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }

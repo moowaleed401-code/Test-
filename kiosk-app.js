@@ -2694,8 +2694,11 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
       var cur = parseFloat(el.style.getPropertyValue('--promo-lift')) || 0;
       var r = el.getBoundingClientRect();
       var naturalTop = r.top + cur;
+      /* (١٠ ديسمبر، Moo) آيباد وديسكتوب: الزراير العايمة تقعد على البانر نفسه في الركن،
+         مش تترفع فوقه وتغطي صفوف الكروت. الرفع بيفضل للموبايل بس. */
+      var wide = (window.innerWidth || 0) >= 768;
       var lift = 0;
-      if (b.height > 4 && b.bottom > 0 && b.top < vh &&
+      if (!wide && b.height > 4 && b.bottom > 0 && b.top < vh &&
           !(r.right < b.left || r.left > b.right) && b.bottom > naturalTop && b.top < naturalTop + r.height) {
         /* نرفعه لحد ما يبقى فوق حد الشريط بـ١٢px بالظبط */
         var want = (naturalTop + r.height + 12) - b.top;

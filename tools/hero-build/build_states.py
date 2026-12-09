@@ -44,7 +44,7 @@ ALLM = {}
 VER = {}
 GAPS = []
 DRINK_SIZE = 230.0
-DRINK_C = [(935.0, 430.0), (935.0, 690.0)]
+DRINK_C = [(1015.0, 430.0), (935.0, 690.0)]
 
 def fit_circle(pts):
     x, y = pts[:, 0], pts[:, 1]

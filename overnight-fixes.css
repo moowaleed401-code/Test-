@@ -497,3 +497,27 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:clip!importan
 #kioskStartOverlay,#kioskStartOverlay #ksSlides,#kioskStartOverlay .ks-slide,
 #kioskStartOverlay .ks-veil,#kioskStartOverlay .ks-content,#kioskStartOverlay .ks-shader{
   width:100%!important;max-width:100%!important;left:0!important;right:0!important;min-width:0!important}
+
+/* ── ٢٤) جملة لكل طبق (١٠ ديسمبر، Moo): العنوان بيتغيّر مع صورة الهيرو ─────
+   نفس ساعة طبقات الهيرو بالظبط: 30 ثانية، نفس النسب (0/25/50/75%)، CSS خالص
+   من غير أي timer، فمستحيل يحصل drift بين الصورة والكلام.
+   الأربع جمل متكدّسين في خلية grid واحدة، فطول الشريط = أطول جملة ومفيش
+   أي layout shift وقت التبديل. */
+#page-menu #view-home .home-promo-band .hpb-stack{display:grid;width:100%;justify-items:center;align-items:center}
+#page-menu #view-home .home-promo-band .hpb-stack > .hpb-state{
+  grid-area:1/1;width:100%;display:flex;justify-content:center;
+  opacity:0;animation-duration:30s;animation-timing-function:linear;
+  animation-iteration-count:infinite;animation-fill-mode:both;
+}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s1{animation-name:promoLine1}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s4{animation-name:promoLine2}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s5{animation-name:promoLine3}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s6{animation-name:promoLine4}
+@keyframes promoLine1{0%{opacity:0;transform:translateY(9px)}1.667%{opacity:1;transform:none}25%{opacity:1;transform:none}25.001%{opacity:0;transform:translateY(9px)}98.333%{opacity:0;transform:translateY(9px)}98.334%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes promoLine2{0%{opacity:0;transform:translateY(9px)}23.333%{opacity:0;transform:translateY(9px)}25%{opacity:1;transform:none}50%{opacity:1;transform:none}50.001%{opacity:0;transform:translateY(9px)}100%{opacity:0;transform:translateY(9px)}}
+@keyframes promoLine3{0%{opacity:0;transform:translateY(9px)}48.333%{opacity:0;transform:translateY(9px)}50%{opacity:1;transform:none}75%{opacity:1;transform:none}75.001%{opacity:0;transform:translateY(9px)}100%{opacity:0;transform:translateY(9px)}}
+@keyframes promoLine4{0%{opacity:0;transform:translateY(9px)}73.333%{opacity:0;transform:translateY(9px)}75%{opacity:1;transform:none}98.333%{opacity:1;transform:none}98.334%{opacity:0;transform:translateY(9px)}100%{opacity:0;transform:translateY(9px)}}
+@media (prefers-reduced-motion: reduce){
+  #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state{animation:none!important;opacity:0!important;transform:none!important}
+  #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state.hpb-s1{opacity:1!important}
+}

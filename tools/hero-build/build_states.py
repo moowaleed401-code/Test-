@@ -19,10 +19,15 @@ S = 817 / 818
 OFF = 879
 BG = '/downloads/bg-clean-leaves-1925.png'
 
-SLOT = {'top': (344.2, 58.3, 292.9), 'mid': (351.0, 625.5, 205.2), 'right': (796.5, 517.0, 249.2)}
+# canonical slots, hero coords.
+# top : reference = the biggest top plate (D, r 406.7) -> its cut sits exactly on y=0
+#       and every other plate scaled up to it has its cut above the frame.
+# mid : #3's own slot (all mid plates are complete circles, no clipping issue).
+# right: radius grown until the deepest-clipped right plate (D) reaches the frame edge
+#        at #3's centre, so no state needs content it never had.
+SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1229.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
 def hero_slot(k):
-    cx, cy, r = SLOT[k]
-    return OFF + cx * S, cy * S, r * S
+    return SLOT[k]
 
 STATES = {
     'A': dict(file='/downloads/image-af3625fa.png', out='/downloads/state-A-sharqiya.png',
@@ -34,7 +39,7 @@ STATES = {
     'D': dict(file='/downloads/image-55b61d4d.png', out='/downloads/state-D-fitayir.png',
               drinks=['/downloads/td-waterglass.png', '/downloads/td-nescafe (1).png']),
 }
-FILL = False
+FILL = True
 ALLM = {}
 VER = {}
 GAPS = []
@@ -66,7 +71,7 @@ def plate_groups(im, tag):
         rest = [c for c in comps if c.sum() <= 300000]
         if big:
             mm = big[0]; ys, xs = np.where(mm)
-            c1 = (SLOT['mid'][1], SLOT['mid'][0]); c2 = (SLOT['right'][1], SLOT['right'][0])
+            c1 = (625.5, 351.0); c2 = (517.0, 796.5)   # composite-space plate centres
             d1 = (xs - c1[0]) ** 2 + (ys - c1[1]) ** 2; d2 = (xs - c2[0]) ** 2 + (ys - c2[1]) ** 2
             g1 = np.zeros_like(mm); g2 = np.zeros_like(mm)
             s1 = d1 <= d2
@@ -95,40 +100,63 @@ def to_layer(rgba, mask, box, s, dst_cx, dst_cy, scx, scy):
     layer[ys0:ys1, xs0:xs1] = small[ys0 - py:ys1 - py, xs0 - px:xs1 - px]
     return layer
 
-def angular_fill(layer, cx, cy, r):
-    """fill holes inside the canonical disc by rotating the visible content about the centre"""
+def chord_fill(layer, cx, cy, r):
+    """Rebuild the part of the canonical disc that the source composite clipped,
+    by mirroring the plate's own content across the cut chord, then feathering."""
     yy, xx = np.mgrid[0:H, 0:W]
-    disc = ((xx - cx) ** 2 + (yy - cy) ** 2) <= (r - 2) ** 2
+    disc = ((xx - cx) ** 2 + (yy - cy) ** 2) <= (r - 1.5) ** 2
     have = layer[..., 3] > 40
     missing = disc & ~have
-    if not missing.any(): return layer, 0
+    if not missing.any():
+        return layer, 0
     out = layer.copy()
-    angles = []
-    for step in (6, 12, 18, 24, 30, 36, 45, 55, 65, 75, 90, 110, 130, 150, 180):
-        angles += [step, -step]
-    filled = np.zeros_like(missing)
-    for a in angles:
-        if not (missing & ~filled).any(): break
-        M = cv2.getRotationMatrix2D((cx, cy), a, 1.0)
-        rot = cv2.warpAffine(layer, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-        take = missing & ~filled & (rot[..., 3] > 40)
-        out[take] = rot[take]
-        filled |= take
-    # soften the rebuild so the rotation seams don't read
-    soft = cv2.GaussianBlur(out[..., :3], (0, 0), 1.6)
-    w = cv2.GaussianBlur(filled.astype(np.float32), (0, 0), 3.0)[..., None]
+    for _ in range(4):
+        need = disc & (out[..., 3] <= 40)
+        if not need.any(): break
+        ys, xs = np.where(need)
+        # cut chord = the edge of the existing content nearest to this hole
+        top = ys.mean() < cy
+        side = xs.mean() > cx
+        if top or ys.mean() < cy:
+            cy_cut = ys.max() + 1 if top else ys.min() - 1
+            M = np.float32([[1, 0, 0], [0, -1, 2 * cy_cut]])
+        else:
+            cx_cut = xs.min() - 1 if not side else xs.max() + 1
+            M = np.float32([[-1, 0, 2 * cx_cut], [0, 1, 0]])
+        mir = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        take = need & (mir[..., 3] > 40)
+        if not take.any():
+            # try the other axis
+            if top or ys.mean() < cy:
+                cx_cut = xs.min() - 1
+                M = np.float32([[-1, 0, 2 * cx_cut], [0, 1, 0]])
+            else:
+                cy_cut = ys.min() - 1
+                M = np.float32([[1, 0, 0], [0, -1, 2 * cy_cut]])
+            mir = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+            take = need & (mir[..., 3] > 40)
+        if not take.any(): break
+        out[take] = mir[take]
+    filled = disc & (out[..., 3] > 40) & ~have
+    soft = cv2.GaussianBlur(out[..., :3], (0, 0), 2.0)
+    w = cv2.GaussianBlur(filled.astype(np.float32), (0, 0), 6.0)[..., None]
     out[..., :3] = (out[..., :3] * (1 - w) + soft * w).astype(np.uint8)
-    out[..., 3] = np.where(filled & (out[..., 3] < 40), 255, out[..., 3])
-    return out, int((missing & ~filled).sum())
+    out[..., 3] = np.where(disc & (out[..., 3] <= 40) & filled, 255, out[..., 3])
+    return out, int((disc & (out[..., 3] <= 40)).sum())
 
 def paste(canvas, img, px=0, py=0):
+    """alpha-composite a straight-alpha RGBA image onto a straight-alpha RGBA canvas"""
     h, w = img.shape[:2]
     ys0, ys1 = max(0, py), min(H, py + h); xs0, xs1 = max(0, px), min(W, px + w)
     if ys1 <= ys0 or xs1 <= xs0: return
-    sub = img[ys0 - py:ys1 - py, xs0 - px:xs1 - px]
-    a = sub[..., 3:4].astype(np.float32) / 255.0
+    sub = img[ys0 - py:ys1 - py, xs0 - px:xs1 - px].astype(np.float32)
+    sa = sub[..., 3:4] / 255.0
     dst = canvas[ys0:ys1, xs0:xs1].astype(np.float32)
-    canvas[ys0:ys1, xs0:xs1] = (sub[..., :3].astype(np.float32) * a + dst * (1 - a)).astype(np.uint8)
+    da = dst[..., 3:4] / 255.0
+    oa = sa + da * (1 - sa)
+    rgb = np.where(oa > 1e-6, (sub[..., :3] * sa + dst[..., :3] * da * (1 - sa)) / np.maximum(oa, 1e-6), 0)
+    canvas[ys0:ys1, xs0:xs1, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    canvas[ys0:ys1, xs0:xs1, 3] = np.clip(oa[..., 0] * 255, 0, 255).astype(np.uint8)
 
 def fit_drink(path, size):
     im = Image.open(path).convert('RGBA'); a = np.asarray(im)
@@ -143,49 +171,53 @@ for tag, st in STATES.items():
     im = Image.open(st['file']).convert('RGBA'); rgba = np.asarray(im)
     comps, shape = plate_groups(im, tag)
     roles = classify(comps)
-    canvas = bg.copy()
+    canvas = np.zeros((H, W, 4), np.uint8)
     sh = np.zeros((H, W), np.float32)
     for role in roles:
         cx, cy, r = hero_slot(role)
         cv2.ellipse(sh, (int(cx + 8), int(cy + 6)), (int(r * .85), int(r * .85 * .97)), 0, 0, 360, 1.0, -1)
     sh = np.clip(ndimage.gaussian_filter(sh, 24) * 0.30, 0, 0.42)
-    canvas = (canvas * (1 - sh[..., None])).astype(np.uint8)
+    canvas[..., 3] = np.clip(sh * 255, 0, 255).astype(np.uint8)
     meas = {}
     layers = {}
+    CREF = {'top': (344.4, 58.9, 293.8), 'mid': (351.0, 625.5, 205.2), 'right': (796.5, 517.0, 249.2)}
     for role, mask in roles.items():
         tcx, tcy, tr = hero_slot(role)
+        if True:
+            pass
         if st.get('ref'):
-            layer = np.zeros((H, W, 4), np.uint8)
-            lay = rgba.copy(); lay[..., 3] = np.where(mask, lay[..., 3], 0)
-            nw, nh = int(round(lay.shape[1] * S)), int(round(lay.shape[0] * S))
-            lay = cv2.resize(lay, (nw, nh), interpolation=cv2.INTER_AREA)
-            layer[0:nh, OFF:OFF + nw] = lay[0:nh, 0:nw]
-            meas[role] = dict(src_c=(0, 0), src_r=0, scale=1.0, rebuilt=0)
-            paste(canvas, layer)
-            layers[role] = layer[..., 3] > 40
-            continue
+            scx, scy, sr = CREF[role]
+        else:
+            ys, xs = np.where(mask)
+            b = mask ^ ndimage.binary_erosion(mask)
+            by, bx = np.where(b)
+            keep = (by > 1) & (by < shape[0] - 2) & (bx > 1) & (bx < shape[1] - 2)
+            scx, scy, sr = fit_circle(np.c_[bx[keep], by[keep]])
+        # exact disc mask: the plate is the fitted circle, so scaling maps rim onto rim
+        yy2, xx2 = np.mgrid[0:shape[0], 0:shape[1]]
+        disc = ((xx2 - scx) ** 2 + (yy2 - scy) ** 2) <= (sr - 0.5) ** 2
+        mask = disc & (rgba[..., 3] > 20)
         ys, xs = np.where(mask)
+        if len(xs) == 0:
+            continue
         box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
-        b = mask ^ ndimage.binary_erosion(mask)
-        by, bx = np.where(b)
-        keep = (by > 1) & (by < shape[0] - 2) & (bx > 1) & (bx < shape[1] - 2)
-        scx, scy, sr = fit_circle(np.c_[bx[keep], by[keep]])
         s = tr / sr
         layer = to_layer(rgba, mask, box, s, tcx, tcy, scx, scy)
+        if s > 1.001:
+            # mild unsharp mask on plates that were scaled up (Moo's request)
+            rgb = layer[..., :3].astype(np.float32)
+            blur = cv2.GaussianBlur(rgb, (0, 0), 1.6)
+            sharp = np.clip(rgb + 0.55 * (rgb - blur), 0, 255)
+            al = (layer[..., 3:4].astype(np.float32) / 255.0)
+            layer[..., :3] = np.clip(rgb * (1 - al) + sharp * al, 0, 255).astype(np.uint8)
         if FILL:
-            layer, holes = angular_fill(layer, tcx, tcy, tr)
+            layer, holes = chord_fill(layer, tcx, tcy, tr)
         else:
-            yy, xx = np.mgrid[0:H, 0:W]
-            disc = ((xx - tcx) ** 2 + (yy - tcy) ** 2) <= (tr - 2) ** 2
-            holes = int((disc & (layer[..., 3] <= 40)).sum()); GAPS.append((tag, role, disc & (layer[..., 3] <= 40), tr))
+            yy3, xx3 = np.mgrid[0:H, 0:W]
+            dd = ((xx3 - tcx) ** 2 + (yy3 - tcy) ** 2) <= (tr - 2) ** 2
+            holes = int((dd & (layer[..., 3] <= 40)).sum()); GAPS.append((tag, role, dd & (layer[..., 3] <= 40), tr))
         paste(canvas, layer)
         layers[role] = layer[..., 3] > 40
-        # verify: refit the circle on the placed pixels
-        b2 = layers[role] ^ ndimage.binary_erosion(layers[role])
-        by2, bx2 = np.where(b2)
-        kp = (by2 > 1) & (by2 < H - 2) & (bx2 > 1) & (bx2 < W - 2)
-        vcx, vcy, vr = fit_circle(np.c_[bx2[kp], by2[kp]])
-        VER.setdefault(tag, {})[role] = (round(float(vcx - tcx), 2), round(float(vcy - tcy), 2), round(float(vr - tr), 2))
         meas[role] = dict(src_c=(round(float(scx), 1), round(float(scy), 1)), src_r=round(float(sr), 1),
                           scale=round(float(s), 4), rebuilt=holes)
     for i, dr in enumerate(st['drinks']):
@@ -201,9 +233,15 @@ for tag, st in STATES.items():
         cv2.ellipse(sd, (x + d.width // 2 + 4, y + d.height // 2 + 5),
                     (int(d.width * .46), int(d.height * .46)), 0, 0, 360, 1.0, -1)
         sd = np.clip(ndimage.gaussian_filter(sd, 13) * 0.34, 0, 0.5)
-        canvas = (canvas.astype(np.float32) * (1 - sd[..., None])).astype(np.uint8)
+        shadow = np.zeros((H, W, 4), np.uint8); shadow[..., 3] = np.clip(sd * 255, 0, 255).astype(np.uint8)
+        paste(canvas, shadow)
         paste(canvas, np.asarray(d), x, y)
     ALLM[tag] = layers
+    Image.fromarray(canvas, 'RGBA').save('/downloads/layer-%s.png' % tag)
+    comp = bg.astype(np.float32)
+    a = canvas[..., 3:4].astype(np.float32) / 255.0
+    comp = canvas[..., :3].astype(np.float32) * a + comp * (1 - a)
+    canvas = np.clip(comp, 0, 255).astype(np.uint8)
     Image.fromarray(canvas).save(st['out'])
     if not FILL:
         hi = canvas.copy()

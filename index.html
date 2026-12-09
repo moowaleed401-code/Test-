@@ -3229,8 +3229,14 @@ img { -webkit-user-drag: none; }
   <div class="menu-view active" id="view-home">
     
 
-    <div class="menu-hero" id="menuHero" aria-label="Hero">
+    <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
+      <div class="hero-plates" id="heroPlates" aria-hidden="true">
+        <img class="hp-layer is-on" src="img/hero/hero-A.webp" alt="" loading="eager" fetchpriority="high" decoding="async"/>
+        <img class="hp-layer" src="img/hero/hero-B.webp" alt="" loading="lazy" decoding="async"/>
+        <img class="hp-layer" src="img/hero/hero-C.webp" alt="" loading="lazy" decoding="async"/>
+        <img class="hp-layer" src="img/hero/hero-D.webp" alt="" loading="lazy" decoding="async"/>
+      </div>
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">
@@ -3863,6 +3869,31 @@ img { -webkit-user-drag: none; }
 </style>
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261208-3">
+
+<script>
+/* hero states: four plate layers crossfade over the static lockup background */
+(function(){
+  var box=document.getElementById('heroPlates'); if(!box) return;
+  var layers=[].slice.call(box.querySelectorAll('.hp-layer'));
+  if(layers.length<2) return;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var i=0, timer=null;
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function start(){
+    stop();
+    if(mq.matches) return;                    /* reduced motion: stay on the first state */
+    timer=setInterval(function(){
+      if(document.hidden) return;
+      layers[i].classList.remove('is-on');
+      i=(i+1)%layers.length;
+      layers[i].classList.add('is-on');
+    },5000);
+  }
+  if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && !timer) start(); });
+  start();
+})();
+</script>
 </body>
 </html>
 

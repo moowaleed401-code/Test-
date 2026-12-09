@@ -3895,6 +3895,22 @@ img { -webkit-user-drag: none; }
       show(i);
     },5000);
   }
+  /* only the set for this screen loads: the other one keeps its src parked in data-src */
+  var wide=window.matchMedia('(min-width:600px)');
+  function pickSet(){
+    var desktop=wide.matches;
+    [].forEach.call(hero.querySelectorAll('.hero-plates'),function(g){
+      var use=g.classList.contains(desktop?'hp-desktop':'hp-mobile');
+      [].forEach.call(g.querySelectorAll('img'),function(im){
+        var s=im.dataset.src||im.getAttribute('src');
+        if(!s) return;
+        if(use){ if(!im.getAttribute('src')) im.setAttribute('src',s); }
+        else { im.dataset.src=s; im.removeAttribute('src'); }
+      });
+    });
+  }
+  pickSet();
+  if(wide.addEventListener) wide.addEventListener('change',pickSet); else if(wide.addListener) wide.addListener(pickSet);
   if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden && !timer) start(); });
   start();

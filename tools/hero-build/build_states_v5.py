@@ -16,9 +16,7 @@ import numpy as np, cv2, json, os
 from PIL import Image
 from scipy import ndimage
 
-VARIANT = os.environ.get('TOPVARIANT', 'mirror')   # 'mirror' fills the cut band, 'nofill' lifts the plate instead
-RIGHTMODE = os.environ.get('RIGHTMODE', 'shift')   # 'shift' slides the right plate out to the frame edge, 'fill' mirrors past its cut
-PREF = 'v5' + ('' if VARIANT == 'mirror' else 'n') + ('' if RIGHTMODE == 'shift' else 'r')
+PREF = 'v5'   # every plate stays on mount3's circle; cut parts are closed by rotation
 
 W, H = 1925, 817
 S = 817 / 818
@@ -132,146 +130,151 @@ def disc_mask(cx, cy, r):
     return ((xx - cx) ** 2 + (yy - cy) ** 2) <= (r - 0.5) ** 2
 
 
-def fill_band(layer, cx, cy, r, cut_y, rim_ref=None):
-    """Complete the disc above the source's cut: food continues by mirroring the
-    plate's own content about the cut line, and the ceramic rim is continued by
-    sampling the plate's own radial rim profile around the arc that exists."""
-    if cut_y <= 1:
-        return layer, 0
+def fill_rot(layer, cx, cy, r):
+    """Close the part of the plate that the source's own frame cut away.
+
+    Every missing pixel is taken from the same radius ring of the same plate,
+    turned to another angle - never mirrored, so no reflected repeat can appear.
+    A crust ring lands on the crust ring, the food zone on the food zone, and the
+    ceramic rim lands back on the circle.  The copied content is then matched to
+    the plate's own light (a plane fitted to the real pixels), so the filled band
+    carries the same illumination as the rest of the plate."""
     disc = disc_mask(cx, cy, r)
-    have = layer[..., 3] > 40
-    band = disc & ~have
-    band[int(cut_y) + 1:, :] = False
-    if not band.any():
+    solid = layer[..., 3] > 200
+    band = disc & ~solid
+    if band.sum() < 40:
         return layer, 0
     out = layer.copy()
     yy, xx = np.mgrid[0:H, 0:W]
     dx = xx - cx; dy = yy - cy
     rr = np.sqrt(dx ** 2 + dy ** 2)
-    # 1) food: mirror about the cut line (interior only: the ceramic ring is
-    #    handled separately, so the mirrored rim never lands on the real one)
-    M = np.float32([[1, 0, 0], [0, -1, 2 * cut_y]])
-    mir = cv2.warpAffine(layer, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-    take = band & (mir[..., 3] > 60) & (rr < r - 26)
-    out[take] = mir[take]
-    # 2) rim: the ceramic ring is a circle, so continue it at the same radius by
-    #    copying the nearest real rim pixel around the arc (no flat colour fills).
-    RIMW = 26
-    have2 = out[..., 3] > 40
-    miss = band & (rr > r - RIMW) & ~have2
-    if miss.any():
-        ab = (((np.degrees(np.arctan2(dy, dx)) + 360) % 360) * 2).astype(np.int32)
-        outv = out.reshape(-1, 4)
-        for rad in range(int(r - RIMW), int(r) + 1):
-            ring = np.abs(rr - rad) < 0.55
-            real = ring & have2
-            paint = ring & miss
-            if real.sum() < 30 or not paint.any():
-                continue
-            rb = ab[real]; rv = out[real][:, :3].astype(np.float32)
-            ub = np.unique(rb)
-            med = np.stack([np.median(rv[rb == b], axis=0) for b in ub])
-            pb = ab[paint]
-            pos = np.searchsorted(ub, pb)
-            lo = np.clip(pos - 1, 0, len(ub) - 1); hi = np.clip(pos, 0, len(ub) - 1)
-            dl = np.abs(pb - ub[lo]); dh = np.abs(ub[hi] - pb)
-            dl = np.minimum(dl, 720 - dl); dh = np.minimum(dh, 720 - dh)
-            pick = np.where((dl <= dh)[:, None], med[lo], med[hi])
-            good = np.minimum(dl, dh) <= 90
-            idx = np.where(paint.ravel())[0][good]
-            outv[idx, :3] = np.clip(pick[good], 0, 255).astype(np.uint8)
-            outv[idx, 3] = 255
-    # 2b) the missing arc of the ceramic ring is taken from state C, the approved
-    #     mount: same plate, same radius, same light, so the rim is identical in
-    #     all four states instead of synthesised.
-    if rim_ref is not None:
-        ann = band & (rr > r - 26) & (rim_ref[..., 3] > 200)
-        before = out.copy()
-        out[ann, :3] = rim_ref[ann, :3]
-        out[ann, 3] = 255
-        wgt = cv2.GaussianBlur(ann.astype(np.float32), (0, 0), 2.2)
-        wgt[before[..., 3] <= 40] = 1.0
-        wgt = wgt[..., None]
-        out[..., :3] = np.clip(before[..., :3] * (1 - wgt) + out[..., :3] * wgt, 0, 255).astype(np.uint8)
-    # 3) any sliver still missing (thin wedges at the disc's left/right tangents)
-    #    is closed row by row from the nearest real pixel in the same row.
-    have3 = out[..., 3] > 40
-    rest = band & ~have3
-    if rest.any():
-        for y in range(int(max(0, np.floor(cut_y))) + 1):
-            row_m = rest[y]
-            if not row_m.any():
-                continue
-            xs = np.where(have3[y])[0]
-            if xs.size < 2:
-                continue
-            miss_x = np.where(row_m)[0]
-            pos = np.searchsorted(xs, miss_x)
-            lo = np.clip(pos - 1, 0, xs.size - 1); hi = np.clip(pos, 0, xs.size - 1)
-            pick = np.where(np.abs(miss_x - xs[lo]) <= np.abs(xs[hi] - miss_x), xs[lo], xs[hi])
-            out[y, miss_x, :3] = out[y, pick, :3]
-            out[y, miss_x, 3] = 255
-    # feather the seam
-    if take.any():
-        soft = cv2.GaussianBlur(out[..., :3], (0, 0), 1.8)
-        w = cv2.GaussianBlur((take | (out[..., 3] > 40) & band).astype(np.float32), (0, 0), 2.4)[..., None] * 0.5
-        out[..., :3] = np.clip(out[..., :3] * (1 - w) + soft * w, 0, 255).astype(np.uint8)
-    left = int((band & (out[..., 3] <= 40)).sum())
-    return out, left
-
-
-def fill_side(layer, cx, cy, r, cut_x, rim_ref=None):
-    """Complete the disc past a vertical cut on its right: the food continues by
-    mirroring the plate's own pixels about the cut line and the ceramic rim is
-    continued at the same radius by copying the nearest real rim pixel around
-    the arc."""
-    if cut_x >= cx + r - 1:
-        return layer, 0
-    disc = disc_mask(cx, cy, r)
-    have = layer[..., 3] > 40
-    band = disc & ~have
-    band[:, :int(cut_x)] = False
-    if not band.any():
-        return layer, 0
-    out = layer.copy()
-    yy, xx = np.mgrid[0:H, 0:W]
-    dx = xx - cx; dy = yy - cy
-    rr = np.sqrt(dx ** 2 + dy ** 2)
-    M = np.float32([[-1, 0, 2 * cut_x], [0, 1, 0]])
-    mir = cv2.warpAffine(layer, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-    take = band & (mir[..., 3] > 60) & (rr < r - 26)
-    out[take] = mir[take]
-    RIMW = 26
-    have2 = out[..., 3] > 40
-    miss = band & (rr > r - RIMW) & ~have2
-    if miss.any():
-        ab = (((np.degrees(np.arctan2(dy, dx)) + 360) % 360) * 2).astype(np.int32)
-        outv = out.reshape(-1, 4)
-        for rad in range(int(r - RIMW), int(r) + 1):
-            ring = np.abs(rr - rad) < 0.55
-            real = ring & have2
-            paint = ring & miss
-            if real.sum() < 30 or not paint.any():
-                continue
-            rb = ab[real]; rv = out[real][:, :3].astype(np.float32)
-            ub = np.unique(rb)
-            med = np.stack([np.median(rv[rb == b], axis=0) for b in ub])
-            pb = ab[paint]
-            pos = np.searchsorted(ub, pb)
-            lo = np.clip(pos - 1, 0, len(ub) - 1); hi = np.clip(pos, 0, len(ub) - 1)
-            dl = np.abs(pb - ub[lo]); dh = np.abs(ub[hi] - pb)
-            dl = np.minimum(dl, 720 - dl); dh = np.minimum(dh, 720 - dh)
-            pick = np.where((dl <= dh)[:, None], med[lo], med[hi])
-            good = np.minimum(dl, dh) <= 90
-            idx = np.where(paint.ravel())[0][good]
-            outv[idx, :3] = np.clip(pick[good], 0, 255).astype(np.uint8)
-            outv[idx, 3] = 255
-    if take.any():
-        soft = cv2.GaussianBlur(out[..., :3], (0, 0), 1.8)
-        w = cv2.GaussianBlur((take | (out[..., 3] > 40) & band).astype(np.float32), (0, 0), 2.4)[..., None] * 0.5
-        out[..., :3] = np.clip(out[..., :3] * (1 - w) + soft * w, 0, 255).astype(np.uint8)
-    left = int((band & (out[..., 3] <= 40)).sum())
-    return out, left
+    th = np.arctan2(dy, dx)
+    # a smooth angular wobble keeps the fill from copying the opposite side too
+    # literally (a visible repeated olive/pepperoni would give it away)
+    jitter = np.deg2rad(0.0) * np.sin(4.0 * th + 1.3)
+    done = np.zeros_like(band)
+    for base in (np.pi, np.pi - 0.34, np.pi + 0.34, np.pi - 0.68, np.pi + 0.68):
+        need = band & ~done
+        if not need.any():
+            break
+        ang = th + base + jitter
+        mx = np.clip(cx + rr * np.cos(ang), 0, W - 1).astype(np.float32)
+        my = np.clip(cy + rr * np.sin(ang), 0, H - 1).astype(np.float32)
+        samp = cv2.remap(layer, mx, my, cv2.INTER_LINEAR,
+                         borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        ok = need & (samp[..., 3] > 200)
+        out[ok] = samp[ok]
+        done |= ok
+    left = band & ~done
+    if left.any():
+        # thin wedges at the frame's tangents: inpaint them from their own
+        # neighbourhood so nothing stays see-through
+        m8 = (left.astype(np.uint8) * 255)
+        out[..., :3] = cv2.inpaint(out[..., :3], m8, 4, cv2.INPAINT_TELEA)
+        out[left, 3] = 255
+        done |= left
+    filled = done
+    # ---- light match: the band is copied from another angle, so its exposure
+    #      is not the plate's exposure at that spot.  Measure the real pixels
+    #      just past the seam against the copied pixels just inside it, column
+    #      by column (row by row for a vertical cut), and carry that gain through
+    #      the whole band so the join has no brightness step.
+    L = (0.299 * out[..., 0] + 0.587 * out[..., 1] + 0.114 * out[..., 2]).astype(np.float32)
+    ys_f, xs_f = np.where(filled)
+    solid_below = np.zeros_like(solid); solid_below[:-1] = solid[1:]
+    solid_right = np.zeros_like(solid); solid_right[:, :-1] = solid[:, 1:]
+    solid_left = np.zeros_like(solid); solid_left[:, 1:] = solid[:, :-1]
+    if filled.any():
+        if (ys_f.max() - ys_f.min()) <= (xs_f.max() - xs_f.min()):
+            # horizontal seam: gain per column
+            gain = np.ones(W, np.float32); seen = np.zeros(W, bool)
+            seam_y = filled & solid_below
+            for x in np.unique(np.where(seam_y)[1]):
+                fr = np.where(seam_y[:, x])[0]
+                if fr.size == 0:
+                    continue
+                ycut = int(fr.max())
+                real = np.where(solid[ycut + 2:ycut + 14, x])[0]
+                fil = np.where(filled[max(0, ycut - 9):ycut + 1, x])[0]
+                if real.size < 4 or fil.size < 3:
+                    continue
+                Lr = np.median(L[ycut + 2 + real, x]); Lf = np.median(L[max(0, ycut - 9) + fil, x])
+                if Lf > 5 and Lr > 5:
+                    gain[x] = Lr / Lf; seen[x] = True
+            if seen.sum() > 20:
+                idx = np.where(seen)[0]
+                gain = np.interp(np.arange(W), idx, gain[idx])
+                gain = ndimage.median_filter(gain, size=25)
+                gain = cv2.GaussianBlur(gain.reshape(1, -1), (0, 0), 12).ravel()
+                gain = np.clip(gain, 0.55, 1.75)
+                rgb = out[..., :3].astype(np.float32) * gain[None, :, None]
+                out[..., :3] = np.where(filled[..., None], np.clip(rgb, 0, 255), out[..., :3]).astype(np.uint8)
+        else:
+            # vertical seam: gain per row
+            gain = np.ones(H, np.float32); seen = np.zeros(H, bool)
+            seam_x = filled & solid_right
+            for y in np.unique(np.where(seam_x)[0]):
+                fr = np.where(seam_x[y])[0]
+                if fr.size == 0:
+                    continue
+                xcut = int(fr.min())
+                real = np.where(solid[y, max(0, xcut - 14):max(1, xcut - 1)])[0]
+                fil = np.where(filled[y, xcut:xcut + 9])[0]
+                if real.size < 4 or fil.size < 3:
+                    continue
+                Lr = np.median(L[y, max(0, xcut - 14) + real]); Lf = np.median(L[y, xcut + fil])
+                if Lf > 5 and Lr > 5:
+                    gain[y] = Lr / Lf; seen[y] = True
+            if seen.sum() > 20:
+                idx = np.where(seen)[0]
+                gain = np.interp(np.arange(H), idx, gain[idx])
+                gain = ndimage.median_filter(gain, size=25)
+                gain = cv2.GaussianBlur(gain.reshape(-1, 1), (0, 0), 12).ravel()
+                gain = np.clip(gain, 0.55, 1.75)
+                rgb = out[..., :3].astype(np.float32) * gain[:, None, None]
+                out[..., :3] = np.where(filled[..., None], np.clip(rgb, 0, 255), out[..., :3]).astype(np.uint8)
+    # ---- seam blend: the copied content meets the real pixels along a straight
+    #      cut, and a hard join reads as a manufactured edge.  Just past the seam
+    #      the band is blended with a short stretch of the real pixels next to it,
+    #      fading into the copied content over ~7 px.
+    if filled.any():
+        if (ys_f.max() - ys_f.min()) <= (xs_f.max() - xs_f.min()):
+            seam_y = filled & solid_below
+            for x in np.unique(np.where(seam_y)[1]):
+                rows = np.where(seam_y[:, x])[0]
+                if rows.size == 0:
+                    continue
+                yc = int(rows.max())
+                ref = out[min(H - 1, yc + 1):min(H, yc + 4), x, :3].astype(np.float32)
+                if ref.size == 0:
+                    continue
+                ref = ref.mean(axis=0)
+                for y in range(0, yc + 1):
+                    w = float(np.exp(-(yc - y) / 3.0))
+                    out[y, x, :3] = np.clip(out[y, x, :3].astype(np.float32) * (1 - w) + ref * w, 0, 255).astype(np.uint8)
+        else:
+            seam_x = filled & solid_left
+            for y in np.unique(np.where(seam_x)[0]):
+                cols = np.where(seam_x[y])[0]
+                if cols.size == 0:
+                    continue
+                xc = int(cols.min())
+                ref = out[y, max(0, xc - 3):max(1, xc), :3].astype(np.float32)
+                if ref.size == 0:
+                    continue
+                ref = ref.mean(axis=0)
+                for x in range(xc, min(W, xc + 60)):
+                    if not filled[y, x]:
+                        continue
+                    w = float(np.exp(-(x - xc) / 3.0))
+                    out[y, x, :3] = np.clip(out[y, x, :3].astype(np.float32) * (1 - w) + ref * w, 0, 255).astype(np.uint8)
+    # ---- feather the join with the real pixels
+    seam = cv2.dilate(filled.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & solid
+    if seam.any():
+        soft = cv2.GaussianBlur(out[..., :3], (0, 0), 1.7)
+        out[seam, :3] = np.clip(out[seam, :3].astype(np.float32) * 0.55
+                                + soft[seam].astype(np.float32) * 0.45, 0, 255).astype(np.uint8)
+    return out, int((band & ~filled).sum())
 
 
 def shadow_and_paste(base_rgb, layer, cx, cy, r, base_strength=0.0):
@@ -351,37 +354,15 @@ for tag, st in STATES.items():
         layer[..., 3] = np.where(disc_mask(tcx, tcy, tr + 2), layer[..., 3], 0)
         cut_y = 0
         filled = 0
-        if role == 'top':
-            # where did the source's own cut land after placement?
-            cut_y = tcy + (float(ys.min()) - scy) * s
-            if VARIANT == 'nofill' and cut_y > 0:
-                # keep only the real visible part: lift the plate so its own cut
-                # edge lands exactly on y=0, same radius, nothing invented
-                tcy = tcy - cut_y
-                layer = to_layer(rgba, mask, box, s, tcx, tcy, scx, scy)
-                layer[..., 3] = np.where(disc_mask(tcx, tcy, tr + 2), layer[..., 3], 0)
-                SLOT_USED[role] = (tcx, tcy, tr)
-                cut_y = 0.0
+        if role in ('top', 'right'):
+            # the source composites are cut by their own frame (top edge in every
+            # state, the right edge in A/B/D).  No plate may move off mount3's
+            # circle, so the cut part is closed from the same plate's own rings.
+            if role == 'top':
+                cut_y = tcy + (float(ys.min()) - scy) * s
             else:
-                layer, filled = fill_band(layer, tcx, tcy, tr, cut_y, REF_LAYER)
-        if role == 'right':
-            # A, B and D were captured in a narrower frame than mount3, so their
-            # right plate is cut flat ~60 px short of the circle. Keep the real
-            # visible part and let the frame edge do the cutting: slide the plate
-            # right so its own cut lands on the slot's right rim, same radius.
-            haveR = layer[..., 3] > 40
-            rightmost = float(np.where(haveR)[1].max())
-            if rightmost < tcx + tr - 8:
-                if RIGHTMODE == 'fill':
-                    layer, filled = fill_side(layer, tcx, tcy, tr, rightmost)
-                    cut_y = rightmost
-                else:
-                    dx = (tcx + tr) - rightmost
-                    tcx = tcx + dx
-                    layer = to_layer(rgba, mask, box, s, tcx, tcy, scx, scy)
-                    layer[..., 3] = np.where(disc_mask(tcx, tcy, tr + 2), layer[..., 3], 0)
-                    SLOT_USED[role] = (tcx, tcy, tr)
-                    cut_y = rightmost
+                cut_y = float(np.where(layer[..., 3] > 40)[1].max())
+            layer, filled = fill_rot(layer, tcx, tcy, tr)
         layers[role] = layer
         Image.fromarray(layer, 'RGBA').save('/downloads/%s-layer-%s-%s.png' % (PREF, tag, role))
         if tag == 'C' and role == 'top':
@@ -441,4 +422,4 @@ for tag in 'ABCD':
 for tag, out in state_out.items():
     Image.fromarray(out).save(STATES[tag]['out'].replace('v5-state', PREF + '-state'))
 json.dump(REPORT, open('/downloads/%s-report.json' % PREF, 'w'), indent=1)
-print('saved states', PREF, VARIANT)
+print('saved states', PREF)

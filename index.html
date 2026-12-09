@@ -3915,28 +3915,49 @@ img { -webkit-user-drag: none; }
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261208-3">
 <script>
-/* hero cycle: 4 states, hold 7.5s, 0.5s linear crossfade.
-   كل حالة <img> حقيقية، وبنستنى img.decode() قبل ما نبدأ الكروسفيد:
-   الصورة القديمة تفضل ظاهرة كاملة لحد ما الجديدة تبقى جاهزة للرسم،
-   فمافيش "صورة تانية بتظهر وبعدين الأصلية" على الأجهزة البطيئة. */
+/* hero cycle: 4 states, hold 7.5s, 0.5s linear dissolve.
+   حالتين مهمين هنا:
+   1) بنستنى img.decode() قبل ما نبدأ أي انتقال، فمافيش صورة نص مرسومة بتظهر على الأجهزة البطيئة.
+   2) الحالة الجديدة بتطلع فوق القديمة اللي بتفضل معتمة ١٠٠٪ لحد آخر الانتقالة.
+      لو خفّينا الاتنين مع بعض (كروسفيد متبادل) اللوجو والكلام بيبهتوا ٢٥٪ في نص الانتقالة،
+      وده اللي بيتشاف كأن صورة تانية ظهرت. كده اللوجو ثابت بالظبط ومابيبهتش أبدًا. */
 (function(){
   var hero=document.getElementById('menuHero'); if(!hero) return;
   var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
   if(layers.length<2) return;
   /* نفس توقيت شريط العروض بالظبط (PROMO_ROT_INTERVAL = 7500) وكروسفيد قصير */
-  var HOLD=7500, FADE=500, cur=0, timer=null, running=false, skipped=0;
+  var HOLD=7500, FADE=500, cur=0, timer=null, running=false, skipped=0, zc=5, swapTimer=null;
   var visible=!document.hidden, onScreen=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   function ready(el){ return !!(el && el.complete && el.naturalWidth>0); }
-  function show(i, animate){
-    layers.forEach(function(l,k){
-      l.style.transition = animate ? 'opacity '+FADE+'ms linear' : 'none';
-      if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }
-    });
-  }
   function decode(el){
     try { if(el && el.decode) return el.decode(); } catch(e){}
     return null;
+  }
+  function show(i, animate){
+    var from=cur;
+    if(!animate){
+      layers.forEach(function(l,k){
+        l.style.transition='none';
+        l.style.opacity = (k===i) ? '1' : '0';
+        l.style.zIndex = (k===i) ? '5' : '1';
+        l.classList.toggle('is-on', k===i);
+      });
+      cur=i; return;
+    }
+    if(i===from) return;
+    var inc=layers[i], out=layers[from];
+    if(swapTimer){ clearTimeout(swapTimer); swapTimer=null; }
+    inc.style.zIndex = String(++zc);
+    inc.classList.add('is-on'); out.classList.remove('is-on');
+    inc.style.transition='none'; inc.style.opacity='0';
+    void inc.offsetWidth;
+    inc.style.transition='opacity '+FADE+'ms linear';
+    inc.style.opacity='1';
+    cur=i;
+    swapTimer=setTimeout(function(){
+      out.style.transition='none'; out.style.opacity='0'; out.style.zIndex='1'; swapTimer=null;
+    }, FADE+80);
   }
   function warm(){
     layers.forEach(function(l){ var d=decode(l); if(d&&d.catch) d.catch(function(){}); });
@@ -3944,12 +3965,12 @@ img { -webkit-user-drag: none; }
   function next(){
     var n=(cur+1)%layers.length, el=layers[n];
     if(!ready(el)){
-      /* مش بنبدّل لحالة لسه ما وصلتش؛ بنحاول مرتين وبعدها نكمّل عشان الدوران ما يقفش */
       var d=decode(el); if(d&&d.catch) d.catch(function(){});
       if(skipped<2){ skipped++; return; }
     }
     skipped=0;
-    var commit=function(){ cur=n; show(cur,true); };
+    var target=n;
+    var commit=function(){ show(target,true); };
     var dec=decode(el);
     if(dec && dec.then){ dec.then(commit, commit); } else { commit(); }
   }
@@ -3961,7 +3982,7 @@ img { -webkit-user-drag: none; }
   warm();
   window.addEventListener('load', warm);
   document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
-  window.addEventListener('pageshow', function(){ visible=!document.hidden; sync(); });   /* iOS bfcache freezes timers */
+  window.addEventListener('pageshow', function(){ visible=!document.hidden; sync(); });
   window.addEventListener('focus', sync);
   if('IntersectionObserver' in window){
     try { new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero); } catch(e){}

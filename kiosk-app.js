@@ -98,8 +98,19 @@ const CAT_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
    - يصغّر الصورة لعرض مناسب لمكان عرضها فعليًا على الشاشة — w_...
    لو الرابط مش من Cloudinary أصلاً (زي صورة الهيرو المرفوعة على GitHub)،
    الدالة بترجّع الرابط زي ما هو من غير تغيير. */
+/* بعض الصور اللي جاية من إعدادات الموقع مرفوعة على GitHub (raw.githubusercontent) مش على
+   كلاوديناري، فمفيش أي تصغير على الرابط نفسه — يعني الصورة بتتحمل بحجمها الأصلي (وصلت 2.5 ميجا).
+   الخريطة دي بتحوّل الرابط القديم لنسخة مضغوطة مرفوعة على كلاوديناري، وبعدها cldOptimize
+   بيضيف f_auto,q_auto,w_ عليها زي أي صورة تانية. لو الصورة اتغيرت: سطر واحد هنا وبس. */
+const REMOTE_IMAGE_MAP = {
+  'https://raw.githubusercontent.com/anwarlebanonbakery/bakery-images/main/file_000000000ca481f4984eeedbbedbf2c1.png':
+  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796851416/anwar-lebanon/rrnbqsd26ebplpuhql6g.webp'
+};
+function mapRemoteImage(u) { return (u && REMOTE_IMAGE_MAP[u]) || u; }
+
 function cldOptimize(url, width) {
   if (!url || typeof url !== 'string') return url;
+  url = mapRemoteImage(url);
   const marker = '/image/upload/';
   const idx = url.indexOf(marker);
   if (idx === -1) return url; // مش رابط Cloudinary — رجّعيه زي ما هو

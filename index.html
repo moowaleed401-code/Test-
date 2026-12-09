@@ -2769,61 +2769,16 @@ img { -webkit-user-drag: none; }
   background-repeat:no-repeat;
   background-position:center center;
   background-size:100% 100%;
+  opacity:0;
+  transition:opacity .9s linear;
 }
+#menuHero .hero-state.is-on{opacity:1;}
 #menuHero .hero-state-1{background-image:url('img/hero/state-1-owner.webp');}
-/* six states, one 28s cycle, ~1s crossfade between them */
-#menuHero .hero-state-2{
-  background-image:url('img/hero/state-2.webp');
-  opacity:0;
-  animation:heroStateFade2 28s ease-in-out infinite;
-}
-#menuHero .hero-state-3{
-  background-image:url('img/hero/state-3.webp');
-  opacity:0;
-  animation:heroStateFade3 28s ease-in-out infinite;
-}
-#menuHero .hero-state-4{
-  background-image:url('img/hero/state-4-pizza-feteer-v3.webp');
-  opacity:0;
-  animation:heroStateFade4 28s ease-in-out infinite;
-}
-#menuHero .hero-state-5{
-  background-image:url('img/hero/state-5-nawashif-v4.webp');
-  opacity:0;
-  animation:heroStateFade5 28s ease-in-out infinite;
-}
-#menuHero .hero-state-6{
-  background-image:url('img/hero/state-6-western.webp');
-  opacity:0;
-  animation:heroStateFade6 28s ease-in-out infinite;
-}
-@keyframes heroStateFade2{
-  0%,14%{opacity:0}
-  18%,32%{opacity:1}
-  36%,100%{opacity:0}
-}
-@keyframes heroStateFade3{
-  0%,34%{opacity:0}
-  38%,52%{opacity:1}
-  56%,100%{opacity:0}
-}
-@keyframes heroStateFade4{
-  0%,54%{opacity:0}
-  58%,72%{opacity:1}
-  76%,100%{opacity:0}
-}
-@keyframes heroStateFade5{
-  0%,74%{opacity:0}
-  78%,92%{opacity:1}
-  96%,100%{opacity:0}
-}
-@keyframes heroStateFade6{
-  0%,8%{opacity:1}
-  12%,96%{opacity:0}
-  100%{opacity:1}
-}
+#menuHero .hero-state-4{background-image:url('img/hero/state-4-pizza-feteer-v3.webp');}
+#menuHero .hero-state-5{background-image:url('img/hero/state-5-nawashif-v4.webp');}
+#menuHero .hero-state-6{background-image:url('img/hero/state-6-western.webp');}
 @media (prefers-reduced-motion:reduce){
-  #menuHero .hero-state-2,#menuHero .hero-state-3,#menuHero .hero-state-4,#menuHero .hero-state-5,#menuHero .hero-state-6{animation:none;opacity:0;}
+  #menuHero .hero-state{transition:none;}
 }
 
 
@@ -3311,8 +3266,6 @@ img { -webkit-user-drag: none; }
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
       <div class="hero-state hero-state-1" id="menuHeroState1"></div>
-      <div class="hero-state hero-state-2" id="menuHeroState2"></div>
-      <div class="hero-state hero-state-3" id="menuHeroState3"></div>
       <div class="hero-state hero-state-4" id="menuHeroState4"></div>
       <div class="hero-state hero-state-5" id="menuHeroState5"></div>
       <div class="hero-state hero-state-6" id="menuHeroState6"></div>
@@ -3948,6 +3901,44 @@ img { -webkit-user-drag: none; }
 </style>
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261208-3">
+<script>
+/* hero cycle: 4 states, crossfade every 4.5s, 0.9s linear fade, no gap, preloaded */
+(function(){
+  var hero=document.getElementById('menuHero'); if(!hero) return;
+  var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
+  if(layers.length<2) return;
+  var HOLD=4500, FADE=900, cur=0, timer=null, running=false;
+  var visible=!document.hidden, onScreen=true;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i, animate){
+    layers.forEach(function(l,k){
+      l.style.transition = animate ? 'opacity '+FADE+'ms linear' : 'none';
+      if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }
+    });
+  }
+  function next(){ cur=(cur+1)%layers.length; show(cur,true); }
+  function start(){ if(running) return; running=true; cur=0; show(0,false); timer=setInterval(next, HOLD); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
+  function sync(){ if(visible && onScreen && !reduce.matches){ start(); } else { stop(); } }
+  var urls=layers.map(function(l){
+    var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(l).backgroundImage);
+    return m ? m[1] : null;
+  }).filter(Boolean);
+  var left=urls.length;
+  if(!left){ sync(); }
+  urls.forEach(function(u){
+    var im=new Image();
+    im.onload=im.onerror=function(){ if(--left===0){ sync(); } };
+    im.src=u;
+  });
+  document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero);
+  }
+  if(reduce.addEventListener){ reduce.addEventListener('change', sync); }
+  window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync };
+})();
+</script>
 </body>
 </html>
 

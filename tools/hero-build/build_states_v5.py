@@ -12,9 +12,13 @@ Cups: mount3's two boxes, largest dimension 218 and 200, same centre in all four
 Shadows: one contact-shadow recipe for everything (light top-left, soft shadow
 hugging the rim bottom-right, thin dark line at the rim, darker at the cup base).
 """
-import numpy as np, cv2, json
+import numpy as np, cv2, json, os
 from PIL import Image
 from scipy import ndimage
+
+VARIANT = os.environ.get('TOPVARIANT', 'mirror')   # 'mirror' fills the cut band, 'nofill' lifts the plate instead
+RIGHTMODE = os.environ.get('RIGHTMODE', 'shift')   # 'shift' slides the right plate out to the frame edge, 'fill' mirrors past its cut
+PREF = 'v5' + ('' if VARIANT == 'mirror' else 'n') + ('' if RIGHTMODE == 'shift' else 'r')
 
 W, H = 1925, 817
 S = 817 / 818
@@ -62,18 +66,30 @@ def fit_circle(pts):
 
 
 def components(im, tag):
-    a = np.asarray(im)[..., 3]; m = a > 20
+    a = np.asarray(im)[..., 3]; raw = a > 20
+    # the source PNGs carry 1-2px alpha-0 seams inside a plate; label on a
+    # closed copy so a seam cannot split a plate, then clip every mask back to
+    # the real alpha so the rim and the circle fit stay exactly as before.
+    m = ndimage.binary_closing(raw, structure=np.ones((7, 7), bool))
     lab, n = ndimage.label(m)
-    comps = [lab == i for i in range(1, n + 1) if int((lab == i).sum()) >= 200]
+    comps = [(lab == i) & raw for i in range(1, n + 1) if int(((lab == i) & raw).sum()) >= 200]
     if tag == 'C':
         big = [c for c in comps if c.sum() > 300000]
         rest = [c for c in comps if c.sum() <= 300000]
         if big:
             mm = big[0]; ys, xs = np.where(mm)
-            c1 = (625.5, 351.0); c2 = (517.0, 796.5)
-            d1 = (xs - c1[0]) ** 2 + (ys - c1[1]) ** 2; d2 = (xs - c2[0]) ** 2 + (ys - c2[1]) ** 2
+            # the kunafa and the baklava plate touch, so they arrive as one
+            # component. Split them by distance from each plate's own rim (a
+            # curve that runs through the gap), never by a straight line between
+            # their centres - that line used to cut across both plates.
+            # NOTE: these are (cx, cy); the two circles are 458.6 px apart and
+            # their radii sum to 454.4, so the curve never crosses a plate.
+            c1 = (351.0, 625.5); r1 = 205.2
+            c2 = (796.5, 517.0); r2 = 249.2
+            d1 = np.sqrt((xs - c1[0]) ** 2 + (ys - c1[1]) ** 2)
+            d2 = np.sqrt((xs - c2[0]) ** 2 + (ys - c2[1]) ** 2)
             g1 = np.zeros_like(mm); g2 = np.zeros_like(mm)
-            s1 = d1 <= d2
+            s1 = (d1 - r1) <= (d2 - r2)
             g1[ys[s1], xs[s1]] = True; g2[ys[~s1], xs[~s1]] = True
             comps = rest + [g1, g2]
     return comps, m.shape
@@ -204,16 +220,75 @@ def fill_band(layer, cx, cy, r, cut_y, rim_ref=None):
     return out, left
 
 
+def fill_side(layer, cx, cy, r, cut_x, rim_ref=None):
+    """Complete the disc past a vertical cut on its right: the food continues by
+    mirroring the plate's own pixels about the cut line and the ceramic rim is
+    continued at the same radius by copying the nearest real rim pixel around
+    the arc."""
+    if cut_x >= cx + r - 1:
+        return layer, 0
+    disc = disc_mask(cx, cy, r)
+    have = layer[..., 3] > 40
+    band = disc & ~have
+    band[:, :int(cut_x)] = False
+    if not band.any():
+        return layer, 0
+    out = layer.copy()
+    yy, xx = np.mgrid[0:H, 0:W]
+    dx = xx - cx; dy = yy - cy
+    rr = np.sqrt(dx ** 2 + dy ** 2)
+    M = np.float32([[-1, 0, 2 * cut_x], [0, 1, 0]])
+    mir = cv2.warpAffine(layer, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    take = band & (mir[..., 3] > 60) & (rr < r - 26)
+    out[take] = mir[take]
+    RIMW = 26
+    have2 = out[..., 3] > 40
+    miss = band & (rr > r - RIMW) & ~have2
+    if miss.any():
+        ab = (((np.degrees(np.arctan2(dy, dx)) + 360) % 360) * 2).astype(np.int32)
+        outv = out.reshape(-1, 4)
+        for rad in range(int(r - RIMW), int(r) + 1):
+            ring = np.abs(rr - rad) < 0.55
+            real = ring & have2
+            paint = ring & miss
+            if real.sum() < 30 or not paint.any():
+                continue
+            rb = ab[real]; rv = out[real][:, :3].astype(np.float32)
+            ub = np.unique(rb)
+            med = np.stack([np.median(rv[rb == b], axis=0) for b in ub])
+            pb = ab[paint]
+            pos = np.searchsorted(ub, pb)
+            lo = np.clip(pos - 1, 0, len(ub) - 1); hi = np.clip(pos, 0, len(ub) - 1)
+            dl = np.abs(pb - ub[lo]); dh = np.abs(ub[hi] - pb)
+            dl = np.minimum(dl, 720 - dl); dh = np.minimum(dh, 720 - dh)
+            pick = np.where((dl <= dh)[:, None], med[lo], med[hi])
+            good = np.minimum(dl, dh) <= 90
+            idx = np.where(paint.ravel())[0][good]
+            outv[idx, :3] = np.clip(pick[good], 0, 255).astype(np.uint8)
+            outv[idx, 3] = 255
+    if take.any():
+        soft = cv2.GaussianBlur(out[..., :3], (0, 0), 1.8)
+        w = cv2.GaussianBlur((take | (out[..., 3] > 40) & band).astype(np.float32), (0, 0), 2.4)[..., None] * 0.5
+        out[..., :3] = np.clip(out[..., :3] * (1 - w) + soft * w, 0, 255).astype(np.uint8)
+    left = int((band & (out[..., 3] <= 40)).sum())
+    return out, left
+
+
 def shadow_and_paste(base_rgb, layer, cx, cy, r, base_strength=0.0):
     """contact shadow: soft shadow hugging the rim bottom-right + a thin dark line
     at the rim itself; the object is then composited on top."""
     a = (layer[..., 3].astype(np.float32) / 255.0)
     if a.max() <= 0:
         return base_rgb
+    # a plate is a disc: cast its shadow from the fitted circle, never from a
+    # stray edge in the source mask (those edges painted dark lines across the
+    # neighbouring plates).
+    shape_a = disc_mask(cx, cy, r).astype(np.float32) if r > 0 else a
     M = np.float32([[1, 0, SH_DX], [0, 1, SH_DY]])
-    sh = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    sh = cv2.warpAffine(shape_a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
     sh = cv2.GaussianBlur(sh, (0, 0), SH_SIGMA) * SH_STRENGTH
-    contact = np.clip(ndimage.binary_dilation(a > .35, iterations=CONTACT_W).astype(np.float32) - (a > .35), 0, 1)
+    base_m = shape_a > .35
+    contact = np.clip(ndimage.binary_dilation(base_m, iterations=CONTACT_W).astype(np.float32) - base_m, 0, 1)
     contact = cv2.GaussianBlur(contact, (0, 0), 1.2) * CONTACT_STRENGTH
     dark = np.clip(sh + contact, 0, 0.85)
     if base_strength > 0:
@@ -247,6 +322,7 @@ for tag, st in STATES.items():
     comps, shape = components(im, tag)
     roles = classify(comps)
     plate_ids = {id(v) for v in roles.values()}
+    SLOT_USED = dict(SLOT)
     meas = {}
     layers = {}
     for role, mask in roles.items():
@@ -269,18 +345,49 @@ for tag, st in STATES.items():
             sharp = np.clip(rgb + 0.55 * (rgb - blur), 0, 255)
             al = (layer[..., 3:4].astype(np.float32) / 255.0)
             layer[..., :3] = np.clip(rgb * (1 - al) + sharp * al, 0, 255).astype(np.uint8)
+        # a plate may only paint inside its own circle: the source mask carries
+        # blobs that belong to the neighbouring plate (saucers, shadows, stray
+        # regions), and those used to be pasted over the neighbour as pale bands.
+        layer[..., 3] = np.where(disc_mask(tcx, tcy, tr + 2), layer[..., 3], 0)
         cut_y = 0
         filled = 0
         if role == 'top':
             # where did the source's own cut land after placement?
             cut_y = tcy + (float(ys.min()) - scy) * s
-            layer, filled = fill_band(layer, tcx, tcy, tr, cut_y, REF_LAYER)
+            if VARIANT == 'nofill' and cut_y > 0:
+                # keep only the real visible part: lift the plate so its own cut
+                # edge lands exactly on y=0, same radius, nothing invented
+                tcy = tcy - cut_y
+                layer = to_layer(rgba, mask, box, s, tcx, tcy, scx, scy)
+                layer[..., 3] = np.where(disc_mask(tcx, tcy, tr + 2), layer[..., 3], 0)
+                SLOT_USED[role] = (tcx, tcy, tr)
+                cut_y = 0.0
+            else:
+                layer, filled = fill_band(layer, tcx, tcy, tr, cut_y, REF_LAYER)
+        if role == 'right':
+            # A, B and D were captured in a narrower frame than mount3, so their
+            # right plate is cut flat ~60 px short of the circle. Keep the real
+            # visible part and let the frame edge do the cutting: slide the plate
+            # right so its own cut lands on the slot's right rim, same radius.
+            haveR = layer[..., 3] > 40
+            rightmost = float(np.where(haveR)[1].max())
+            if rightmost < tcx + tr - 8:
+                if RIGHTMODE == 'fill':
+                    layer, filled = fill_side(layer, tcx, tcy, tr, rightmost)
+                    cut_y = rightmost
+                else:
+                    dx = (tcx + tr) - rightmost
+                    tcx = tcx + dx
+                    layer = to_layer(rgba, mask, box, s, tcx, tcy, scx, scy)
+                    layer[..., 3] = np.where(disc_mask(tcx, tcy, tr + 2), layer[..., 3], 0)
+                    SLOT_USED[role] = (tcx, tcy, tr)
+                    cut_y = rightmost
         layers[role] = layer
-        Image.fromarray(layer, 'RGBA').save('/downloads/v5-layer-%s-%s.png' % (tag, role))
+        Image.fromarray(layer, 'RGBA').save('/downloads/%s-layer-%s-%s.png' % (PREF, tag, role))
         if tag == 'C' and role == 'top':
             REF_LAYER = layer.copy()
         meas[role] = dict(src_c=[round(float(scx), 1), round(float(scy), 1)], src_r=round(float(sr), 1),
-                          scale=round(float(s), 4), slot=[round(tcx, 1), round(tcy, 1), round(tr, 1)],
+                          scale=round(float(s), 4), slot=[round(SLOT_USED[role][0], 1), round(SLOT_USED[role][1], 1), round(SLOT_USED[role][2], 1)],
                           cut_after_place=round(float(cut_y), 1), filled_px=int(filled))
     # drinks
     cups = []
@@ -299,7 +406,7 @@ for tag, st in STATES.items():
     out = bg.copy()
     for role in ('top', 'mid', 'right'):
         layer = layers[role]
-        tcx, tcy, tr = SLOT[role]
+        tcx, tcy, tr = SLOT_USED[role]
         out = shadow_and_paste(out, layer, tcx, tcy, tr, base_strength=0.10)
     for d, x, y in cups:
         lay = np.zeros((H, W, 4), np.uint8)
@@ -332,6 +439,6 @@ for tag in 'ABCD':
     print('  ', tag, {k: (v['slot'], v['scale']) for k, v in REPORT[tag].items() if k in ('top', 'mid', 'right')})
 
 for tag, out in state_out.items():
-    Image.fromarray(out).save(STATES[tag]['out'])
-json.dump(REPORT, open('/downloads/v5-report.json', 'w'), indent=1)
-print('saved states')
+    Image.fromarray(out).save(STATES[tag]['out'].replace('v5-state', PREF + '-state'))
+json.dump(REPORT, open('/downloads/%s-report.json' % PREF, 'w'), indent=1)
+print('saved states', PREF, VARIANT)

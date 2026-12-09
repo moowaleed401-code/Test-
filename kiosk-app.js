@@ -1736,6 +1736,11 @@ function promoRotShow(i) {
   const cur = layers[promoRot.front], next = layers[k];
   if (!next) { promoRot.idx = k; return; }
   if (next === cur) { promoRot.idx = k; return; }
+  /* الطبقات اللي بعد التانية مش في الـDOM بصور: بنجهّز اللي بعد الجاية بدري،
+     والطبقة نفسها ما بتتعرضش غير لما تكون مكتملة (الجارد تحت). */
+  const ahead = layers[(k + 1) % n];
+  if (ahead && !ahead.getAttribute('src') && ahead.dataset.src) ahead.src = ahead.dataset.src;
+  if (!next.getAttribute('src') && next.dataset.src) { next.src = next.dataset.src; return; }
   /* الصورة لسه مامحمّلتش؟ مانبدّلش — الطبقات كلها بتتحمّل قبل ما التدوير يبدأ */
   /* مش جاهزة؟ منقدّمش idx — نحاول تاني في التكة الجاية بدل ما نتخطى الشريحة
      ونخلي اللي قبلها ظاهرة ١٥ ثانية */
@@ -1780,7 +1785,8 @@ function promoRotBuild(el, slides) {
   }
   /* بنستنى الطبقات كلها تتحمّل وتتفكّ، وبعدين نبدأ التدوير — كده التبديل فريم واحد
      من غير أي وميض decode. */
-  const loaded = Promise.all(buf.map((im) => new Promise((res) => {
+  const primed = buf.filter((im) => im.getAttribute('src'));
+  const loaded = Promise.all(primed.map((im) => new Promise((res) => {
     if (im.complete && im.naturalWidth) return res();
     let done = false;
     const fin = () => { if (!done) { done = true; res(); } };
@@ -1812,7 +1818,7 @@ function renderPromoBanner() {
   if (pSlides.length) {
     const inner =
       `<div class="pr-bg" data-poster="${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}"></div>` +
-      `<div class="pr-plate">${pSlides.map((sl, li) => `<img alt="" decoding="async"${li === 0 ? ' fetchpriority="high" class="is-on"' : ' fetchpriority="low"'} src="${escapeHtml(sl.plate)}">`).join('')}</div>` +
+      `<div class="pr-plate">${pSlides.map((sl, li) => `<img alt="" decoding="async"${li === 0 ? ' fetchpriority="high" class="is-on"' : ' fetchpriority="low"'} ${li < 2 ? `src="${escapeHtml(sl.plate)}"` : `data-src="${escapeHtml(sl.plate)}"`}>`).join('')}</div>` +
       '<div class="pr-copy"><div class="pr-tag" aria-live="polite"></div></div>';
     el.innerHTML = href
       ? `<a class="promo-banner pr-rot" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="عرض ترويجي">${inner}</a>`

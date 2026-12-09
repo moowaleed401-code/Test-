@@ -288,7 +288,7 @@ function renderHero() {
 
   // Contain + fixed height creates the big empty/green letterbox shown on mobile.
   // Instead, measure the real image and make the Hero use the same aspect ratio.
-  const heroOptimizedUrl = c.imageUrl ? cldOptimize(String(c.imageUrl), 900) : '';
+  const heroOptimizedUrl = c.imageUrl ? cldOptimize(String(c.imageUrl), 1400) : '';
   if (imageFit === 'contain' && c.imageUrl) {
     const heroUrl = heroOptimizedUrl;
     const alreadyMeasured = hero.dataset.heroContainUrl === heroUrl && hero.style.getPropertyValue('--hero-image-aspect');
@@ -1403,7 +1403,7 @@ function renderHeroSlider(hero) {
   }
   hero.classList.remove('hero-fit-contain', 'hero-fit-cover', 'hero-fit-fill');
   hero.classList.add('hero-slider-on');
-  try { localStorage.setItem('anwarHeroUrl', cldOptimize(String(slides[0].imageUrl), 900)); } catch (e) {}   // next visit preloads the first slide
+  try { localStorage.setItem('anwarHeroUrl', cldOptimize(String(slides[0].imageUrl), 1400)); } catch (e) {}   // next visit preloads the first slide
   hero.classList.toggle('hs-fit-contain', c.sliderFit === 'contain');
   hero.style.setProperty('--hs-ratio', String(c.sliderRatio || '16/9').replace('/', ' / '));
   const sig = JSON.stringify([slides, c.sliderInterval]);
@@ -1423,7 +1423,7 @@ function renderHeroSlider(hero) {
     const hasCap = !!(s.title || s.subtitle || href);
     const cap = hasCap ? `<div class="hs-cap hero-slide-caption">${s.title ? `<div class="hs-title">${escapeHtml(s.title)}</div>` : ''}${s.subtitle ? `<div class="hs-sub">${escapeHtml(s.subtitle)}</div>` : ''}${href ? `<a class="hs-btn" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.buttonLabel)}</a>` : ''}</div>` : '';
     return `<div class="hs-slide${i === hsState.idx ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${slides.length}" aria-hidden="${i === hsState.idx ? 'false' : 'true'}"${i === hsState.idx ? '' : ' inert'}>
-      <img class="hs-img" src="${escapeHtml(cldOptimize(s.imageUrl, 900))}" alt="${escapeHtml(s.title || '')}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"/>${hasCap ? '<div class="hs-shade"></div>' : ''}${cap}</div>`;
+      <img class="hs-img" src="${escapeHtml(cldOptimize(s.imageUrl, 1400))}" alt="${escapeHtml(s.title || '')}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"/>${hasCap ? '<div class="hs-shade"></div>' : ''}${cap}</div>`;
   }).join('');
   const nav = slides.length > 1
     ? `<button class="hs-arrow hs-next" type="button" data-hs="next" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>

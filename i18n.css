@@ -130,6 +130,23 @@ html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; ins
   unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 
+/* == Amiri - the Arabic banner heading (10 Dec, Moo's pick) ===============
+   Amiri is a classical naskh with 400 and 700. Both weights share the same
+   advance widths (measured: longest line 903.8px at 100px in either), so the
+   weight only changes the stroke; 700 carries a headline at this size where
+   400 goes thin. Ink is 1.59x the em, so the line box needs line-height 1.55
+   to keep the descenders off the small line under it. */
+@font-face{
+  font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;
+  src:url('./fonts/amiri-arabic-400.woff2') format('woff2');
+  unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face{
+  font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;
+  src:url('./fonts/amiri-arabic-700.woff2') format('woff2');
+  unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 /* ══ Arabic type scale ═════════════════════════════════════════════════════
    Measured ١٠ ديسمبر at 820px: the Arabic boxes were already the same width
    as the English ones (band 820, grid 820, cards 175.9 at the same x), so
@@ -144,20 +161,20 @@ html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
      off عشان المتصفح ما يصنّعش bold مزيف. المقاس ٤٦px و line-height ١.٣٥ بيخلّوا
      صندوق السطر ٦٢px زي El Messiri بالظبط، فالشريط والمسافات ما بيتغيّروش،
      والحبر أتقل ٢٢٪ (57.2px مقابل 47px) فالوزن البصري بيتحسّن. */
-  font-family:'Katibeh','Rakkas','El Messiri','Cairo',serif !important;
-  font-weight:400 !important;
+  font-family:'Amiri','Katibeh','El Messiri','Cairo',serif !important;
+  font-weight:700 !important;
   font-synthesis:none !important;
   /* رجعنا للمقاس اللي Moo قبله (٨.٣vw = ٦٨px عند ٨٢٠، ٣٢px عند ٣٩٠).
      التكبير لـ ١٤.١٥vw طلع «ضخم» بصرياً: Rakkas ضيّق بطبيعته، فتكبير
      المقاس بيطوّل السطر بدل ما يخلي الحرف نفسه عريض. الحل الصح هو خط
      عريض طبيعياً بنفس المقاس، مش مقاس أكبر. */
-  /* 8.3vw = 68px at 820 and 32.4px at 390: the size Moo picked. With the
-     five-word lines the longest one takes 623px of 764 at 820 (81.6%) and
-     296px of 362 at 390 (81.9%), so it stays on one line in both, and the
-     band keeps its 136/88 minimum. Katibeh ink is 0.93x the size, so
-     line-height 1.2 gives an 82px box at 68px. */
-  font-size:clamp(24px,8.3vw,96px) !important;
-  line-height:1.2 !important;
+  /* Amiri 700 at 7.9vw: 64.8px at 820 and 30.8px at 390. The longest line
+     (حلاوة على الأصول لا تُنسى, 903.8px per 100px) lands at 586px of 764
+     (76.7%) and 278px of 362 (76.8%). Amiri ink is 1.59x the em, so
+     line-height 1.55 keeps a 100px box at 820 and 48px at 390, and the band
+     keeps its 136/88 minimum. */
+  font-size:clamp(22px,7.9vw,92px) !important;
+  line-height:1.55 !important;
   letter-spacing:normal !important;
 }
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-line{

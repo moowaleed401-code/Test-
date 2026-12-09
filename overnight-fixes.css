@@ -525,4 +525,6 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:clip!importan
 /* ── ٢٥) مساحة تنفّس بين الهيرو وجملة البانر (١٠ ديسمبر، Moo) ─────────────
    مساحة صغيرة مقصودة مش فراغ: +8px فوق نص البانر في الديسكتوب، +7px في الموبايل. */
 #page-menu #view-home .home-promo-band{padding-top:20px!important}
-@media (min-width:768px){ #page-menu #view-home .home-promo-band{padding-top:22px!important} }
+@media (min-width:768px){
+  #page-menu #view-home .home-promo-band{padding-top:22px!important;min-height:104px!important}
+}

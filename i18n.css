@@ -128,10 +128,15 @@ html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; ins
    optically against the Latin page. Scoped to html[lang="ar"]: English is
    untouched. Arabic never gets letter-spacing (it breaks the joins). */
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
-  font-family:'El Messiri','Cairo',serif !important;
-  font-weight:700 !important;
-  font-size:clamp(29px,6.2vw,56px) !important;
-  line-height:1.22 !important;
+  /* Rakkas: display face, one weight only. font-weight 400 صريح + font-synthesis
+     off عشان المتصفح ما يصنّعش bold مزيف. المقاس ٤٦px و line-height ١.٣٥ بيخلّوا
+     صندوق السطر ٦٢px زي El Messiri بالظبط، فالشريط والمسافات ما بيتغيّروش،
+     والحبر أتقل ٢٢٪ (57.2px مقابل 47px) فالوزن البصري بيتحسّن. */
+  font-family:'Rakkas','El Messiri','Cairo',serif !important;
+  font-weight:400 !important;
+  font-synthesis:none !important;
+  font-size:clamp(26px,5.6vw,46px) !important;
+  line-height:1.35 !important;
   letter-spacing:normal !important;
 }
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-line{

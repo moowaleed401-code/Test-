@@ -3268,6 +3268,11 @@ img { -webkit-user-drag: none; }
   -webkit-tap-highlight-color:transparent; transition:background .15s, color .15s, border-color .15s;
 }
 #siteHeader .sh-fs:hover{background:#fff}
+/* الزر بقى بند في قائمة الهامبرجر: نص على اليمين وأيقونة على الشمال، نفس صفوف القايمة */
+#navDrawer .sh-fs-item{justify-content:space-between}
+#navDrawer .sh-fs-item .sh-fs-ico{display:inline-flex;align-items:center;flex:0 0 auto}
+#navDrawer .sh-fs-item .sh-fs-ico svg{width:19px;height:19px;color:#E4C55A}
+#navDrawer .sh-fs-item.is-fs{background:rgba(228,197,90,.14)}
 #siteHeader .sh-fs.is-fs{background:#0A3626; border-color:#0A3626; color:#fff}
 #siteHeader .sh-fs svg{width:17px; height:17px; display:block}
 @media (max-width:400px){
@@ -3575,7 +3580,7 @@ img { -webkit-user-drag: none; }
 <link rel="stylesheet" href="./design-system.css?v=20261208-2">
 <link rel="stylesheet" href="./i18n.css?v=20261210b">
 <script src="./boot.js?v=20261209-2"></script>
-<script src="./fullscreen.js?v=20261210e" defer></script>
+<script src="./fullscreen.js?v=20261210f" defer></script>
 <script src="./install.js?v=20261210d" defer></script>
 <link rel="stylesheet" href="./menu-bot.css?v=20261208-16">
 <link rel="stylesheet" href="./admin-bot.css?v=7">

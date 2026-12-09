@@ -1,6 +1,7 @@
 /* fullscreen.js — زر ملء الشاشة (إخفاء/إظهار شريط النظام) + منع سكون الشاشة.
-   • الزر بيقعد في هيدر الموقع جنب زر القائمة، فمش بيتعارض مع زرار الشات ولا زرار التثبيت
-     ولا شاشة البداية.
+   • الزر بقى بند جوّه قائمة الهامبرجر (nav drawer) بأيقونة ونص، مش في الهيدر.
+     القايمة بتتبني بـinnerHTML في kiosk-app.js، فالزر بيرجع يتزرع لوحده بعد أي rebuild.
+   • على المتصفحات اللي مش بتدعم الـAPI الزر ما بيتعملش خالص.
    • Fullscreen API بيتنادى على <html> بكليك حقيقي (المتصفح بيرفض النداء من غير لمسة مستخدم).
    • Wake Lock بيتاخد لما الصفحة تبقى ظاهرة، وبيرجع تاني بعد ما المستخدم يرجع للتاب. */
 (function () {
@@ -20,11 +21,12 @@
 
   function sync() {
     if (!btn) return;
-    var on = !!fsEl();
+    var on = !!fsEl(), L = LABELS[lang()];
+    var lbl = btn.querySelector('.sh-fs-lbl'), ico = btn.querySelector('.sh-fs-ico');
+    if (lbl) lbl.textContent = on ? L.on : L.off;
+    if (ico) ico.innerHTML = on ? ICON_OUT : ICON_IN;
     btn.classList.toggle('is-fs', on);
-    btn.innerHTML = on ? ICON_OUT : ICON_IN;
-    btn.setAttribute('aria-label', on ? 'إظهار شريط النظام والخروج من ملء الشاشة' : 'ملء الشاشة');
-    btn.setAttribute('title', on ? 'إظهار شريط النظام' : 'ملء الشاشة');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
 
   function toggle() {
@@ -34,21 +36,43 @@
     } catch (e) {}
   }
 
+  var LABELS = {
+    ar: { off: 'ملء الشاشة', on: 'إظهار شريط النظام' },
+    en: { off: 'Full screen', on: 'Show system bars' }
+  };
+  function lang() { return (document.documentElement.lang || 'ar').slice(0, 2) === 'en' ? 'en' : 'ar'; }
+
   function build() {
-    var left = document.querySelector('#siteHeader .sh-left');
-    if (!left || !req) return;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'fsToggle';
-    btn.className = 'sh-fs';
-    btn.addEventListener('click', toggle);
-    left.appendChild(btn);
+    var list = document.getElementById('navDrawerList');
+    if (!list || !req) return;
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'fsToggle';
+      btn.className = 'nav-item-btn sh-fs-item';
+      btn.innerHTML = '<span class="sh-fs-lbl"></span><span class="sh-fs-ico"></span>';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle();
+      });
+    }
+    if (btn.parentElement !== list) list.appendChild(btn);
     sync();
+  }
+
+  function watch() {
+    var list = document.getElementById('navDrawerList');
+    if (!list || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (btn && btn.parentElement !== list) { list.appendChild(btn); sync(); }
+    }).observe(list, { childList: true });
   }
 
   document.addEventListener('fullscreenchange', sync);
   document.addEventListener('webkitfullscreenchange', sync);
   document.addEventListener('MSFullscreenChange', sync);
+  if (window.MutationObserver) new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   /* ── منع سكون الشاشة (تابلت المحل) ── */
   var wl = null;
@@ -72,7 +96,7 @@
   window.addEventListener('pointerdown', lock, { passive: true });
   window.addEventListener('click', lock, { passive: true });
 
-  function boot() { build(); lock(); }
+  function boot() { build(); watch(); lock(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

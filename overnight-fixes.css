@@ -521,3 +521,8 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:clip!importan
   #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state{animation:none!important;opacity:0!important;transform:none!important}
   #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state.hpb-s1{opacity:1!important}
 }
+
+/* ── ٢٥) مساحة تنفّس بين الهيرو وجملة البانر (١٠ ديسمبر، Moo) ─────────────
+   مساحة صغيرة مقصودة مش فراغ: +8px فوق نص البانر في الديسكتوب، +7px في الموبايل. */
+#page-menu #view-home .home-promo-band{padding-top:20px!important}
+@media (min-width:768px){ #page-menu #view-home .home-promo-band{padding-top:22px!important} }

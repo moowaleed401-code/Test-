@@ -1,8 +1,8 @@
 /* Service worker — caches ONLY this site's own public files (same origin).
    Cloudinary / Firebase / Google Fonts are cross-origin and are deliberately NOT touched here:
    the browser's normal HTTP cache handles them, and no CORS/caching policy was verified for opaque copies. */
-const CACHE = 'anwar-shell-v123';
-const SHELL = ['./', './index.html', './boot.js', './admin.js', './firebase-app.js', './kiosk-app.js', './enhancements.css', './enhancements.js', './design-system.css', './manifest.webmanifest', './img/logo-256.webp', './img/favicon-96.png', './menu.json'];
+const CACHE = 'anwar-shell-v124';
+const SHELL = ['./', './index.html', './boot.js', './install.js', './admin.js', './firebase-app.js', './kiosk-app.js', './enhancements.css', './enhancements.js', './design-system.css', './manifest.webmanifest', './img/logo-256.webp', './img/favicon-96.png', './menu.json'];
 const NETWORK_TIMEOUT_MS = 4000; // slow connection: fall back to the cached copy instead of waiting forever
 
 self.addEventListener('install', event => {

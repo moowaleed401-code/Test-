@@ -3259,6 +3259,20 @@ img { -webkit-user-drag: none; }
 }
 #appInstallHint.is-on{display:block}
 #appInstallHint b{display:block; font-size:13.5px; margin-bottom:2px}
+/* ── زر ملء الشاشة في الهيدر (جنب زر القائمة) ── */
+#siteHeader .sh-fs{
+  width:32px; height:32px; padding:0; margin-inline-start:-6px; flex:0 0 auto;
+  display:grid; place-items:center; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(10,54,38,.20); background:rgba(255,255,255,.72); color:#0A3626;
+  -webkit-tap-highlight-color:transparent; transition:background .15s, color .15s, border-color .15s;
+}
+#siteHeader .sh-fs:hover{background:#fff}
+#siteHeader .sh-fs.is-fs{background:#0A3626; border-color:#0A3626; color:#fff}
+#siteHeader .sh-fs svg{width:17px; height:17px; display:block}
+@media (max-width:400px){
+  #siteHeader .sh-fs{width:29px; height:29px; margin-inline-start:-9px}
+  #siteHeader .sh-fs svg{width:15px; height:15px}
+}
 </style>
 </head>
 <body>
@@ -3560,6 +3574,7 @@ img { -webkit-user-drag: none; }
 <link rel="stylesheet" href="./design-system.css?v=20261208-2">
 <link rel="stylesheet" href="./i18n.css?v=20261208-4">
 <script src="./boot.js?v=20261209-2"></script>
+<script src="./fullscreen.js?v=20261210e" defer></script>
 <script src="./install.js?v=20261210d" defer></script>
 <link rel="stylesheet" href="./menu-bot.css?v=20261208-16">
 <link rel="stylesheet" href="./admin-bot.css?v=7">

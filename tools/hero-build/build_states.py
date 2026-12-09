@@ -25,7 +25,7 @@ BG = '/downloads/bg-clean-leaves-1925.png'
 # mid : #3's own slot (all mid plates are complete circles, no clipping issue).
 # right: radius grown until the deepest-clipped right plate (D) reaches the frame edge
 #        at #3's centre, so no state needs content it never had.
-SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1229.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
+SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1259.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
 def hero_slot(k):
     return SLOT[k]
 
@@ -44,7 +44,7 @@ ALLM = {}
 VER = {}
 GAPS = []
 DRINK_SIZE = 230.0
-DRINK_C = [(1015.0, 430.0), (935.0, 690.0)]
+DRINK_C = [(1015.0, 400.0), (935.0, 690.0)]
 
 def fit_circle(pts):
     x, y = pts[:, 0], pts[:, 1]

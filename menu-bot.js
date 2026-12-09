@@ -561,7 +561,7 @@
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M4 14h16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3Z"/><path d="M9 8.5V6M15 8.5V6"/></svg>' +
         '</div>' +
         '<div class="anwar-bot-title"><strong>مساعد ' + SITE_NAME + '</strong><span>يجيب من المنيو فقط</span></div>' +
-        '<button type="button" class="anwar-bot-close" aria-label="اقفل">×</button>' +
+        '<button type="button" class="anwar-bot-close" aria-label="إغلاق">×</button>' +
       '</div>' +
       '<div class="anwar-bot-usage" title=""><span class="anwar-bot-usage-dot"></span><span class="anwar-bot-usage-txt">—</span><span class="anwar-bot-usage-bar"><i></i></span></div>' +
       '<div class="anwar-bot-log" role="log" aria-live="polite"></div>' +

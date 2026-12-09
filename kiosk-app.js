@@ -1114,7 +1114,7 @@ function ensureItemSheet() {
   el.innerHTML = `
     <div class="is-backdrop" data-is-close="1"></div>
     <div class="is-panel" role="document">
-      <button class="is-grab" type="button" aria-label="اقفل" data-is-close="1"><span></span></button>
+      <button class="is-grab" type="button" aria-label="إغلاق" data-is-close="1"><span></span></button>
       <div class="is-scroll">
         <div class="is-media"><img class="is-img" alt="" loading="eager" decoding="async"/></div>
         <div class="is-body">

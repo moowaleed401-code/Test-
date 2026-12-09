@@ -71,7 +71,7 @@
 
     hint = document.createElement('div');
     hint.id = 'appInstallHint';
-    hint.innerHTML = '<b>ثبّت التطبيق على جهازك</b><span>اضغط زر المشاركة في سفاري، وبعدين «إضافة إلى الشاشة الرئيسية».</span>';
+    hint.innerHTML = '<b>ثبّت التطبيق على جهازك</b><span>اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة الرئيسية».</span>';
 
     wrap.appendChild(pill);
     wrap.appendChild(x);

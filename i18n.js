@@ -45,7 +45,7 @@
 
     /* splash + hero */
     'ابدأ': 'Start',
-    'المس الشاشة وابدأ الفرجة على المنيو': 'Tap the screen to start browsing the menu',
+    'المس الشاشة وابدأ تصفح المنيو': 'Tap the screen to start browsing the menu',
     'الطعم الأصيل بنكهة لبنانية': 'The authentic taste, Lebanese style',
     'طعم يستحق التوقف': 'A taste worth stopping for',
     'رائحة الفرن تسبقك': 'The aroma of the oven arrives first',
@@ -61,7 +61,7 @@
     'ما لقينا أي صنف بهذا الاسم': 'No item matches that name',
     'جرّب كلمة ثانية أو امسح البحث لعرض كل الأقسام': 'Try another word, or clear the search to see every category',
     'جرّب:': 'Try:',
-    'اقفل': 'Close',
+    'إغلاق': 'Close',
     '✕ إخفاء': '✕ Hide',
     'المزيد بالأسفل': 'More below',
     'في المزيد بالأسفل': 'more below',

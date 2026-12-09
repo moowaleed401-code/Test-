@@ -3926,7 +3926,7 @@ img { -webkit-user-drag: none; }
   var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
   if(layers.length<2) return;
   /* نفس توقيت شريط العروض بالظبط (PROMO_ROT_INTERVAL = 7500) وكروسفيد قصير */
-  var HOLD=7500, FADE=500, cur=0, timer=null, running=false, skipped=0, zc=5, swapTimer=null;
+  var HOLD=7500, FADE=500, cur=0, timer=null, running=false, zc=5, swapTimer=null;
   var visible=!document.hidden, onScreen=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   function ready(el){ return !!(el && el.complete && el.naturalWidth>0); }
@@ -3956,23 +3956,27 @@ img { -webkit-user-drag: none; }
     inc.style.opacity='1';
     cur=i;
     swapTimer=setTimeout(function(){
-      out.style.transition='none'; out.style.opacity='0'; out.style.zIndex='1'; swapTimer=null;
+      swapTimer=null;
+      if(!ready(inc)){
+        /* الصورة الجديدة ما وصلتش: بنرجّع القديمة مكانها بدل ما نسيب الهيرو فاضي */
+        inc.style.transition='none'; inc.style.opacity='0'; inc.style.zIndex='1';
+        out.style.transition='none'; out.style.opacity='1'; out.style.zIndex='5';
+        cur=from; return;
+      }
+      out.style.transition='none'; out.style.opacity='0'; out.style.zIndex='1';
     }, FADE+80);
   }
   function warm(){
     layers.forEach(function(l){ var d=decode(l); if(d&&d.catch) d.catch(function(){}); });
   }
   function next(){
-    var n=(cur+1)%layers.length, el=layers[n];
-    if(!ready(el)){
-      var d=decode(el); if(d&&d.catch) d.catch(function(){});
-      if(skipped<2){ skipped++; return; }
-    }
-    skipped=0;
-    var target=n;
-    var commit=function(){ show(target,true); };
+    var n=(cur+1)%layers.length, el=layers[n], done=false;
+    var commit=function(){ if(done) return; done=true; try{ show(n,true); }catch(e){} };
+    /* decode مجرد تحسين: لو مش موجود أو رفض أو علّق، بنكمّل عادي —
+       الدوران عمره ما يقف بسبب صورة. */
     var dec=decode(el);
-    if(dec && dec.then){ dec.then(commit, commit); } else { commit(); }
+    if(dec && dec.then){ try{ dec.then(commit, commit); }catch(e){ commit(); } } else { commit(); }
+    setTimeout(commit, 150);   /* شبكة أمان صريحة */
   }
   function start(){ if(running) return; running=true; if(timer) clearInterval(timer); timer=setInterval(next,HOLD); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
@@ -3988,6 +3992,8 @@ img { -webkit-user-drag: none; }
     try { new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero); } catch(e){}
   }
   if(reduce.addEventListener){ reduce.addEventListener('change', function(){ sync(); }); }
+  /* حرس إضافي: لو المؤقت اتوقف لأي سبب، بنعيد تسليحه */
+  setInterval(function(){ if(visible && onScreen && !running) start(); }, 4000);
   start();
   window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync, stop:stop,
     ready:function(){ return layers.map(ready); },

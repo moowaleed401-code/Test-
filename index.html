@@ -2772,13 +2772,17 @@ img { -webkit-user-drag: none; }
   opacity:0;
   transition:opacity .9s linear;
 }
-#menuHero .hero-state.is-on{opacity:1;}
-#menuHero .hero-state-1{background-image:url('img/hero/state-1-owner.webp');}
+#menuHero .hero-state-1{opacity:1;background-image:url('img/hero/state-1-owner.webp');}
 #menuHero .hero-state-4{background-image:url('img/hero/state-4-pizza-feteer-v3.webp');}
 #menuHero .hero-state-5{background-image:url('img/hero/state-5-nawashif-v4.webp');}
 #menuHero .hero-state-6{background-image:url('img/hero/state-6-western.webp');}
+/* state 1 paints on its own; the cycle class hands opacity over to the script */
+#menuHero.hero-cycle-ready .hero-state{opacity:0;}
+#menuHero .hero-state.is-on{opacity:1;}
 @media (prefers-reduced-motion:reduce){
   #menuHero .hero-state{transition:none;}
+  #menuHero .hero-state-1{opacity:1;}
+  #menuHero.hero-cycle-ready .hero-state-1.is-on{opacity:1;}
 }
 
 
@@ -3902,12 +3906,14 @@ img { -webkit-user-drag: none; }
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261208-3">
 <script>
-/* hero cycle: 4 states, crossfade every 4.5s, 0.9s linear fade, no gap, preloaded */
+/* hero cycle: 4 states, crossfade every 4.5s, 0.9s linear fade.
+   State 1 paints immediately; the rest preload in the background and the cycle starts when they are in.
+   Reduced motion keeps state 1 static - the hero is never empty. */
 (function(){
   var hero=document.getElementById('menuHero'); if(!hero) return;
   var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
   if(layers.length<2) return;
-  var HOLD=4500, FADE=900, cur=0, timer=null, running=false;
+  var HOLD=4500, FADE=900, cur=0, timer=null, running=false, ready=false;
   var visible=!document.hidden, onScreen=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   function show(i, animate){
@@ -3917,18 +3923,26 @@ img { -webkit-user-drag: none; }
     });
   }
   function next(){ cur=(cur+1)%layers.length; show(cur,true); }
-  function start(){ if(running) return; running=true; cur=0; show(0,false); timer=setInterval(next, HOLD); }
+  function start(){ if(running||!ready) return; running=true; timer=setInterval(next,HOLD); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
-  function sync(){ if(visible && onScreen && !reduce.matches){ start(); } else { stop(); } }
+  function sync(){
+    if(reduce.matches || !visible || !onScreen){ stop(); if(reduce.matches){ show(0,false); } return; }
+    start();
+  }
+  /* 1. state 1 right now, before any image preload */
+  show(0,false);
+  hero.classList.add('hero-cycle-ready');
+  if(reduce.matches){ return; }
+  /* 2. preload the rest in the background, then let the cycle run */
   var urls=layers.map(function(l){
     var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(l).backgroundImage);
     return m ? m[1] : null;
   }).filter(Boolean);
   var left=urls.length;
-  if(!left){ sync(); }
+  if(!left){ ready=true; sync(); }
   urls.forEach(function(u){
     var im=new Image();
-    im.onload=im.onerror=function(){ if(--left===0){ sync(); } };
+    im.onload=im.onerror=function(){ if(--left===0){ ready=true; sync(); } };
     im.src=u;
   });
   document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
@@ -3936,7 +3950,8 @@ img { -webkit-user-drag: none; }
     new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero);
   }
   if(reduce.addEventListener){ reduce.addEventListener('change', sync); }
-  window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync };
+  window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync, stop:stop,
+    state:function(){ return {cur:cur, running:running, ready:ready, readyClass:hero.classList.contains('hero-cycle-ready')}; } };
 })();
 </script>
 </body>

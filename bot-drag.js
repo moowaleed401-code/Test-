@@ -26,6 +26,7 @@
 
   var btn = null, st = { nx: null, ny: null, tuck: null };
   var drag = null, holdTimer = 0, suppressClick = false, placing = false;
+  var dbg = window.__bd = { up: null, place: null, lastErr: null };
 
   function vw() { return document.documentElement.clientWidth || window.innerWidth; }
   function vh() { return window.innerHeight; }
@@ -72,6 +73,7 @@
     } else {
       cy = clamp(cy, halfH + MARGIN, vh() - halfH - MARGIN);
     }
+    dbg.place = { cx: cx, cy: cy, tucked: !!tucked, b: b, halfW: halfW, halfH: halfH, dx: cx - halfW - b.left, dy: cy - halfH - b.top };
     setT(cx - halfW - b.left, cy - halfH - b.top);
   }
 
@@ -153,6 +155,7 @@
     st.ny = clamp(cy / vh(), 0, 1);
     st.nx = clamp(cx / vw(), 0, 1);
     save();
+    dbg.up = { left: left, top: top, w: w, h: h, tuck: tuck, nx: st.nx, ny: st.ny };
     applyState();
   }
 

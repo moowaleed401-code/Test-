@@ -118,6 +118,18 @@ html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; ins
   unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 
+/* == Katibeh - the Arabic banner heading (10 Dec, Moo's pick) =============
+   Katibeh is a display naskh, one weight 400. Moo picked it because its
+   letters are wide and long by nature: it fills the band at a sensible size
+   instead of being scaled up. Measured at 100px: longest line 638px with
+   93px ink, against Rakkas 617px with 112px ink, so Katibeh is ~24% wider at
+   the same ink height. */
+@font-face{
+  font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;
+  src:url('./fonts/katibeh-arabic.woff2') format('woff2');
+  unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 /* ══ Arabic type scale ═════════════════════════════════════════════════════
    Measured ١٠ ديسمبر at 820px: the Arabic boxes were already the same width
    as the English ones (band 820, grid 820, cards 175.9 at the same x), so
@@ -132,15 +144,17 @@ html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
      off عشان المتصفح ما يصنّعش bold مزيف. المقاس ٤٦px و line-height ١.٣٥ بيخلّوا
      صندوق السطر ٦٢px زي El Messiri بالظبط، فالشريط والمسافات ما بيتغيّروش،
      والحبر أتقل ٢٢٪ (57.2px مقابل 47px) فالوزن البصري بيتحسّن. */
-  font-family:'Rakkas','El Messiri','Cairo',serif !important;
+  font-family:'Katibeh','Rakkas','El Messiri','Cairo',serif !important;
   font-weight:400 !important;
   font-synthesis:none !important;
   /* رجعنا للمقاس اللي Moo قبله (٨.٣vw = ٦٨px عند ٨٢٠، ٣٢px عند ٣٩٠).
      التكبير لـ ١٤.١٥vw طلع «ضخم» بصرياً: Rakkas ضيّق بطبيعته، فتكبير
      المقاس بيطوّل السطر بدل ما يخلي الحرف نفسه عريض. الحل الصح هو خط
      عريض طبيعياً بنفس المقاس، مش مقاس أكبر. */
-  font-size:clamp(28px,8.3vw,96px) !important;
-  line-height:1.25 !important;
+  /* 11.7vw = 96px at 820 and 45.6px at 390. Katibeh ink is 0.93x the size,
+     so line-height 1.2 gives a 115px box at 96px and keeps the band at 136. */
+  font-size:clamp(30px,11.7vw,96px) !important;
+  line-height:1.2 !important;
   letter-spacing:normal !important;
 }
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-line{

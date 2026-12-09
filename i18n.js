@@ -47,10 +47,10 @@
     'ابدأ': 'Start',
     'المس الشاشة وابدأ الفرجة على المنيو': 'Tap the screen to start browsing the menu',
     'الطعم الأصيل بنكهة لبنانية': 'The authentic taste, Lebanese style',
-    'حاجة تسوى الوقفة': 'Worth the stop',
-    'ريحة الفرن بتوصل قبلك': 'The oven's smell reaches you first',
-    'حلاوة بتفضل في البال': 'A sweetness that stays with you',
-    'لحظة تستاهل تتحكي': 'A moment worth telling',
+    'شي يستاهل الوقفة': 'Something worth stopping for',
+    'ريحة الفرن توصلك قبل ما توصل': 'The smell of the oven reaches you first',
+    'حلاوة على الأصول': 'Sweets made the traditional way',
+    'حلوى تبقى في الخاطر': 'Sweets that stay in the memory',
     'خبز طازج وكيك وحلويات شرقية وغربية، كل يوم من الفرن.': 'Fresh bread, cakes and sweets, Eastern and Western, baked every day.',
 
     /* search */

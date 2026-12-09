@@ -142,7 +142,7 @@ function catImgAttrs(cat) {
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
   const slug = repoCatSlug(cat);
-  return slug ? `img/cat/${slug}-500x375.jpg` : cldOptimize((cat && cat.imageUrl) || '', 500);
+  return slug ? `img/cat/${slug}-500x375.webp` : cldOptimize((cat && cat.imageUrl) || '', 500);
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {

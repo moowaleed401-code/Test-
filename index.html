@@ -3907,57 +3907,55 @@ img { -webkit-user-drag: none; }
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261208-3">
 <script>
 /* hero cycle: 4 states, crossfade every 4.5s, 0.9s linear fade.
-   State 1 paints immediately; the rest preload in the background and the cycle starts when they are in.
-   Reduced motion keeps state 1 static - the hero is never empty. */
+   The timer is armed as soon as state 1 paints: nothing waits on a network promise,
+   so a slow or failed image can never stop the rotation (it just swaps without the fade).
+   Reduced motion keeps the same rhythm but swaps instantly, with no fade. */
 (function(){
   var hero=document.getElementById('menuHero'); if(!hero) return;
   var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
   if(layers.length<2) return;
-  var HOLD=4500, FADE=900, cur=0, timer=null, running=false, ready=false;
+  var HOLD=4500, FADE=900, cur=0, timer=null, running=false;
   var visible=!document.hidden, onScreen=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function show(i, animate){
-    layers.forEach(function(l,k){
-      l.style.transition = animate ? 'opacity '+FADE+'ms linear' : 'none';
-      if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }
-    });
-  }
-  function next(){
-    var n=(cur+1)%layers.length;
-    if(!loaded[n]){ preload(n); return; }   /* image not decoded yet: hold this beat instead of fading to green */
-    cur=n; show(cur,true); preload((cur+1)%layers.length);
-  }
-  function start(){ if(running||!ready) return; running=true; timer=setInterval(next,HOLD); }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
-  function sync(){
-    if(reduce.matches || !visible || !onScreen){ stop(); if(reduce.matches){ show(0,false); } return; }
-    start();
-  }
-  /* 1. state 1 right now, before any image preload */
-  show(0,false);
-  hero.classList.add('hero-cycle-ready');
-  if(reduce.matches){ return; }
-  /* 2. preload one state ahead only: state 1 is on screen, state 4 is next.
-        The rest load during the cycle, so first paint carries ~265KB instead of ~1.2MB. */
   var urls=layers.map(function(l){
     var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(l).backgroundImage);
     return m ? m[1] : null;
   });
   var loaded=urls.map(function(){ return false; });
+  function show(i, animate){
+    var fade = animate && !reduce.matches;
+    layers.forEach(function(l,k){
+      l.style.transition = fade ? 'opacity '+FADE+'ms linear' : 'none';
+      if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }
+    });
+  }
   function preload(i){
     if(i<0||i>=urls.length||loaded[i]||!urls[i]) return;
     var im=new Image();
-    im.onload=im.onerror=function(){ loaded[i]=true; if(i===1){ ready=true; sync(); } };
-    im.src=urls[i];
+    im.onload=im.onerror=function(){ loaded[i]=true; };
+    try { im.src=urls[i]; } catch(e){ loaded[i]=true; }
   }
-  preload(0); preload(1);
+  function next(){
+    var n=(cur+1)%layers.length;
+    cur=n; show(cur,true);
+    preload((cur+1)%layers.length);
+  }
+  function start(){ if(running) return; running=true; if(timer) clearInterval(timer); timer=setInterval(next,HOLD); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
+  function sync(){ if(!visible||!onScreen){ stop(); return; } start(); }
+  show(0,false);
+  hero.classList.add('hero-cycle-ready');
+  urls.forEach(function(u,i){ preload(i); });
   document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
+  window.addEventListener('pageshow', function(){ visible=!document.hidden; sync(); });   /* iOS bfcache freezes timers */
+  window.addEventListener('focus', sync);
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero);
+    try { new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero); } catch(e){}
   }
-  if(reduce.addEventListener){ reduce.addEventListener('change', sync); }
+  if(reduce.addEventListener){ reduce.addEventListener('change', function(){ sync(); }); }
+  start();
   window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync, stop:stop,
-    state:function(){ return {cur:cur, running:running, ready:ready, readyClass:hero.classList.contains('hero-cycle-ready')}; } };
+    state:function(){ return {cur:cur, running:running, ready:true, readyClass:hero.classList.contains('hero-cycle-ready')}; } };
 })();
 </script>
 </body>

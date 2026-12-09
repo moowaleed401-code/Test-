@@ -41,8 +41,7 @@
 
 <!-- Hero image preload target — filled in by kiosk-app.js renderHero() so the
      hero picture starts downloading immediately instead of popping in late. -->
-<link rel="preload" as="image" href="./img/hero/state-1-owner-780.webp?v=20261209c" media="(max-width:700px)" fetchpriority="high">
-<link rel="preload" as="image" href="./img/hero/state-1-owner.webp?v=20261209c" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="./img/hero/state-1-owner-780.webp?v=20261210a 780w, ./img/hero/state-1-owner.webp?v=20261210a 1450w" imagesizes="100vw" fetchpriority="high">
 
 
 <style>
@@ -2768,23 +2767,16 @@ img { -webkit-user-drag: none; }
   inset:0;
   z-index:5;
   pointer-events:none;
-  background-repeat:no-repeat;
-  background-position:center center;
-  background-size:100% 100%;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
   opacity:0;
-  transition:opacity .9s linear;
+  transition:opacity .5s linear;
 }
-#menuHero .hero-state-1{opacity:1;background-image:url('img/hero/state-1-owner.webp?v=20261209b');}
-#menuHero .hero-state-4{background-image:url('img/hero/state-4-pizza-feteer-v3.webp?v=20261209b');}
-#menuHero .hero-state-5{background-image:url('img/hero/state-5-sharqi.webp?v=20261209b');}
-#menuHero .hero-state-6{background-image:url('img/hero/state-6-western.webp?v=20261209b');}
-/* على الموبايل الهيرو عرضه ٣٩٠ بكسل: نسخة ٧٨٠ (٢×) بدل ١٤٥٠ = ١٨٩ كيلو بدل ٥٠٣ كيلو */
-@media (max-width:700px){
-  #menuHero .hero-state-1{background-image:url('img/hero/state-1-owner-780.webp?v=20261209c');}
-  #menuHero .hero-state-4{background-image:url('img/hero/state-4-pizza-feteer-v3-780.webp?v=20261209c');}
-  #menuHero .hero-state-5{background-image:url('img/hero/state-5-sharqi-780.webp?v=20261209c');}
-  #menuHero .hero-state-6{background-image:url('img/hero/state-6-western-780.webp?v=20261209c');}
-}
+/* الحالات بقت <img> حقيقية (srcset ٧٨٠/١٤٥٠) بدل خلفية CSS:
+   كده نقدر نستنى img.decode() قبل ما نبدأ الكروسفيد، فمافيش صورة نص مرسومة بتظهر */
+#menuHero .hero-state-1{opacity:1;}
 /* state 1 paints on its own; the cycle class hands opacity over to the script */
 #menuHero.hero-cycle-ready .hero-state{opacity:0;}
 #menuHero .hero-state.is-on{opacity:1;}
@@ -3278,10 +3270,18 @@ img { -webkit-user-drag: none; }
 
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
-      <div class="hero-state hero-state-1" id="menuHeroState1"></div>
-      <div class="hero-state hero-state-4" id="menuHeroState4"></div>
-      <div class="hero-state hero-state-5" id="menuHeroState5"></div>
-      <div class="hero-state hero-state-6" id="menuHeroState6"></div>
+      <img class="hero-state hero-state-1" id="menuHeroState1" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
+           src="img/hero/state-1-owner.webp?v=20261210a"
+           srcset="img/hero/state-1-owner-780.webp?v=20261210a 780w, img/hero/state-1-owner.webp?v=20261210a 1450w" sizes="100vw">
+      <img class="hero-state hero-state-4" id="menuHeroState4" alt="" width="1450" height="616" decoding="async"
+           src="img/hero/state-4-pizza-feteer-v3.webp?v=20261210a"
+           srcset="img/hero/state-4-pizza-feteer-v3-780.webp?v=20261210a 780w, img/hero/state-4-pizza-feteer-v3.webp?v=20261210a 1450w" sizes="100vw">
+      <img class="hero-state hero-state-5" id="menuHeroState5" alt="" width="1450" height="616" decoding="async"
+           src="img/hero/state-5-sharqi.webp?v=20261210a"
+           srcset="img/hero/state-5-sharqi-780.webp?v=20261210a 780w, img/hero/state-5-sharqi.webp?v=20261210a 1450w" sizes="100vw">
+      <img class="hero-state hero-state-6" id="menuHeroState6" alt="" width="1450" height="616" decoding="async"
+           src="img/hero/state-6-western.webp?v=20261210a"
+           srcset="img/hero/state-6-western-780.webp?v=20261210a 780w, img/hero/state-6-western.webp?v=20261210a 1450w" sizes="100vw">
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">
@@ -3915,49 +3915,51 @@ img { -webkit-user-drag: none; }
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261208-3">
 <script>
-/* hero cycle: 4 states, crossfade every 4.5s, 0.9s linear fade.
-   The timer is armed as soon as state 1 paints: nothing waits on a network promise,
-   so a slow or failed image can never stop the rotation (it just swaps without the fade).
-   Reduced motion keeps the same rhythm but swaps instantly, with no fade. */
+/* hero cycle: 4 states, hold 7.5s, 0.5s linear crossfade.
+   كل حالة <img> حقيقية، وبنستنى img.decode() قبل ما نبدأ الكروسفيد:
+   الصورة القديمة تفضل ظاهرة كاملة لحد ما الجديدة تبقى جاهزة للرسم،
+   فمافيش "صورة تانية بتظهر وبعدين الأصلية" على الأجهزة البطيئة. */
 (function(){
   var hero=document.getElementById('menuHero'); if(!hero) return;
   var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
   if(layers.length<2) return;
-  /* نفس توقيت شريط العروض بالظبط (PROMO_ROT_INTERVAL = 7500، والكروسفيد .9s ease) */
-  var HOLD=7500, FADE=900, cur=0, timer=null, running=false;
+  /* نفس توقيت شريط العروض بالظبط (PROMO_ROT_INTERVAL = 7500) وكروسفيد قصير */
+  var HOLD=7500, FADE=500, cur=0, timer=null, running=false, skipped=0;
   var visible=!document.hidden, onScreen=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var urls=layers.map(function(l){
-    var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(l).backgroundImage);
-    return m ? m[1] : null;
-  });
-  var loaded=urls.map(function(){ return false; });
+  function ready(el){ return !!(el && el.complete && el.naturalWidth>0); }
   function show(i, animate){
-    /* كروسفيد حقيقي لكل الناس، حتى مع "تقليل الحركة": مفيش سكيل ولا سلايد،
-       بس مش تبديل فوري — ده اللي المومو طلبه. */
-    var fade = animate;
     layers.forEach(function(l,k){
-      l.style.transition = fade ? 'opacity '+FADE+'ms linear' : 'none';
+      l.style.transition = animate ? 'opacity '+FADE+'ms linear' : 'none';
       if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }
     });
   }
-  function preload(i){
-    if(i<0||i>=urls.length||loaded[i]||!urls[i]) return;
-    var im=new Image();
-    im.onload=im.onerror=function(){ loaded[i]=true; };
-    try { im.src=urls[i]; } catch(e){ loaded[i]=true; }
+  function decode(el){
+    try { if(el && el.decode) return el.decode(); } catch(e){}
+    return null;
+  }
+  function warm(){
+    layers.forEach(function(l){ var d=decode(l); if(d&&d.catch) d.catch(function(){}); });
   }
   function next(){
-    var n=(cur+1)%layers.length;
-    cur=n; show(cur,true);
-    preload((cur+1)%layers.length);
+    var n=(cur+1)%layers.length, el=layers[n];
+    if(!ready(el)){
+      /* مش بنبدّل لحالة لسه ما وصلتش؛ بنحاول مرتين وبعدها نكمّل عشان الدوران ما يقفش */
+      var d=decode(el); if(d&&d.catch) d.catch(function(){});
+      if(skipped<2){ skipped++; return; }
+    }
+    skipped=0;
+    var commit=function(){ cur=n; show(cur,true); };
+    var dec=decode(el);
+    if(dec && dec.then){ dec.then(commit, commit); } else { commit(); }
   }
   function start(){ if(running) return; running=true; if(timer) clearInterval(timer); timer=setInterval(next,HOLD); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
   function sync(){ if(!visible||!onScreen){ stop(); return; } start(); }
   show(0,false);
   hero.classList.add('hero-cycle-ready');
-  urls.forEach(function(u,i){ preload(i); });
+  warm();
+  window.addEventListener('load', warm);
   document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
   window.addEventListener('pageshow', function(){ visible=!document.hidden; sync(); });   /* iOS bfcache freezes timers */
   window.addEventListener('focus', sync);
@@ -3967,6 +3969,7 @@ img { -webkit-user-drag: none; }
   if(reduce.addEventListener){ reduce.addEventListener('change', function(){ sync(); }); }
   start();
   window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync, stop:stop,
+    ready:function(){ return layers.map(ready); },
     state:function(){ return {cur:cur, running:running, ready:true, readyClass:hero.classList.contains('hero-cycle-ready')}; } };
 })();
 </script>

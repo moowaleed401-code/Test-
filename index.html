@@ -3992,8 +3992,13 @@ img { -webkit-user-drag: none; }
     try { new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero); } catch(e){}
   }
   if(reduce.addEventListener){ reduce.addEventListener('change', function(){ sync(); }); }
-  /* حرس إضافي: لو المؤقت اتوقف لأي سبب، بنعيد تسليحه */
-  setInterval(function(){ if(visible && onScreen && !running) start(); }, 4000);
+  /* حرس إضافي: لو المؤقت اتوقف لأي سبب (أو الـIntersectionObserver قال غلط إن الهيرو مش ظاهر
+     وقت تحميل الصفحة)، بنقيس مكان الهيرو بنفسنا كل ٤ ثواني ونسلّح المؤقت تاني. */
+  setInterval(function(){
+    var r=hero.getBoundingClientRect();
+    onScreen = r.width>0 && r.bottom>0 && r.top < (window.innerHeight||1200);
+    if(!document.hidden && onScreen && !running) start();
+  }, 4000);
   start();
   window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync, stop:stop,
     ready:function(){ return layers.map(ready); },

@@ -47,10 +47,10 @@
     'ابدأ': 'Start',
     'المس الشاشة وابدأ الفرجة على المنيو': 'Tap the screen to start browsing the menu',
     'الطعم الأصيل بنكهة لبنانية': 'The authentic taste, Lebanese style',
-    'مخبز وحلويات من قلب لبنان': 'A bakery and sweets shop from the heart of Lebanon',
-    'فطائر ومعجنات طازة من الفرن': 'Pastries and pies, fresh from the oven',
-    'حلويات شرقية بالعجينة الأصلية': 'Levantine sweets, made the traditional way',
-    'حلويات غربية وقوالب كيك': 'Western sweets and cake tins',
+    'مكسرات وبقلاوة وكنافة': 'Nuts, baklava and kunafa',
+    'بيتزا ومناقيش وفطير مشلتت': 'Pizza, manakish and feteer meshaltet',
+    'بقلاوة ومعمول وأصابع فستق': 'Baklava, maamoul and pistachio fingers',
+    'كيك شوكولاتة وتشيز كيك': 'Chocolate cake and cheesecake',
     'خبز طازج وكيك وحلويات شرقية وغربية، كل يوم من الفرن.': 'Fresh bread, cakes and sweets, Eastern and Western, baked every day.',
 
     /* search */

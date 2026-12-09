@@ -137,7 +137,7 @@ function repoCatSlug(cat) {
 function catImgAttrs(cat) {
   const slug = repoCatSlug(cat);
   if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
-  return ` src="img/cat/${slug}-500x375.jpg" srcset="img/cat/${slug}-250x188.jpg 1x, img/cat/${slug}-500x375.jpg 2x"`;
+  return ` src="img/cat/${slug}-500x375.webp" srcset="img/cat/${slug}-250x188.webp 1x, img/cat/${slug}-500x375.webp 2x"`;
 }
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
@@ -147,7 +147,7 @@ function catCardImage(cat) {
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
   const slug = repoCatSlug(cat);
-  if (slug) return `img/cat/${slug}-2200x934.jpg`;
+  if (slug) return `img/cat/${slug}-2200x934.webp`;
   return cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', width || 900);
 }
 

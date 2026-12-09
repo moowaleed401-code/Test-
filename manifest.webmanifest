@@ -9,6 +9,11 @@
   "background_color": "#ffffff",
   "theme_color": "#0A3626",
   "icons": [
-    { "src": "./logo.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+    {
+      "src": "./img/logo-256.webp",
+      "sizes": "256x256",
+      "type": "image/webp",
+      "purpose": "any"
+    }
   ]
 }

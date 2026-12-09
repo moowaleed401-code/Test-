@@ -288,6 +288,9 @@ function renderHero() {
   hero.classList.toggle('hero-disabled', c.enabled === false);
   if (renderHeroSlider(hero)) return;           // admin-managed slider active → legacy single-image hero stays untouched underneath
   if (renderHeroRotator(hero)) return;          // coded rotator (fixed green + changing plate + live text) owns the hero
+  /* الهيرو الحالي (٤ حالات) مبني في HTML/CSS وبيغطّي على خلفية الهيرو القديمة (display:none)،
+     فمش بنرسم ولا بنقيس صورتها: كانت بتنزّل ~٣٣٠ كيلو كل تحميل من غير ما تظهر أبدًا. */
+  if (hero.classList.contains('hero-states-on')) return;
   const imageFit = ['cover','contain','fill'].includes(c.imageFit) ? c.imageFit : 'contain';
   hero.classList.toggle('hero-fit-contain', imageFit === 'contain');
   hero.classList.toggle('hero-fit-cover', imageFit === 'cover');

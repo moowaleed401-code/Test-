@@ -20,7 +20,10 @@
      and start downloading it immediately. No remembered URL → remove the empty preload (it only caused a console warning). */
   try {
     var u = localStorage.getItem('anwarHeroUrl') || '';
-    if (/^https:\/\//.test(u)) {
+    /* Only preload images we can actually keep small (Cloudinary serves f_auto/q_auto/w_).
+       A raw upload can be a multi-MB PNG; preloading that at high priority starves the
+       whole page on a slow connection, and the slider's own <img> will still fetch it. */
+    if (/^https:\/\//.test(u) && /res\.cloudinary\.com/.test(u)) {
       var pre = document.createElement('link');
       pre.rel = 'preload'; pre.as = 'image'; pre.href = u; pre.id = 'heroPreload';
       pre.setAttribute('fetchpriority', 'high');

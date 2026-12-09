@@ -118,7 +118,7 @@ html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; ins
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
   font-family:'El Messiri','Cairo',serif !important;
   font-weight:700 !important;
-  font-size:clamp(29px,6.6vw,60px) !important;
+  font-size:clamp(29px,6.2vw,56px) !important;
   line-height:1.22 !important;
   letter-spacing:normal !important;
 }

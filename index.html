@@ -41,7 +41,7 @@
 
 <!-- Hero image preload target — filled in by kiosk-app.js renderHero() so the
      hero picture starts downloading immediately instead of popping in late. -->
-<link rel="preload" as="image" imagesrcset="./img/hero/state-1-owner-780.webp?v=20261210a 780w, ./img/hero/state-1-owner.webp?v=20261210a 1450w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="./img/hero/hero-base-780.webp?v=20261210b 780w, ./img/hero/hero-base.webp?v=20261210b 1450w" imagesizes="100vw" fetchpriority="high">
 
 
 <style>
@@ -2762,26 +2762,25 @@ img { -webkit-user-drag: none; }
   overflow:hidden;
   background-color:#034432;
 }
-#menuHero .hero-state{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  pointer-events:none;
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:fill;
-  opacity:0;
-  transition:opacity .5s linear;
+#menuHero .hero-base{
+  position:absolute; inset:0; z-index:0; display:block;
+  width:100%; height:100%; object-fit:fill;
 }
-/* الحالات بقت <img> حقيقية (srcset ٧٨٠/١٤٥٠) بدل خلفية CSS:
-   كده نقدر نستنى img.decode() قبل ما نبدأ الكروسفيد، فمافيش صورة نص مرسومة بتظهر */
-#menuHero .hero-state-1{opacity:1;}
-/* state 1 paints on its own; the cycle class hands opacity over to the script */
-#menuHero.hero-cycle-ready .hero-state{opacity:0;}
-#menuHero .hero-state.is-on{opacity:1;}
+/* ── نفس ميكانيزم شريط العروض بالظبط ──
+   طبقة أساس ثابتة (أخضر + لوجو + الكلام) ما بتتحركش أبدًا، وفوقها ٤ طبقات أطباق.
+   الطبقات كلها في الـDOM من الأول بصورها، وكلاس is-on هو اللي بيبدّل،
+   والانتقالة opacity .5s ease من الـCSS — زي .pr-plate img في الشريط.
+   حرف الطبقات عند ٣٨.٢٨٪ من العرض بـfeather ٩٠ بكسل على الأخضر المتطابق،
+   فمفيش خط فاصل ظاهر ومفيش لوجو بيتكرر أو بيبهت. */
+#menuHero .hero-plate{
+  position:absolute; top:0; bottom:0; left:38.2759%; width:61.7241%; height:100%;
+  display:block; object-fit:fill; opacity:0; transition:opacity .5s ease;
+  will-change:opacity; z-index:1;
+}
+#menuHero .hero-plate.is-on{opacity:1}
 @media (prefers-reduced-motion:reduce){
-  #menuHero .hero-state{transition:none;}
+  #menuHero .hero-plate{transition:none}
+}
   #menuHero .hero-state-1{opacity:1;}
   #menuHero.hero-cycle-ready .hero-state-1.is-on{opacity:1;}
 }
@@ -3270,18 +3269,21 @@ img { -webkit-user-drag: none; }
 
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
-      <img class="hero-state hero-state-1" id="menuHeroState1" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
-           src="img/hero/state-1-owner.webp?v=20261210a"
-           srcset="img/hero/state-1-owner-780.webp?v=20261210a 780w, img/hero/state-1-owner.webp?v=20261210a 1450w" sizes="100vw">
-      <img class="hero-state hero-state-4" id="menuHeroState4" alt="" width="1450" height="616" decoding="async"
-           src="img/hero/state-4-pizza-feteer-v3.webp?v=20261210a"
-           srcset="img/hero/state-4-pizza-feteer-v3-780.webp?v=20261210a 780w, img/hero/state-4-pizza-feteer-v3.webp?v=20261210a 1450w" sizes="100vw">
-      <img class="hero-state hero-state-5" id="menuHeroState5" alt="" width="1450" height="616" decoding="async"
-           src="img/hero/state-5-sharqi.webp?v=20261210a"
-           srcset="img/hero/state-5-sharqi-780.webp?v=20261210a 780w, img/hero/state-5-sharqi.webp?v=20261210a 1450w" sizes="100vw">
-      <img class="hero-state hero-state-6" id="menuHeroState6" alt="" width="1450" height="616" decoding="async"
-           src="img/hero/state-6-western.webp?v=20261210a"
-           srcset="img/hero/state-6-western-780.webp?v=20261210a 780w, img/hero/state-6-western.webp?v=20261210a 1450w" sizes="100vw">
+      <img class="hero-base" id="menuHeroBase" alt="" width="1450" height="616" fetchpriority="high" decoding="async"
+           src="img/hero/hero-base.webp?v=20261210b"
+           srcset="img/hero/hero-base-780.webp?v=20261210b 780w, img/hero/hero-base.webp?v=20261210b 1450w" sizes="100vw">
+      <img class="hero-state hero-plate hero-plate-1 is-on" id="menuHeroState1" alt="" width="895" height="616" decoding="async"
+           src="img/hero/hero-plate-1.webp?v=20261210b"
+           srcset="img/hero/hero-plate-1-780.webp?v=20261210b 481w, img/hero/hero-plate-1.webp?v=20261210b 895w" sizes="62vw">
+      <img class="hero-state hero-plate hero-plate-2" id="menuHeroState2" alt="" width="895" height="616" decoding="async"
+           src="img/hero/hero-plate-2.webp?v=20261210b"
+           srcset="img/hero/hero-plate-2-780.webp?v=20261210b 481w, img/hero/hero-plate-2.webp?v=20261210b 895w" sizes="62vw">
+      <img class="hero-state hero-plate hero-plate-3" id="menuHeroState3" alt="" width="895" height="616" decoding="async"
+           src="img/hero/hero-plate-3.webp?v=20261210b"
+           srcset="img/hero/hero-plate-3-780.webp?v=20261210b 481w, img/hero/hero-plate-3.webp?v=20261210b 895w" sizes="62vw">
+      <img class="hero-state hero-plate hero-plate-4" id="menuHeroState4" alt="" width="895" height="616" decoding="async"
+           src="img/hero/hero-plate-4.webp?v=20261210b"
+           srcset="img/hero/hero-plate-4-780.webp?v=20261210b 481w, img/hero/hero-plate-4.webp?v=20261210b 895w" sizes="62vw">
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">
@@ -3915,94 +3917,29 @@ img { -webkit-user-drag: none; }
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261210a">
 <script>
-/* hero cycle: 4 states, hold 7.5s, 0.5s linear dissolve.
-   حالتين مهمين هنا:
-   1) بنستنى img.decode() قبل ما نبدأ أي انتقال، فمافيش صورة نص مرسومة بتظهر على الأجهزة البطيئة.
-   2) الحالة الجديدة بتطلع فوق القديمة اللي بتفضل معتمة ١٠٠٪ لحد آخر الانتقالة.
-      لو خفّينا الاتنين مع بعض (كروسفيد متبادل) اللوجو والكلام بيبهتوا ٢٥٪ في نص الانتقالة،
-      وده اللي بيتشاف كأن صورة تانية ظهرت. كده اللوجو ثابت بالظبط ومابيبهتش أبدًا. */
+/* نفس ميكانيزم شريط العروض بالظبط (promoRotStart / promoRotShow في kiosk-app.js):
+   كل الطبقات في الـDOM من الأول بصورها، وsetInterval ٧٥٠٠ بيبدّل كلاس is-on،
+   والانتقالة opacity .5s ease جاية من الـCSS. مفيش decode، مفيش IntersectionObserver،
+   مفيش preload gate — ولو الصورة مش جاهزة بنحاول تاني في التكة الجاية زي الشريط. */
 (function(){
-  var hero=document.getElementById('menuHero'); if(!hero) return;
-  var layers=[].slice.call(hero.querySelectorAll('.hero-state'));
+  var root=document.getElementById('menuHero'); if(!root) return;
+  var layers=[].slice.call(root.querySelectorAll('.hero-plate'));
   if(layers.length<2) return;
-  /* نفس توقيت شريط العروض بالظبط (PROMO_ROT_INTERVAL = 7500) وكروسفيد قصير */
-  var HOLD=7500, FADE=500, cur=0, timer=null, running=false, zc=5, swapTimer=null;
-  var visible=!document.hidden, onScreen=true;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function ready(el){ return !!(el && el.complete && el.naturalWidth>0); }
-  function decode(el){
-    try { if(el && el.decode) return el.decode(); } catch(e){}
-    return null;
+  var i=0, timer=null;
+  function show(k){
+    var next=layers[k];
+    if(!next || next===layers[i]) return;
+    if(!next.complete || next.naturalWidth===0) return;
+    layers[i].classList.remove('is-on');
+    next.classList.add('is-on');
+    i=k;
   }
-  function show(i, animate){
-    var from=cur;
-    if(!animate){
-      layers.forEach(function(l,k){
-        l.style.transition='none';
-        l.style.opacity = (k===i) ? '1' : '0';
-        l.style.zIndex = (k===i) ? '5' : '1';
-        l.classList.toggle('is-on', k===i);
-      });
-      cur=i; return;
-    }
-    if(i===from) return;
-    var inc=layers[i], out=layers[from];
-    if(swapTimer){ clearTimeout(swapTimer); swapTimer=null; }
-    inc.style.zIndex = String(++zc);
-    inc.classList.add('is-on'); out.classList.remove('is-on');
-    inc.style.transition='none'; inc.style.opacity='0';
-    void inc.offsetWidth;
-    inc.style.transition='opacity '+FADE+'ms linear';
-    inc.style.opacity='1';
-    cur=i;
-    swapTimer=setTimeout(function(){
-      swapTimer=null;
-      if(!ready(inc)){
-        /* الصورة الجديدة ما وصلتش: بنرجّع القديمة مكانها بدل ما نسيب الهيرو فاضي */
-        inc.style.transition='none'; inc.style.opacity='0'; inc.style.zIndex='1';
-        out.style.transition='none'; out.style.opacity='1'; out.style.zIndex='5';
-        cur=from; return;
-      }
-      out.style.transition='none'; out.style.opacity='0'; out.style.zIndex='1';
-    }, FADE+80);
-  }
-  function warm(){
-    layers.forEach(function(l){ var d=decode(l); if(d&&d.catch) d.catch(function(){}); });
-  }
-  function next(){
-    var n=(cur+1)%layers.length, el=layers[n], done=false;
-    var commit=function(){ if(done) return; done=true; try{ show(n,true); }catch(e){} };
-    /* decode مجرد تحسين: لو مش موجود أو رفض أو علّق، بنكمّل عادي —
-       الدوران عمره ما يقف بسبب صورة. */
-    var dec=decode(el);
-    if(dec && dec.then){ try{ dec.then(commit, commit); }catch(e){ commit(); } } else { commit(); }
-    setTimeout(commit, 150);   /* شبكة أمان صريحة */
-  }
-  function start(){ if(running) return; running=true; if(timer) clearInterval(timer); timer=setInterval(next,HOLD); }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
-  function sync(){ if(!visible||!onScreen){ stop(); return; } start(); }
-  show(0,false);
-  hero.classList.add('hero-cycle-ready');
-  warm();
-  window.addEventListener('load', warm);
-  document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
-  window.addEventListener('pageshow', function(){ visible=!document.hidden; sync(); });
-  window.addEventListener('focus', sync);
-  if('IntersectionObserver' in window){
-    try { new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero); } catch(e){}
-  }
-  if(reduce.addEventListener){ reduce.addEventListener('change', function(){ sync(); }); }
-  /* حرس إضافي: لو المؤقت اتوقف لأي سبب (أو الـIntersectionObserver قال غلط إن الهيرو مش ظاهر
-     وقت تحميل الصفحة)، بنقيس مكان الهيرو بنفسنا كل ٤ ثواني ونسلّح المؤقت تاني. */
-  setInterval(function(){
-    var r=hero.getBoundingClientRect();
-    onScreen = r.width>0 && r.bottom>0 && r.top < (window.innerHeight||1200);
-    if(!document.hidden && onScreen && !running) start();
-  }, 4000);
-  start();
-  window.__heroCycle={ next:next, show:show, layers:layers, HOLD:HOLD, FADE:FADE, sync:sync, stop:stop,
-    ready:function(){ return layers.map(ready); },
-    state:function(){ return {cur:cur, running:running, ready:true, readyClass:hero.classList.contains('hero-cycle-ready')}; } };
+  timer=setInterval(function(){
+    if(document.hidden) return;
+    show((i+1)%layers.length);
+  }, 7500);
+  window.__heroCycle={ HOLD:7500, FADE:500, next:function(){ show((i+1)%layers.length); },
+    state:function(){ return {cur:i, layers:layers.length}; } };
 })();
 </script>
 </body>

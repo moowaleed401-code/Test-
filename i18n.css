@@ -106,6 +106,18 @@ html[lang="en"] #pd-desc-block .pd-details li::before{ inset-inline-start:0; ins
   unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+
+/* ══ Rakkas — display face for the Arabic hero sentence only (١٠ ديسمبر) ══
+   Rakkas ships one weight (400). Applied with font-weight:400 and
+   font-synthesis off so the browser never fakes a bold; the display size
+   carries it. Small Arabic text (card names, chips, counters, nav) stays on
+   El Messiri/Cairo because a display face at 12–17px reads badly. */
+@font-face{
+  font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;
+  src:url('./fonts/rakkas-arabic.woff2') format('woff2');
+  unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 /* ══ Arabic type scale ═════════════════════════════════════════════════════
    Measured ١٠ ديسمبر at 820px: the Arabic boxes were already the same width
    as the English ones (band 820, grid 820, cards 175.9 at the same x), so

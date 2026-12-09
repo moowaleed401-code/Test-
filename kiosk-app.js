@@ -362,7 +362,7 @@ function renderHero() {
   const name=document.getElementById('menuHeroName'); if(name){name.textContent=content.title||'';name.style.fontSize=`clamp(42px, ${Math.min(15,Math.max(9,Number(typo.titleSize||62)/6))}vw, ${Number(typo.titleSize||62)}px)`;name.style.display=content.title?'block':'none';}
   const tagline=document.getElementById('menuHeroTagline'); if(tagline){tagline.textContent=content.tagline||'';tagline.style.fontSize=`${Number(typo.taglineSize||15)}px`;tagline.style.display=content.tagline?'block':'none';}
   const since=document.getElementById('menuHeroSince'); if(since){since.textContent=content.since||'';since.style.fontSize=`${Number(typo.sinceSize||12)}px`;since.style.display=content.since?'flex':'none';}
-  const preload=document.getElementById('heroPreload'); if(preload && heroOptimizedUrl && preload.href!==heroOptimizedUrl) preload.href=heroOptimizedUrl;
+  const preload=document.getElementById('heroPreload'); if(preload && heroOptimizedUrl && !document.querySelector('#menuHero .hero-state') && preload.href!==heroOptimizedUrl) preload.href=heroOptimizedUrl;
 }
 
 function countLabelHtml(cat){ const l = countLabel(cat); return l.charAt(0) === String.fromCharCode(60) ? l : escapeHtml(l); }
@@ -1808,7 +1808,7 @@ function renderPromoBanner() {
   const href = hsSafeHref(b.linkUrl);
   if (pSlides.length) {
     const inner =
-      `<div class="pr-bg" style="background-image:url('${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}')"></div>` +
+      `<div class="pr-bg" data-poster="${escapeHtml(cldOptimize(String(b.imageUrl), 1600))}"></div>` +
       `<div class="pr-plate">${pSlides.map((sl, li) => `<img alt="" decoding="async"${li === 0 ? ' fetchpriority="high" class="is-on"' : ' fetchpriority="low"'} src="${escapeHtml(sl.plate)}">`).join('')}</div>` +
       '<div class="pr-copy"><div class="pr-tag" aria-live="polite"></div></div>';
     el.innerHTML = href
@@ -2427,10 +2427,17 @@ function buildAttractSlides() {
     return raw.replace(/["'()\\<>\s]/g, ch => encodeURIComponent(ch));
   };
   box.innerHTML = withImg.map((c, i) => `<div class="ks-slide${i === 0 ? ' on' : ''}"></div>`).join('');
-  Array.from(box.querySelectorAll('.ks-slide')).forEach((slideEl, i) => {
-    const url = safeBg(cldOptimize(withImg[i].bannerImageUrl || withImg[i].imageUrl, 1400));
-    if (url) slideEl.style.backgroundImage = 'url("' + url + '")';
-  });
+  /* شاشتين بس في الأول: الظاهرة واللي بعدها. الباقي بيتحمّل وقت الدوران،
+     فالصفحة ما بتنزّلش ٥ صور مش ظاهرة مع أول تحميل. */
+  const slideEls = Array.from(box.querySelectorAll('.ks-slide'));
+  const slideUrls = withImg.map(c => safeBg(cldOptimize(c.bannerImageUrl || c.imageUrl, 1400)));
+  const paintSlide = (i) => {
+    const el = slideEls[i], url = slideUrls[i];
+    if (!el || !url || el.dataset.painted === '1') return;
+    el.style.backgroundImage = 'url("' + url + '")';
+    el.dataset.painted = '1';
+  };
+  paintSlide(0); paintSlide(1);
   if (attractTimer) clearInterval(attractTimer);
   let idx = 0;
   attractTimer = setInterval(() => {
@@ -2439,6 +2446,7 @@ function buildAttractSlides() {
     slides[idx].classList.remove('on');
     idx = (idx + 1) % slides.length;
     slides[idx].classList.add('on');
+    paintSlide((idx + 1) % slideEls.length);
   }, 6000);
 }
 function tickAttractClock() {

@@ -2771,29 +2771,39 @@ img { -webkit-user-drag: none; }
   background-size:100% 100%;
 }
 #menuHero .hero-state-1{background-image:url('img/hero/state-1-owner.webp');}
-/* three states, one 21s cycle: 6s on each, 1s crossfade between them */
+/* four states, one 28s cycle: 6s on each, 1s crossfade between them */
 #menuHero .hero-state-2{
   background-image:url('img/hero/state-2.webp');
   opacity:0;
-  animation:heroStateFade2 21s ease-in-out infinite;
+  animation:heroStateFade2 28s ease-in-out infinite;
 }
 #menuHero .hero-state-3{
   background-image:url('img/hero/state-3.webp');
   opacity:0;
-  animation:heroStateFade3 21s ease-in-out infinite;
+  animation:heroStateFade3 28s ease-in-out infinite;
+}
+#menuHero .hero-state-4{
+  background-image:url('img/hero/state-4-western.webp');
+  opacity:0;
+  animation:heroStateFade4 28s ease-in-out infinite;
 }
 @keyframes heroStateFade2{
-  0%,28.571%{opacity:0}
-  33.333%,61.905%{opacity:1}
-  66.667%,100%{opacity:0}
+  0%,21.429%{opacity:0}
+  25%,46.429%{opacity:1}
+  50%,100%{opacity:0}
 }
 @keyframes heroStateFade3{
-  0%,66.667%{opacity:0}
-  71.429%,90.476%{opacity:1}
-  95.238%,100%{opacity:0}
+  0%,46.429%{opacity:0}
+  50%,71.429%{opacity:1}
+  75%,100%{opacity:0}
+}
+@keyframes heroStateFade4{
+  0%,71.429%{opacity:0}
+  75%,96.429%{opacity:1}
+  100%{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
-  #menuHero .hero-state-2,#menuHero .hero-state-3{animation:none;opacity:0;}
+  #menuHero .hero-state-2,#menuHero .hero-state-3,#menuHero .hero-state-4{animation:none;opacity:0;}
 }
 
 
@@ -3283,6 +3293,7 @@ img { -webkit-user-drag: none; }
       <div class="hero-state hero-state-1" id="menuHeroState1"></div>
       <div class="hero-state hero-state-2" id="menuHeroState2"></div>
       <div class="hero-state hero-state-3" id="menuHeroState3"></div>
+      <div class="hero-state hero-state-4" id="menuHeroState4"></div>
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">

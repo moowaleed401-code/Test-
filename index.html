@@ -2747,6 +2747,44 @@ img { -webkit-user-drag: none; }
   will-change:auto!important;
 }
 
+/* ── Hero states: the owner's finished hero images (green bg + lockup + plates baked in).
+   Each state is shown whole, full width, never cropped, and they crossfade. ── */
+#menuHero.hero-states-on > .menu-hero-bg,
+#menuHero.hero-states-on > .menu-hero-overlay,
+#menuHero.hero-states-on > .menu-hero-glow,
+#menuHero.hero-states-on > .menu-hero-content{display:none!important;}
+#menuHero.hero-states-on{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:1925 / 817;
+  overflow:hidden;
+  background-color:#034432;
+}
+#menuHero .hero-state{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:100% 100%;
+}
+#menuHero .hero-state-1{background-image:url('img/hero/state-1.webp');}
+#menuHero .hero-state-2{
+  background-image:url('img/hero/state-2.webp');
+  opacity:0;
+  animation:heroStateCrossfade 14s ease-in-out infinite;
+}
+@keyframes heroStateCrossfade{
+  0%,38%{opacity:0}
+  50%,88%{opacity:1}
+  100%{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  #menuHero .hero-state-2{animation:none;opacity:0;}
+}
+
 
 #adminOverlay .admin-health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.health-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:flex-start}.health-card b{display:block;font-size:13px}.health-card small{display:block;color:var(--text-mid);font-size:11px;margin-top:3px}.health-dot{width:11px;height:11px;border-radius:50%;background:#999;margin-top:4px;flex:0 0 auto}.health-dot.ok{background:#2D9B61;box-shadow:0 0 0 4px rgba(45,155,97,.12)}.health-dot.bad{background:#C53D34}.health-icon{font-size:19px}.media-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.media-toolbar b{display:block;font-size:16px}.media-toolbar span{display:block;font-size:11.5px;color:var(--text-mid);margin-top:3px}.media-note,.backup-warning{padding:12px 14px;border-radius:12px;background:#FBF6E8;color:var(--text-mid);font-size:12px;line-height:1.7;margin-bottom:14px}.media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.media-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.media-thumb{aspect-ratio:4/3;background:#F3F0EA}.media-thumb img{width:100%;height:100%;object-fit:cover;display:block}.media-body{padding:11px}.media-body b{display:block;font-size:12.5px}.media-body small{display:block;color:var(--text-mid);font-size:10.5px;line-height:1.5;min-height:32px;margin:4px 0 8px}.media-empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--text-mid)}.settings-grid-simple{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.panel-sub,.field-help{font-size:11.5px;color:var(--text-mid);margin-top:4px}.backup-actions{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 14px}.backup-list{padding:0 22px 20px;margin:0;line-height:2;font-size:13px}.settings-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.loading-state{text-align:center;padding:40px;color:var(--text-mid)}
 @media(max-width:900px){#adminOverlay .settings-hub{grid-template-columns:1fr 1fr;}#adminOverlay #siteSettingsMount .settings-form-grid{grid-template-columns:1fr;}#adminOverlay #siteSettingsMount .settings-form-grid .field.full{grid-column:auto;}#adminOverlay .media-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
@@ -3229,8 +3267,10 @@ img { -webkit-user-drag: none; }
   <div class="menu-view active" id="view-home">
     
 
-    <div class="menu-hero" id="menuHero" aria-label="Hero">
+    <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
+      <div class="hero-state hero-state-1" id="menuHeroState1"></div>
+      <div class="hero-state hero-state-2" id="menuHeroState2"></div>
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">

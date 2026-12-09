@@ -2755,12 +2755,21 @@ img { -webkit-user-drag: none; }
 #menuHero.hero-states-on > .menu-hero-glow,
 #menuHero.hero-states-on > .menu-hero-content{display:none!important;}
 #view-home #menuHero.hero-states-on{
+  position:relative;
   height:auto!important;
   min-height:0!important;
   max-height:none!important;
   aspect-ratio:1925 / 817;
   overflow:hidden;
   background-color:#034432;
+}
+/* طبقة ثابتة: صورة الحالة الأولى، بدون أي أنيميشن، ظاهرة دايمًا تحت الأربع طبقات
+   المتحركة. لو الأنيميشن وقف أو الصور ما لحقتش تتحمّل، أسوأ حاجة بتحصل إن الهيرو
+   يثبت على الحالة الأولى — مش مستطيل أخضر فاضي. */
+#menuHero .hero-state-base{
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:fill; opacity:1; z-index:0;
+  animation:none!important; transition:none!important; will-change:auto!important;
 }
 #menuHero .hero-state{
   position:absolute; inset:0; display:block; width:100%; height:100%;
@@ -2785,10 +2794,6 @@ img { -webkit-user-drag: none; }
 /* تقليل الحركة: الدوران ده تلاشي في العتامة بس (مفيش حركة ولا زووم) فبيفضل شغال */
 @media (prefers-reduced-motion:reduce){
   #menuHero .hero-state{animation-duration:30s!important;animation-iteration-count:infinite!important}
-}
-}
-  #menuHero .hero-state-1{opacity:1;}
-  #menuHero.hero-cycle-ready .hero-state-1.is-on{opacity:1;}
 }
 
 
@@ -3274,6 +3279,8 @@ img { -webkit-user-drag: none; }
     
 
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
+      <img class="hero-state-base" id="menuHeroBase" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
+           src="img/hero/state-1-owner-780.webp?v=20261210c">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
       <img class="hero-state hero-state-1 is-on" id="menuHeroState1" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
            src="img/hero/state-1-owner.webp?v=20261210c"

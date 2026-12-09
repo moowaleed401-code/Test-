@@ -1,29 +1,31 @@
 /* ══════════════════════════════════════════════════════════════
    bot-drag.js — زر الشات يتحرّك بالإصبع وبيتخبى على الحرف
-   (١٠ ديسمبر، Moo)
+   (١٠ ديسمبر، Moo) — النسخة التانية بعد مشكلة التعليق.
+
+   الفرق عن النسخة الأولى: مفيش MutationObserver خالص. الـ observer كان
+   بيراقب خصائص الزر، وapplyState() بتكتب style.transform، فالكتابة كانت
+   بتولّد mutation فبيرجع ينادي applyState() تاني = حلقة مالهاش نهاية
+   بتعلّق الصفحة. بدله: applyState() بتتنادى مرة عند التحميل، وعند
+   resize/orientationchange، وبعد ما شاشة البداية تتقفل.
 
    • الضغط والسحب بيحرّك الزر، والضغطة العادية لسه بتفتح الشات.
    • الزر عمره ما بيروح بره الشاشة.
-   • لو سابه قريب من حرف، بينط على أقرب حرف ويستخبى وراه بحيث
-     يبان منه شريحة صغيرة (زي chat head).
-   • الضغطة على الزر المخبّي بترجّعه كامل، والضغطة اللي بعدها بتفتح الشات.
-   • المكان والحالة محفوظين في localStorage، فبيرجعوا بعد الـ reload
-     وبعد ما التطبيق يتثبّت.
-   • الزر لسه بيتبع نفس قواعد الموقع (--promo-lift وفوق البانر) لأن
-     الحركة كلها transform فوق مكانه الأصلي، مش تغيير في bottom/top.
+   • لو سابه قريب من حرف، بينط على أقرب حرف ويستخبى وراه بشرائح ٢٠px.
+   • الضغطة على الزر المخبّي بترجّعه كامل، واللي بعدها بتفتح الشات.
+   • المكان والحالة محفوظين في localStorage (نسب من الشاشة).
    ══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
   var KEY = 'anwarBotPos.v1';
-  var SLIVER = 20;      // قد إيه من الزر بيفضل باين وهو مخبّي
-  var EDGE_ZONE = 72;   // أقل من كده من الحرف = ينط ويتخبّى
-  var HOLD = 300;       // مدة الضغط اللي بتبدأ السحب
-  var MOVE = 6;         // حركة الإصبع اللي بتعتبر سحب
+  var SLIVER = 20;
+  var EDGE_ZONE = 72;
+  var HOLD = 300;
+  var MOVE = 6;
   var MARGIN = 4;
 
   var btn = null, st = { nx: null, ny: null, tuck: null };
-  var drag = null, holdTimer = 0, suppressClick = false;
+  var drag = null, holdTimer = 0, suppressClick = false, placing = false;
 
   function vw() { return document.documentElement.clientWidth || window.innerWidth; }
   function vh() { return window.innerHeight; }
@@ -54,10 +56,9 @@
   }
   function setT(dx, dy) { btn.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'; }
 
-  /* نحسب transform يوصّل الزر لمكان معيّن (مركز + نصف عرض/طول) */
   function place(cx, cy, tucked) {
     var b = base();
-    if (!b.w || !b.h) return;                      // مخفي (start overlay / admin)
+    if (!b.w || !b.h) return;
     var halfW = b.w / 2, halfH = b.h / 2;
     if (!tucked) {
       cx = clamp(cx, halfW + MARGIN, vw() - halfW - MARGIN);
@@ -69,19 +70,23 @@
   }
 
   function applyState() {
-    if (!btn || !st.nx && st.tuck === null) return;
-    var b = base();
-    if (!b.w || !b.h) return;
-    var cy = (st.ny === null ? vh() - 40 : st.ny * vh());
-    if (st.tuck === 'right') place(vw() - SLIVER + b.w / 2, cy, true);
-    else if (st.tuck === 'left') place(SLIVER - b.w / 2, cy, true);
-    else place(st.nx * vw(), cy, false);
-    btn.classList.toggle('is-tucked', !!st.tuck);
-    if (st.tuck) btn.setAttribute('data-tuck', st.tuck);
-    else btn.removeAttribute('data-tuck');
+    if (!btn || placing) return;
+    if (st.nx === null && st.tuck === null) return;
+    placing = true;
+    try {
+      var b = base();
+      if (b.w && b.h) {
+        var cy = (st.ny === null ? vh() - 40 : st.ny * vh());
+        if (st.tuck === 'right') place(vw() - SLIVER + b.w / 2, cy, true);
+        else if (st.tuck === 'left') place(SLIVER - b.w / 2, cy, true);
+        else place(st.nx * vw(), cy, false);
+        btn.classList.toggle('is-tucked', !!st.tuck);
+        if (st.tuck) btn.setAttribute('data-tuck', st.tuck);
+        else btn.removeAttribute('data-tuck');
+      }
+    } finally { placing = false; }
   }
 
-  /* ── السحب ───────────────────────────────────────────────── */
   function onDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (drag) return;
@@ -90,7 +95,7 @@
     drag = {
       id: e.pointerId, x: e.clientX, y: e.clientY,
       left: r.left, top: r.top, w: r.width, h: r.height,
-      baseLeft: b.left, baseTop: b.top, moved: false, active: false
+      baseLeft: b.left, baseTop: b.top, active: false
     };
     try { btn.setPointerCapture(e.pointerId); } catch (err) {}
     clearTimeout(holdTimer);
@@ -113,9 +118,8 @@
       clearTimeout(holdTimer);
     }
     if (!drag.active) return;
-    drag.moved = true;
     if (e.cancelable) e.preventDefault();
-    var nl = clamp(drag.left + dx, MARGIN - 0, vw() - drag.w - MARGIN);
+    var nl = clamp(drag.left + dx, MARGIN, vw() - drag.w - MARGIN);
     var nt = clamp(drag.top + dy, MARGIN, vh() - drag.h - MARGIN);
     drag.left = nl; drag.top = nt; drag.x = e.clientX; drag.y = e.clientY;
     setT(nl - drag.baseLeft, nt - drag.baseTop);
@@ -132,7 +136,7 @@
     var left = drag.left, top = drag.top, w = drag.w, h = drag.h;
     drag = null;
     btn.classList.remove('is-dragging');
-    if (!wasActive) return;                          // ضغطة عادية: الشات يفتح زي ما هو
+    if (!wasActive) return;
 
     suppressClick = true;
     var cx = left + w / 2, cy = top + h / 2;
@@ -146,7 +150,6 @@
     applyState();
   }
 
-  /* ── الضغط ───────────────────────────────────────────────── */
   /* في الـ capture عشان نسبق الهاندلر الأصلي اللي بيفتح الشات */
   function onClick(e) {
     if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
@@ -164,7 +167,6 @@
     btn.removeAttribute('data-tuck');
   }
 
-  /* ── التشغيل ─────────────────────────────────────────────── */
   function boot() {
     btn = document.getElementById('anwarBotBtn');
     if (!btn) { setTimeout(boot, 200); return; }
@@ -180,13 +182,19 @@
       clearTimeout(t); t = setTimeout(applyState, 120);
     });
     window.addEventListener('orientationchange', function () { setTimeout(applyState, 250); });
-    /* الزر بيتخفي على start overlay والأدمن — لما يرجع يظهر نعيد مكانه */
-    try {
-      new MutationObserver(function () {
-        if (btn.style.display === 'none') return;
-        applyState();
-      }).observe(btn, { attributes: true, attributeFilter: ['style', 'class'] });
-    } catch (e) {}
+    window.addEventListener('pageshow', function () { setTimeout(applyState, 60); });
+    /* شاشة البداية والأدمن بيخفّوا الزر؛ لما يتقفلوا بنعيد مكانه مرة واحدة.
+       (من غير MutationObserver — ده اللي كان بيعمل الحلقة المفرغة.) */
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== document.body) {
+        if (el.getAttribute && el.getAttribute('data-act') === 'startKiosk') {
+          setTimeout(applyState, 500);
+          return;
+        }
+        el = el.parentNode;
+      }
+    }, true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -25,7 +25,7 @@ BG = '/downloads/bg-clean-leaves-1925.png'
 # mid : #3's own slot (all mid plates are complete circles, no clipping issue).
 # right: radius grown until the deepest-clipped right plate (D) reaches the frame edge
 #        at #3's centre, so no state needs content it never had.
-SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1259.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
+SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1278.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
 def hero_slot(k):
     return SLOT[k]
 
@@ -243,6 +243,23 @@ for tag, st in STATES.items():
     a = canvas[..., 3:4].astype(np.float32) / 255.0
     comp = canvas[..., :3].astype(np.float32) * a + comp * (1 - a)
     canvas = np.clip(comp, 0, 255).astype(np.uint8)
+    # drop small stray islands in the bottom strip: a cut-off plate fragment left
+    # over from the source artwork (hard rectangular edge, isolated in the green);
+    # nothing legitimate in that strip is this small
+    _m = np.abs(canvas.astype(np.int16) - bg.astype(np.int16)).sum(2) > 40
+    _m[:690, :] = False; _m[:, :880] = False; _m[:, 1320:] = False
+    _lab, _n = ndimage.label(_m)
+    _big = np.zeros_like(_m); _small = np.zeros_like(_m)
+    for _i in range(1, _n + 1):
+        _c = _lab == _i
+        if _c.sum() >= 4000: _big |= _c
+        else: _small |= _c
+    if _small.any():
+        # also take the antialiased fringe around the island, but never the drink/plate
+        _erase = ndimage.binary_dilation(_small, iterations=3) & ~ndimage.binary_dilation(_big, iterations=1)
+        _fringe = np.abs(canvas.astype(np.int16) - bg.astype(np.int16)).sum(2) > 8
+        _take = _erase & _fringe
+        canvas[_take] = bg[_take]
     Image.fromarray(canvas).save(st['out'])
     if not FILL:
         hi = canvas.copy()

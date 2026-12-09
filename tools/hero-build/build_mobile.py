@@ -15,7 +15,7 @@ LAYER = '/downloads/layer-plates-%s.png'                # transparent plate laye
 OUT = '/downloads/m-%s.png'
 
 # desktop slots in the layer canvas
-SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1229.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
+SLOT = {'top': (1222.8, -87.1, 406.7), 'mid': (1278.6, 624.7, 204.9), 'right': (1674.5, 516.4, 335.7)}
 EDGE_R = 1925.0                                   # right plate is cut by this edge
 
 # portrait layout: (source role, radius, centre x, centre y)

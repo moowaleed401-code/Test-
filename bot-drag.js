@@ -48,10 +48,16 @@
 
   /* المكان الأصلي بتاع الزر من غير الـ transform بتاعنا */
   function base() {
-    var prev = btn.style.transform;
+    /* بنقيس المكان الأصلي من غير الـ transform بتاعنا. بنقفل الـ transition
+       وقت القياس ونرجّعه، وإلا المتصفح بيعمل انتقال من none للمكان الجديد
+       فتظهر رعشة صغيرة كل مرة نعيد فيها التوزيع. */
+    var prevT = btn.style.transform, prevTr = btn.style.transition;
+    btn.style.transition = 'none';
     btn.style.transform = 'none';
     var r = btn.getBoundingClientRect();
-    btn.style.transform = prev;
+    btn.style.transform = prevT;
+    void btn.offsetWidth;
+    btn.style.transition = prevTr;
     return { left: r.left, top: r.top, w: r.width, h: r.height };
   }
   function setT(dx, dy) { btn.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'; }

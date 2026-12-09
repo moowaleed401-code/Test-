@@ -151,9 +151,12 @@ html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
      التكبير لـ ١٤.١٥vw طلع «ضخم» بصرياً: Rakkas ضيّق بطبيعته، فتكبير
      المقاس بيطوّل السطر بدل ما يخلي الحرف نفسه عريض. الحل الصح هو خط
      عريض طبيعياً بنفس المقاس، مش مقاس أكبر. */
-  /* 11.7vw = 96px at 820 and 45.6px at 390. Katibeh ink is 0.93x the size,
-     so line-height 1.2 gives a 115px box at 96px and keeps the band at 136. */
-  font-size:clamp(30px,11.7vw,96px) !important;
+  /* 8.3vw = 68px at 820 and 32.4px at 390: the size Moo picked. With the
+     five-word lines the longest one takes 623px of 764 at 820 (81.6%) and
+     296px of 362 at 390 (81.9%), so it stays on one line in both, and the
+     band keeps its 136/88 minimum. Katibeh ink is 0.93x the size, so
+     line-height 1.2 gives an 82px box at 68px. */
+  font-size:clamp(24px,8.3vw,96px) !important;
   line-height:1.2 !important;
   letter-spacing:normal !important;
 }

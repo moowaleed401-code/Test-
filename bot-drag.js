@@ -1,117 +1,110 @@
-/* ══════════════════════════════════════════════════════════════
-   bot-drag.js — زر الشات يتحرّك بالإصبع وبيتخبى على الحرف
-   (١٠ ديسمبر، Moo) — النسخة التانية بعد مشكلة التعليق.
+/* ==============================================================
+   bot-drag.js - the chat button follows the finger and tucks to the edge
+   (10 Dec, Moo) - v3, no MutationObserver.
 
-   الفرق عن النسخة الأولى: مفيش MutationObserver خالص. الـ observer كان
-   بيراقب خصائص الزر، وapplyState() بتكتب style.transform، فالكتابة كانت
-   بتولّد mutation فبيرجع ينادي applyState() تاني = حلقة مالهاش نهاية
-   بتعلّق الصفحة. بدله: applyState() بتتنادى مرة عند التحميل، وعند
-   resize/orientationchange، وبعد ما شاشة البداية تتقفل.
+   v1 hung the page: a MutationObserver watched the button's attributes,
+   applyState() wrote style.transform, that write fired the observer, and the
+   loop never ended. v3 has no observer at all. Everything that repositions
+   the button is driven by an outside event: load, resize, orientationchange,
+   pageshow, a finished drag, or a tap on a tucked button. Nothing here
+   listens to its own style writes.
 
-   • الضغط والسحب بيحرّك الزر، والضغطة العادية لسه بتفتح الشات.
-   • الزر عمره ما بيروح بره الشاشة.
-   • لو سابه قريب من حرف، بينط على أقرب حرف ويستخبى وراه بشرائح ٢٠px.
-   • الضغطة على الزر المخبّي بترجّعه كامل، واللي بعدها بتفتح الشات.
-   • المكان والحالة محفوظين في localStorage (نسب من الشاشة).
-   ══════════════════════════════════════════════════════════════ */
+   Placement is incremental: moveTo() reads the button's live rect and adds
+   the difference, so the CSS the site already applies (fixed right:16px,
+   bottom + --promo-lift) is never assumed or fought with.
+
+   - Pointer drag moves the button; a plain tap still opens the chat.
+   - The button never leaves the viewport.
+   - Released near an edge it snaps to that edge and tucks, leaving a 20px
+     sliver showing.
+   - A tap on a tucked button brings it back; the next tap opens the chat.
+   - Position and tuck state live in localStorage as fractions of the
+     viewport, so they survive reload and re-install.
+   ============================================================== */
 (function () {
   'use strict';
 
   var KEY = 'anwarBotPos.v1';
-  var SLIVER = 20;
-  var EDGE_ZONE = 72;
-  var HOLD = 300;
-  var MOVE = 6;
+  var SLIVER = 20;      /* how much of the button stays visible when tucked */
+  var EDGE_ZONE = 72;   /* released this close to an edge -> snap + tuck */
+  var MOVE = 6;         /* px of travel before a press becomes a drag */
   var MARGIN = 4;
 
-  var btn = null, st = { nx: null, ny: null, tuck: null };
-  var drag = null, holdTimer = 0, suppressClick = false, placing = false;
-  var dbg = window.__bd = { up: null, place: null, lastErr: null };
+  var btn = null;
+  var st = { nx: null, ny: null, tuck: null };
+  var drag = null, suppressClick = false;
+  var tx = 0, ty = 0;
+  var dbg = window.__bd = { apply: null, up: null, moves: 0 };
 
   function vw() { return document.documentElement.clientWidth || window.innerWidth; }
   function vh() { return window.innerHeight; }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rect() { return btn.getBoundingClientRect(); }
 
   function load() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return;
-      var o = JSON.parse(raw);
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!o) return;
-      st.nx = (typeof o.nx === 'number' && isFinite(o.nx)) ? o.nx : null;
-      st.ny = (typeof o.ny === 'number' && isFinite(o.ny)) ? o.ny : null;
-      st.tuck = (o.tuck === 'left' || o.tuck === 'right') ? o.tuck : null;
+      if (typeof o.nx === 'number' && isFinite(o.nx)) st.nx = o.nx;
+      if (typeof o.ny === 'number' && isFinite(o.ny)) st.ny = o.ny;
+      if (o.tuck === 'left' || o.tuck === 'right') st.tuck = o.tuck;
     } catch (e) {}
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
   }
 
-  /* المكان الأصلي بتاع الزر من غير الـ transform بتاعنا */
-  function base() {
-    /* بنقيس المكان الأصلي من غير الـ transform بتاعنا. بنقفل الـ transition
-       وقت القياس ونرجّعه، وإلا المتصفح بيعمل انتقال من none للمكان الجديد
-       فتظهر رعشة صغيرة كل مرة نعيد فيها التوزيع. */
-    var prevT = btn.style.transform, prevTr = btn.style.transition;
-    btn.style.transition = 'none';
-    btn.style.transform = 'none';
-    var r = btn.getBoundingClientRect();
-    btn.style.transform = prevT;
-    void btn.offsetWidth;
-    btn.style.transition = prevTr;
-    return { left: r.left, top: r.top, w: r.width, h: r.height };
+  function setT(x, y) {
+    tx = x; ty = y;
+    btn.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
   }
-  function setT(dx, dy) { btn.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'; }
 
-  function place(cx, cy, tucked) {
-    var b = base();
-    if (!b.w || !b.h) return;
-    var halfW = b.w / 2, halfH = b.h / 2;
-    if (!tucked) {
-      cx = clamp(cx, halfW + MARGIN, vw() - halfW - MARGIN);
-      cy = clamp(cy, halfH + MARGIN, vh() - halfH - MARGIN);
-    } else {
-      cy = clamp(cy, halfH + MARGIN, vh() - halfH - MARGIN);
+  /* Put the button's top-left corner on (left, top). Measured from where the
+     button is right now, so it needs no idea of the CSS base position. */
+  function moveTo(left, top) {
+    var r = rect();
+    setT(tx + (left - r.left), ty + (top - r.top));
+  }
+
+  function clampTop(top, h) { return clamp(top, MARGIN, vh() - h - MARGIN); }
+
+  function applyState(tries) {
+    if (!btn) return;
+    var r = rect();
+    if (!r.width || !r.height) {
+      /* hidden behind the start overlay: retry a bounded number of times */
+      tries = tries || 0;
+      if (tries < 6) setTimeout(function () { applyState(tries + 1); }, 400);
+      return;
     }
-    dbg.place = { cx: cx, cy: cy, tucked: !!tucked, b: b, halfW: halfW, halfH: halfH, dx: cx - halfW - b.left, dy: cy - halfH - b.top };
-    setT(cx - halfW - b.left, cy - halfH - b.top);
-  }
-
-  function applyState() {
-    if (!btn || placing) return;
     if (st.nx === null && st.tuck === null) return;
-    placing = true;
-    try {
-      var b = base();
-      if (b.w && b.h) {
-        var cy = (st.ny === null ? vh() - 40 : st.ny * vh());
-        if (st.tuck === 'right') place(vw() - SLIVER + b.w / 2, cy, true);
-        else if (st.tuck === 'left') place(SLIVER - b.w / 2, cy, true);
-        else place(st.nx * vw(), cy, false);
-        btn.classList.toggle('is-tucked', !!st.tuck);
-        if (st.tuck) btn.setAttribute('data-tuck', st.tuck);
-        else btn.removeAttribute('data-tuck');
-      }
-    } finally { placing = false; }
+    var w = r.width, h = r.height;
+    var cy = (st.ny === null ? vh() - h / 2 - 18 : st.ny * vh());
+    var top = clampTop(cy - h / 2, h);
+    if (st.tuck === 'left') {
+      moveTo(SLIVER - w, top);
+      btn.classList.add('is-tucked');
+      btn.setAttribute('data-tuck', 'left');
+    } else if (st.tuck === 'right') {
+      moveTo(vw() - SLIVER, top);
+      btn.classList.add('is-tucked');
+      btn.setAttribute('data-tuck', 'right');
+    } else {
+      btn.classList.remove('is-tucked');
+      btn.removeAttribute('data-tuck');
+      var left = clamp(st.nx * vw() - w / 2, MARGIN, vw() - w - MARGIN);
+      moveTo(left, top);
+    }
+    var nr = rect();
+    dbg.apply = { w: w, h: h, tuck: st.tuck, left: nr.left, top: nr.top, tx: tx, ty: ty, vw: vw(), vh: vh() };
   }
 
   function onDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (drag) return;
-    var r = btn.getBoundingClientRect();
-    var b = base();
-    drag = {
-      id: e.pointerId, x: e.clientX, y: e.clientY,
-      left: r.left, top: r.top, w: r.width, h: r.height,
-      baseLeft: b.left, baseTop: b.top, active: false
-    };
+    var r = rect();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top, w: r.width, h: r.height, active: false };
     try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(function () {
-      if (!drag) return;
-      drag.active = true;
-      btn.classList.add('is-dragging');
-    }, HOLD);
     btn.addEventListener('pointermove', onMove);
     btn.addEventListener('pointerup', onUp);
     btn.addEventListener('pointercancel', onUp);
@@ -120,33 +113,35 @@
   function onMove(e) {
     if (!drag || e.pointerId !== drag.id) return;
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.active && Math.sqrt(dx * dx + dy * dy) > MOVE) {
+    if (!drag.active) {
+      if (Math.abs(dx) < MOVE && Math.abs(dy) < MOVE) return;
       drag.active = true;
+      drag.x = e.clientX; drag.y = e.clientY;
+      drag.left = rect().left; drag.top = rect().top;
       btn.classList.add('is-dragging');
-      clearTimeout(holdTimer);
+      return;
     }
-    if (!drag.active) return;
     if (e.cancelable) e.preventDefault();
-    var nl = clamp(drag.left + dx, MARGIN, vw() - drag.w - MARGIN);
-    var nt = clamp(drag.top + dy, MARGIN, vh() - drag.h - MARGIN);
-    drag.left = nl; drag.top = nt; drag.x = e.clientX; drag.y = e.clientY;
-    setT(nl - drag.baseLeft, nt - drag.baseTop);
+    var nl = clamp(drag.left + (e.clientX - drag.x), MARGIN, vw() - drag.w - MARGIN);
+    var nt = clampTop(drag.top + (e.clientY - drag.y), drag.h);
+    moveTo(nl, nt);
+    dbg.moves++;
   }
 
   function onUp(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
-    clearTimeout(holdTimer);
     btn.removeEventListener('pointermove', onMove);
     btn.removeEventListener('pointerup', onUp);
     btn.removeEventListener('pointercancel', onUp);
     try { btn.releasePointerCapture(drag.id); } catch (err) {}
-    var wasActive = drag.active;
-    var left = drag.left, top = drag.top, w = drag.w, h = drag.h;
+    var was = drag.active, left = drag.left, top = drag.top, w = drag.w, h = drag.h;
     drag = null;
     btn.classList.remove('is-dragging');
-    if (!wasActive) return;
+    if (!was) return;
 
     suppressClick = true;
+    var r = rect();
+    left = r.left; top = r.top; w = r.width; h = r.height;
     var cx = left + w / 2, cy = top + h / 2;
     var tuck = null;
     if (left <= EDGE_ZONE) tuck = 'left';
@@ -159,21 +154,21 @@
     applyState();
   }
 
-  /* في الـ capture عشان نسبق الهاندلر الأصلي اللي بيفتح الشات */
+  /* capture phase, so this runs before the button's own handler that opens
+     the chat: a drag must not also open the chat, and a tap on a tucked
+     button must only un-tuck it */
   function onClick(e) {
     if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
     if (!st.tuck) return;
     e.stopPropagation(); e.preventDefault();
     var side = st.tuck;
+    var r = rect();
     st.tuck = null;
-    var b = base();
-    var cy = (st.ny === null ? vh() - 40 : st.ny * vh());
-    var cx = (side === 'right') ? (vw() - b.w / 2 - 12) : (b.w / 2 + 12);
-    st.nx = clamp(cx / vw(), 0, 1);
+    st.nx = (side === 'left')
+      ? clamp((12 + r.width / 2) / vw(), 0, 1)
+      : clamp((vw() - 12 - r.width / 2) / vw(), 0, 1);
     save();
-    place(cx, cy, false);
-    btn.classList.remove('is-tucked');
-    btn.removeAttribute('data-tuck');
+    applyState();
   }
 
   function boot() {
@@ -181,6 +176,7 @@
     if (!btn) { setTimeout(boot, 200); return; }
     if (btn.__dragBound) return;
     btn.__dragBound = true;
+    btn.style.touchAction = 'none';
     load();
     btn.addEventListener('pointerdown', onDown);
     btn.addEventListener('click', onClick, true);
@@ -188,22 +184,10 @@
     applyState();
     var t = 0;
     window.addEventListener('resize', function () {
-      clearTimeout(t); t = setTimeout(applyState, 120);
+      clearTimeout(t); t = setTimeout(function () { applyState(); }, 120);
     });
-    window.addEventListener('orientationchange', function () { setTimeout(applyState, 250); });
-    window.addEventListener('pageshow', function () { setTimeout(applyState, 60); });
-    /* شاشة البداية والأدمن بيخفّوا الزر؛ لما يتقفلوا بنعيد مكانه مرة واحدة.
-       (من غير MutationObserver — ده اللي كان بيعمل الحلقة المفرغة.) */
-    document.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== document.body) {
-        if (el.getAttribute && el.getAttribute('data-act') === 'startKiosk') {
-          setTimeout(applyState, 500);
-          return;
-        }
-        el = el.parentNode;
-      }
-    }, true);
+    window.addEventListener('orientationchange', function () { setTimeout(function () { applyState(); }, 250); });
+    window.addEventListener('pageshow', function () { setTimeout(function () { applyState(); }, 60); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -47,7 +47,7 @@
     'ابدأ': 'Start',
     'المس الشاشة وابدأ تصفح المنيو': 'Tap the screen to start browsing the menu',
     'الطعم الأصيل بنكهة لبنانية': 'The authentic taste, Lebanese style',
-    'طعم أصيل يستحق أن تتوقف': 'An authentic taste worth stopping for',
+    'أصالة لبنانية في كل قطعة': 'Lebanese authenticity in every bite',
     'رائحة الفرن تسبقك إلى بابنا': 'The scent of the oven meets you at the door',
     'حلاوة على الأصول لا تُنسى': 'Sweetness on tradition, never forgotten',
     'لحظة حلوة تستحق أن تُحكى': 'A sweet moment worth retelling',

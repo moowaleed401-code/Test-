@@ -501,22 +501,32 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:clip!importan
 /* ── ٢٤) جملة لكل طبق (١٠ ديسمبر، Moo): العنوان بيتغيّر مع صورة الهيرو ─────
    نفس ساعة طبقات الهيرو بالظبط: 30 ثانية، نفس النسب (0/25/50/75%)، CSS خالص
    من غير أي timer، فمستحيل يحصل drift بين الصورة والكلام.
+   التأثير بقى هو نفسه تأثير نص شريط البانر المعتمد:
+   opacity .55s ease + طلعة 14px من تحت بـ cubic-bezier(.22,.61,.36,1).
+   الاتنين شغالين بأنيميشنين على نفس العنصر ونفس الـ 30 ثانية، فمفيش drift
+   بين الـ fade والطلعة.
    الأربع جمل متكدّسين في خلية grid واحدة، فطول الشريط = أطول جملة ومفيش
-   أي layout shift وقت التبديل. */
+   أي layout shift وقت التبديل (transform مش بيأثر على الـ layout). */
 #page-menu #view-home .home-promo-band .hpb-stack{display:grid;width:100%;justify-items:center;align-items:center}
 #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state{
   grid-area:1/1;width:100%;display:flex;justify-content:center;
-  opacity:0;animation-duration:30s;animation-timing-function:linear;
+  opacity:0;transform:translateY(14px);
+  animation-duration:30s;animation-timing-function:linear;
   animation-iteration-count:infinite;animation-fill-mode:both;
 }
-#page-menu #view-home .home-promo-band .hpb-state.hpb-s1{animation-name:promoLine1}
-#page-menu #view-home .home-promo-band .hpb-state.hpb-s4{animation-name:promoLine2}
-#page-menu #view-home .home-promo-band .hpb-state.hpb-s5{animation-name:promoLine3}
-#page-menu #view-home .home-promo-band .hpb-state.hpb-s6{animation-name:promoLine4}
-@keyframes promoLine1{0%{opacity:0}1.667%{opacity:1}25%{opacity:1}25.001%{opacity:0}98.333%{opacity:0}98.334%{opacity:1}100%{opacity:1}}
-@keyframes promoLine2{0%{opacity:0}23.333%{opacity:0}25%{opacity:1}50%{opacity:1}50.001%{opacity:0}100%{opacity:0}}
-@keyframes promoLine3{0%{opacity:0}48.333%{opacity:0}50%{opacity:1}75%{opacity:1}75.001%{opacity:0}100%{opacity:0}}
-@keyframes promoLine4{0%{opacity:0}73.333%{opacity:0}75%{opacity:1}98.333%{opacity:1}98.334%{opacity:0}100%{opacity:0}}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s1{animation-name:promoFade1,promoRise1}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s4{animation-name:promoFade2,promoRise2}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s5{animation-name:promoFade3,promoRise3}
+#page-menu #view-home .home-promo-band .hpb-state.hpb-s6{animation-name:promoFade4,promoRise4}
+/* 0.55s من 30s = 1.83333% ، و 25-1.83333 = 23.16667 ... */
+@keyframes promoFade1{0%{opacity:0;animation-timing-function:ease}1.83333%{opacity:1}25%{opacity:1;animation-timing-function:ease}26.83333%{opacity:0}100%{opacity:0}}
+@keyframes promoFade2{0%{opacity:0}23.16667%{opacity:0;animation-timing-function:ease}25%{opacity:1}50%{opacity:1;animation-timing-function:ease}51.83333%{opacity:0}100%{opacity:0}}
+@keyframes promoFade3{0%{opacity:0}48.16667%{opacity:0;animation-timing-function:ease}50%{opacity:1}75%{opacity:1;animation-timing-function:ease}76.83333%{opacity:0}100%{opacity:0}}
+@keyframes promoFade4{0%{opacity:0}73.16667%{opacity:0;animation-timing-function:ease}75%{opacity:1}98.16667%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@keyframes promoRise1{0%{transform:translateY(14px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}1.83333%{transform:translateY(0)}25%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}26.83333%{transform:translateY(14px)}100%{transform:translateY(14px)}}
+@keyframes promoRise2{0%{transform:translateY(14px)}23.16667%{transform:translateY(14px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}25%{transform:translateY(0)}50%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}51.83333%{transform:translateY(14px)}100%{transform:translateY(14px)}}
+@keyframes promoRise3{0%{transform:translateY(14px)}48.16667%{transform:translateY(14px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}50%{transform:translateY(0)}75%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}76.83333%{transform:translateY(14px)}100%{transform:translateY(14px)}}
+@keyframes promoRise4{0%{transform:translateY(14px)}73.16667%{transform:translateY(14px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}75%{transform:translateY(0)}98.16667%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}100%{transform:translateY(14px)}}
 @media (prefers-reduced-motion: reduce){
   #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state{animation:none!important;opacity:0!important;transform:none!important}
   #page-menu #view-home .home-promo-band .hpb-stack > .hpb-state.hpb-s1{opacity:1!important}
@@ -531,23 +541,29 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:clip!importan
 
 
 /* ── ٢٦) اسم البراند في الهيدر بيتبدّل مع نفس ساعة الأطباق (١٠ ديسمبر، Moo) ──
-   اسمان متكدّسين في خلية grid واحدة جوه <b>، تبديل opacity خالص بنفس نسب
-   الطبقات (0/25/50/75%) على 30 ثانية، من غير أي timer ومن غير أي حركة،
-   فمستحيل يحصل drift أو يتغيّر ارتفاع الهيدر أو يتحرك اللوجو.
+   اسمان متكدّسين في خلية grid واحدة جوه <b>، بنفس تأثير نص شريط البانر:
+   opacity .55s ease + طلعة 6px من تحت بـ cubic-bezier(.22,.61,.36,1)
+   (٦px مش ١٤ عشان الاسم جوه سطر ٢١px في هيدر رفيع، والطلعة الكبيرة كانت
+   هتطلع بره السطر). نفس ٣٠ ثانية ونفس النسب 0/25/50/75%، من غير timer،
+   و transform مش بيأثر على ارتفاع الهيدر ولا بيحرّك اللوجو.
    بالعربي بس: في الإنجليزي الاسم بيفضل إنجليزي ثابت عشان مايتعارضش مع اختيار اللغة. */
 .site-header .brand .bt b.bt-name{display:grid;place-items:center}
 .site-header .brand .bt b.bt-name > .bn{
   grid-area:1/1;display:block;font-style:normal;white-space:nowrap;
+  opacity:0;transform:translateY(6px);
   animation-duration:30s;animation-timing-function:linear;
   animation-iteration-count:infinite;animation-fill-mode:both;
 }
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{animation-name:brandNameAr}
-html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name:brandNameEn}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{animation-name:brandFadeAr,brandRiseAr}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{animation-name:brandFadeEn,brandRiseEn}
 html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{display:none}
-html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;animation:none}
-@keyframes brandNameAr{0%{opacity:0}1.667%{opacity:1}25%{opacity:1}25.001%{opacity:0}48.333%{opacity:0}50%{opacity:1}75%{opacity:1}75.001%{opacity:0}100%{opacity:0}}
-@keyframes brandNameEn{0%{opacity:0}23.333%{opacity:0}25%{opacity:1}50%{opacity:1}50.001%{opacity:0}73.333%{opacity:0}75%{opacity:1}98.333%{opacity:1}98.334%{opacity:0}100%{opacity:0}}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:none;animation:none}
+@keyframes brandFadeAr{0%{opacity:0;animation-timing-function:ease}1.83333%{opacity:1}25%{opacity:1;animation-timing-function:ease}26.83333%{opacity:0}48.16667%{opacity:0;animation-timing-function:ease}50%{opacity:1}75%{opacity:1;animation-timing-function:ease}76.83333%{opacity:0}100%{opacity:0}}
+@keyframes brandRiseAr{0%{transform:translateY(6px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}1.83333%{transform:translateY(0)}25%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}26.83333%{transform:translateY(6px)}48.16667%{transform:translateY(6px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}50%{transform:translateY(0)}75%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}76.83333%{transform:translateY(6px)}100%{transform:translateY(6px)}}
+@keyframes brandFadeEn{0%{opacity:0}23.16667%{opacity:0;animation-timing-function:ease}25%{opacity:1}50%{opacity:1;animation-timing-function:ease}51.83333%{opacity:0}73.16667%{opacity:0;animation-timing-function:ease}75%{opacity:1}98.16667%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@keyframes brandRiseEn{0%{transform:translateY(6px)}23.16667%{transform:translateY(6px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}25%{transform:translateY(0)}50%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}51.83333%{transform:translateY(6px)}73.16667%{transform:translateY(6px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}75%{transform:translateY(0)}98.16667%{transform:translateY(0);animation-timing-function:cubic-bezier(.22,.61,.36,1)}100%{transform:translateY(6px)}}
 @media (prefers-reduced-motion: reduce){
-  .site-header .brand .bt b.bt-name > .bn-ar{opacity:1;animation:none}
-  .site-header .brand .bt b.bt-name > .bn-en{opacity:0;animation:none}
+  .site-header .brand .bt b.bt-name > .bn{animation:none!important;transform:none!important;opacity:0!important}
+  .site-header .brand .bt b.bt-name > .bn-ar{opacity:1!important}
+  html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1!important}
 }

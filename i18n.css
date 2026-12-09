@@ -135,8 +135,11 @@ html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
   font-family:'Rakkas','El Messiri','Cairo',serif !important;
   font-weight:400 !important;
   font-synthesis:none !important;
-  font-size:clamp(26px,5.6vw,46px) !important;
-  line-height:1.35 !important;
+  /* 11.2vw بتخلي أطول جملة (ريحة الفرن بتوصل قبلك) تاخد عرض الحاوية عند ٨٢٠
+     (686px) وتقريباً كل العرض عند ٣٩٠. line-height ١.١٥ بيقلّل نمو صندوق
+     السطر عشان الشريط ما يكبّرش أكتر من اللازم. */
+  font-size:clamp(30px,11.2vw,92px) !important;
+  line-height:1.15 !important;
   letter-spacing:normal !important;
 }
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-line{

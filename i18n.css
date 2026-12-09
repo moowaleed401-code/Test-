@@ -168,12 +168,12 @@ html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
      التكبير لـ ١٤.١٥vw طلع «ضخم» بصرياً: Rakkas ضيّق بطبيعته، فتكبير
      المقاس بيطوّل السطر بدل ما يخلي الحرف نفسه عريض. الحل الصح هو خط
      عريض طبيعياً بنفس المقاس، مش مقاس أكبر. */
-  /* Amiri 700 at 7.9vw: 64.8px at 820 and 30.8px at 390. The longest line
-     (حلاوة على الأصول لا تُنسى, 903.8px per 100px) lands at 586px of 764
-     (76.7%) and 278px of 362 (76.8%). Amiri ink is 1.59x the em, so
-     line-height 1.55 keeps a 100px box at 820 and 48px at 390, and the band
-     keeps its 136/88 minimum. */
-  font-size:clamp(22px,7.9vw,92px) !important;
+  /* Amiri 700 at 7.3vw: 59.9px at 820 and 28.5px at 390 (one notch down from
+     7.9vw by Moo's ask). The longest line (حلاوة على الأصول لا تُنسى, 903.8px
+     per 100px) lands at 541px of 764 (70.8%) and 257px of 362 (71.1%).
+     Amiri ink is 1.59x the em, so line-height 1.55 keeps a 93px box at 820
+     and 44px at 390, and the band keeps its 136/88 minimum. */
+  font-size:clamp(20px,7.3vw,86px) !important;
   line-height:1.55 !important;
   letter-spacing:normal !important;
 }

@@ -18,8 +18,8 @@
 <meta property="og:image" content="" id="metaOgImage">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" href="./logo.png">
-<link rel="apple-touch-icon" href="./logo.png">
+<link rel="icon" type="image/png" href="./img/favicon-96.png">
+<link rel="apple-touch-icon" href="./img/logo-180.png">
 
 <!-- ══════════════════════════════════════
      FONT LOADING (non-blocking, reduced weight set)
@@ -2772,10 +2772,10 @@ img { -webkit-user-drag: none; }
   opacity:0;
   transition:opacity .9s linear;
 }
-#menuHero .hero-state-1{opacity:1;background-image:url('img/hero/state-1-owner.webp');}
-#menuHero .hero-state-4{background-image:url('img/hero/state-4-pizza-feteer-v3.webp');}
-#menuHero .hero-state-5{background-image:url('img/hero/state-5-sharqi.webp');}
-#menuHero .hero-state-6{background-image:url('img/hero/state-6-western.webp');}
+#menuHero .hero-state-1{opacity:1;background-image:url('img/hero/state-1-owner.webp?v=20261209b');}
+#menuHero .hero-state-4{background-image:url('img/hero/state-4-pizza-feteer-v3.webp?v=20261209b');}
+#menuHero .hero-state-5{background-image:url('img/hero/state-5-sharqi.webp?v=20261209b');}
+#menuHero .hero-state-6{background-image:url('img/hero/state-6-western.webp?v=20261209b');}
 /* state 1 paints on its own; the cycle class hands opacity over to the script */
 #menuHero.hero-cycle-ready .hero-state{opacity:0;}
 #menuHero .hero-state.is-on{opacity:1;}
@@ -3233,7 +3233,7 @@ img { -webkit-user-drag: none; }
   <div class="ks-slides" id="ksSlides" aria-hidden="true"></div>
   <div class="ks-veil" aria-hidden="true"></div>
   <div class="ks-content">
-    <img src="logo.png" class="kiosk-start-logo" alt="Anwar Lebanon">
+    <img src="img/logo-256.webp" class="kiosk-start-logo" alt="Anwar Lebanon">
     <div class="kiosk-start-title">أنوار لبنان<br>مخبز وحلويات</div>
     <div class="ks-hint">المس الشاشة وابدأ الفرجة على المنيو</div>
     <button class="kiosk-start-btn" data-act="startKiosk">ابدأ</button>
@@ -3260,7 +3260,7 @@ img { -webkit-user-drag: none; }
     </nav>
     <a class="brand kt-logo-link" id="logoTapTarget" href="./" aria-label="الصفحة الرئيسية — أنوار لبنان">
       <span class="bt"><b>Anwar Lebanon</b><span>BAKERY &amp; SWEETS</span></span>
-      <span class="kt-logo"><img class="logo" src="logo.png" alt="Anwar Lebanon"></span>
+      <span class="kt-logo"><img class="logo" src="img/logo-256.webp" alt="Anwar Lebanon"></span>
     </a>
   </header>
 
@@ -3276,7 +3276,7 @@ img { -webkit-user-drag: none; }
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
       <div class="menu-hero-content" id="menuHeroContent">
-        <img class="menu-hero-logo" id="menuHeroLogo" src="logo.png" alt="أنوار لبنان"/>
+        <img class="menu-hero-logo" id="menuHeroLogo" src="img/logo-256.webp" alt="أنوار لبنان"/>
         <div class="menu-hero-name" id="menuHeroName"></div>
         <div class="menu-hero-tagline" id="menuHeroTagline"></div>
         <div class="menu-hero-since" id="menuHeroSince"></div>
@@ -3508,7 +3508,7 @@ img { -webkit-user-drag: none; }
 <script type="module" src="./menu-bot.js?v=12"></script>
 <script type="module" src="./admin-bot.js?v=10"></script>
 <script type="module" src="./firebase-app.js?v=20261208-1"></script>
-<script type="module" src="./kiosk-app.js?v=20261208-38"></script>
+<script type="module" src="./kiosk-app.js?v=20261209-1"></script>
 <script type="module" src="./admin.js?v=20261207-9"></script>
 <script src="./enhancements.js?v=20261207-2" defer></script>
 <script src="./i18n.js?v=20261208-12" defer></script>
@@ -3922,7 +3922,11 @@ img { -webkit-user-drag: none; }
       if(k===i){ l.classList.add('is-on'); } else { l.classList.remove('is-on'); }
     });
   }
-  function next(){ cur=(cur+1)%layers.length; show(cur,true); }
+  function next(){
+    var n=(cur+1)%layers.length;
+    if(!loaded[n]){ preload(n); return; }   /* image not decoded yet: hold this beat instead of fading to green */
+    cur=n; show(cur,true); preload((cur+1)%layers.length);
+  }
   function start(){ if(running||!ready) return; running=true; timer=setInterval(next,HOLD); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } running=false; }
   function sync(){
@@ -3933,18 +3937,20 @@ img { -webkit-user-drag: none; }
   show(0,false);
   hero.classList.add('hero-cycle-ready');
   if(reduce.matches){ return; }
-  /* 2. preload the rest in the background, then let the cycle run */
+  /* 2. preload one state ahead only: state 1 is on screen, state 4 is next.
+        The rest load during the cycle, so first paint carries ~265KB instead of ~1.2MB. */
   var urls=layers.map(function(l){
     var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(l).backgroundImage);
     return m ? m[1] : null;
-  }).filter(Boolean);
-  var left=urls.length;
-  if(!left){ ready=true; sync(); }
-  urls.forEach(function(u){
-    var im=new Image();
-    im.onload=im.onerror=function(){ if(--left===0){ ready=true; sync(); } };
-    im.src=u;
   });
+  var loaded=urls.map(function(){ return false; });
+  function preload(i){
+    if(i<0||i>=urls.length||loaded[i]||!urls[i]) return;
+    var im=new Image();
+    im.onload=im.onerror=function(){ loaded[i]=true; if(i===1){ ready=true; sync(); } };
+    im.src=urls[i];
+  }
+  preload(0); preload(1);
   document.addEventListener('visibilitychange', function(){ visible=!document.hidden; sync(); });
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; sync(); }, {threshold:0.05}).observe(hero);

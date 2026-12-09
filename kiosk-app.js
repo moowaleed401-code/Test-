@@ -2037,8 +2037,8 @@ function sitePagesCfg() { return (liveState.heroSettings && liveState.heroSettin
 /* بانرات الصفحات بقت صور جاهزة فيها اسم الصفحة، وبتتقدم من الريبو (مش من إعدادات الموقع) */
 const PAGE_HERO_ART = {
   branches: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg',
-  catering: 'img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.png',
-  social: 'img/pages/anwar-hero-social-1600x680-428e00ae.png'
+  catering: 'img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp',
+  social: 'img/pages/anwar-hero-social-1600x680-428e00ae.webp'
 };
 const PAGE_HERO_NOCOPY = { catering: true }; /* الرسمة فيها اسم الصفحة، فبنخفي الكتابة فوقها ونسيب الـh1 في الـDOM */
 function sitePageCfg(name) {
@@ -2118,7 +2118,7 @@ function tr(str) {
   try { var v = window.AnwarI18n && window.AnwarI18n.t ? window.AnwarI18n.t(str) : null; return v || str; } catch (e) { return str; }
 }
 function pgHero(p) {
-  return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}${p.hideHeroCopy ? ' hide-copy' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" decoding="async"/>` : ''}
+  return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}${p.hideHeroCopy ? ' hide-copy' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
     <div class="pg-copy">${p.eyebrow ? `<p class="pg-eyebrow">${escapeHtml(p.eyebrow)}</p>` : ''}${p.title ? `<h1>${escapeHtml(p.title)}</h1>` : ''}${p.sub ? `<p class="pg-sub">${escapeHtml(p.sub)}</p>` : ''}</div></section>`;
 }
 function pgSection(title) { return `<div class="pg-sh"><h2>${escapeHtml(title)}</h2></div>`; }

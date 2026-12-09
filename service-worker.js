@@ -1,8 +1,8 @@
 /* Service worker — caches ONLY this site's own public files (same origin).
    Cloudinary / Firebase / Google Fonts are cross-origin and are deliberately NOT touched here:
    the browser's normal HTTP cache handles them, and no CORS/caching policy was verified for opaque copies. */
-const CACHE = 'anwar-shell-v106';
-const SHELL = ['./', './index.html', './boot.js', './admin.js', './firebase-app.js', './kiosk-app.js', './enhancements.css', './enhancements.js', './design-system.css', './manifest.webmanifest', './logo.png', './menu.json'];
+const CACHE = 'anwar-shell-v107';
+const SHELL = ['./', './index.html', './boot.js', './admin.js', './firebase-app.js', './kiosk-app.js', './enhancements.css', './enhancements.js', './design-system.css', './manifest.webmanifest', './img/logo-256.webp', './img/favicon-96.png', './menu.json'];
 const NETWORK_TIMEOUT_MS = 4000; // slow connection: fall back to the cached copy instead of waiting forever
 
 self.addEventListener('install', event => {
@@ -69,6 +69,16 @@ function staleWhileRevalidate(req, event) {
   });
 }
 
+// Navigations: no timer, no cached fallback unless the request actually fails.
+function networkStrict(req, event) {
+  return fetch(req).then(res => {
+    if (cacheable(res)) event.waitUntil(putFresh(req, res.clone()));
+    return res;
+  }).catch(() => caches.match(req, { ignoreSearch: false })
+    .then(c => c || caches.match(new URL(req.url).pathname, { ignoreSearch: true }))
+    .then(c => c || Response.error()));
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
@@ -76,8 +86,14 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;       // Cloudinary, Firebase, fonts: never cached here
   if (url.pathname.startsWith('/__/')) return;           // Firebase Hosting reserved paths (auth helpers)
 
-  // App code: always try the network first so updates arrive; cached copy only when offline or very slow.
-  const isAppFile = req.mode === 'navigate' || url.pathname.endsWith('/') || /\.(html|js|webmanifest)$/.test(url.pathname);
+  // Navigations: network first with NO timeout fallback. A slow connection must never be served
+  // an old index.html that points at files we already replaced or deleted; the cache is only for offline.
+  if (req.mode === 'navigate' || url.pathname.endsWith('/')) {
+    event.respondWith(networkStrict(req, event));
+    return;
+  }
+  // App code: network first, cached copy when offline or very slow.
+  const isAppFile = /\.(html|js|webmanifest)$/.test(url.pathname);
   event.respondWith(isAppFile ? networkFirst(req, event) : staleWhileRevalidate(req, event));
 });
 

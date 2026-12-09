@@ -3231,11 +3231,17 @@ img { -webkit-user-drag: none; }
 
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
-      <div class="hero-plates" id="heroPlates" aria-hidden="true">
-        <img class="hp-layer is-on" src="img/hero/hero-A.webp" alt="" loading="eager" fetchpriority="high" decoding="async"/>
-        <img class="hp-layer" src="img/hero/hero-B.webp" alt="" loading="lazy" decoding="async"/>
-        <img class="hp-layer" src="img/hero/hero-C.webp" alt="" loading="lazy" decoding="async"/>
-        <img class="hp-layer" src="img/hero/hero-D.webp" alt="" loading="lazy" decoding="async"/>
+      <div class="hero-plates hp-desktop" aria-hidden="true">
+        <img class="hp-layer is-on" data-idx="0" src="img/hero/hero-A.webp" alt="" loading="eager" fetchpriority="high" decoding="async"/>
+        <img class="hp-layer" data-idx="1" src="img/hero/hero-B.webp" alt="" loading="lazy" decoding="async"/>
+        <img class="hp-layer" data-idx="2" src="img/hero/hero-C.webp" alt="" loading="lazy" decoding="async"/>
+        <img class="hp-layer" data-idx="3" src="img/hero/hero-D.webp" alt="" loading="lazy" decoding="async"/>
+      </div>
+      <div class="hero-plates hp-mobile" aria-hidden="true">
+        <img class="hp-layer is-on" data-idx="0" src="img/hero/m-A.webp" alt="" loading="eager" fetchpriority="high" decoding="async"/>
+        <img class="hp-layer" data-idx="1" src="img/hero/m-B.webp" alt="" loading="lazy" decoding="async"/>
+        <img class="hp-layer" data-idx="2" src="img/hero/m-C.webp" alt="" loading="lazy" decoding="async"/>
+        <img class="hp-layer" data-idx="3" src="img/hero/m-D.webp" alt="" loading="lazy" decoding="async"/>
       </div>
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
@@ -3873,9 +3879,10 @@ img { -webkit-user-drag: none; }
 <script>
 /* hero states: four plate layers crossfade over the static lockup background */
 (function(){
-  var box=document.getElementById('heroPlates'); if(!box) return;
-  var layers=[].slice.call(box.querySelectorAll('.hp-layer'));
+  var hero=document.getElementById('menuHero'); if(!hero) return;
+  var layers=[].slice.call(hero.querySelectorAll('.hp-layer'));
   if(layers.length<2) return;
+  function show(n){ layers.forEach(function(l){ l.classList.toggle('is-on', Number(l.dataset.idx)===n); }); }
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   var i=0, timer=null;
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
@@ -3884,9 +3891,8 @@ img { -webkit-user-drag: none; }
     if(mq.matches) return;                    /* reduced motion: stay on the first state */
     timer=setInterval(function(){
       if(document.hidden) return;
-      layers[i].classList.remove('is-on');
-      i=(i+1)%layers.length;
-      layers[i].classList.add('is-on');
+      i=(i+1)%4;
+      show(i);
     },5000);
   }
   if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);

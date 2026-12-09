@@ -43,8 +43,8 @@ FILL = True
 ALLM = {}
 VER = {}
 GAPS = []
-DRINK_SIZE = 200.0
-DRINK_C = [(970.0, 400.0), (970.0, 660.0)]
+DRINK_SIZE = 230.0
+DRINK_C = [(1015.0, 430.0), (1015.0, 690.0)]
 
 def fit_circle(pts):
     x, y = pts[:, 0], pts[:, 1]
@@ -220,6 +220,7 @@ for tag, st in STATES.items():
         layers[role] = layer[..., 3] > 40
         meas[role] = dict(src_c=(round(float(scx), 1), round(float(scy), 1)), src_r=round(float(sr), 1),
                           scale=round(float(s), 4), rebuilt=holes)
+    Image.fromarray(canvas, 'RGBA').save('/downloads/layer-plates-%s.png' % tag)   # plates only, no drinks
     for i, dr in enumerate(st['drinks']):
         if isinstance(dr, tuple):
             tmp = '/tmp/d_%s_%d.png' % (tag, i)

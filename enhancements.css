@@ -7919,3 +7919,11 @@ html[lang="ar"] .pr-copy{left:47.5%;right:2%}
 #menuHero .hp-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-bg-x,50%) var(--hero-bg-y,0%);opacity:0;transition:opacity .9s ease;will-change:opacity}
 #menuHero .hp-layer.is-on{opacity:1}
 @media (prefers-reduced-motion:reduce){#menuHero .hp-layer{transition:none}}
+#menuHero .hp-mobile{display:none}
+@media (max-width:599px){
+  /* phones get their own portrait composition (4:5), so cover never crops the logo */
+  #menuHero.hero-states-on{height:auto!important;aspect-ratio:4 / 5;max-height:min(80vh,660px)}
+  #menuHero.hero-states-on .menu-hero-bg{background-image:url(img/hero/m-bg.webp)!important}
+  #menuHero .hp-desktop{display:none}
+  #menuHero .hp-mobile{display:block}
+}

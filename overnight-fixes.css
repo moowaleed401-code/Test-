@@ -809,3 +809,10 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 }
 /* الخريطة الصغيرة بقت لينك على صفحة المكان في جوجل، والإطار نفسه مالوش لمس */
 #pgBranches a.pg-bmapmini{display:block;text-decoration:none;cursor:pointer}
+
+/* ── إصلاحات تدقيق 2026-12-10 ── */
+/* نتائج البحث تنساب من اليمين للشمال زي باقي المنيو (الصفحة الرئيسية نفسها مبنية LTR) */
+#homeSearchResults .home-search-grid{direction:rtl}
+/* جملة الشريط تحت الهيرو: الجملتين كانوا ملزوقين في بعض من غير فاصل */
+#homePromoBand .hpb-line > span{unicode-bidi:isolate}
+#homePromoBand .hpb-line > span + span{margin-inline-start:.5em}

@@ -2142,6 +2142,8 @@ document.addEventListener('pointerdown', (e) => {
   const t = e.target;
   if (!t || !t.closest) return;
   if (t.closest('#homeSearch') || t.closest('.hb-search')) return;
+  /* نتائج البحث وكروت الأقسام جزء من البحث — اللمس عليهم بيفتح الصنف مش بيقفل البحث */
+  if (t.closest('#homeSearchResults') || t.closest('#homeGrid')) return;
   homeSearchOpen = false;
   const input = document.getElementById('homeSearchInput');
   if (input && input.value) { input.value = ''; runHomeSearch(); }

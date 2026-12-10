@@ -287,7 +287,7 @@
     if (ASK_CATER.test(nq)) {
       var pk = (catering.packages || []).slice(0, 5);
       var oc = (catering.occasions || []).slice(0, 5);
-      var out = ['الكاترينج عندنا للمناسبات.'];
+      var out = ['المناسبات عندنا للبوفيهات والأفراح والحفلات.'];
       if (oc.length) out.push('المناسبات: ' + oc.map(function (o) { return o.title || o.name || ''; }).filter(Boolean).join('، ') + '.');
       if (pk.length) out.push('الباقات:\n' + pk.map(function (p) { return '• ' + (p.title || p.name || 'باقة') + (p.price ? ' — ' + money(p.price) : ''); }).join('\n'));
       if (catering.quoteText) out.push(catering.quoteText);
@@ -526,7 +526,7 @@
     var chips = [{ label: 'الأقسام', act: { type: 'ask', text: 'الأقسام' } }];
     if ((st.offers || []).length) chips.push({ label: 'العروض', act: { type: 'ask', text: 'العروض' } });
     chips.push({ label: 'الفروع', act: { type: 'ask', text: 'الفروع' } });
-    chips.push({ label: 'الكاترينج', act: { type: 'ask', text: 'الكاترينج' } });
+    chips.push({ label: 'المناسبات', act: { type: 'ask', text: 'المناسبات' } });
     return chips;
   }
 

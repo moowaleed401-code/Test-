@@ -3991,6 +3991,14 @@ img { -webkit-user-drag: none; }
 </style>
 
 <link rel="stylesheet" href="./overnight-fixes.css?v=20261210h3">
+<style id="piLateOverrides">
+/* preview v2 late overrides: must load after overnight-fixes.css */
+#view-inner .prod-card .prod-name,
+#view-inner .prod-card.wide .prod-name{
+  display:inline-block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
+  overflow:visible!important;white-space:normal!important;text-overflow:clip!important;
+}
+</style>
 
 <script src="./preview-v2.js?v=1" defer></script>
 </body>

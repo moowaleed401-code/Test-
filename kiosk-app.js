@@ -2400,10 +2400,11 @@ function branchCardHtml(b, feat, multi) {
 function renderBranchesPage(p) {
   p = pageHeroCopy('branches', p);
   const items = p.items || [];
-  const stats = (p.stats && p.stats.length ? p.stats : [{ value: String(items.length), label: items.length === 1 ? L2('Branch', 'فرع') : L2('Branches', 'فروع') }]);
-  return pgHero(p) + `<div class="pg-wrap"><div class="pg-stats">${stats.map(s => `<div><b>${escapeHtml(s.value)}</b><span>${escapeHtml(s.label)}</span></div>`).join('')}</div>
+  /* مفيش سطر «٣ فروع» تحت الهيرو ومفيش بانر في آخر الصفحة: البانر كان نفس صورة
+     الهيرو فمش بيضيف حاجة، والمساحة اللي كانوا واخدينها بقت للكروت (١٠ ديسمبر، Moo) */
+  return pgHero(p) + `<div class="pg-wrap">
     ${items.length ? branchCardHtml(items[0], true, items.length > 1) : ''}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => branchCardHtml(b, false, false)).join('')}</div>` : ''}
-  </div>${pgBottom(p)}`;
+  </div>`;
   startBranchStateTick();
   /* الصور مش كلها بنفس الشكل: اللي صورته بالعرض (دبا ومربح) بنخلي الصورة فوق
      بعرض الكارت والتفاصيل تحتها، واللي صورته طولية (الرفاعة) تفضل الصورة جنب

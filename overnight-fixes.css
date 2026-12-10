@@ -800,3 +800,10 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   #pgBranches .pg-bwide .pg-btop .pg-bhrs strong{font-size:13.5px}
   #pgBranches .pg-bwide .pg-bhrs-m{display:none}
 }
+
+/* ── الفروع: الكروت أقرب للهيرو، ومن غير سطر «٣ فروع» أو بانر في الآخر ──
+   مسافة صغيرة بين الهيرو وأول كارت عشان ما يبقوش ملزوقين، وباقي الصفحة زي ما هي. */
+#pgBranches .pg-wrap{padding-top:22px!important;padding-bottom:34px!important}
+@media (max-width:699px){
+  #pgBranches .pg-wrap{padding-top:16px!important;padding-bottom:26px!important}
+}

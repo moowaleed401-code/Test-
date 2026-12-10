@@ -765,7 +765,7 @@ function measure(){
   S.D  = S.BW * .085;
   /* لازم الفراغ اللي في نص الحلقة يساوي ارتفاع العنوان + الوصف + مسافة + نصف ارتفاع الغلاف،
      وإلا الغلاف بيمس الحروف. لو المسرح مش كفاية نصغّر الكتاب بدل ما نزوّد التراكب. */
-  if (S.layout !== "grid"){
+  if (S.layout !== "grid" && !S.ringNew){
     var headH = headBlock ? headBlock.offsetHeight : 0;
     var hollow = headH / 2 + 18;
     var bwMax = Math.max(56, (stageH / 2 - 74 - hollow) / 1.54);
@@ -786,6 +786,11 @@ function measure(){
       if (md2 >= S.BW * (S.ringNew ? 1.34 : 1.55) || S.BW <= 26) break;
       S.BW = Math.max(26, S.BW * .94); S.BH = S.BW * 1.327; S.D = S.BW * .085;
     }
+  }
+  /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
+  if (S.ringNew && S.layout !== "grid"){
+    S.BW = ringFit2(S.W >= 1200 ? 200 : 165, stageH, S.W, textZoneOf());
+    S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
   for (var i = 0; i < books.length; i++){
     books[i].lastW = "";
@@ -832,6 +837,16 @@ var ring = { total: 0 };
 /* هندسة الحلقة: نفس المعادلة بتتستخدم في القياس وفي الرسم */
 function ringGeomFor(bw, H, W){
   var mobile = W <= 760;
+  if (!mobile){
+    /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
+    var mH2 = bw * 1.327 * .5 + 16, mW2 = bw * .52 + 12;
+    var topC2 = 4, botC2 = 118;
+    var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
+    var cy2 = (boxT2 + boxB2) / 2;
+    var b2 = Math.max(70, (boxB2 - boxT2) / 2);
+    var a2 = Math.max(70, W / 2 - mW2 - 6);
+    return { cx: W / 2, cy: cy2, a: a2, b: b2, r: 0, seg: [], ellipse: true, total: 0 };
+  }
   var BH2 = bw * 1.327, hy = BH2 * .58;
   /* الحلقة بتتمدد على المسرح كله: الكتب أكبر والفراغ في النص بيتظبط من نفس الحساب */
   var topC = mobile ? 58 : 10, botC = mobile ? 76 : 64;
@@ -861,10 +876,59 @@ function ringGeomFor(bw, H, W){
   return { cx: W / 2, cy: cy, a: a, b: b, r: r, seg: seg, ellipse: mobile,
            total: seg.reduce(function(s, v){ return s + v; }, 0) };
 }
+/* أكبر عرض وش أمامي يخلّي الحلقة نضيفة على أي درجة دوران: مفيش صندوقين متلامسين
+   ومفيش غلاف جوه صندوق النص، على المسرح الحالي */
+function ringFit2(fwTarget, stageH, W, copyBox){
+  var front0 = fwTarget, back0 = fwTarget * .585;
+  function clean(fw){
+    var g = ringGeomFor(fw, stageH, W), k = 9;
+    var bw = fw, bh = fw * 1.327;
+    var NT = 240, tab = [0], tot = 0, px = g.a, py = 0;
+    for (var i = 1; i <= NT; i++){
+      var t = i / NT * 2 * Math.PI, x = g.a * Math.cos(t), y = g.b * Math.sin(t);
+      tot += Math.sqrt((x - px) * (x - px) + (y - py) * (y - py)); tab.push(tot); px = x; py = y;
+    }
+    function uOf(sv){
+      sv = sv - Math.floor(sv);
+      var L = sv * tot, lo = 0, hi = NT;
+      while (lo < hi){ var m = (lo + hi) >> 1; if (tab[m] < L) lo = m + 1; else hi = m; }
+      return lo / NT;
+    }
+    var backW = fw * .585;
+    for (var ph = 0; ph < 9; ph++){
+      var boxes = [];
+      for (var si = 0; si < k; si++){
+        var u = uOf(ph / 9 + si / k), te = u * 2 * Math.PI;
+        var X = g.cx + g.a * Math.cos(te), Y = g.cy + g.b * Math.sin(te);
+        var sinT = Math.sin(te), q = Math.pow((sinT + 1) / 2, 2.6);
+        var sc = (backW + (fw - backW) * q) / bw;
+        var w = bw * sc, h = bh * sc, rz = 15 * (X - g.cx) / Math.max(1, g.a) * Math.PI / 180;
+        var cc = Math.abs(Math.cos(rz)), ss = Math.abs(Math.sin(rz));
+        var aw = w * cc + h * ss + 8, ah = w * ss + h * cc + 8;
+        if (X - aw / 2 < 6 || X + aw / 2 > W - 6 || Y - ah / 2 < 2) return false;
+        boxes.push([X - aw / 2, Y - ah / 2, X + aw / 2, Y + ah / 2]);
+      }
+      for (var a1 = 0; a1 < k; a1++) for (var b1 = a1 + 1; b1 < k; b1++){
+        var A = boxes[a1], B = boxes[b1];
+        if (Math.min(A[2], B[2]) - Math.max(A[0], B[0]) > 0 &&
+            Math.min(A[3], B[3]) - Math.max(A[1], B[1]) > 0) return false;
+      }
+      if (copyBox) for (var ci = 0; ci < k; ci++){
+        var C = boxes[ci];
+        if (C[2] > copyBox.l && C[0] < copyBox.r && C[3] > copyBox.t && C[1] < copyBox.b) return false;
+      }
+    }
+    return true;
+  }
+  if (clean(front0)) return front0;
+  var lo = 56, hi = front0;
+  for (var it = 0; it < 14; it++){ var mid = (lo + hi) / 2; if (clean(mid)) lo = mid; else hi = mid; }
+  return Math.max(56, lo);
+}
 function buildRing(){
   var g = ringGeomFor(S.BW, S.H, S.W);
   ring.cx = g.cx; ring.cy = g.cy; ring.a = g.a; ring.b = g.b; ring.r = g.r;
-  ring.seg = g.seg; ring.total = g.total;
+  ring.seg = g.seg; ring.total = g.total; ring.ellipse = g.ellipse;
   ring.n = 720; ring.pts = [];
   for (var i = 0; i < ring.n; i++) ring.pts.push(ringAt(i / ring.n));
   /* جدول أطوال القوس: التوزيع بيبقى بطول المسار مش بالزاوية، فالكروت مش بتتكدس عند الأطراف */
@@ -958,10 +1022,6 @@ function computeTargets(){
     var slot = ((idx - gsel * arcK) % n + n) % n;
     var u = S.ringNew ? eqArc(S.phase / (Math.PI * 2) + slot / arcK) : (S.phase / (Math.PI * 2) + slot / arcK);
     var pos = ringPos(u);
-    /* إزاحة نصف قطر متبادلة بين الجيران: بتوسّع الخلوص من غير ما نصغّر الكروت */
-    if (S.ringNew && slot % 2){
-      pos = { x: ring.cx + (pos.x - ring.cx) * .79, y: ring.cy + (pos.y - ring.cy) * .79 };
-    }
     /* لما الفلترة تسيب كتابين أو تلاتة بس، الحلقة بتتقرّب من النص
        عشان ميقعدوش على الطرفين ويسيبوا فراغ ميت في النص */
     var tight = n >= 4 ? 1 : (n === 3 ? .66 : .46);
@@ -969,15 +1029,20 @@ function computeTargets(){
       pos = { x: ring.cx + (pos.x - ring.cx) * tight, y: ring.cy + (pos.y - ring.cy) * tight };
     }
     var depth = .6 + b.seed * .8;
-    var x = pos.x + (S.mx - .5) * -38 * depth;
-    var y = pos.y + (S.my - .5) * -26 * depth;
-    y += Math.sin(S.t * .7 + j * 1.7) * (mobile ? 3 : 5);
+    var x = pos.x + (S.ringNew ? 0 : (S.mx - .5) * -38 * depth);
+    var y = pos.y + (S.ringNew ? 0 : (S.my - .5) * -26 * depth);
+    if (!S.ringNew) y += Math.sin(S.t * .7 + j * 1.7) * (mobile ? 3 : 5);
+    /* العمق بالزاوية: الوش اللي جاي ناحية القدام أكبر، واللي في الضهر أصغر، بمنحنى ناعم */
+    var sinT = clamp((pos.y - ring.cy) / Math.max(1, ring.b || 1), -1, 1);
+    var far = (1 - sinT) / 2;
     var rz = b.tilt + Math.sin(S.t * .5 + j) * 2.2;
-    /* ميل مماسي: الكارت بيلف مع الحلقة (شمال يمين، يمين شمال) */
-    if (S.ringNew) rz += 5 * (ring.cx - pos.x) / Math.max(1, ring.a || 1);
+    if (S.ringNew) rz = 15 * (pos.x - ring.cx) / Math.max(1, ring.a || 1);
     var s = 1, z = 0, open = 0;
-    /* مقياس بسيط بالعمق: اللي ورا أصغر شوية واللي قدام أكبر */
-    if (S.ringNew) s = (1 + .035 * ((pos.y - ring.cy) / Math.max(1, ring.b || 1))) * (slot % 2 ? .94 : 1);
+    if (S.ringNew){
+      var frontW = S.BW, backW = S.BW * .585;
+      var qq = Math.pow((sinT + 1) / 2, 2.6); /* منحنى ناعم: الجناب أصغر بكتير من النص */
+      s = (backW + (frontW - backW) * qq) / Math.max(1, S.BW);
+    }
     if (!b.dragging){
       var dx = x - S.mx * W, dy = y - S.my * H;
       var dist = Math.sqrt(dx * dx + dy * dy), rad = 1.25 * BW;
@@ -990,10 +1055,13 @@ function computeTargets(){
       z = 70; s = 1.07; rz = rz * .45; open = .06;
     }
     var mW = BW * (S.ringNew ? .70 : .58), mH = BH * (S.ringNew ? .62 : .58);
-    x = clamp(x, mW + 8, W - mW - 8);
-    y = clamp(y, mH + 13, H - mH - 84);
+    /* الحلقة الجديدة هندستها مضمونة من القطع الناقص نفسه، فمفيش قصّ للصندوق */
+    if (!S.ringNew){
+      x = clamp(x, mW + 8, W - mW - 8);
+      y = clamp(y, mH + 13, H - mH - 84);
+    }
     var tz = S.textZone;
-    if (tz && !b.dragging){
+    if (tz && !b.dragging && !S.ringNew){
       var hwT = BW * .74, hhT = BH * .66; /* صندوق الغلاف بعد الدوران */
       if (x + hwT > tz.l && x - hwT < tz.r && y + hhT > tz.t && y - hhT < tz.b){
         /* إبعاد شعاعي من مركز الحلقة: الترتيب على المسار بيفضل زي ما هو،
@@ -1012,10 +1080,11 @@ function computeTargets(){
     var prot = S.heroRect, hw = BW * .52, hh = BH * .52;
     var inProt = prot && (x + hw > prot.l && x - hw < prot.r && y + hh > prot.t && y - hh < prot.b);
     t.x = x; t.y = y; t.z = z; t.s = s; t.o = (inProt && S.hover !== j && !S.drag) ? .06 : 1;
+    if (S.ringNew) t.o = Math.min(t.o, 1 - .22 * far);
     if (slot >= arcK) t.o = 0;
     t.rz = rz; t.open = open;
-    t.rx = (S.my - .5) * -16;
-    t.ry = (S.mx - .5) * 22;
+    t.rx = S.ringNew ? -9 * far : (S.my - .5) * -16;
+    t.ry = S.ringNew ? 0 : (S.mx - .5) * 22;
   }
 }
 

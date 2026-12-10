@@ -3245,6 +3245,8 @@ img { -webkit-user-drag: none; }
   transform:translateX(-50%); z-index:2147481900; display:none; align-items:center; gap:6px;
 }
 #appInstallWrap.is-on{display:flex}
+/* صفحة المناسبات: شريط تثبيت التطبيق بيقعد فوق زرار (حلقة/شبكة) فبيخفيه هنا بس */
+body:has(#view-catering.active) #appInstallWrap{display:none!important}
 #appInstallBtn{
   display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 15px;
   border:0; border-radius:999px; background:#0A3626; color:#fff;

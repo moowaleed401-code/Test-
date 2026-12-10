@@ -20,7 +20,10 @@
    - The button never leaves the viewport.
    - Released near an edge it snaps to that edge and tucks, leaving a 28px
      sliver with a chevron pointing into the page, so it reads as a handle.
-   - A tap on a tucked button brings it back; the next tap opens the chat.
+   - A tap on a tucked button brings it home to its original place (v3.3,
+     Moo: "يرجع مكانه على طول"): one tap clears the saved position, so the
+     button slides back to the default corner instead of the side it was
+     tucked into; the next tap opens the chat.
    - Only the dragged position is saved (fractions of the viewport). The
      tucked state is never persisted: every page load starts with the button
      fully in the page, at the saved spot or the default one.
@@ -205,17 +208,18 @@
     if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
     if (!tuckSide) return;
     e.stopPropagation(); e.preventDefault();
-    var side = tuckSide;
     tuckSide = null;
-    var prev = btn.style.transition;
-    btn.style.transition = 'none';
-    var b = measureBase();
-    btn.style.transition = prev;
-    st.nx = (side === 'left')
-      ? clamp((12 + b.w / 2) / vw(), 0, 1)
-      : clamp((vw() - 12 - b.w / 2) / vw(), 0, 1);
-    save();
-    applyState();
+    /* v3.3: a tap on the arrow sends it home to its original place, not to
+       the edge it was tucked into. Clearing the saved position lets the
+       button fall back to its default corner, and the stylesheet transition
+       animates the way back. */
+    st.nx = null; st.ny = null;
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    btn.classList.remove('is-tucked');
+    btn.removeAttribute('data-tuck');
+    hideChevron();
+    btn.style.transition = '';
+    setT(0, 0);
   }
 
   function boot() {

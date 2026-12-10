@@ -3092,3 +3092,18 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
   document.addEventListener('visibilitychange', onScroll);
   setInterval(function () { if (!band || !band.isConnected) pick(); upd(); }, 700);
 })();
+
+/* المناسبات: الصفحة الجديدة */
+(function(){
+  try{
+    var target='./occasions-orbit.html';
+    var links=document.querySelectorAll('a[data-v="catering"]');
+    for(var i=0;i<links.length;i++){ links[i].setAttribute('href',target); }
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[data-v="catering"]'):null;
+      if(!a) return;
+      e.preventDefault(); e.stopPropagation();
+      location.href=target;
+    },true);
+  }catch(err){}
+})();

@@ -53,13 +53,15 @@
 #view-inner .section-block-title{
   position:sticky; top:0; z-index:6;
   min-height:44px; display:flex; align-items:center; justify-content:center;
-  padding:10px 16px !important;
+  padding:6px 16px !important;
   margin:0 auto !important;
   background:rgba(255,253,247,.9);
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(13,54,34,.10);
   font-size:clamp(17px,2.2vw,21px) !important;
 }
+
+#view-inner .section-tabs-bar{position:sticky !important; top:44px !important; z-index:5}
 
 /* ═══════════ A5 — مؤشر «في المزيد» بيسحب نفسه ═══════════ */
 @supports (animation-timeline: scroll()){

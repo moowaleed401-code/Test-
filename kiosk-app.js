@@ -2263,26 +2263,137 @@ function pgBottom(p) {
   return `<section class="pg-bottom${img ? ' has-img' : ''}">${img ? `<img src="${escapeHtml(cldOptimize(img, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
     <div class="pg-copy"><h2>${L2('Can’t visit us today?', 'مش هتقدر تزورنا النهاردة؟')}</h2><p>${L2('Get our fresh baked goods and sweets delivered straight to your door.', 'اطلب منتجاتنا الطازجة والحلويات وتوصلك لحد باب البيت.')}</p></div></section>`;
 }
-function renderBranchesPage(p) {
-  p = pageHeroCopy('branches', p);
-  const items = p.items || [];
-  const card = (b, feat) => {
-    const st = b.status === 'open' ? `<span class="pg-bst o">${L2('Open now', 'مفتوح الآن')}</span>` : b.status === 'closed' ? `<span class="pg-bst c">${L2('Closed now', 'مغلق الآن')}</span>` : '';
-    const sv = String(b.services || '').split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
-    const tag = feat && items.length > 1 ? `<span class="pg-tag">${L2('MAIN BRANCH', 'الفرع الرئيسي')}</span>` : '';
-    const map = b.image ? `<img src="${escapeHtml(cldOptimize(b.image, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async"/>` : PG_MAP_ART;
-    return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap">${map}${tag}</div>
+/* ── خريطة الفرع ────────────────────────────────────────────────────────
+   الأدمن بيحط «رابط الاتجاهات» لكل فرع، وهو رابط مختصر (maps.app.goo.gl)
+   مش بيتفتح جوه الصفحة (Google بيمنع الـembed ليه). فالخريطة بتتبني من
+   الـCID بتاع المكان اللي الرابط ده بيوصله بالظبط، ومربوطة بنص الرابط نفسه:
+   لو الرابط اتغيّر، الخريطة بتختفي بدل ما توري مكان غلط. مفيش إحداثيات
+   مخترعة هنا — دي هوية المكان اللي الرابط بيشاور عليه. */
+const BRANCH_MAPS = {
+  'https://maps.app.goo.gl/GKNfJciwtpbubGek7?g_st=ac': '0x4f30b026d1a6d030',
+  'https://maps.app.goo.gl/xUMfKNcSxCxhcXNx9': '0xb0b990099adf0c9a',
+  'https://maps.app.goo.gl/bVNuioGiiid4NvuM9': '0x52eb913d15411173'
+};
+function branchMapCid(b) {
+  const raw = String((b && b.mapUrl) || '').trim();
+  if (!raw) return '';
+  if (BRANCH_MAPS[raw]) return BRANCH_MAPS[raw];
+  const bare = raw.split('#')[0].replace(/[?&]g_st=[^&]*/g, '').replace(/[?&]$/, '');
+  return BRANCH_MAPS[bare] || '';
+}
+function branchCidDec(cid) { try { return BigInt(cid).toString(); } catch (e) { return ''; } }
+/* ساعات العمل: اللوحة أولًا. المالك قال المواعيد دي لكل الفروع (١٠ ديسمبر)
+   ولسه مش مكتوبة في اللوحة، فبنستخدمها كافتراضي بس — أول ما تتكتب في اللوحة
+   هي اللي تظهر، ومفيش حاجة بتتغيّر في الكود. */
+const BRANCH_HOURS_FALLBACK = { ar: '٦:٠٠ ص – ١٢:٠٠ ص', en: '6:00 AM – 12:00 midnight' };
+function branchHours(b) {
+  const own = String((b && b.hours) || '').trim();
+  return own || BRANCH_HOURS_FALLBACK[_isEn() ? 'en' : 'ar'];
+}
+/* «مفتوح الآن» من ساعات العمل نفسها. لو النص مش بصيغة مقروءة (٩:٠٠ ص - ١٢:٠٠ م)
+   بنرجّع null ومانعرضش أي مؤشر، بدل ما نوري حالة غلط للزبون.
+   التوقيت بتوقيت الإمارات (UTC+4) لأن كل الفروع هناك. */
+function branchOpenState(hours) {
+  const txt = String(hours || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g, ' ').trim();
+  if (!txt) return null;
+  const shiftRe = /^(\d{1,2})[:.](\d{2}) ?(ص|م|am|pm|midnight|noon)? ?(?:-|–|—|to|الى|إلى)+ ?(\d{1,2})[:.](\d{2}) ?(ص|م|am|pm|midnight|noon)?$/i;
+  const toMin = (h, m, mer) => {
+    let hh = +h, mm = +m;
+    if (mm > 59 || hh > 24) return null;
+    if (mer) {
+      if (/^(midnight|منتصف)$/i.test(mer)) return hh === 12 || hh === 24 ? 0 : null;
+      if (/^(noon|ظهرا|ظهرًا)$/i.test(mer)) return hh === 12 ? 720 : null;
+      const pm = /^(م|pm)$/i.test(mer);
+      if (hh > 12 || hh === 0) return null;
+      hh = (hh % 12) + (pm ? 12 : 0);
+    } else if (hh === 24) { hh = 0; }
+    return hh * 60 + mm;
+  };
+  const shifts = [];
+  for (const part of txt.split(/[,،/|]|\bو\b/)) {
+    const m = part.trim().match(shiftRe);
+    if (!m) continue;
+    const a = toMin(m[1], m[2], m[3]), z = toMin(m[4], m[5], m[6]);
+    if (a == null || z == null || a === z) continue;
+    shifts.push([a, z]);
+  }
+  if (!shifts.length) return null;
+  const nowUtc = new Date();
+  const nowMin = (nowUtc.getUTCHours() * 60 + nowUtc.getUTCMinutes() + 240) % 1440;
+  return shifts.some(([a, z]) => (z > a ? (nowMin >= a && nowMin < z) : (nowMin >= a || nowMin < z)));
+}
+/* ── تصحيح صور الفروع (مؤقت) ──────────────────────────────────────────
+   المالك أكد إن صورتي «فرع مربح» و«فرع الرفاعة» متبادلتين في اللوحة
+   (١٠ ديسمبر)، فبنعرض صورة كل فرع الصح هنا. ده تصحيح محتوى وليس مكانه الكود:
+   أول ما الصورتين يتبدلوا في اللوحة (صفحات الموقع → الفروع → صورة الفرع)
+   الجدول ده لازم يتشال، وإلا الصور هتتبدل تاني. مربوط بنص رابط الصورة،
+   فلو صورة اتغيّرت في اللوحة الجدول مش بيلمسها. */
+const BRANCH_PHOTO_FIX = {
+  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png':
+    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png',
+  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png':
+    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png'
+};
+function branchPhoto(b) {
+  const own = String((b && b.image) || '').trim();
+  return own ? (BRANCH_PHOTO_FIX[own] || own) : '';
+}
+/* كارت الفرع زي ما هو: الصورة على جنب، والاسم والهاتف والأزرار على الجنب التاني.
+   اللي اتضاف جوه نفس الكارت: الساعات بخط كبير، وخريطة صغيرة، والأزرار بقت أصغر
+   عشان تاخد مكانها. أي حقل فاضي في اللوحة بيتشال من الكارت خالص. */
+function branchCardHtml(b, feat, multi) {
+  const cid = branchCidDec(branchMapCid(b));
+  const hours = branchHours(b);
+  const live = branchOpenState(hours);
+  const onLbl = L2('Open now', 'مفتوح الآن'), offLbl = L2('Closed now', 'مغلق الآن');
+  /* الحالة: لو الأدمن حط «مفتوح/مغلق» بنحترمه. لو لأ، بتتحسب من الساعات
+     وبتتحدث كل دقيقة من غير ما نلمس باقي الكارت. */
+  const st = b.status === 'open' || b.status === 'closed'
+    ? `<span class="pg-bst ${b.status === 'open' ? 'o' : 'c'}">${b.status === 'open' ? onLbl : offLbl}</span>`
+    : (live === null ? '' : `<span class="pg-bst ${live ? 'o' : 'c'}" data-hours="${escapeHtml(hours)}" data-on="${escapeHtml(onLbl)}" data-off="${escapeHtml(offLbl)}">${live ? onLbl : offLbl}</span>`);
+  const sv = String(b.services || '').split(/[,،\n]/).map(x => x.trim()).filter(Boolean);
+  /* الشارة بتتشال لو نصها هو نفس اسم الفرع، عشان ما نكررش نفس الكلمة مرتين */
+  const tagLabel = L2('MAIN BRANCH', 'الفرع الرئيسي');
+  const tag = feat && multi && String(b.name || '').trim() !== tagLabel ? `<span class="pg-tag">${tagLabel}</span>` : '';
+  const img = branchPhoto(b);
+  const photo = img ? `<img src="${escapeHtml(cldOptimize(img, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async"/>` : PG_MAP_ART;
+  const map = cid
+    ? `<div class="pg-bmapmini"><iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(b.name || '')}"></iframe></div>`
+    : '';
+  return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap">${photo}${tag}</div>
       <div class="pg-binfo">${st}<h3 dir="auto">${escapeHtml(b.name)}</h3>${b.area ? `<p class="pg-bsub" dir="auto">${escapeHtml(b.area)}</p>` : ''}
       ${b.address ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(b.address)}</span></p>` : ''}
       ${b.phone ? `<p class="pg-brow">${PG_ICON.ph}<span dir="ltr">${escapeHtml(b.phone)}</span></p>` : ''}
-      ${b.hours ? `<p class="pg-brow">${PG_ICON.cl}<span dir="auto">${escapeHtml(b.hours)}</span></p>` : ''}
+      ${hours ? `<div class="pg-bhrs"><span class="lbl">${L2('Opening hours · every day', 'ساعات العمل · يوميًا')}</span><strong dir="auto">${escapeHtml(hours)}</strong></div>` : ''}
       ${sv.length ? `<div class="pg-bsv">${sv.map(x => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : ''}
+      ${map}
       ${(b.mapUrl || b.phone) ? `<div class="pg-bbt">${b.mapUrl ? `<a class="p" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">${L2('Get directions', 'الاتجاهات')}</a>` : ''}${b.phone ? `<a class="s" href="tel:${escapeHtml(b.phone)}">${L2('Call', 'اتصل')}</a>` : ''}</div>` : ''}</div></article>`;
-  };
+}
+function renderBranchesPage(p) {
+  p = pageHeroCopy('branches', p);
+  const items = p.items || [];
   const stats = (p.stats && p.stats.length ? p.stats : [{ value: String(items.length), label: items.length === 1 ? L2('Branch', 'فرع') : L2('Branches', 'فروع') }]);
   return pgHero(p) + `<div class="pg-wrap"><div class="pg-stats">${stats.map(s => `<div><b>${escapeHtml(s.value)}</b><span>${escapeHtml(s.label)}</span></div>`).join('')}</div>
-    ${card(items[0], true)}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => card(b, false)).join('')}</div>` : ''}
+    ${items.length ? branchCardHtml(items[0], true, items.length > 1) : ''}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => branchCardHtml(b, false, false)).join('')}</div>` : ''}
   </div>${pgBottom(p)}`;
+  startBranchStateTick();
+}
+/* مؤشر «مفتوح الآن» بيتحدث كل دقيقة من غير إعادة رسم الصفحة:
+   بيغيّر الكلمة واللون بس، فمفيش أي خطر على الشاشة. */
+let branchStateTick = null;
+function startBranchStateTick() {
+  if (branchStateTick) return;
+  branchStateTick = setInterval(() => {
+    const pills = document.querySelectorAll('#pgBranches .pg-bst[data-hours]');
+    if (!pills.length) return;
+    pills.forEach(pill => {
+      const live = branchOpenState(pill.dataset.hours || '');
+      if (live === null) return;
+      pill.classList.toggle('o', live);
+      pill.classList.toggle('c', !live);
+      pill.textContent = live ? (pill.dataset.on || '') : (pill.dataset.off || '');
+    });
+  }, 60000);
 }
 function pgSection2(eyebrow, title) { return `<div class="pg-sh"><p class="pg-eyebrow">— ${escapeHtml(eyebrow)} —</p><h2>${escapeHtml(title)}</h2></div>`; }
 function renderCateringPage(p) {

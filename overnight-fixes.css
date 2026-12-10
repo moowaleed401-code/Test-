@@ -665,14 +665,27 @@ html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line{font-size:min(14.
 }
 
 
-/* ── ٣١) صفحة الفروع: عناصر جديدة جوه الكارت (١٠ ديسمبر، Moo) ────────────
-   الكارت نفسه بتقسيمته الحالية زي ما هو. اللي هنا ستايل عنصرين جداد بس
-   (بلوك الساعات والخريطة الصغيرة) وبيتفعّلوا مع كود الصفحة الجديد. */
+/* ── ٣١) صفحة الفروع: الساعات والخريطة جوه الكارت نفسه (١٠ ديسمبر، Moo) ──
+   التقسيمة زي ما هي بالحرف: الصورة على جنب والاسم والهاتف والأزرار على الجنب
+   التاني. اللي اتضاف جوه نفس الكارت: الساعات بخط كبير، وخريطة صغيرة، والأزرار
+   بقت أصغر عشان تاخد مكانها. مفيش كارت جديد ومفيش تغيير في الهيرو. */
+#pgBranches .pg-binfo{padding:20px 22px 22px}
+#pgBranches .pg-binfo h3{font-size:clamp(20px,2.1vw,26px)}
+#pgBranches .pg-brow{margin-bottom:7px}
+
+/* الساعات: بلوك صغير بخط كبير */
 #pgBranches .pg-bhrs{margin:12px 0 0;background:#fbf7f0;border:1px solid #efe6d8;border-radius:12px;padding:9px 14px}
 #pgBranches .pg-bhrs .lbl{display:block;font:500 11px var(--ds-font-ui);color:#8a7a63;margin:0 0 2px}
 #pgBranches .pg-bhrs strong{font:700 clamp(19px,2.1vw,25px)/1.25 var(--ds-font-ui);color:#3a2314;letter-spacing:.01em}
+
+/* خريطة صغيرة جوه الكارت: للعرض بس، اللمس بيروح للصفحة فمفيش سحب بالغلط */
 #pgBranches .pg-bmapmini{position:relative;margin:12px 0 0;height:clamp(118px,13vh,150px);border-radius:12px;overflow:hidden;background:#e8e8e4;box-shadow:inset 0 0 0 1px #e2e0dc}
 #pgBranches .pg-bmapmini iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+
+/* الأزرار أصغر عشان تاخد مكانها جوه الكارت */
+#pgBranches .pg-bbt{margin-top:12px;gap:8px}
+#pgBranches .pg-bbt a{height:34px;padding:0 16px;border-radius:9px;font:600 13px var(--ds-font-ui)}
+#pgBranches .pg-bgrid .pg-bbt a{height:34px}
 @media (max-width:699px){
   #pgBranches .pg-bhrs strong{font-size:21px}
   #pgBranches .pg-bmapmini{height:130px}

@@ -50,7 +50,7 @@
     '✨ الطعم الأصيل بنكهة لبنانية لا تُقاوم': '✨ The authentic Lebanese taste you cannot resist',
     'مخبز لبناني وشرق أوسطي يقدم الخبز الطازج والكيك والحلويات 🥐🍰': 'A Lebanese and Middle Eastern bakery serving fresh bread, cakes and sweets 🥐🍰',
     'أصالة لبنانية في كل قطعة': 'Lebanese authenticity in every bite',
-    'رائحة الفرن تسبقك إلى بابنا': 'The scent of the oven meets you at the door',
+    'رائحة الفرن تسبقك إلى بابنا': 'Oven scent arrives before you',
     'حلاوة على الأصول لا تُنسى': 'Sweetness on tradition, never forgotten',
     'لحظة حلوة تستحق أن تُحكى': 'A sweet moment worth retelling',
     'خبز طازج وكيك وحلويات شرقية وغربية، كل يوم من الفرن.': 'Fresh bread, cakes and sweets, Eastern and Western, baked every day.',

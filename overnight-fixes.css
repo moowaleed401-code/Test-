@@ -580,6 +580,9 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
      so it can be sized up on its own without touching the hero or the row */
   #page-menu #view-home #homePromoBand .hpb-stack{margin:0 0 8px!important}
   #page-menu #view-home #homePromoBand .hpb-title{font-size:clamp(30px,5.6vw,58px)!important;line-height:1.32!important}
+  /* the English captions are longer, so they get their own ceiling: every
+     caption stays on one line and the category row keeps its clearance */
+  html[lang="en"] #page-menu #view-home #homePromoBand .hpb-title{font-size:clamp(26px,4.4vw,52px)!important}
   #page-menu #view-home #homePromoBand .hpb-line{font-size:14.5px!important;line-height:1.45!important;max-width:860px!important;margin:0!important}
   #page-menu #view-home #homePromoBand .hpb-line > span{display:block}
   #page-menu #view-home .hb-bar{padding-top:6px!important}

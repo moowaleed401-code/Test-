@@ -4,8 +4,8 @@
    مفيش فريمات، مفيش لوحات ألوان، مفيش أي زخرفة.
    ══════════════════════════════════════════════════════════════ */
 .prod-card{
-  --rx:0deg; --ry:0deg; --ty:0px;
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+  --rx:0deg; --ry:0deg; --ty:0px; --sc:1;
+  transform: perspective(820px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty)) scale(var(--sc,1));
   transform-style: preserve-3d;
   transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s ease;
   will-change: transform;

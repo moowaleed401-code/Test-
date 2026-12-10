@@ -1,13 +1,14 @@
 /* preview-v3.js — حركة 3D على كروت الأصناف (معاينة بس) */
 (function () {
   'use strict';
-  var MAX = 9, SEL = '.prod-card';
+  var MAX = 13, SEL = '.prod-card';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function reset(card) {
     card.classList.remove('is-3d');
     card.style.removeProperty('--rx');
     card.style.removeProperty('--ry');
     card.style.removeProperty('--ty');
+    card.style.removeProperty('--sc');
   }
   function resetAll() {
     document.querySelectorAll(SEL + '.is-3d').forEach(reset);
@@ -22,7 +23,8 @@
     var py = (e.clientY - b.top) / b.height - 0.5;
     card.style.setProperty('--ry', (px * MAX * 2).toFixed(2) + 'deg');
     card.style.setProperty('--rx', (-py * MAX * 2).toFixed(2) + 'deg');
-    card.style.setProperty('--ty', '-6px');
+    card.style.setProperty('--ty', '-10px');
+    card.style.setProperty('--sc', '1.035');
     card.classList.add('is-3d');
   }, { passive: true });
   document.addEventListener('pointerout', function (e) {

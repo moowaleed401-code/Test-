@@ -1,0 +1,22 @@
+/* ══════════════════════════════════════════════════════════════
+   preview-v3.css — نسخة معاينة V3
+   المباشر زي ما هو + حركة 3D على كروت الأصناف بس.
+   مفيش فريمات، مفيش لوحات ألوان، مفيش أي زخرفة.
+   ══════════════════════════════════════════════════════════════ */
+.prod-card{
+  --rx:0deg; --ry:0deg; --ty:0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+  transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s ease;
+  will-change: transform;
+}
+.prod-card.is-3d{
+  transition: transform .09s linear, box-shadow .18s ease;
+  box-shadow: 0 26px 44px rgba(10,54,38,.20) !important;
+}
+.prod-card > *{ transform: translateZ(0) }
+.prod-card .prod-img-wrap{ transform: translateZ(22px) }
+.prod-card .prod-name{ transform: translateZ(14px) }
+@media (prefers-reduced-motion: reduce){
+  .prod-card{ transform:none !important }
+}

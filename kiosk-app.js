@@ -2373,7 +2373,8 @@ function branchCardHtml(b, feat, multi) {
   const tagLabel = L2('MAIN BRANCH', 'الفرع الرئيسي');
   const tag = feat && multi && String(b.name || '').trim() !== tagLabel ? `<span class="pg-tag">${tagLabel}</span>` : '';
   const img = branchPhoto(b);
-  const photo = img ? `<img src="${escapeHtml(cldOptimize(img, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async"/>` : PG_MAP_ART;
+  /* onload بيحط كلاس pg-bwide لو الصورة بالعرض، فالترتيب يتظبط أول ما الصورة توصل */
+  const photo = img ? `<img src="${escapeHtml(cldOptimize(img, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" onload="this.closest('article')&&this.closest('article').classList.toggle('pg-bwide',this.naturalWidth>this.naturalHeight*1.08)"/>` : PG_MAP_ART;
   const map = cid
     ? `<div class="pg-bmapmini"><iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(b.name || '')}"></iframe></div>`
     : '';

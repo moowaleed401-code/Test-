@@ -787,12 +787,12 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    الرفاعة صورتها طولية فبتفضل الصورة جنب النص. الاختيار من مقاس الصورة في JS. */
 #pgBranches .pg-feat.pg-bwide,#pgBranches .pg-bcard.pg-bwide{
   grid-template-columns:1fr;grid-template-areas:"photo" "head" "map" "btns";grid-template-rows:auto auto auto auto}
-#pgBranches .pg-bwide .pg-bphoto{aspect-ratio:16/6!important;max-height:260px!important}
+#pgBranches .pg-bwide .pg-bphoto{width:100%!important;aspect-ratio:16/6!important;max-height:260px!important}
 #pgBranches .pg-bwide .pg-bphoto>img{object-position:center 45%}
 @media (max-width:699px){
   #pgBranches .pg-feat.pg-bwide,#pgBranches .pg-bcard.pg-bwide{
     grid-template-columns:1fr;grid-template-areas:"photo" "head" "map" "btns";grid-template-rows:auto auto auto auto}
-  #pgBranches .pg-bwide .pg-bphoto{aspect-ratio:16/8!important;max-height:210px!important}
+  #pgBranches .pg-bwide .pg-bphoto{width:100%!important;aspect-ratio:16/8!important;max-height:210px!important}
   /* عمود النص بقى بعرض الكارت، فشريحة الساعات ترجع جنب الاسم زي الديسك */
   #pgBranches .pg-bwide .pg-btop{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
   #pgBranches .pg-bwide .pg-btop .pg-bhrs{display:flex;padding:4px 9px;gap:6px}

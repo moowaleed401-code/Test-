@@ -807,3 +807,5 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @media (max-width:699px){
   #pgBranches .pg-wrap{padding-top:16px!important;padding-bottom:26px!important}
 }
+/* الخريطة الصغيرة بقت لينك على صفحة المكان في جوجل، والإطار نفسه مالوش لمس */
+#pgBranches a.pg-bmapmini{display:block;text-decoration:none;cursor:pointer}

@@ -2378,8 +2378,14 @@ function branchCardHtml(b, feat, multi) {
   const img = branchPhoto(b);
   /* onload بيحط كلاس pg-bwide لو الصورة بالعرض، فالترتيب يتظبط أول ما الصورة توصل */
   const photo = img ? `<img src="${escapeHtml(cldOptimize(img, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" onload="this.closest('article')&&this.closest('article').classList.toggle('pg-bwide',this.naturalWidth>this.naturalHeight*1.08)"/>` : PG_MAP_ART;
+  /* الخريطة الصغيرة للفرجة بس: الإطار نفسه مالوش لمس (pointer-events:none)، والكارت
+     كله لينك على صفحة المكان الحقيقية في جوجل. كده لو حد داس على «خرائط Google»
+     جوه الإطار مش هيطلع لصفحة الإيمبد اللي جوجل بترفضها. */
+  const mapFrame = `<iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(b.name || '')}"></iframe>`;
   const map = cid
-    ? `<div class="pg-bmapmini"><iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(b.name || '')}"></iframe></div>`
+    ? (b.mapUrl
+      ? `<a class="pg-bmapmini" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(b.name || '')}">${mapFrame}</a>`
+      : `<div class="pg-bmapmini">${mapFrame}</div>`)
     : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
   const nm = b.area ? `${b.name} - ${b.area}` : b.name;

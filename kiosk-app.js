@@ -1140,6 +1140,83 @@ window.goHome = goHome;
   window.__kioskIdle = { ms: IDLE_MS, arm: arm, isArmed: function () { return !!timer; } };
 })();
 
+/* ── قفل لمس الكشك (١٠ ديسمبر، Moo) ──────────────────────────────────────
+   مفيش تكبير بإصبعين، مفيش تحديد نص، مفيش سحب صورة، ومفيش قائمة الضغط الطويل.
+   السكرول واللمس العادي شغالين زي ما هم. كله مستمعين عاديين، مفيش لوب. */
+(function kioskTouchLock() {
+  document.documentElement.classList.add('kiosk-lock');
+  const stop = function (e) { if (e.cancelable) e.preventDefault(); };
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) {
+    document.addEventListener(t, stop, { passive: false });
+  });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target && e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+})();
+
+/* ── تجهيز صورة الطبق الجاي (١٠ ديسمبر، Moo) ──────────────────────────────
+   الأربع صور موجودة في الصفحة، بس اللي مش متحوّلة لصورة جاهزة بتعمل لمحة
+   فاضية أول ما تظهر. بنجهّزها كلها بعد التحميل مرة واحدة (decode) فتبديل
+   الهيرو يبقى فوري. مفيش أي مؤقت متكرر. */
+(function heroPlateWarmup() {
+  function warm() {
+    const imgs = document.querySelectorAll('#menuHero .hero-state, #menuHero .hero-state-base');
+    for (let i = 0; i < imgs.length; i++) {
+      const img = imgs[i];
+      if (img.decode) { img.decode().catch(function () {}); }
+      else if (!img.complete) { img.loading = 'eager'; }
+    }
+  }
+  if (document.readyState === 'complete') setTimeout(warm, 300);
+  else window.addEventListener('load', function () { setTimeout(warm, 300); });
+})();
+
+/* ── سهم شريط الأقسام (١٠ ديسمبر، Moo) ────────────────────────────────────
+   سهم صغير بيتحرك على الحرف اللي فيه أقسام مخفية، عشان الزبون يعرف إن الشريط
+   بيتسحب. بيحسب الناحية من مكان أول وأخر شيب نفسه، فشغال في العربي والإنجليزي.
+   التحديث بيحصل على scroll/resize بس — مفيش observer ومفيش لوب. */
+(function categoryStripHint() {
+  const bar = document.getElementById('homeBar');
+  const box = document.getElementById('homeChips');
+  if (!bar || !box) return;
+  const more = document.createElement('div');
+  more.id = 'hbMore';
+  more.setAttribute('aria-hidden', 'true');
+  more.innerHTML = '<span class="hbm-arrow">\u2039</span>';
+  bar.appendChild(more);
+
+  let queued = false;
+  function update() {
+    queued = false;
+    const chips = box.querySelectorAll('.hb-chip');
+    if (!chips.length) { more.classList.remove('is-on'); return; }
+    const br = box.getBoundingClientRect();
+    const first = chips[0].getBoundingClientRect();
+    const last = chips[chips.length - 1].getBoundingClientRect();
+    const hiddenRight = first.right > br.right + 6;
+    const hiddenLeft = last.left < br.left - 6;
+    const side = hiddenRight ? 'right' : (hiddenLeft ? 'left' : '');
+    if (!side) { more.classList.remove('is-on'); more.removeAttribute('data-side'); return; }
+    more.setAttribute('data-side', side);
+    more.classList.add('is-on');
+  }
+  function schedule() { if (queued) return; queued = true; requestAnimationFrame(update); }
+
+  box.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  setTimeout(update, 400);
+  setTimeout(update, 1600);
+  window.__hbMore = { update: update };
+})();
+
 /* ══════════════════════════════════════
    صفحة تفاصيل الصنف
 ══════════════════════════════════════ */

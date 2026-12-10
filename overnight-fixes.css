@@ -593,3 +593,27 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
   #view-home .hb-chip.hb-search svg{width:20px!important;height:20px!important}
   #view-home .hb-chips .home-search .home-search-box{height:42px!important}
 }
+
+
+/* ── ٢٨) قفل لمس الكشك + سهم شريط الأقسام (١٠ ديسمبر، Moo) ────────────────
+   القفل: مفيش تحديد نص ولا سحب صور ولا قائمة ضغط طويل. الحقول بس هي اللي
+   بتسمح بتحديد النص، عشان خانة البحث والشات تشتغل عادي. */
+html.kiosk-lock, html.kiosk-lock body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html.kiosk-lock img{-webkit-user-drag:none;user-drag:none}
+html.kiosk-lock input, html.kiosk-lock textarea, html.kiosk-lock [contenteditable]{-webkit-user-select:text;user-select:text}
+
+/* السهم: بيقعد على الحرف اللي فيه أقسام مخفية، بيتحرك حركة صغيرة ناحية
+   الأقسام المخفية. pointer-events:none عشان ما ياخدش لمسة من الشيب. */
+#homeBar{position:relative}
+#hbMore{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
+  background:rgba(4,69,51,.92);color:#fff;display:none;align-items:center;justify-content:center;
+  font-size:16px;line-height:1;pointer-events:none;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+#hbMore.is-on{display:flex}
+#hbMore[data-side="right"]{right:0}
+#hbMore[data-side="left"]{left:0}
+#hbMore .hbm-arrow{display:block}
+#hbMore[data-side="left"] .hbm-arrow{animation:hbMoreNudgeL 1.6s ease-in-out infinite}
+#hbMore[data-side="right"] .hbm-arrow{transform:rotate(180deg);animation:hbMoreNudgeR 1.6s ease-in-out infinite}
+@keyframes hbMoreNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@keyframes hbMoreNudgeR{0%,100%{transform:rotate(180deg) translateX(0)}50%{transform:rotate(180deg) translateX(-4px)}}
+@media (prefers-reduced-motion: reduce){#hbMore .hbm-arrow{animation:none!important}}

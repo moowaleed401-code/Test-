@@ -1,0 +1,127 @@
+/* ══════════════════════════════════════════════════════════════
+   preview-ideas.css — نسخة تجريبية فقط (بيتحمّل من preview-ideas.html)
+   أفكار التفاعل المختارة من ورقة ١٠ ديسمبر. الموقع الحيّ ما بيتأثرش.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ─────────── شارة النسخة التجريبية ─────────── */
+.pi-badge{
+  position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:2147483000;
+  display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 12px;
+  border-radius:999px; background:#B8830A; color:#fff;
+  font:800 11px/1 'Cairo','Tajawal',system-ui,sans-serif; letter-spacing:.04em;
+  box-shadow:0 6px 18px rgba(0,0,0,.25); pointer-events:none; direction:rtl;
+}
+
+/* ═══════════ E4 — أهداف لمس ٤٤px (راحة إصبع على تابلت المحل) ═══════════ */
+.hb-chips{gap:8px !important}
+.hb-chips .hb-chip{height:44px !important; min-height:44px !important; padding-block:0 !important; padding-inline:18px 8px !important}
+.hb-chips .hb-chip .hb-thumb{width:28px !important; height:28px !important}
+.hb-chips .hb-chip.hb-search{width:44px !important; height:44px !important}
+.hb-chips .home-search .home-search-box{height:44px !important}
+/* أيقونات صغيرة: مساحة اللمس بتكبر من غير ما الشكل يكبر */
+#navMenuBtn,#navDrawerClose,.sh-fs,#appInstallClose,#homeSearchClear{position:relative !important}
+#navMenuBtn::after,#navDrawerClose::after,.sh-fs::after,#appInstallClose::after,#homeSearchClear::after{
+  content:""; position:absolute; inset:-9px; border-radius:50%;
+}
+/* أزرار اقتراحات البحث */
+.home-search-results .hs-sugg,.home-search-results .hss-chip{min-height:44px !important; display:inline-flex !important; align-items:center !important}
+
+/* ═══════════ E2 — هيكل عظمي بلون البراند + تلاشي ═══════════ */
+.ds-skeleton,.sk-media,.sk-line{
+  background:linear-gradient(100deg,#f4ecdc 0%,#fdf9f0 42%,#f4ecdc 84%) !important;
+  background-size:220% 100% !important;
+  animation:piShimmer 2.4s linear infinite !important;
+}
+.sk-card{background:#fffdf7 !important}
+@keyframes piShimmer{0%{background-position:120% 0}100%{background-position:-20% 0}}
+
+/* ═══════════ B2 — دخول متتالي للكروت مع السكرول ═══════════ */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .prod-card{animation:piCardIn .3s linear both; animation-timeline:view(); animation-range:entry 0% entry 60%}
+    .prod-card:nth-child(2){animation-delay:50ms}
+    .prod-card:nth-child(3){animation-delay:100ms}
+    .prod-card:nth-child(4){animation-delay:150ms}
+    .prod-card:nth-child(5){animation-delay:200ms}
+    .prod-card:nth-child(6){animation-delay:250ms}
+    .prod-card:nth-child(n+7){animation-delay:300ms}
+  }
+}
+@keyframes piCardIn{from{opacity:.001;translate:0 12px}to{opacity:1;translate:0 0}}
+
+/* ═══════════ B1 — رأس القسم لاصق وواضح ═══════════ */
+#view-inner .section-block-title{
+  position:sticky; top:0; z-index:6;
+  min-height:44px; display:flex; align-items:center; justify-content:center;
+  padding:10px 16px !important;
+  margin:0 auto !important;
+  background:rgba(255,253,247,.9);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(13,54,34,.10);
+  font-size:clamp(17px,2.2vw,21px) !important;
+}
+
+/* ═══════════ A5 — مؤشر «في المزيد» بيسحب نفسه ═══════════ */
+@supports (animation-timeline: scroll()){
+  .scroll-more-indicator{animation:piHintOut linear both; animation-timeline:scroll(nearest block); animation-range:0 140px}
+}
+@keyframes piHintOut{to{opacity:0;translate:0 10px}}
+
+/* ═══════════ A6 — لوحة بينتو للفئات ═══════════ */
+@media (min-width:700px){
+  #homeGrid.home-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    column-gap:16px !important; row-gap:16px !important;
+    align-content:start !important;
+  }
+  #homeGrid .hg-card:nth-child(1),
+  #homeGrid .hg-card:nth-child(2){grid-column:span 2 !important; grid-row:span 2 !important}
+}
+@media (max-width:699px){
+  #homeGrid.home-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important; align-content:start !important}
+  #homeGrid .hg-card:nth-child(1){grid-column:span 2 !important; grid-row:span 2 !important}
+}
+#homeGrid .hg-card{overflow:hidden}
+#homeGrid .hg-card .hg-img,
+#homeGrid .hg-card img{width:100% !important; height:100% !important; object-fit:cover !important}
+
+/* ═══════════ A1 — شاشة الجذب حيّة ═══════════ */
+#kioskStartOverlay .ks-slide.on{animation:piKsZoom 8s linear both}
+@keyframes piKsZoom{from{transform:scale(1.06)}to{transform:scale(1.15)}}
+#kioskStartOverlay .ks-hint{animation:piPulse 2.4s cubic-bezier(.22,.61,.36,1) infinite}
+@keyframes piPulse{0%,100%{opacity:.62}50%{opacity:1}}
+#kioskStartOverlay .ks-progress{
+  position:absolute; left:0; right:0; bottom:0; height:3px; z-index:3;
+  background:rgba(255,255,255,.16); pointer-events:none;
+}
+#kioskStartOverlay .ks-progress i{
+  display:block; height:100%; background:#E4C55A;
+  transform:scaleX(0); transform-origin:right center;
+  animation:piKsBar 6s linear infinite;
+}
+@keyframes piKsBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){
+  #kioskStartOverlay .ks-slide.on{animation:none}
+  #kioskStartOverlay .ks-hint{animation:none}
+  #kioskStartOverlay .ks-progress{display:none}
+}
+
+/* ═══════════ B5 — عدّاد نتائج البحث ═══════════ */
+.pi-count{
+  display:flex; align-items:center; gap:8px;
+  max-width:1000px; margin:0 auto; padding:4px 16px 2px;
+  font:700 13.5px 'Tajawal','Cairo',sans-serif; color:#3d5c4b;
+  opacity:0; translate:0 -4px; transition:opacity .18s ease, translate .18s ease;
+}
+.pi-count.is-on{opacity:1; translate:0 0}
+.pi-count b{color:#0A3626; font-weight:900}
+
+/* ═══════════ C2 — أرقام ثابتة العرض ═══════════ */
+.prod-price,.is-price,.pd-price,.prod-size-chip,.is-size-row b,.prod-price-row{font-variant-numeric:tabular-nums}
+
+/* ═══════════ E3 — حماية من احتراق الشاشة ═══════════ */
+.pi-drift .kiosk-top-bar,
+.pi-drift .site-header,
+.pi-drift #ksClock{transform:translate(var(--pi-dx,0px),var(--pi-dy,0px)); transition:transform 2s linear}
+.pi-dim #page-menu,
+.pi-dim #page-inner{filter:brightness(.95); transition:filter 1.2s ease}

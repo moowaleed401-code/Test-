@@ -3,26 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>معاينة الهيرو — اختيارين (أ) و(ب)</title>
+<title>معاينة الهيرو — الخيار (أ) النهائي</title>
 <style>
   @font-face{font-family:'ElMessiri';src:url('./fonts/el-messiri-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
-  @font-face{font-family:'Cairo';src:url('./fonts/el-messiri-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
-  :root{--green:#0d3b2e;--gold:#e0b23c;--red:#8c0f14;--cream:#f6efe3}
+  :root{--gold:#e0b23c;--green:#0d3b2e}
   *{box-sizing:border-box}
-  body{margin:0;background:#111714;color:#e9e4da;font-family:'Cairo',system-ui,sans-serif}
-  header{padding:28px 24px 10px;max-width:1500px;margin:0 auto}
-  h1{font-size:26px;margin:0 0 6px}
-  header p{margin:4px 0;color:#a9b3ab;font-size:15px;line-height:1.7}
+  body{margin:0;background:#111714;color:#e9e4da;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  header{padding:26px 24px 6px;max-width:1500px;margin:0 auto}
+  h1{font-size:25px;margin:0 0 8px}
+  header p{margin:4px 0;color:#a9b3ab;font-size:15px;line-height:1.75}
   .note{display:inline-block;margin-top:10px;background:#1d2a24;border:1px solid #2f3f36;border-radius:10px;padding:8px 12px;font-size:13px;color:#cdd6cf}
-  section{max-width:1900px;margin:26px auto 10px;padding:0 20px}
-  .sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;border-top:1px solid #26332c;padding-top:16px}
+  section{max-width:1900px;margin:22px auto 10px;padding:0 20px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;border-top:1px solid #26332c;padding-top:14px}
   .sec-h h2{font-size:19px;margin:0}
   .sec-h span{font-size:13px;color:#93a096}
   .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
   .card{background:#16201b;border:1px solid #26332c;border-radius:14px;padding:10px}
   .card h3{margin:2px 4px 8px;font-size:15px;color:#f0e9dc}
   .card h3 b{color:var(--gold)}
-  .frame{overflow:hidden;border-radius:10px;background:#0d3b2e}
+  .frame{overflow:hidden;border-radius:10px;background:var(--green)}
   iframe{border:0;display:block}
   .slots{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0}
   .slot{flex:1 1 300px;background:linear-gradient(180deg,#12503d,#0d3b2e);border:1px solid #2b6a52;border-radius:16px;padding:18px 18px 16px;min-width:260px}
@@ -30,137 +29,107 @@
   .slot h4{margin:0 0 8px;font-size:20px;color:#fff}
   .slot ul{margin:0;padding-inline-start:18px;color:#dceadf;font-size:15px;line-height:2}
   .slot .cnt{margin-top:10px;font-size:13px;color:#9fc3ae}
-  footer{max-width:1500px;margin:30px auto 60px;padding:0 24px;color:#8b968e;font-size:13px;line-height:1.8}
+  footer{max-width:1500px;margin:26px auto 60px;padding:0 24px;color:#8b968e;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
 <header>
-  <h1>معاينة الهيرو — اختيارين جنب بعض</h1>
-  <p><b style="color:#e0b23c">(أ)</b> خلفية خضرا ولوكب ثابتين، والأطباق هي اللي تتغير، وجملة نصية تتغير معاها.</p>
-  <p><b style="color:#e0b23c">(ب)</b> الصور المركّبة زي ما هي على اللايف، وسطر جملة نصي في المساحة الخضرا تحت اللوكب.</p>
-  <div class="note">صفحة معاينة بس — اللايف والهيرو الحقيقي مالهمش أي علاقة بالملف ده.</div>
+  <h1>معاينة الهيرو — الخيار (أ)</h1>
+  <p>خلفية خضرا ولوكب ثابتين، والأطباق هي اللي تتغير بكروسفيد مع جملتها. الأطباق مقطوعة على شفاف بدائرة نضيفة وظل ناعم وميل بسيط، والجملة نص حقيقي بيتغير مع الطبق كل ٧.٥ ثانية (نفس ساعة الشريط).</p>
+  <div class="note">صفحة معاينة بس — الرئيسية والهيرو الحقيقي مالهمش أي علاقة بالملف ده.</div>
 </header>
 
 <div id="stages"></div>
 
-<section>
+<section id="slots-sec">
   <div class="sec-h"><h2>اقتراح تقسيم الأقسام الـ١١ على ٣ خانات</h2><span>الشريط المسطح تحت الهيرو زي ما هو، ده اقتراح للخانات بس</span></div>
   <div class="slots">
-    <div class="slot">
-      <div class="n">١</div><h4>مخبوزات</h4>
+    <div class="slot"><div class="n">١</div><h4>مخبوزات</h4>
       <ul><li>شرقي</li><li>فطير</li><li>فطائر</li><li>بيتزا</li></ul>
-      <div class="cnt">٤ أقسام — الصور اللي بتشبع الوجبة اليومية</div>
-    </div>
-    <div class="slot">
-      <div class="n">٢</div><h4>حلويات</h4>
+      <div class="cnt">٤ أقسام — اللي بتشبع الوجبة اليومية</div></div>
+    <div class="slot"><div class="n">٢</div><h4>حلويات</h4>
       <ul><li>كيك</li><li>شوكولاتة</li><li>غربي</li><li>نواشف</li></ul>
-      <div class="cnt">٤ أقسام — الحلويات والضيافة</div>
-    </div>
-    <div class="slot">
-      <div class="n">٣</div><h4>تسالي ومشروبات</h4>
+      <div class="cnt">٤ أقسام — الحلويات والضيافة</div></div>
+    <div class="slot"><div class="n">٣</div><h4>تسالي ومشروبات</h4>
       <ul><li>مكسرات</li><li>بقالة</li><li>مشروبات</li></ul>
-      <div class="cnt">٣ أقسام — الرفوف اللي على جنب</div>
-    </div>
+      <div class="cnt">٣ أقسام — الرفوف اللي على جنب</div></div>
   </div>
 </section>
 
 <footer>
-  الأطباق المستخدمة في (أ) هي نفس صور الأقسام المسطحة من الريبو (شرقي / فطير / كيك / بيتزا)، واللوكب من صورة اللوكب الأصلية، والخلفية الخضرا من خلفية الهيرو. مفيش أي صورة جديدة اتعملت.
+  الأطباق من صور الأقسام في الريبو نفسها (شرقي / فطير / كيك / مكسرات)، مقطوعة من الفراغ اللي حواليها على شفاف، ومضاف لها ظل ناعم وميل ٥ درجات. اللوكب من صورة اللوكب الأصلية، والخلفية من خلفية الهيرو. مفيش أي صورة جديدة اتصورت.
 </footer>
 
 <script>
-/* كل معاينة بتترندر جوه iframe بعرضها الحقيقي، فالميديا كويري والقياسات بتاعت الجهاز بتتطبق زي الجهاز نفسه */
-const PLATES = [
-  { img: 'img/hero/plates/norm/sharqiya.webp', line: 'شرقي طازة من الفرن كل صباح' },
-  { img: 'img/hero/plates/norm/feteer.webp',   line: 'فطير مشلتت على الأصول' },
-  { img: 'img/hero/plates/norm/cakes.webp',    line: 'كيك بيتعمل بالسمن البلدي' },
-  { img: 'img/hero/plates/norm/pizza.webp',    line: 'بيتزا على الحجر، عجينة مخمّرة' }
+/* الخيارات: كل طبق مع جملته. الأطباق من img/hero/plates/cut (دائرة نضيفة + ظل) */
+const SLIDES = [
+  { img: 'img/hero/plates/cut/sharqiya.png', line: 'شرقي طازة من الفرن كل صباح', slot: 'مخبوزات' },
+  { img: 'img/hero/plates/cut/feteer.png',   line: 'فطير مشلتت على الأصول',       slot: 'مخبوزات' },
+  { img: 'img/hero/plates/cut/cakes.png',    line: 'كيك بيتعمل بالسمن البلدي',    slot: 'حلويات' },
+  { img: 'img/hero/plates/cut/nuts.png',     line: 'مكسرات محمّصة على النار',     slot: 'تسالي ومشروبات' }
 ];
-const STATES = [
-  { img: 'img/hero/state-1-owner.webp',         line: 'أصالة لبنانية في كل قطعة' },
-  { img: 'img/hero/state-4-pizza-feteer-v3.webp', line: 'فطير وبيتزا على الأصول' },
-  { img: 'img/hero/state-5-sharqi.webp',        line: 'شرقي طازة من الفرن كل صباح' },
-  { img: 'img/hero/state-6-western.webp',       line: 'حلويات غربي بالشوكولاتة البلجيكي' }
-];
+const ONLY_A = new URLSearchParams(location.search).get('only') === 'a';
+const O = location.origin + '/Test-/';
 
-function frameHTML(opt, w) {
+function heroHTML(w) {
   const mobile = w <= 480;
   const lockup = mobile ? 'img/hero/lockup-mobile.webp' : 'img/hero/lockup-full.webp';
-  const items = opt === 'a' ? PLATES : STATES;
-  const lineSize = mobile ? 12 : (w <= 900 ? 16 : 20);
-  const O = location.origin + '/Test-/';
-  const layers = items.map((it, i) => `<img class="${opt === 'a' ? 'plate' : 'state'}${i === 0 ? ' on' : ''}" src="${it.img}" alt="">`).join('');
-  const sentences = items.map((it, i) => `<span class="${i === 0 ? 'on' : ''}">${it.line}</span>`).join('');
-
-  const css = opt === 'a'
-    ? `.hero{background:url('${O}img/hero/hero-bg.webp') center/cover no-repeat}
-       .row{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 ${mobile ? 5 : 4}%}
-       .right{flex:0 0 ${mobile ? 52 : 46}%;display:flex;flex-direction:column;align-items:center;gap:${mobile ? 6 : 14}px}
-       .lock{width:100%;max-width:100%;display:block}
-       .left{flex:0 0 ${mobile ? 38 : 36}%;position:relative;aspect-ratio:300/294;display:flex;align-items:center}
-       .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;opacity:0;
-              transition:opacity .55s ease;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-       .plate.on{opacity:1}`
-    : `.hero{background:#0d3b2e;display:flex;flex-direction:column;aspect-ratio:auto}
-       .shot{position:relative;width:100%;aspect-ratio:1450/616;overflow:hidden}
-       .state{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
-       .state.on{opacity:1}
-       .bar{background:#0d3b2e;border-top:1px solid rgba(224,178,60,.35);padding:${mobile ? 8 : 12}px 4%}
-       .bar .line{max-width:${mobile ? 100 : 62}%;margin:0 auto}`;
-
-  const html = opt === 'a'
-    ? `<div class="hero"><div class="row">
-         <div class="right"><img class="lock" src="${O}${lockup}" alt=""><div class="line">${sentences}</div></div>
-         <div class="left">${layers}</div>
-       </div></div>`
-    : `<div class="hero"><div class="shot">${layers}</div><div class="bar"><div class="line">${sentences}</div></div></div>`;
-
+  const layers = SLIDES.map((s, i) => `<img class="plate${i === 0 ? ' on' : ''}" src="${O}${s.img}" alt="">`).join('');
+  const lines = SLIDES.map((s, i) => `<span class="${i === 0 ? 'on' : ''}">${s.line}</span>`).join('');
+  const ratio = mobile ? '100/109' : '1450/616';
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <style>
   @font-face{font-family:'ElMessiri';src:url('${O}fonts/el-messiri-arabic.woff2') format('woff2');font-weight:700}
   html,body{margin:0;padding:0;background:#0d3b2e;overflow:hidden}
-  .hero{position:relative;width:100%;aspect-ratio:1450/616;overflow:hidden}
-  ${css}
+  .hero{position:relative;width:100%;aspect-ratio:${ratio};overflow:hidden;
+        background:url('${O}img/hero/hero-bg.webp') center/cover no-repeat}
+  .row{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+       padding:${mobile ? '3% 6%' : '0 4%'};flex-direction:${mobile ? 'column' : 'row'};
+       gap:${mobile ? '2.2%' : '0'}}
+  .right{flex:0 0 ${mobile ? 'auto' : '44%'};width:${mobile ? '100%' : 'auto'};
+         display:flex;flex-direction:column;align-items:center;gap:${mobile ? 8 : 16}px}
+  .lock{width:${mobile ? '62%' : '100%'};display:block}
+  .left{flex:0 0 ${mobile ? 'auto' : '50%'};width:${mobile ? '58%' : 'auto'};
+        position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+  .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
+         transition:opacity .55s ease}
+  .plate.on{opacity:1}
   .line{position:relative;width:100%;min-height:1.6em;text-align:center;
-        font-family:'ElMessiri',serif;font-weight:700;color:#f3e2b4;font-size:${lineSize}px;line-height:1.5;
+        font-family:'ElMessiri',serif;font-weight:700;color:#f3e2b4;
+        font-size:${mobile ? 15 : (w <= 900 ? 18 : 21)}px;line-height:1.5;
         text-shadow:0 2px 10px rgba(0,0,0,.55)}
   .line span{position:absolute;right:0;left:0;bottom:0;opacity:0;transform:translateY(14px);
              transition:opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1)}
   .line span.on{opacity:1;transform:translateY(0)}
 </style></head><body>
-${html}
+<div class="hero"><div class="row">
+  <div class="right"><img class="lock" src="${O}${lockup}" alt=""><div class="line">${lines}</div></div>
+  <div class="left">${layers}</div>
+</div></div>
 <script>
-  var i = 0, plates = document.querySelectorAll('.${opt === 'a' ? 'plate' : 'state'}'), lines = document.querySelectorAll('.line span');
+  var i = 0, plates = document.querySelectorAll('.plate'), lines = document.querySelectorAll('.line span');
   setInterval(function () {
     plates[i].classList.remove('on'); lines[i].classList.remove('on');
     i = (i + 1) % plates.length;
     plates[i].classList.add('on'); lines[i].classList.add('on');
-  }, 3400);
+  }, 7500);
 <\/script></body></html>`;
 }
 
-const STAGES = [
-  { w: 1440, scale: 0.6, label: 'ديسكتوب ١٤٤٠' },
-  { w: 820,  scale: 1.0, label: 'تابلت ٨٢٠' },
-  { w: 390,  scale: 1.0, label: 'موبايل ٣٩٠' }
-];
+/* المعاينات: كل إطار بعرضه الحقيقي جوه iframe */
+const STAGES = ONLY_A
+  ? [{ w: 1440, scale: 0.78, label: 'ديسكتوب ١٤٤٠' }, { w: 390, scale: 1, label: 'موبايل ٣٩٠' }]
+  : [{ w: 1440, scale: 0.6, label: 'ديسكتوب ١٤٤٠' }, { w: 820, scale: 0.92, label: 'تابلت ٨٢٠' }, { w: 390, scale: 1, label: 'موبايل ٣٩٠' }];
 
 const host = document.getElementById('stages');
 STAGES.forEach(st => {
-  const hA = Math.round(st.w * 616 / 1450);
-  const hB = hA + (st.w <= 480 ? 40 : 56);
+  const h = st.w <= 480 ? Math.round(st.w * 109 / 100) : Math.round(st.w * 616 / 1450);
   const sec = document.createElement('section');
   sec.innerHTML = `<div class="sec-h"><h2>${st.label}</h2><span>العرض الحقيقي ${st.w}px${st.scale !== 1 ? ' — مصغّر ' + st.scale + '×' : ''}</span></div>
-    <div class="row">
-      <div class="card"><h3>الاختيار <b>(أ)</b> — لوكب وخلفية ثابتين + أطباق وجملة بتتغير</h3>
-        <div class="frame" style="width:${Math.round(st.w * st.scale)}px;height:${Math.round(hA * st.scale)}px">
-          <iframe width="${st.w}" height="${hA}" style="transform:scale(${st.scale});transform-origin:top right" srcdoc="${frameHTML('a', st.w).replace(/"/g, '&quot;')}"></iframe>
-        </div></div>
-      <div class="card"><h3>الاختيار <b>(ب)</b> — الصور المركّبة زي اللايف + سطر جملة تحت اللوكب</h3>
-        <div class="frame" style="width:${Math.round(st.w * st.scale)}px;height:${Math.round(hB * st.scale)}px">
-          <iframe width="${st.w}" height="${hB}" style="transform:scale(${st.scale});transform-origin:top right" srcdoc="${frameHTML('b', st.w).replace(/"/g, '&quot;')}"></iframe>
-        </div></div>
-    </div>`;
+    <div class="row"><div class="card"><h3>الاختيار <b>(أ)</b> — لوكب وخلفية ثابتين + طبق وجملة بيتغيروا مع بعض كل ٧.٥ ثانية</h3>
+      <div class="frame" style="width:${Math.round(st.w * st.scale)}px;height:${Math.round(h * st.scale)}px">
+        <iframe width="${st.w}" height="${h}" style="transform:scale(${st.scale});transform-origin:top right" srcdoc="${heroHTML(st.w).replace(/"/g, '&quot;')}"></iframe>
+      </div></div></div>`;
   host.appendChild(sec);
 });
 </script>

@@ -1,23 +1,10 @@
-/* alt-cards.css — بديل (ب): صورة أكبر + اسم وسعر نص عادي بخط أكبر، من غير أي بوكسات */
-#view-inner .prod-card{
-  display:flex !important; flex-direction:column !important;
-  height:auto !important; min-height:0 !important;
-}
+/* alt-cards.css — بديل (ب): صورة أكبر + اسم وسعر بخط أكبر، من غير أي بوكسات أو تغيير في التركيبة */
 #view-inner .prod-card .prod-img-wrap{
-  aspect-ratio:4 / 3 !important; height:auto !important; min-height:0 !important;
-  width:100% !important; margin:0 !important;
-}
-#view-inner .prod-card .prod-img-wrap img,
-#view-inner .prod-card .prod-img{ width:100% !important; height:100% !important; object-fit:cover !important }
-#view-inner .prod-card .prod-body{
-  flex:0 0 auto !important; height:auto !important; overflow:visible !important;
-  padding:10px 12px 13px !important;
+  aspect-ratio:4 / 3 !important; min-height:0 !important;
 }
 #view-inner .prod-card .prod-name,
 #view-inner .prod-card.wide .prod-name{
-  font-size:18px !important; line-height:1.3 !important; min-height:0 !important;
-  white-space:normal !important; overflow:visible !important; text-overflow:clip !important;
-  display:block !important; -webkit-line-clamp:unset !important; -webkit-box-orient:initial !important;
+  font-size:18px !important; line-height:1.28 !important;
 }
-#view-inner .prod-card .prod-price-row{ margin-top:6px !important; font-size:16px !important }
+#view-inner .prod-card .prod-price-row{ font-size:16px !important }
 #view-inner .prod-card .prod-price{ font-size:18px !important; font-weight:900 !important }

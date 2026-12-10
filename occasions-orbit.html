@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./design-system.css?v=20261210h3">
+<link rel="stylesheet" href="./i18n.css?v=20261210h3">
+<link rel="stylesheet" href="./enhancements.css?v=20261210h3">
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261210h3">
+<link rel="stylesheet" href="./owner-picks-20261210.css?v=20261210b">
 <style>
 :root{
   --paper:#ffffff; --paper2:#f3f0e9; --ink:#123a30; --ink2:#1d5545; --mute:#6d7f78;
@@ -325,14 +330,63 @@ body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
     flex-direction:row;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){h1.head .ln>span{animation-duration:.01s}}
+/* موبايل: الحلقة بقت أطول من الشاشة، فالسويتش يمشي مع الصفحة تحت الحلقة
+   بدل ما يفضل ثابت فوق الأغلفة */
+@media (max-width:500px){
+  body.orbitmode:not(.gridmode) .switch{position:static;left:auto;right:auto;bottom:auto;
+    transform:none;margin:10px auto 18px;justify-content:center}
+}
+
+/* هيدر الموقع على الصفحة دي: ارتفاع كافي للبراند واللوجو، ومفيش تراكب */
+.site-header{height:auto!important;min-height:68px!important;align-items:center!important;padding:10px clamp(14px,3vw,26px)!important;position:relative;z-index:40}
+.site-header .brand{display:flex!important;align-items:center!important;gap:10px;line-height:1;position:static!important;transform:none!important}
+.site-header .brand .bt{position:static!important;transform:none!important}
+.site-header .brand .bt{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.site-header .brand .bt-name{font-size:clamp(15px,1.5vw,19px);line-height:1.15}
+.site-header .kt-logo img,.site-header .brand img{width:44px;height:44px;object-fit:contain;display:block}
+.site-header .sh-nav{gap:clamp(12px,1.6vw,22px)}
+@media (max-width:500px){
+  .site-header{min-height:58px;padding:8px 12px}
+  .site-header .kt-logo img,.site-header .brand img{width:36px;height:36px}
+}
+
+.site-header .brand .bt>span{display:block!important;font-size:9.5px;letter-spacing:.14em;color:var(--mute,#8a8a86);margin-top:2px}
+@media (max-width:500px){
+  .site-header .brand .bt{display:flex!important}
+  .site-header .brand .bt-name{font-size:14px!important}
+  .site-header .brand .bt>span{font-size:8px!important}
+}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="counter">٩ كتب · ٣ فروع</div>
-  <div class="brand"><div class="wordmark"><span>أنوار لبنان</span><span class="wm2">المناسبات</span></div></div>
-</header>
+<header class="site-header" id="siteHeader">
+    <div class="sh-left">
+      <button class="burger" id="navMenuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navDrawer"><i></i><i></i><i></i></button>
+      <div class="clock" role="button" tabindex="0" aria-label="الساعة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="kiosk-clock" id="kioskClock"><span class="kiosk-clock-time"></span><span class="kiosk-clock-date"></span></span></div>
+    </div>
+    <nav class="sh-nav" id="siteNav" aria-label="التنقل الرئيسي">
+      <a href="./" data-v="home">الرئيسية</a><a href="./#branches" data-v="branches">الفروع</a><a href="./occasions.html" data-v="catering" class="on">المناسبات</a><a href="./#social" data-v="social">تابعنا</a>
+    </nav>
+    <a class="brand kt-logo-link" id="logoTapTarget" href="./" aria-label="الصفحة الرئيسية — أنوار لبنان">
+      <span class="bt"><b class="bt-name"><i class="bn bn-ar">أنوار لبنان</i><i class="bn bn-en">Anwar Lebanon</i></b><span>BAKERY &amp; SWEETS</span></span>
+      <span class="kt-logo"><img class="logo" src="img/logo-256.webp" alt="Anwar Lebanon"></span>
+    </a>
+  </header>
+  <script>
+  (function(){
+    var t=document.querySelector('.kiosk-clock-time'), d=document.querySelector('.kiosk-clock-date');
+    function tick(){
+      var n=new Date();
+      var hh=n.getHours(), mm=("0"+n.getMinutes()).slice(-2);
+      var ap = hh>=12 ? "م" : "ص"; hh = hh%12; if(!hh) hh=12;
+      if (t) t.textContent = hh+":"+mm+" "+ap;
+      if (d) d.textContent = n.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+    }
+    tick(); setInterval(tick, 20000);
+  })();
+  </script>
+
 
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
   <img src="img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp" alt="المناسبات" decoding="async">
@@ -660,6 +714,8 @@ function measure(){
   } else {
     theaterEl.style.marginTop = (-toolsH) + "px";
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
+    /* الموبايل: الحلقة بتاخد الطول اللي تحتاجه عشان الـ9 أغلفة تبان مقروءة */
+    if (S.W <= 500) stageH = Math.max(stageH, 780);
   }
   theaterEl.style.height = stageH + "px";
   stage.style.height = stageH + "px";
@@ -676,7 +732,13 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = theaterEl.getBoundingClientRect().top;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr && S.W > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
+    if (S.W <= 500){
+      var swEl = document.querySelector(".switch");
+      var swH = swEl ? Math.round(swEl.offsetHeight + 28) : 70;
+      theaterEl.style.height = (stageH + swH) + "px";
+    }
   }
   stageBox();
   S.W = Math.round(SR.w); S.H = Math.round(SR.h);
@@ -766,7 +828,7 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 200 : (S.W <= 500 ? 110 : 165), stageH, S.W, textZoneOf());
+    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 200 : (S.W <= 500 ? 96 : 165), stageH, S.W, textZoneOf());
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
@@ -817,9 +879,10 @@ function ringGeomFor(bw, H, W){
   var mobile = W <= 760, phone = W <= 500;
   if (!mobile || (phone && S.ringNew)){
     /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
-    var mH2 = bw * 1.327 * .5 + 16, mW2 = bw * .52 + 12;
+    /* الموبايل: هامش جانبي أضيق عشان القطع الناقص ياخد عرض الشاشة */
+    var mH2 = bw * 1.327 * .5 + 16, mW2 = phone ? bw * .34 + 8 : bw * .52 + 12;
     /* الموبايل: نفس القطع الناقص، بس بهامش علوي للهيدر وسفلي للتوجل */
-    var topC2 = phone ? 56 : 4, botC2 = phone ? 92 : 164;
+    var topC2 = phone ? 56 : 4, botC2 = phone ? 26 : 164;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
     var b2 = Math.max(70, (boxB2 - boxT2) / 2 - 10);

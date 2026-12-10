@@ -702,8 +702,13 @@ function measure(){
   } else {
     theaterEl.style.marginTop = (-toolsH) + "px";
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
-    /* الموبايل: الحلقة بتاخد الطول اللي تحتاجه عشان الـ9 أغلفة تبان مقروءة */
-    if (S.W <= 500) stageH = Math.max(stageH, 780);
+    /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
+    if (S.W <= 500){
+      var swEl0 = document.querySelector(".switch");
+      var swH0 = swEl0 ? Math.round(swEl0.offsetHeight + 28) : 70;
+      var top0 = Math.round(theaterEl.getBoundingClientRect().top);
+      stageH = Math.round(clamp(vh - top0 - swH0, 360, 2400));
+    }
   }
   theaterEl.style.height = stageH + "px";
   stage.style.height = stageH + "px";
@@ -816,7 +821,7 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 200 : (S.W <= 500 ? 96 : 165), stageH, S.W, textZoneOf());
+    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 300 : (S.W <= 500 ? 160 : 240), stageH, S.W, textZoneOf());
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
@@ -868,9 +873,9 @@ function ringGeomFor(bw, H, W){
   if (!mobile || (phone && S.ringNew)){
     /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
     /* الموبايل: هامش جانبي أضيق عشان القطع الناقص ياخد عرض الشاشة */
-    var mH2 = bw * 1.327 * .5 + 16, mW2 = phone ? bw * .34 + 8 : bw * .52 + 12;
-    /* الموبايل: نفس القطع الناقص، بس بهامش علوي للهيدر وسفلي للتوجل */
-    var topC2 = phone ? 56 : 4, botC2 = phone ? 26 : 164;
+    /* هامش بيحسب الصندوق بعد الدوران (الكارت على الجنب بيتلف 8 درجات) */
+    var mH2 = bw * 1.327 * .5 + 8, mW2 = phone ? bw * .34 + 8 : bw * .46 + 10;
+    var topC2 = 6, botC2 = phone ? 6 : 82;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
     var b2 = Math.max(70, (boxB2 - boxT2) / 2 - 10);
@@ -879,15 +884,15 @@ function ringGeomFor(bw, H, W){
   }
   var BH2 = bw * 1.327, hy = BH2 * .58;
   /* الحلقة بتتمدد على المسرح كله: الكتب أكبر والفراغ في النص بيتظبط من نفس الحساب */
-  var topC = mobile ? 58 : 10, botC = mobile ? (S.ringNew ? 112 : 76) : 64;
+  var topC = mobile ? 26 : 10, botC = mobile ? (S.ringNew ? 62 : 76) : 64;
   var cy = (topC + (H - botC)) / 2;
   var b = Math.max(50, (H - topC - botC - BH2) / 2);
   var a = Math.max(50, (W - bw - 16) / 2);
   /* على الشاشات العريضة نصف قطر الأركان ما يقلّش عن عرض كتاب، وإلا الكتب بتتكدس على المنحنيات */
   /* الحلقة لازم تفضل جوه نفس الصندوق اللي بيتقصّ عنده مكان الكتاب،
      وإلا الكتب على الأطراف بتتثبّت على الحد وتتراكم على الأركان */
-  var mW = bw * .58, mH = BH2 * .58;
-  var boxT = mH + 13, boxB = H - mH - 66, boxL = mW + 6, boxR = W - mW - 6;
+  var mW = bw * .46, mH = BH2 * .50;
+  var boxT = mH + 10, boxB = H - mH - 40, boxL = mW + 6, boxR = W - mW - 6;
   var aMax = Math.max(40, (boxR - boxL) / 2 - 7);
   var bMax = Math.max(40, (boxB - boxT) / 2 - 7);
   a = Math.min(a, aMax);
@@ -897,7 +902,7 @@ function ringGeomFor(bw, H, W){
      وإلا كتابين عند نفس الركن بيقربوا من بعض ويركبوا فوق بعض */
   var rBase = Math.min(a, b) * .26;
   /* ركن الحلقة لازم يشيل مسافة كتاب كامل، وإلا كتابين على جنب الركن يقرّبوا من بعض */
-  var r = mobile ? Math.min(a, b) * .45
+  var r = mobile ? Math.min(a, b) * .34
                  : Math.max(rBase, Math.min(a, b, bw * 1.5));
   var seg = [
     2 * (a - r), Math.PI * r / 2, 2 * (b - r), Math.PI * r / 2,

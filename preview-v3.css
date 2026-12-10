@@ -26,3 +26,15 @@
 @media (prefers-reduced-motion: reduce){
   .prod-card{ transform:none !important }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   لمعة كارت القسم: كانت ذهبية (enhancements.css — magic-card)
+   بقت أحمر فخم من أحمر الموقع، من غير أي ذهبي.
+   ══════════════════════════════════════════════════════════════ */
+.hg-card::before{
+  background: radial-gradient(150px circle at var(--mx,50%) var(--my,50%),
+              rgba(255,255,255,.46), rgba(150,28,38,.16) 46%, transparent 72%) !important;
+}
+.hg-card::after{
+  background: linear-gradient(140deg, rgba(140,24,32,.95), rgba(255,255,255,.14) 46%, rgba(112,16,24,.62)) !important;
+}

@@ -440,6 +440,11 @@ button { font: inherit; }
 
 .menu-view { display: none; flex-direction: column; min-height: 100vh; }
 .menu-view.active { display: flex; }
+/* المناسبات: صفحة العرض ثلاثية الأبعاد في إطار مستقل جوه الصفحة */
+#view-catering{display:flex;flex-direction:column;min-height:0}
+#view-catering.active{flex:1 1 auto;min-height:0}
+#view-catering iframe{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fff;height:calc(100vh - 72px)}
+@media(max-width:640px){#view-catering iframe{height:calc(100vh - 56px)}}
 
 .main-back-bar {
   background: var(--green-deep-grad);
@@ -3394,7 +3399,7 @@ img { -webkit-user-drag: none; }
 </div>
 
   <div class="menu-view" id="view-branches"><div class="site-page" id="pgBranches"></div></div>
-  <div class="menu-view" id="view-catering"><div class="site-page" id="pgCatering"></div></div>
+  <div class="menu-view" id="view-catering"><iframe id="occasionsFrame" src="./occasions-orbit.html?embed=1" title="المناسبات" loading="eager"></iframe></div>
   <div class="menu-view" id="view-social"><div class="site-page" id="pgSocial"></div></div>
 
   <div class="menu-view" id="view-inner">

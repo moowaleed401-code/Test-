@@ -2404,6 +2404,23 @@ function renderBranchesPage(p) {
     ${items.length ? branchCardHtml(items[0], true, items.length > 1) : ''}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => branchCardHtml(b, false, false)).join('')}</div>` : ''}
   </div>${pgBottom(p)}`;
   startBranchStateTick();
+  /* الصور مش كلها بنفس الشكل: اللي صورته بالعرض (دبا ومربح) بنخلي الصورة فوق
+     بعرض الكارت والتفاصيل تحتها، واللي صورته طولية (الرفاعة) تفضل الصورة جنب
+     النص. القرار من مقاس الصورة نفسها مش من اسمها. */
+  requestAnimationFrame(() => markBranchPhotoLayout());
+}
+function markBranchPhotoLayout() {
+  const scope = document.getElementById('pgBranches');
+  if (!scope) return;
+  scope.querySelectorAll('.pg-feat, .pg-bcard').forEach(card => {
+    const img = card.querySelector('.pg-bphoto img');
+    if (!img) return;
+    const mark = () => {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      card.classList.toggle('pg-bwide', img.naturalWidth > img.naturalHeight * 1.08);
+    };
+    if (img.complete) mark(); else img.addEventListener('load', mark, {once: true});
+  });
 }
 /* مؤشر «مفتوح الآن» بيتحدث كل دقيقة من غير إعادة رسم الصفحة:
    بيغيّر الكلمة واللون بس، فمفيش أي خطر على الشاشة. */

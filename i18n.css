@@ -161,20 +161,21 @@ html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-title{
      off عشان المتصفح ما يصنّعش bold مزيف. المقاس ٤٦px و line-height ١.٣٥ بيخلّوا
      صندوق السطر ٦٢px زي El Messiri بالظبط، فالشريط والمسافات ما بيتغيّروش،
      والحبر أتقل ٢٢٪ (57.2px مقابل 47px) فالوزن البصري بيتحسّن. */
-  font-family:'Amiri','Katibeh','El Messiri','Cairo',serif !important;
+  font-family:'El Messiri','Cairo',sans-serif !important;
   font-weight:700 !important;
   font-synthesis:none !important;
   /* رجعنا للمقاس اللي Moo قبله (٨.٣vw = ٦٨px عند ٨٢٠، ٣٢px عند ٣٩٠).
      التكبير لـ ١٤.١٥vw طلع «ضخم» بصرياً: Rakkas ضيّق بطبيعته، فتكبير
      المقاس بيطوّل السطر بدل ما يخلي الحرف نفسه عريض. الحل الصح هو خط
      عريض طبيعياً بنفس المقاس، مش مقاس أكبر. */
-  /* Amiri 700 at 5.5vw: 45.1px at 820 and 21.5px at 390 (Moo wanted it
-     decisively smaller). The longest line (حلاوة على الأصول لا تُنسى, 903.8px
-     per 100px) lands at 408px of 764 (53.4%) and 194px of 362 (53.6%).
-     Amiri ink is 1.59x the em, so line-height 1.55 keeps a 70px box at 820
-     and 33px at 390, and the band keeps its 136/88 minimum. */
-  font-size:clamp(18px,5.5vw,72px) !important;
-  line-height:1.55 !important;
+  /* El Messiri 700 (the heaviest the variable file carries) at 4.4vw:
+     36.1px at 820 and 17.2px at 390, smaller than the Amiri 45.1px it
+     replaces. El Messiri is a wide face: the longest line (لحظة حلوة تستحق
+     أن تُحكى, 1232px per 100px) lands at 445px of 764 (58.2%) and 212px of
+     362 (58.5%), so it still carries the band at a smaller size.
+     line-height 1.4 keeps a 51px box at 820 and the band at its 136/88. */
+  font-size:clamp(16px,4.4vw,58px) !important;
+  line-height:1.4 !important;
   letter-spacing:normal !important;
 }
 html[lang="ar"] #page-menu #view-home .home-promo-band .hpb-line{

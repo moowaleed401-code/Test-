@@ -9,6 +9,8 @@
     card.style.removeProperty('--ry');
     card.style.removeProperty('--ty');
     card.style.removeProperty('--sc');
+    card.style.removeProperty('--mx');
+    card.style.removeProperty('--my');
     card.style.removeProperty('transform');
   }
   function resetAll() {
@@ -27,6 +29,8 @@
     card.style.setProperty('--ry', ry + 'deg');
     card.style.setProperty('--rx', rx + 'deg');
     card.style.setProperty('--ty', '-10px');
+    card.style.setProperty('--mx', (px * 100 + 50).toFixed(1) + '%');
+    card.style.setProperty('--my', (py * 100 + 50).toFixed(1) + '%');
     card.style.setProperty('--sc', '1.045');
     card.style.setProperty('transform',
       'perspective(820px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-10px) scale(1.045)',

@@ -12,7 +12,13 @@
 }
 .prod-card.is-3d{
   transition: transform .09s linear, box-shadow .18s ease;
-  box-shadow: 0 26px 44px rgba(10,54,38,.20) !important;
+  box-shadow: 0 26px 44px rgba(120,20,30,.20), 0 0 0 1px rgba(150,28,38,.16) !important;
+}
+.prod-card{ position:relative }
+.prod-card.is-3d::after{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2;
+  background: radial-gradient(120% 95% at var(--mx,50%) var(--my,18%), rgba(255,255,255,.30), rgba(255,255,255,0) 58%);
+  mix-blend-mode:screen;
 }
 .prod-card > *{ transform: translateZ(0) }
 .prod-card .prod-img-wrap{ transform: translateZ(30px) }

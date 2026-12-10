@@ -575,10 +575,10 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
    والإجمالي ٢٦px أقل، فالشريط بيبان كامل فوق الطية على شاشة الفرع.
    الموبايل (أقل من ٧٠٠px) والوضع الرأسي زي ما هم بالحرف. */
 @media (min-width:700px) and (orientation:landscape){
-  #page-menu #view-home .home-promo-band{padding-top:8px!important;min-height:120px!important}
-  #page-menu #view-home .home-promo-band .hpb-line{font-size:15px!important;line-height:1.5!important;max-width:820px!important}
-  #page-menu #view-home .home-promo-band .hpb-line > span{display:block}
-  #page-menu #view-home .hb-bar{padding-top:16px!important}
+  #page-menu #view-home #homePromoBand{flex:0 0 auto!important;padding-top:6px!important;padding-bottom:7px!important;gap:4px!important;min-height:0!important}
+  #page-menu #view-home #homePromoBand .hpb-line{font-size:14.5px!important;line-height:1.45!important;max-width:860px!important;margin:0!important}
+  #page-menu #view-home #homePromoBand .hpb-line > span{display:block}
+  #page-menu #view-home .hb-bar{padding-top:6px!important}
   #page-menu #view-home .hb-chips{padding-bottom:8px!important}
   #view-home .hb-chip{height:42px!important;padding:0 16px 0 7px!important;gap:8px!important}
   #view-home .hb-chip .hb-thumb{width:28px!important;height:28px!important}

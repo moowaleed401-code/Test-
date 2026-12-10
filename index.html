@@ -2773,15 +2773,6 @@ img { -webkit-user-drag: none; }
   overflow:hidden;
   background-color:#034432;
 }
-/* ── شاشة قصيرة (كشك/تابلت بالوضع الأفقي): الهيرو ياخد الطول المتاح بس،
-   عشان الهيرو + الجملة + شريط الأقسام يبانوا كلهم فوق الطية من غير سكرول.
-   الصور بقت contain على نفس الأخضر #034432 بتاع خلفية الهيرو نفسه، فالشعار
-   والأطباق بيظهروا كاملين زي ما هم (مفيش قص)، ومفيش أي خط فاصل لأن الأخضر واحد. */
-@media (min-width:700px) and (orientation:landscape){
-  #view-home #menuHero.hero-states-on{max-height:calc(100vh - 300px)!important;max-height:calc(100dvh - 300px)!important}
-  #view-home #menuHero .hero-state,
-  #view-home #menuHero .hero-state-base{object-fit:contain!important}
-}
 /* طبقة ثابتة: صورة الحالة الأولى، بدون أي أنيميشن، ظاهرة دايمًا تحت الأربع طبقات
    المتحركة. لو الأنيميشن وقف أو الصور ما لحقتش تتحمّل، أسوأ حاجة بتحصل إن الهيرو
    يثبت على الحالة الأولى — مش مستطيل أخضر فاضي. */

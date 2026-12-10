@@ -1,7 +1,7 @@
 /* Service worker — caches ONLY this site's own public files (same origin).
    Cloudinary / Firebase / Google Fonts are cross-origin and are deliberately NOT touched here:
    the browser's normal HTTP cache handles them, and no CORS/caching policy was verified for opaque copies. */
-const CACHE = 'anwar-shell-v189';
+const CACHE = 'anwar-shell-v190';
 const SHELL = ['./', './index.html', './boot.js', './install.js', './fullscreen.js', './admin.js', './firebase-app.js', './kiosk-app.js', './enhancements.css', './enhancements.js', './design-system.css', './overnight-fixes.css', './manifest.webmanifest', './img/logo-256.webp', './img/favicon-96.png', './menu.json'];
 const NETWORK_TIMEOUT_MS = 4000; // slow connection: fall back to the cached copy instead of waiting forever
 
@@ -79,6 +79,11 @@ function networkStrict(req, event) {
     .then(c => c || Response.error()));
 }
 
+// A page that finds a worker already waiting asks it to take over immediately.
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
@@ -92,8 +97,10 @@ self.addEventListener('fetch', event => {
     event.respondWith(networkStrict(req, event));
     return;
   }
-  // App code: network first, cached copy when offline or very slow.
-  const isAppFile = /\.(html|js|webmanifest)$/.test(url.pathname);
+  // App code AND stylesheets: network first, cached copy only when offline or very slow.
+  // CSS used to be stale-while-revalidate, which is exactly how an old stylesheet kept pairing
+  // with new HTML on a device (the mixed branches page). A stylesheet is never worth serving stale.
+  const isAppFile = /\.(html|js|webmanifest|css)$/.test(url.pathname);
   event.respondWith(isAppFile ? networkFirst(req, event) : staleWhileRevalidate(req, event));
 });
 

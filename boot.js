@@ -10,6 +10,37 @@
     if (window.top !== window.self) { document.documentElement.style.display = 'none'; window.top.location = window.self.location; }
   } catch (e) { document.documentElement.style.display = 'none'; }
 
+  /* Self-healing updates: a device must never keep an old stylesheet next to new HTML.
+     - the browser is told to ignore its HTTP cache for sw.js itself (updateViaCache: 'none'),
+       otherwise GitHub Pages' 10-minute max-age on sw.js can pin the old worker on a device;
+     - every load asks for an update, and a worker that is already waiting is told to take over;
+     - when a new worker takes control of a page that was already controlled, the page reloads
+       ONCE so the device gets the new HTML + CSS without anyone tapping refresh. */
+  if ('serviceWorker' in navigator) {
+    var swReloading = false;
+    var hadController = !!navigator.serviceWorker.controller;   // false on a first install: nothing to heal
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (swReloading || !hadController) return;                 // only an UPDATE reloads the page
+      swReloading = true;
+      try {
+        var last = Number(sessionStorage.getItem('swReloadAt') || 0);
+        if (Date.now() - last < 20000) return;   // never loop: one self-reload per 20s at most
+        sessionStorage.setItem('swReloadAt', String(Date.now()));
+      } catch (e) {}
+      location.reload();
+    });
+    navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' })
+      .then(function (reg) {
+        if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        var check = function () { reg.update().catch(function () {}); };
+        if (document.readyState === 'complete') check();
+        else window.addEventListener('load', check);
+        // coming back to the tab (kiosk/tablet left open for hours) is a good moment to look again
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+      })
+      .catch(function () {});
+  }
+
   window.KIOSK_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
   window.openAdminOverlay = function () {
     document.getElementById('adminOverlay').classList.add('show');

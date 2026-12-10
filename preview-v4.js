@@ -1,7 +1,7 @@
 /* preview-v4 — محرّك صغير بيشغّل فكرة واحدة حسب الهاش: preview-v4.html#i1 … #i5 */
 (function () {
   var idea = (location.hash || '').replace(/^#/, '').toLowerCase();
-  if (!/^i[1-5]$/.test(idea)) return;
+  if (!/^i[1-5][ab]?$/.test(idea)) return;
   var html = document.documentElement;
   html.classList.add('v4-' + idea);
 

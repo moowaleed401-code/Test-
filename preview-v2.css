@@ -182,9 +182,11 @@
   box-shadow:0 14px 30px rgba(10,54,38,.14) !important;
 }
 .prod-card .prod-name{ font-weight:900 !important; color:#102d20 !important; font-size:15.5px !important }
-.prod-card .prod-img-wrap::before{
-  content:""; position:absolute; inset:auto 0 0 0; height:4px; z-index:4;
-  background:linear-gradient(90deg,#C79A2E,#E4C55A,#C79A2E);
+.prod-card .prod-img-wrap{
+  border:2px solid rgba(199,154,46,.55) !important;
+  border-radius:14px !important;
+  overflow:hidden !important;
+  box-shadow:0 6px 16px rgba(10,54,38,.10);
 }
 .prod-card .prod-price-row{
   margin-top:9px !important; display:inline-flex !important; align-items:center !important; gap:6px;

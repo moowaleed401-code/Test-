@@ -687,6 +687,10 @@ html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line{font-size:min(14.
 #pgBranches .pg-bbt a{height:34px;padding:0 16px;border-radius:9px;font:600 13px var(--ds-font-ui)}
 #pgBranches .pg-bgrid .pg-bbt a{height:34px}
 @media (max-width:699px){
+  /* على الموبايل الكارتين تحت الرئيسي بيقفوا تحت بعض بعرض الصفحة:
+     جنب بعض عرض الكارت ١٧٣px والساعات كانت بتتكسّر على ٣ سطور
+     والخريطة تبقى شريحة ١٢٩px. تحت بعض الساعات تفضل ٢١px زي الرئيسي. */
+  #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important;gap:14px!important}
   #pgBranches .pg-bhrs strong{font-size:21px}
   #pgBranches .pg-bmapmini{height:130px}
 }

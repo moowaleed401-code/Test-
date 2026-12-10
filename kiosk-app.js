@@ -498,6 +498,8 @@ function renderHomeChips() {
     sbtn.setAttribute('aria-expanded', homeSearchOpen ? 'true' : 'false');
   }
   list.innerHTML = shortcuts;
+  /* سهم الشريط بيتحدّث بعد ما الشرائح تترسم (Moo, Dec 10 2026) */
+  if (window.__hbMore) setTimeout(window.__hbMore.update, 60);
   /* البيل بيفتح على الناحية التانية من زرار البحث (Moo, Dec 6 2026) */
   if (searchRow && !searchRow.hidden && sbtn && searchRow.previousElementSibling !== sbtn) sbtn.after(searchRow);
 }
@@ -1121,7 +1123,12 @@ window.goHome = goHome;
     timer = null;
     try {
       closeChatIfOpen();
-      safeInvoke(goHome);   // بيرجّع الرئيسية من أي قسم أو صفحة داخلية وبيرجّع السكرول لفوق
+      safeInvoke(goHome);   // بيرجّع الرئيسية من أي قسم أو صفحة داخلية
+      /* الصفحة نفسها بتتسكرول جوه .menu-view مش على window، فبنصفّر الاتنين */
+      const views = document.querySelectorAll('.menu-view');
+      for (let i = 0; i < views.length; i++) views[i].scrollTop = 0;
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      window.scrollTo(0, 0);
       restartHero();
     } catch (err) { /* الريست عمره ما يكسر الصفحة */ }
     arm();

@@ -86,40 +86,49 @@ const STATES = [
 function frameHTML(opt, w) {
   const mobile = w <= 480;
   const lockup = mobile ? 'img/hero/lockup-mobile.webp' : 'img/hero/lockup-full.webp';
-  const plateW = mobile ? 74 : 46;         /* % of hero width */
-  const plateTop = mobile ? 6 : 6;
-  const lockW = mobile ? 88 : 50;
-  const lineSize = mobile ? 15 : (w <= 900 ? 17 : 21);
   const items = opt === 'a' ? PLATES : STATES;
-  const layers = items.map((it, i) => opt === 'a'
-    ? `<img class="plate${i === 0 ? ' on' : ''}" src="${it.img}" alt="">`
-    : `<img class="state${i === 0 ? ' on' : ''}" src="${it.img}" alt="">`).join('');
+  const lineSize = mobile ? 12 : (w <= 900 ? 16 : 20);
+  const O = location.origin + '/Test-/';
+  const layers = items.map((it, i) => `<img class="${opt === 'a' ? 'plate' : 'state'}${i === 0 ? ' on' : ''}" src="${it.img}" alt="">`).join('');
   const sentences = items.map((it, i) => `<span class="${i === 0 ? 'on' : ''}">${it.line}</span>`).join('');
+
+  const css = opt === 'a'
+    ? `.hero{background:url('${O}img/hero/hero-bg.webp') center/cover no-repeat}
+       .row{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 ${mobile ? 5 : 4}%}
+       .right{flex:0 0 ${mobile ? 52 : 46}%;display:flex;flex-direction:column;align-items:center;gap:${mobile ? 6 : 14}px}
+       .lock{width:100%;max-width:100%;display:block}
+       .left{flex:0 0 ${mobile ? 44 : 50}%;position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+       .plate{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;opacity:0;
+              transition:opacity .55s ease;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+       .plate.on{opacity:1}`
+    : `.hero{background:#0d3b2e}
+       .state{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+       .state.on{opacity:1}
+       .scrim{position:absolute;left:0;right:0;bottom:0;height:${mobile ? 34 : 26}%;
+              background:linear-gradient(to top,rgba(9,42,32,.92),rgba(9,42,32,.55) 55%,rgba(9,42,32,0));
+              display:flex;align-items:flex-end;justify-content:center;padding-bottom:${mobile ? 6 : 4}%}`;
+
+  const html = opt === 'a'
+    ? `<div class="hero"><div class="row">
+         <div class="right"><img class="lock" src="${O}${lockup}" alt=""><div class="line">${sentences}</div></div>
+         <div class="left">${layers}</div>
+       </div></div>`
+    : `<div class="hero">${layers}<div class="scrim"><div class="line">${sentences}</div></div></div>`;
 
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <style>
-  @font-face{font-family:'ElMessiri';src:url('${location.origin}/Test-/fonts/el-messiri-arabic.woff2') format('woff2');font-weight:700}
+  @font-face{font-family:'ElMessiri';src:url('${O}fonts/el-messiri-arabic.woff2') format('woff2');font-weight:700}
   html,body{margin:0;padding:0;background:#0d3b2e}
-  .hero{position:relative;width:100%;aspect-ratio:1450/616;overflow:hidden;background:#0d3b2e}
-  ${opt === 'a'
-    ? `.hero{background:url('${location.origin}/Test-/img/hero/hero-bg.webp') center/cover no-repeat}
-       .plate{position:absolute;top:${plateTop}%;left:2%;width:${plateW}%;opacity:0;transition:opacity .55s ease;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-       .plate.on{opacity:1}
-       .lock{position:absolute;top:50%;right:4%;transform:translateY(-50%);width:${lockW}%;opacity:.98}
-       .line{position:absolute;right:4%;bottom:${mobile ? 6 : 9}%;width:${lockW}%;text-align:center;
-             min-height:2.2em;font-family:'ElMessiri',serif;font-weight:700;color:#f3e2b4;font-size:${lineSize}px;line-height:1.5;
-             text-shadow:0 2px 10px rgba(0,0,0,.45)}`
-    : `.state{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
-       .state.on{opacity:1}
-       .line{position:absolute;right:5%;bottom:${mobile ? 5 : 7}%;width:${mobile ? 56 : 44}%;
-             min-height:2.2em;font-family:'ElMessiri',serif;font-weight:700;color:#f3e2b4;font-size:${lineSize}px;line-height:1.5;
-             text-shadow:0 2px 10px rgba(0,0,0,.5)}`}
-  .line span{position:absolute;right:0;bottom:0;width:100%;opacity:0;transform:translateY(14px);
+  .hero{position:relative;width:100%;aspect-ratio:1450/616;overflow:hidden}
+  ${css}
+  .line{position:relative;width:100%;min-height:1.6em;text-align:center;
+        font-family:'ElMessiri',serif;font-weight:700;color:#f3e2b4;font-size:${lineSize}px;line-height:1.5;
+        text-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .line span{position:absolute;right:0;left:0;bottom:0;opacity:0;transform:translateY(14px);
              transition:opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1)}
   .line span.on{opacity:1;transform:translateY(0)}
 </style></head><body>
-<div class="hero">${layers}<img class="lock" src="${location.origin}/Test-/${lockup}" alt=""${opt === 'a' ? '' : ' hidden'}>
-  <div class="line">${sentences}</div></div>
+${html}
 <script>
   var i = 0, plates = document.querySelectorAll('.${opt === 'a' ? 'plate' : 'state'}'), lines = document.querySelectorAll('.line span');
   setInterval(function () {

@@ -586,9 +586,9 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
   #page-menu #view-home #homePromoBand .hpb-line{font-size:14.5px!important;line-height:1.45!important;max-width:860px!important;margin:0!important}
   /* سطر التعريف: جزء واحد مقروء على سطر واحد (١٠ ديسمبر، Moo) — من غير إيموجي،
      والجزئين بيتكلموا ورا بعض في نفس السطر بدل سطرين */
-  #page-menu #view-home #homePromoBand .hpb-line{font-size:12.4px!important;line-height:1.5!important;white-space:nowrap!important;max-width:none!important}
+  #page-menu #view-home #homePromoBand .hpb-line{font-size:14.5px!important;line-height:1.5!important;white-space:nowrap!important;max-width:none!important}
   #page-menu #view-home #homePromoBand .hpb-line > span{display:inline}
-  #page-menu #view-home #homePromoBand .hpb-line > span + span::before{content:' '}
+  #page-menu #view-home #homePromoBand .hpb-line > span + span{margin-inline-start:.28em}
   #page-menu #view-home .hb-bar{padding-top:6px!important}
   #page-menu #view-home .hb-chips{padding-bottom:8px!important}
   #view-home .hb-chip{height:42px!important;padding:0 16px 0 7px!important;gap:8px!important}

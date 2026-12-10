@@ -8,7 +8,7 @@
 <meta name="description" content="صفحة المناسبات في منيو أنوار لبنان: كل مناسبة كتاب، افتحه وتشوف إيه اللي بنعمله.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=El+Messiri:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./design-system.css?v=20261210h3">
 <link rel="stylesheet" href="./i18n.css?v=20261210h3">
 <link rel="stylesheet" href="./enhancements.css?v=20261210h3">
@@ -356,15 +356,18 @@ body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
   </header>
   <script>
   (function(){
-    var t=document.querySelector('.kiosk-clock-time'), d=document.querySelector('.kiosk-clock-date');
-    function tick(){
-      var n=new Date();
-      var hh=n.getHours(), mm=("0"+n.getMinutes()).slice(-2);
-      var ap = hh>=12 ? "م" : "ص"; hh = hh%12; if(!hh) hh=12;
-      if (t) t.textContent = hh+":"+mm+" "+ap;
-      if (d) d.textContent = n.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+    var t=document.querySelector('.kiosk-clock-time');
+    var UAE_TZ='Asia/Dubai';
+    function uaeTimeParts(){
+      var parts=new Intl.DateTimeFormat('en-US',{timeZone:UAE_TZ,hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(new Date());
+      var pick=function(k){return (parts.find(function(p){return p.type===k;})||{}).value||'';};
+      return {hour:pick('hour'),minute:pick('minute'),pm:/^PM$/i.test(pick('dayPeriod'))};
     }
-    tick(); setInterval(tick, 20000);
+    function tick(){
+      var u=uaeTimeParts();
+      if (t) t.textContent = 'UAE '+u.hour+':'+u.minute+(u.pm?' PM':' AM');
+    }
+    tick(); setInterval(tick, 15000);
   })();
   </script>
 
@@ -1709,5 +1712,6 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
 })();
 })();
 </script>
+<script src="./i18n.js?v=20261210h3"></script>
 </body>
 </html>

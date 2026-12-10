@@ -1,0 +1,3 @@
+/* alt-rtl.css — بديل (أ): جريد الأقسام في الرئيسية يمشي من اليمين للشمال */
+#homeGrid.home-grid{ direction: rtl !important }
+#homeGrid .hg-card, #homeGrid .cat-card{ direction: rtl }

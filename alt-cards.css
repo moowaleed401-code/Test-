@@ -1,0 +1,14 @@
+/* alt-cards.css — بديل (ب): الصورة تاخد الكارت، والاسم والسعر نص عادي بخط أكبر */
+#view-inner .prod-card{
+  display:flex !important; flex-direction:column !important;
+  height:auto !important; padding:0 !important; overflow:hidden;
+}
+#view-inner .prod-card .prod-img-wrap{
+  aspect-ratio:1 / 1 !important; height:auto !important; width:100% !important; margin:0 !important;
+}
+#view-inner .prod-card .prod-img-wrap img,
+#view-inner .prod-card .prod-img{ width:100% !important; height:100% !important; object-fit:cover !important }
+#view-inner .prod-card .prod-body{ padding:10px 12px 12px !important; height:auto !important }
+#view-inner .prod-card .prod-name{ font-size:17px !important; line-height:1.3 !important; -webkit-line-clamp:3 !important }
+#view-inner .prod-card .prod-price-row{ margin-top:4px !important; font-size:16px !important }
+#view-inner .prod-card .prod-price{ font-size:17px !important; font-weight:900 !important }

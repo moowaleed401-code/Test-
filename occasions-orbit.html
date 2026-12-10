@@ -49,10 +49,9 @@ a{color:inherit}
 /* صفحة المناسبات: الهيرو القديم زي ما هو في الموقع */
 .pg-hero{position:relative;width:100%;overflow:hidden;background:linear-gradient(135deg,#ecebea,#dddcda);
   height:clamp(120px,16vh,176px);background:#17484c;z-index:20}
-.pg-hero img{position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;display:block;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.pg-hero img{position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;display:block;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .pg-hero::before{content:"";position:absolute;inset:0;background:url("img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp") center 60%/cover;filter:blur(36px);opacity:.56;transform:scale(1.07)}
-.pg-hero.has-img::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.pg-hero.has-img::after{content:"";position:absolute;inset:0;background:none}
 .pg-hero .pg-copy{display:none}
 
 /* hero */
@@ -265,7 +264,7 @@ body.focus .theater{z-index:45}
   .hero{padding:12px 14px 10px}
   .pg-hero{height:auto;aspect-ratio:2.35/1;min-height:112px;max-height:170px}
   /* الصورة تفضل كاملة من غير قص على أي عرض */
-  .pg-hero img{width:100%;height:100%;object-fit:contain;object-position:center;mask-image:none}
+  .pg-hero img{width:100%;height:100%;object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .chip{min-width:0}
   .subline{font-size:11.5px;max-width:34ch;line-height:1.55}
   .cta{display:none}
@@ -346,6 +345,13 @@ body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
 
 
 html.embed .site-header{display:none!important}
+/* زرار الرجوع فوق الهيرو (absolute عشان مياكلش مساحة الكروت) */
+.pg-hero .inner-back-btn{position:absolute;top:10px;inset-inline-start:10px;z-index:30;display:grid;place-items:center;
+  width:38px;height:38px;border:0;border-radius:12px;background:#fff;color:#123a30;font-size:17px;line-height:1;
+  box-shadow:0 6px 16px rgba(0,0,0,.16);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.pg-hero .inner-back-btn:active{transform:scale(.94)}
+.pg-hero .inner-back-btn:focus-visible{outline:2px solid #8c0f14;outline-offset:2px}
+@media (max-width:500px){.pg-hero .inner-back-btn{top:8px;inset-inline-start:8px;width:34px;height:34px;font-size:15px;border-radius:11px}}
 </style>
 </head>
 <body>
@@ -383,6 +389,7 @@ html.embed .site-header{display:none!important}
 
 
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
+  <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
   <img src="img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp" alt="المناسبات" decoding="async">
 </section>
 
@@ -1726,6 +1733,36 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
   setTimeout(snap, 1500);
   setTimeout(function(){ snap(); S.stop = true; }, 3200);
 })();
+})();
+</script>
+<script>
+/* زرار الرجوع: يرجّع الصفحة الأم للرئيسية من غير ريلود لو ينفع */
+(function(){
+  function back(){
+    try{
+      if (window.parent && window.parent !== window){
+        var h = window.parent.document.querySelector('[data-v="home"]');
+        if (h){ h.click(); return; }
+        window.parent.location.href = './'; return;
+      }
+    }catch(e){}
+    try{
+      var h2 = document.querySelector('[data-v="home"]');
+      if (h2){ h2.click(); return; }
+      location.href = './';
+    }catch(e2){ location.href = './'; }
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.inner-back-btn') : null;
+    if (!t) return;
+    e.preventDefault(); back();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('inner-back-btn')) return;
+    e.preventDefault(); back();
+  });
 })();
 </script>
 <script src="./i18n.js?v=20261210h3"></script>

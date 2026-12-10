@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "purpose": "نسخة احتياطية كاملة لإعدادات صفحة الفروع (siteSettings/hero → pages.branches) — مرجع لو حصل أي مسح أو تعديل غلط",
+    "source": "firestore://anwar-lebanon-test/siteSettings/hero#pages.branches",
+    "firestore_updateTime_utc": "2026-12-07T21:34:10.245878Z",
+    "snapshot_taken_at_utc": "2026-12-10T15:12:06Z",
+    "how_to_restore": "لوحة التحكم → صفحات الموقع → الفروع: أعِد إدخال نفس القيم (الأسماء، المنطقة، التليفون، الصور، روابط الخرائط) من القسم branches تحت. مفيش كتابة تلقائية من الملف ده."
+  },
+  "branches": {
+    "title": "Our Branches",
+    "heroImage": "https://res.cloudinary.com/equ8tj7v/image/upload/v1796663870/nucgugqlyg4qyxw57tf5.jpg",
+    "eyebrow": "— FIND US —",
+    "enabled": true,
+    "sub": "Three locations, one fresh taste. Visit the one closest to you.",
+    "items": [
+      {
+        "area": "دبا",
+        "address": "",
+        "mapUrl": "https://maps.app.goo.gl/GKNfJciwtpbubGek7?g_st=ac",
+        "phone": "092442889",
+        "services": "",
+        "name": "الفرع الرئيسي",
+        "hours": "",
+        "status": "",
+        "image": "https://res.cloudinary.com/equ8tj7v/image/upload/v1796663470/fhgfcq6jwlintohufvrv.jpg",
+        "id": "i0"
+      },
+      {
+        "name": "فرع مربح",
+        "status": "",
+        "image": "https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png",
+        "address": "",
+        "hours": "",
+        "phone": "0527440118",
+        "services": "",
+        "mapUrl": "https://maps.app.goo.gl/xUMfKNcSxCxhcXNx9?g_st=ac",
+        "area": "",
+        "id": "i1"
+      },
+      {
+        "address": "",
+        "id": "i2",
+        "area": "",
+        "status": "",
+        "phone": "0526808029",
+        "hours": "",
+        "services": "",
+        "image": "https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png",
+        "mapUrl": "https://maps.app.goo.gl/bVNuioGiiid4NvuM9",
+        "name": "فرع الرفاعة"
+      }
+    ]
+  }
+}

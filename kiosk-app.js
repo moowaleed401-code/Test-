@@ -2170,7 +2170,64 @@ const PG_ICON = {
   wa: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8c0f14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>',
   bigpin: '<svg class="pg-pin" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8c0f14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="#8c0f14"/></svg>'
 };
-function sitePagesCfg() { return (liveState.heroSettings && liveState.heroSettings.pages) || {}; }
+/* ── كاش محلي لبيانات صفحات الموقع (الفروع/المناسبات/تابعنا) ──
+   نفس فكرة كاش المنيو: الصفحة بتظهر فورًا من آخر نسخة محفوظة، ولو قراءة فايرستور
+   اتأخرت أو فشلت اللينك ما يختفيش والصفحة ما تفضلش فاضية. النسخة المحفوظة بتُستخدم
+   بس قبل ما إعدادات الموقع توصل (heroLoaded=false)؛ أول ما توصل، الحيّة هي المرجع
+   حتى لو الصفحة اتقفلت أو اتمسح محتواها. */
+const __PAGES_CACHE_KEY = 'anwarPagesCacheV1';
+const __PAGES_CACHE_MAX_AGE = 1000 * 60 * 60 * 24 * 14; // أسبوعين زي كاش المنيو
+let __pagesCacheParsed; // undefined = لسه ما اتقرأش من التخزين
+function pagesHaveContent(p) {
+  const r = (p && typeof p === 'object') ? p : {};
+  const has = (x) => Array.isArray(x) && x.length > 0;
+  const b = r.branches || {}, c = r.catering || {}, s = r.social || {};
+  if (has(b.items) || has(c.occasions) || has(c.packages) || has(c.steps) || has(s.gallery)) return true;
+  return !!(b.title || b.sub || b.eyebrow || b.heroImage || c.title || c.sub || c.eyebrow || c.heroImage
+    || s.title || s.sub || s.eyebrow || s.heroImage || c.quoteTitle || c.quoteText || s.contactTitle || s.contactText);
+}
+function pageHasContent(name, p) {
+  const r = p || {};
+  const has = (x) => Array.isArray(x) && x.length > 0;
+  if (name === 'branches') return has(r.items);
+  if (name === 'catering') return has(r.occasions) || has(r.packages) || has(r.steps);
+  if (name === 'social') return has(r.gallery) || r.enabled === true;
+  return true;
+}
+function savePagesSnapshot(pages) {
+  try {
+    if (!pagesHaveContent(pages)) return; // ممنوع نكتب فوق نسخة كويسة بنسخة فاضية
+    localStorage.setItem(__PAGES_CACHE_KEY, JSON.stringify({ v: 1, ts: Date.now(), pages }));
+    __pagesCacheParsed = pages;
+  } catch (e) { /* التخزين ممنوع أو مليان — الصفحة نفسها مش متأثرة */ }
+}
+function loadPagesSnapshot() {
+  if (__pagesCacheParsed !== undefined) return __pagesCacheParsed;
+  __pagesCacheParsed = null;
+  try {
+    const raw = localStorage.getItem(__PAGES_CACHE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || !pagesHaveContent(s.pages)) return null;
+    if (s.ts && (Date.now() - s.ts) > __PAGES_CACHE_MAX_AGE) return null;
+    __pagesCacheParsed = s.pages;
+  } catch (e) { __pagesCacheParsed = null; }
+  return __pagesCacheParsed;
+}
+/* بيانات صفحات الموقع: الحيّة لو وصلت، وإلا آخر نسخة محفوظة */
+function sitePagesCfg() {
+  const live = (liveState.heroSettings && liveState.heroSettings.pages) || {};
+  if (!liveState.heroLoaded) {
+    const cached = loadPagesSnapshot();
+    if (cached) return cached;
+  }
+  return live;
+}
+/* هل عرفنا شكل الصفحات؟ (البيانات وصلت، أو فيه نسخة محفوظة نعرضها) */
+function sitePagesKnown() {
+  if (liveState && liveState.heroLoaded) return true;
+  return !!loadPagesSnapshot();
+}
 /* بانرات الصفحات بقت صور جاهزة فيها اسم الصفحة، وبتتقدم من الريبو (مش من إعدادات الموقع) */
 const PAGE_HERO_ART = {
   branches: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg',
@@ -2187,11 +2244,14 @@ function sitePageCfg(name) {
 function sitePageAvailable(name) {
   const p = sitePageCfg(name);
   if (!p) return false;
+  /* البيانات لسه ما وصلتش ومفيش نسخة محفوظة: اللينك بيفضل ظاهر والصفحة بتعرض
+     حالة تحميل، بدل ما اللينك يختفي من الشريط في أول ثانية. */
+  const known = sitePagesKnown();
   if (name === 'social') return p.enabled === true;
   if (p.enabled === false) return false;
   /* صفحة من غير محتوى متحفظش = مفيش رابط ليها، أحسن من صفحة فاضية على الشاشة. */
-  if (name === 'branches') return (p.items || []).length > 0;
-  if (name === 'catering') return !!((p.occasions || []).length || (p.packages || []).length);
+  if (name === 'branches') return (p.items || []).length > 0 || !known;
+  if (name === 'catering') return !!((p.occasions || []).length || (p.packages || []).length) || !known;
   return true;
 }
 /* أيقونات المنصّات: خطوط ذهبية رفيعة بدل الدواير الملوّنة */
@@ -2526,12 +2586,20 @@ function renderSocialPage(p) {
   return h + '</div>';
 }
 function renderSitePages() {
-  const cfg = sitePagesCfg();
+  /* أحدث نسخة فيها محتوى بتتحفظ محليًا — هي اللي بتظهر لو البيانات اتأخرت بعدين */
+  const livePages = (liveState.heroSettings && liveState.heroSettings.pages) || {};
+  if (pagesHaveContent(livePages)) savePagesSnapshot(livePages);
+  const known = sitePagesKnown();
   const map = { branches: ['pgBranches', renderBranchesPage], catering: ['pgCatering', renderCateringPage], social: ['pgSocial', renderSocialPage] };
   Object.keys(map).forEach(name => {
     const el = document.getElementById(map[name][0]);
     const ok = sitePageAvailable(name);
-    if (el) el.innerHTML = ok ? map[name][1](sitePageCfg(name)) : '';
+    const p = sitePageCfg(name);
+    if (el) {
+      if (ok && pageHasContent(name, p)) el.innerHTML = map[name][1](p);
+      else if (!known) showGridSkeleton(el, 3, { children: true }); // حالة تحميل بدل صفحة فاضية
+      else el.innerHTML = '';
+    }
     const link = document.querySelector(`#siteNav a[data-v="${name}"]`);
     if (link) link.hidden = !ok;
     const view = document.getElementById('view-' + name);

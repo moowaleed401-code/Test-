@@ -641,3 +641,12 @@ html.kiosk-lock input, html.kiosk-lock textarea, html.kiosk-lock [contenteditabl
   #itemSheet .is-desc{font-size:clamp(16px,1.5vw,19px);line-height:1.8;margin-top:14px}
   #itemSheet .is-full{height:54px;font-size:clamp(15px,1.5vw,18px);border-radius:16px}
 }
+
+
+/* ── ٣٠) سطر التعريف سطر واحد في كل المقاسات (١٠ ديسمبر، Moo) ─────────────
+   كان سطر واحد في وضع العرض بس. هنا بنعمّمه: مفيش لف ومفيش قطع في أي عرض،
+   والمقاس بيصغّر تلقائيًا مع عرض الشاشة بالقدر اللي يخلي السطر كله يدخل.
+   الإنجليزي أخد معامل أصغر لأن نصه أطول. الكابشن المتحرك فوقه ما اتلمسش. */
+#page-menu #view-home #homePromoBand .hpb-line{white-space:nowrap!important;max-width:none!important;font-size:min(14.5px,2.1vw)!important}
+#page-menu #view-home #homePromoBand .hpb-line > span{display:inline!important}
+html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line{font-size:min(14.5px,1.7vw)!important}

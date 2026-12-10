@@ -82,8 +82,17 @@
   #homeGrid .hg-card:nth-child(1){grid-column:span 2 !important; grid-row:span 2 !important}
 }
 #homeGrid .hg-card{overflow:hidden}
-#homeGrid .hg-card .hg-img,
-#homeGrid .hg-card img{width:100% !important; height:100% !important; object-fit:cover !important}
+/* الكروت الكبيرة: الصورة تملأ المربع بدل ما تسيب فراغ تحتها */
+@media (min-width:700px){
+  #homeGrid .hg-card:nth-child(1),#homeGrid .hg-card:nth-child(2){display:flex; flex-direction:column}
+  #homeGrid .hg-card:nth-child(1) .hg-media,#homeGrid .hg-card:nth-child(2) .hg-media{flex:1 1 auto; min-height:0; aspect-ratio:auto !important}
+  #homeGrid .hg-card:nth-child(1) .hg-img,#homeGrid .hg-card:nth-child(2) .hg-img{height:100% !important; object-fit:cover !important}
+}
+@media (max-width:699px){
+  #homeGrid .hg-card:nth-child(1){display:flex; flex-direction:column}
+  #homeGrid .hg-card:nth-child(1) .hg-media{flex:1 1 auto; min-height:0; aspect-ratio:auto !important}
+  #homeGrid .hg-card:nth-child(1) .hg-img{height:100% !important; object-fit:cover !important}
+}
 
 /* ═══════════ A1 — شاشة الجذب حيّة ═══════════ */
 #kioskStartOverlay .ks-slide.on{animation:piKsZoom 8s linear both}

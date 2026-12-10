@@ -813,6 +813,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* ── إصلاحات تدقيق 2026-12-10 ── */
 /* نتائج البحث تنساب من اليمين للشمال زي باقي المنيو (الصفحة الرئيسية نفسها مبنية LTR) */
 #homeSearchResults .home-search-grid{direction:rtl}
-/* جملة الشريط تحت الهيرو: الجملتين كانوا ملزوقين في بعض من غير فاصل */
-#homePromoBand .hpb-line > span{unicode-bidi:isolate}
+/* جملة الشريط تحت الهيرو: الجملتين كانوا ملزوقين في بعض من غير فاصل (الترتيب زي ما هو) */
 #homePromoBand .hpb-line > span + span{margin-inline-start:.5em}
+/* وانت بتدور، كروت الأقسام تنساب من اليمين للشمال زي نتائج البحث */
+#view-home.is-searching .home-grid{direction:rtl}

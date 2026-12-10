@@ -317,7 +317,7 @@ body.gridmode .switch{left:0;right:0;transform:none;bottom:0;justify-content:cen
 body.gridmode .switch::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:30px;
   background:linear-gradient(180deg,rgba(251,248,241,0),var(--paper));pointer-events:none}
 body.gridmode .hints{display:none}
-body.gridmode .pg-hero{display:none}
+/* البانر بيفضل ظاهر في الشبكة زي الحلقة */
 body.gridmode .theater{padding-bottom:0}
 
 /* وضع الشبكة: النص تحت الكارت في مساحة ثابتة، مش فوق الغلاف */
@@ -714,7 +714,7 @@ function measure(){
   var arcQ = (location.search.match(/[?&]arc=(\d+)/) || [])[1];
   /* الحلقة الجديدة (كل الكروت + توزيع بطول القوس) على الديسكتوب بس.
      الموبايل 390 بيفضل على المسار القديم بالحرف */
-  S.ringNew = S.W >= 500;
+  S.ringNew = S.W >= 340;   /* الموبايل كمان على الحلقة الجديدة: كل الكروت */
   S.arcN = arcQ ? Math.max(3, Math.min(12, +arcQ))
                 : (S.ringNew ? 12 : (S.W <= 760 ? 4 : (S.W <= 1024 ? 6 : 9)));
   /* على الشاشات الضيقة (521-760) الكروت بتكبر عشان تبان، مش 96px صغيرة */
@@ -793,7 +793,7 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 200 : 165, stageH, S.W, textZoneOf());
+    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 200 : (S.W <= 500 ? 110 : 165), stageH, S.W, textZoneOf());
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
@@ -841,11 +841,12 @@ function placeHead(){
 var ring = { total: 0 };
 /* هندسة الحلقة: نفس المعادلة بتتستخدم في القياس وفي الرسم */
 function ringGeomFor(bw, H, W){
-  var mobile = W <= 760;
-  if (!mobile){
+  var mobile = W <= 760, phone = W <= 500;
+  if (!mobile || (phone && S.ringNew)){
     /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
     var mH2 = bw * 1.327 * .5 + 16, mW2 = bw * .52 + 12;
-    var topC2 = 4, botC2 = 164;
+    /* الموبايل: نفس القطع الناقص، بس بهامش علوي للهيدر وسفلي للتوجل */
+    var topC2 = phone ? 56 : 4, botC2 = phone ? 92 : 164;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
     var b2 = Math.max(70, (boxB2 - boxT2) / 2 - 10);

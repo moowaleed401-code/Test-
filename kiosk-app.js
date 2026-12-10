@@ -2346,6 +2346,9 @@ const PG_CLOCK = '<svg class="bclock" viewBox="0 0 24 24" fill="none" stroke="#a
 const PG_NAV = '<svg viewBox="0 0 24 24" fill="none" stroke="#8c0f14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2.5-7.5L3 11z"/></svg>';
 const PG_WA_W = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>';
 const PG_PH_W = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+/* أرقام واتساب للفروع اللي رقمها في اللوحة أرضي: بنعرض رقم الواتساب ونفتح عليه،
+   واللوحة زي ما هي. دبا رقمه الأرضي 092442889 وواتسابه 0507082056 (Moo، ١٠ ديسمبر) */
+const BRANCH_WA_NUMBER = { '092442889': '0507082056' };
 /* رقم الفرع في زرار: الموبايل بيفتح واتساب على +971، والأرضي (زي ٠٩...) بيفتح
    اتصال لأن واتساب مش بيشتغل على الخطوط الأرضية. */
 function branchPhoneLink(p) {
@@ -2380,10 +2383,12 @@ function branchCardHtml(b, feat, multi) {
     : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
   const nm = b.area ? `${b.name} - ${b.area}` : b.name;
-  const tel = branchPhoneLink(b.phone);
+  const phoneDigits = String(b.phone || '').replace(/[^0-9]/g, '');
+  const shownPhone = BRANCH_WA_NUMBER[phoneDigits] || b.phone;
+  const tel = branchPhoneLink(shownPhone);
   const isWa = tel.indexOf('https://wa.me/') === 0;
   const phoneBtn = tel
-    ? `<a class="pg-bwa" href="${escapeHtml(tel)}"${isWa ? ' target="_blank" rel="noopener noreferrer"' : ''}>${isWa ? PG_WA_W : PG_PH_W}<span dir="ltr">${escapeHtml(b.phone)}</span></a>`
+    ? `<a class="pg-bwa" href="${escapeHtml(tel)}"${isWa ? ' target="_blank" rel="noopener noreferrer"' : ''}>${isWa ? PG_WA_W : PG_PH_W}<span dir="ltr">${escapeHtml(shownPhone)}</span></a>`
     : '';
   const chip = hours ? `<div class="pg-bhrs">${PG_CLOCK}<span class="lbl">${L2('every day', 'يوميًا')}</span><strong dir="auto">${escapeHtml(hours)}</strong></div>` : '';
   return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap pg-bphoto">${photo}${tag}</div>

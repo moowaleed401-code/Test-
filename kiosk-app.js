@@ -2418,14 +2418,31 @@ function renderBranchesPage(p) {
   const items = p.items || [];
   /* مفيش سطر «٣ فروع» تحت الهيرو ومفيش بانر في آخر الصفحة: البانر كان نفس صورة
      الهيرو فمش بيضيف حاجة، والمساحة اللي كانوا واخدينها بقت للكروت (١٠ ديسمبر، Moo) */
-  return pgHero(p) + `<div class="pg-wrap">
+  const html = pgHero(p) + `<div class="pg-wrap">
     ${items.length ? branchCardHtml(items[0], true, items.length > 1) : ''}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => branchCardHtml(b, false, false)).join('')}</div>` : ''}
   </div>`;
-  startBranchStateTick();
   /* الصور مش كلها بنفس الشكل: اللي صورته بالعرض (دبا ومربح) بنخلي الصورة فوق
      بعرض الكارت والتفاصيل تحتها، واللي صورته طولية (الرفاعة) تفضل الصورة جنب
-     النص. القرار من مقاس الصورة نفسها مش من اسمها. */
-  requestAnimationFrame(() => markBranchPhotoLayout());
+     النص. القرار من مقاس الصورة نفسها مش من اسمها.
+     (كانت السطور دي بعد return فماكانتش بتتنفذ خالص، والـ onload اللي في القالب
+     الـ CSP بيمنعه — فالكروت كانت بتطلع «صورة جنب النص» لحد ما حد يلمسها.) */
+  requestAnimationFrame(() => { markBranchPhotoLayout(); watchBranchPhotoLayout(); });
+  startBranchStateTick();
+  return html;
+}
+/* حارس دائم لصفحة الفروع: أي صورة تخلص تحميل أو أي إعادة رسم للكروت بتعيد تمييز
+   الترتيب. بيمشي على childList بس (والتمييز بيغيّر كلاس = attribute) فمستحيل
+   يشغّل نفسه في لوب. */
+let branchPhotoObserver = null;
+function watchBranchPhotoLayout() {
+  const scope = document.getElementById('pgBranches');
+  if (!scope || scope.dataset.pgPhotoWatch === '1') return;
+  scope.dataset.pgPhotoWatch = '1';
+  const rerun = () => requestAnimationFrame(() => markBranchPhotoLayout());
+  scope.addEventListener('load', rerun, true);
+  if (branchPhotoObserver) branchPhotoObserver.disconnect();
+  branchPhotoObserver = new MutationObserver(rerun);
+  branchPhotoObserver.observe(scope, { childList: true, subtree: true });
 }
 function markBranchPhotoLayout() {
   const scope = document.getElementById('pgBranches');

@@ -1,6 +1,6 @@
 /* ==============================================================
    bot-drag.js - the chat button follows the finger and tucks to the edge
-   (10 Dec, Moo) - v3.1, no MutationObserver.
+   (10 Dec, Moo) - v3.2, no MutationObserver.
 
    v1 hung the page: a MutationObserver watched the button's attributes,
    applyState() wrote style.transform, that write fired the observer, and the
@@ -18,23 +18,25 @@
 
    - Pointer drag moves the button; a plain tap still opens the chat.
    - The button never leaves the viewport.
-   - Released near an edge it snaps to that edge and tucks, leaving a 20px
-     sliver showing.
+   - Released near an edge it snaps to that edge and tucks, leaving a 28px
+     sliver with a chevron pointing into the page, so it reads as a handle.
    - A tap on a tucked button brings it back; the next tap opens the chat.
-   - Position and tuck state live in localStorage as fractions of the
-     viewport, so they survive reload and re-install.
+   - Only the dragged position is saved (fractions of the viewport). The
+     tucked state is never persisted: every page load starts with the button
+     fully in the page, at the saved spot or the default one.
    ============================================================== */
 (function () {
   'use strict';
 
   var KEY = 'anwarBotPos.v1';
-  var SLIVER = 20;      /* how much of the button stays visible when tucked */
+  var SLIVER = 28;      /* how much of the button stays visible when tucked */
   var EDGE_ZONE = 72;   /* released this close to an edge -> snap + tuck */
   var MOVE = 6;         /* px of travel before a press becomes a drag */
   var MARGIN = 4;
 
   var btn = null;
-  var st = { nx: null, ny: null, tuck: null };
+  var st = { nx: null, ny: null };   /* position only: tuck is never persisted */
+  var tuckSide = null;               /* in-memory only, cleared on every load */
   var drag = null, suppressClick = false;
   var tx = 0, ty = 0;
   var baseL = 0, baseT = 0;
@@ -50,12 +52,34 @@
       if (!o) return;
       if (typeof o.nx === 'number' && isFinite(o.nx)) st.nx = o.nx;
       if (typeof o.ny === 'number' && isFinite(o.ny)) st.ny = o.ny;
-      if (o.tuck === 'left' || o.tuck === 'right') st.tuck = o.tuck;
     } catch (e) {}
+    tuckSide = null;   /* a reload always starts with the button in the page */
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ nx: st.nx, ny: st.ny })); } catch (e) {}
   }
+
+  /* a chevron on the visible sliver, pointing into the page, so a tucked
+     button reads as a handle you pull back */
+  var chev = null;
+  function chevron(side) {
+    if (!chev || chev.parentNode !== btn) {
+      chev = document.createElement('span');
+      chev.className = 'bd-chev';
+      chev.setAttribute('aria-hidden', 'true');
+      var c = chev.style;
+      c.position = 'absolute'; c.top = '50%'; c.width = '0'; c.height = '0';
+      c.transform = 'translateY(-50%)'; c.pointerEvents = 'none';
+      btn.appendChild(chev);
+    }
+    var s2 = chev.style;
+    s2.display = 'block';
+    s2.left = ''; s2.right = ''; s2.borderLeft = ''; s2.borderRight = '';
+    s2.borderTop = '6px solid transparent'; s2.borderBottom = '6px solid transparent';
+    if (side === 'left') { s2.right = '9px'; s2.borderLeft = '8px solid #fff'; }
+    else { s2.left = '9px'; s2.borderRight = '8px solid #fff'; }
+  }
+  function hideChevron() { if (chev) chev.style.display = 'none'; }
 
   function setT(x, y) {
     tx = x; ty = y;
@@ -89,27 +113,30 @@
       if (tries < 6) setTimeout(function () { applyState(tries + 1); }, 400);
       return;
     }
-    if (st.nx === null && st.tuck === null) { btn.style.transition = prev; return; }
+    if (st.nx === null && tuckSide === null) { btn.style.transition = prev; return; }
     var w = b.w, h = b.h;
     var cy = (st.ny === null ? vh() - h / 2 - 18 : st.ny * vh());
     var top = clampTop(cy - h / 2, h);
     var left;
-    if (st.tuck === 'left') {
+    if (tuckSide === 'left') {
       left = SLIVER - w;
       btn.classList.add('is-tucked');
       btn.setAttribute('data-tuck', 'left');
-    } else if (st.tuck === 'right') {
+      chevron('left');
+    } else if (tuckSide === 'right') {
       left = vw() - SLIVER;
       btn.classList.add('is-tucked');
       btn.setAttribute('data-tuck', 'right');
+      chevron('right');
     } else {
       btn.classList.remove('is-tucked');
       btn.removeAttribute('data-tuck');
+      hideChevron();
       left = clamp(st.nx * vw() - w / 2, MARGIN, vw() - w - MARGIN);
     }
     place(left, top);
     btn.style.transition = prev;
-    dbg.apply = { w: w, h: h, tuck: st.tuck, targetLeft: +left.toFixed(1), targetTop: +top.toFixed(1),
+    dbg.apply = { w: w, h: h, tuck: tuckSide, targetLeft: +left.toFixed(1), targetTop: +top.toFixed(1),
       baseL: +baseL.toFixed(1), baseT: +baseT.toFixed(1), tx: +tx.toFixed(1), ty: +ty.toFixed(1),
       vw: vw(), vh: vh() };
   }
@@ -162,7 +189,7 @@
     var tuck = null;
     if (left <= EDGE_ZONE) tuck = 'left';
     else if (vw() - (left + w) <= EDGE_ZONE) tuck = 'right';
-    st.tuck = tuck;
+    tuckSide = tuck;
     st.nx = clamp(cx / vw(), 0, 1);
     st.ny = clamp(cy / vh(), 0, 1);
     save();
@@ -176,14 +203,14 @@
      button must only un-tuck it */
   function onClick(e) {
     if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
-    if (!st.tuck) return;
+    if (!tuckSide) return;
     e.stopPropagation(); e.preventDefault();
-    var side = st.tuck;
+    var side = tuckSide;
+    tuckSide = null;
     var prev = btn.style.transition;
     btn.style.transition = 'none';
     var b = measureBase();
     btn.style.transition = prev;
-    st.tuck = null;
     st.nx = (side === 'left')
       ? clamp((12 + b.w / 2) / vw(), 0, 1)
       : clamp((vw() - 12 - b.w / 2) / vw(), 0, 1);

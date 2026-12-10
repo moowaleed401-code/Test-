@@ -575,7 +575,11 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
    والإجمالي ٢٦px أقل، فالشريط بيبان كامل فوق الطية على شاشة الفرع.
    الموبايل (أقل من ٧٠٠px) والوضع الرأسي زي ما هم بالحرف. */
 @media (min-width:700px) and (orientation:landscape){
-  #page-menu #view-home #homePromoBand{flex:0 0 auto!important;padding-top:6px!important;padding-bottom:11px!important;gap:4px!important;min-height:0!important}
+  #page-menu #view-home #homePromoBand{flex:0 0 auto!important;padding-top:0!important;padding-bottom:11px!important;gap:0!important;min-height:0!important}
+  /* plate caption: its own block, split from the description line beneath it,
+     so it can be sized up on its own without touching the hero or the row */
+  #page-menu #view-home #homePromoBand .hpb-stack{margin:0 0 8px!important}
+  #page-menu #view-home #homePromoBand .hpb-title{font-size:clamp(30px,5.6vw,58px)!important;line-height:1.32!important}
   #page-menu #view-home #homePromoBand .hpb-line{font-size:14.5px!important;line-height:1.45!important;max-width:860px!important;margin:0!important}
   #page-menu #view-home #homePromoBand .hpb-line > span{display:block}
   #page-menu #view-home .hb-bar{padding-top:6px!important}

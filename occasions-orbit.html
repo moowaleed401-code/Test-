@@ -638,7 +638,7 @@ function ringFitBW(bw0, k, stageH, W){
       while (lo < hi){ var m = (lo + hi) >> 1; if (tab[m] < L) lo = m + 1; else hi = m; }
       return lo / NT;
     }
-    var cellW = bw * (cl + 1.327 * sl), cellH = bw * (1.327 * cl + sl);
+    var cellW = bw * (cl + 1.327 * sl) + 7, cellH = bw * (1.327 * cl + sl) + 7;
     for (var ph = 0; ph < 10; ph++){
       var bx = [];
       for (var si = 0; si < k; si++){

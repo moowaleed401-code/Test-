@@ -5,7 +5,7 @@
 
 /* ─────────── شارة النسخة التجريبية ─────────── */
 .pi-badge{
-  position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:2147483000;
+  position:fixed; top:60px; left:8px; z-index:2147483000;
   display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 12px;
   border-radius:999px; background:#B8830A; color:#fff;
   font:800 11px/1 'Cairo','Tajawal',system-ui,sans-serif; letter-spacing:.04em;

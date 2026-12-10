@@ -617,3 +617,22 @@ html.kiosk-lock input, html.kiosk-lock textarea, html.kiosk-lock [contenteditabl
 @keyframes hbMoreNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
 @keyframes hbMoreNudgeR{0%,100%{transform:rotate(180deg) translateX(0)}50%{transform:rotate(180deg) translateX(-4px)}}
 @media (prefers-reduced-motion: reduce){#hbMore .hbm-arrow{animation:none!important}}
+
+
+/* ── ٢٩) كارت الصنف الكبير على الكشك (١٠ ديسمبر، Moo) ─────────────────────
+   الزبون بيقرب من الشاشة عشان يقرأ، فالكارت على التابلت بيتحوّل لكارت كبير
+   في النص: صورة أطول، اسم وسعر أكبر، ووصف مقروء من مسافة، وزرار ✕ واضح
+   في الركن للإغلاق. الموبايل (أقل من ٧٠٠px) زي ما هو. */
+@media (min-width:700px) and (orientation:landscape){
+  #itemSheet .is-panel{max-width:760px;max-height:90vh;border-radius:26px}
+  #itemSheet .is-grab{display:none}
+  #itemSheet .is-x{position:absolute;top:14px;left:14px;z-index:5;width:46px;height:46px;border-radius:50%;
+    border:0;background:rgba(12,20,15,.62);color:#fff;font-size:20px;font-weight:700;line-height:1;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  #itemSheet .is-media{height:clamp(240px,40vh,340px)}
+  #itemSheet .is-body{padding:24px 28px 26px}
+  #itemSheet .is-name{font-size:clamp(26px,2.9vw,34px);line-height:1.3}
+  #itemSheet .is-price-item{font-size:clamp(17px,1.7vw,21px);padding:9px 15px;border-radius:12px}
+  #itemSheet .is-desc{font-size:clamp(16px,1.5vw,19px);line-height:1.8;margin-top:14px}
+  #itemSheet .is-full{height:54px;font-size:clamp(15px,1.5vw,18px);border-radius:16px}
+}

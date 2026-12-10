@@ -605,9 +605,10 @@ html.kiosk-lock input, html.kiosk-lock textarea, html.kiosk-lock [contenteditabl
 /* السهم: بيقعد على الحرف اللي فيه أقسام مخفية، بيتحرك حركة صغيرة ناحية
    الأقسام المخفية. pointer-events:none عشان ما ياخدش لمسة من الشيب. */
 #homeBar{position:relative}
-#hbMore{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
-  background:rgba(4,69,51,.92);color:#fff;display:none;align-items:center;justify-content:center;
-  font-size:16px;line-height:1;pointer-events:none;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+#hbMore{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
+  background:var(--ds-red,#8c0f14);color:#fff;display:none;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700;line-height:1;pointer-events:none;z-index:3;
+  box-shadow:0 6px 16px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.85)}
 #hbMore.is-on{display:flex}
 #hbMore[data-side="right"]{right:0}
 #hbMore[data-side="left"]{left:0}

@@ -1183,7 +1183,7 @@ window.kioskSoftReset = kioskSoftReset;
     const side = hiddenRight ? 'right' : (hiddenLeft ? 'left' : '');
     if (!side) { more.classList.remove('is-on'); more.removeAttribute('data-side'); return; }
     more.setAttribute('data-side', side);
-    more.style.left = (side === 'right' ? (br.right - barR.left - 30) : (br.left - barR.left + 4)) + 'px';
+    more.style.left = (side === 'right' ? (br.right - barR.left - 44) : (br.left - barR.left + 4)) + 'px';
     more.classList.add('is-on');
   }
   function schedule() { if (queued) return; queued = true; requestAnimationFrame(update); }

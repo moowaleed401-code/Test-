@@ -150,6 +150,8 @@ body.focus .theater{z-index:45}
   transition:transform .72s cubic-bezier(.42,0,.19,1);will-change:transform;
   border-radius:5px 2px 2px 5px;backface-visibility:hidden}
 .book.isopen .front{transform:translateZ(calc(var(--d) / 2)) rotateY(180deg)}
+/* صفحة المحتوى مستحيل تبان قبل ما الغلاف يعدّي 95 درجة: بتظهر بعد 380ms بفيد 120ms */
+.book.isopen .page1{opacity:1;visibility:visible;transition:opacity .12s linear .38s,visibility 0s linear .38s}
 .cv{position:absolute;inset:0;border-radius:5px 2px 2px 5px;overflow:hidden;background-color:var(--cc);
   transform:translateZ(.6px);box-shadow:0 0 0 1px rgba(18,58,48,.10) inset;backface-visibility:hidden}
 .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -178,7 +180,7 @@ body.focus .theater{z-index:45}
 .inside .isub{font-size:calc(var(--w) * .036);letter-spacing:.22em;color:#a8926a}
 .inside .iname{font-family:"El Messiri",serif;font-weight:700;font-size:calc(var(--w) * .055);
   color:#123a30;opacity:.88;line-height:1.25;margin-top:calc(var(--w) * .015)}
-.page1{width:calc(var(--w) * .985);height:calc(var(--h) * .985);margin-left:calc(var(--w) * -.4925);margin-top:calc(var(--h) * -.4925);
+.page1{opacity:0;visibility:hidden;transition:none;width:calc(var(--w) * .985);height:calc(var(--h) * .985);margin-left:calc(var(--w) * -.4925);margin-top:calc(var(--h) * -.4925);
   transform:translateZ(calc(var(--d) / 2 - 1.5px));background:#fbf7ee;border-radius:4px 1px 1px 4px;
   padding:calc(var(--w) * .09) calc(var(--w) * .075);overflow:hidden;color:#2a2721;
   box-shadow:inset -14px 0 26px -18px rgba(0,0,0,.55),inset 1px 0 0 rgba(0,0,0,.05);
@@ -840,16 +842,16 @@ function ringGeomFor(bw, H, W){
   if (!mobile){
     /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
     var mH2 = bw * 1.327 * .5 + 16, mW2 = bw * .52 + 12;
-    var topC2 = 4, botC2 = 118;
+    var topC2 = 4, botC2 = 164;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
-    var b2 = Math.max(70, (boxB2 - boxT2) / 2);
+    var b2 = Math.max(70, (boxB2 - boxT2) / 2 - 10);
     var a2 = Math.max(70, W / 2 - mW2 - 6);
     return { cx: W / 2, cy: cy2, a: a2, b: b2, r: 0, seg: [], ellipse: true, total: 0 };
   }
   var BH2 = bw * 1.327, hy = BH2 * .58;
   /* الحلقة بتتمدد على المسرح كله: الكتب أكبر والفراغ في النص بيتظبط من نفس الحساب */
-  var topC = mobile ? 58 : 10, botC = mobile ? 76 : 64;
+  var topC = mobile ? 58 : 10, botC = mobile ? (S.ringNew ? 112 : 76) : 64;
   var cy = (topC + (H - botC)) / 2;
   var b = Math.max(50, (H - topC - botC - BH2) / 2);
   var a = Math.max(50, (W - bw - 16) / 2);
@@ -902,7 +904,7 @@ function ringFit2(fwTarget, stageH, W, copyBox){
         var X = g.cx + g.a * Math.cos(te), Y = g.cy + g.b * Math.sin(te);
         var sinT = Math.sin(te), q = Math.pow((sinT + 1) / 2, 2.6);
         var sc = (backW + (fw - backW) * q) / bw;
-        var w = bw * sc, h = bh * sc, rz = 15 * (X - g.cx) / Math.max(1, g.a) * Math.PI / 180;
+        var w = bw * sc, h = bh * sc, rz = 8 * (X - g.cx) / Math.max(1, g.a) * Math.PI / 180;
         var cc = Math.abs(Math.cos(rz)), ss = Math.abs(Math.sin(rz));
         var aw = w * cc + h * ss + 8, ah = w * ss + h * cc + 8;
         if (X - aw / 2 < 6 || X + aw / 2 > W - 6 || Y - ah / 2 < 2) return false;
@@ -1036,7 +1038,7 @@ function computeTargets(){
     var sinT = clamp((pos.y - ring.cy) / Math.max(1, ring.b || 1), -1, 1);
     var far = (1 - sinT) / 2;
     var rz = b.tilt + Math.sin(S.t * .5 + j) * 2.2;
-    if (S.ringNew) rz = 15 * (pos.x - ring.cx) / Math.max(1, ring.a || 1);
+    if (S.ringNew) rz = 8 * (pos.x - ring.cx) / Math.max(1, ring.a || 1);
     var s = 1, z = 0, open = 0;
     if (S.ringNew){
       var frontW = S.BW, backW = S.BW * .585;
@@ -1083,7 +1085,7 @@ function computeTargets(){
     if (S.ringNew) t.o = Math.min(t.o, 1 - .22 * far);
     if (slot >= arcK) t.o = 0;
     t.rz = rz; t.open = open;
-    t.rx = S.ringNew ? -9 * far : (S.my - .5) * -16;
+    t.rx = S.ringNew ? -4 * far : (S.my - .5) * -16;
     t.ry = S.ringNew ? 0 : (S.mx - .5) * 22;
   }
 }

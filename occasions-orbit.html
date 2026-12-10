@@ -40,23 +40,6 @@ a{color:inherit}
 .wordmark{font-family:"El Messiri",serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:0;display:block;color:var(--ink)}
 .wordmark span{display:block}
 .wordmark .wm2{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.14em;margin-top:3px}
-.shelf-btn{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 15px;
-  border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
-  font-size:12.5px;font-weight:600;transition:transform .3s var(--spring),background .3s var(--out)}
-.shelf-btn:hover{background:#fff}
-.shelf-btn.bump{animation:bump .5s var(--spring)}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-.shelf-n{font-variant-numeric:tabular-nums;color:var(--mute)}
-.shelf-panel{position:absolute;left:auto;right:26px;top:calc(100% + 6px);width:250px;padding:12px;background:rgba(255,255,255,.99);
-  border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 60px -30px rgba(18,58,48,.55);z-index:70;
-  opacity:0;transform:translateY(-6px) scale(.985);pointer-events:none;transition:opacity .26s var(--out),transform .26s var(--out)}
-.shelf-panel.on{opacity:1;transform:none;pointer-events:auto}
-.shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.shelf-item{position:relative;aspect-ratio:1/1.327;border-radius:2px 4px 4px 2px;background-size:cover;background-position:center;
-  box-shadow:inset 0 0 0 1px rgba(18,58,48,.12),0 4px 10px -6px rgba(18,58,48,.6);transition:transform .3s var(--spring)}
-.shelf-item:hover{transform:translateY(-3px) rotate(-2deg)}
-.shelf-empty{font-size:12px;color:var(--mute);padding:6px 4px}
-.shelf-head{font-size:10.5px;letter-spacing:.12em;color:var(--mute);margin:0 0 10px 2px}
 
 /* صفحة المناسبات: الهيرو القديم زي ما هو في الموقع */
 .pg-hero{position:relative;width:100%;overflow:hidden;background:linear-gradient(135deg,#ecebea,#dddcda);
@@ -265,8 +248,6 @@ body.focus .theater{z-index:45}
   body.focus .fnav button{width:56px;height:56px;box-shadow:0 14px 30px -18px rgba(18,58,48,.9)}
   body.focus .fnav svg{width:20px;height:20px}
 }
-.flyer{position:fixed;z-index:95;pointer-events:none;background-size:cover;background-position:center;
-  border-radius:2px 4px 4px 2px;box-shadow:0 20px 40px -20px rgba(18,58,48,.8)}
 
 /* index list */
 /* (قسم القايمة اتشال: العرض بقى حلقة وشبكة بس) */
@@ -276,7 +257,6 @@ body.focus .theater{z-index:45}
   .counter,.hints{display:none}
   .wordmark{font-size:20px}
   .wordmark .wm2{font-size:11.5px}
-  .shelf-btn{height:31px;padding:0 12px;font-size:12px}
   .hero{padding:12px 14px 10px}
   .pg-hero{height:auto;aspect-ratio:2.35/1;min-height:112px;max-height:170px}
   /* الصورة تفضل كاملة من غير قص على أي عرض */
@@ -352,11 +332,6 @@ body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
 <header class="topbar">
   <div class="counter">٩ كتب · ٣ فروع</div>
   <div class="brand"><div class="wordmark"><span>أنوار لبنان</span><span class="wm2">المناسبات</span></div></div>
-  <button class="shelf-btn" id="shelfBtn" aria-haspopup="true" aria-expanded="false">مفضلتي <span class="shelf-n" id="shelfN">0</span></button>
-  <div class="shelf-panel" id="shelfPanel">
-    <p class="shelf-head">الكتب اللي حفظتها</p>
-    <div class="shelf-grid" id="shelfGrid"></div>
-  </div>
 </header>
 
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
@@ -396,7 +371,6 @@ body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
   <ul class="p-rows" id="pRows"></ul>
   <div class="p-actions">
     <a class="btn btn-dark" id="pMenu" href="./">شوف المنيو كامل</a>
-    <button class="btn btn-ghost" id="pShelf">احفظها</button>
   </div>
 </aside>
 
@@ -537,7 +511,6 @@ var S = {
   phase: 0, phaseV: 0,
   layout: "orbit", focus: -1, hover: -1,
   q: "", cats: [],
-  shelf: (function(){ try{ var v = JSON.parse(localStorage.getItem("anwar-occ-shelf") || "[]"); return Array.isArray(v) ? v.filter(function(i){ return typeof i === "number" && i >= 0 && i < BOOKS.length; }) : []; }catch(e){ return []; } })(),
   drag: null, pointerDown: false, stacked: false,
   intro: 0, ready: false
 };
@@ -1456,7 +1429,6 @@ window.addEventListener("wheel", function(e){
 var panel = document.getElementById("panel");
 var closeBtn = document.getElementById("close");
 var fnav = document.getElementById("fnav");
-var shelfBtnPanel = document.getElementById("pShelf");
 var openTimer = 0, closeTimer = 0;
 
 function fillPanel(d){
@@ -1492,7 +1464,6 @@ function openBook(i){
   document.body.classList.add("focus", "noanim");
   measure();
   fillPanel(b.data);
-  syncShelfBtn();
   panel.classList.add("on");
   closeBtn.classList.add("on");
   fnav.classList.add("on");
@@ -1562,91 +1533,10 @@ function step(dir){
   S.panelContentH = 0;
   if (panel) panel.style.top = "";
   fillPanel(b.data);
-  syncShelfBtn();
   panel.classList.add("on");
   S.hover = -1;
   openTimer = setTimeout(function(){ if (S.focus === nxt) b.node.classList.add("isopen"); }, 760);
 }
-
-/* ------------------------------------------------------------------ shelf */
-var shelfEl = document.getElementById("shelfBtn");
-var shelfPanel = document.getElementById("shelfPanel");
-var shelfGrid = document.getElementById("shelfGrid");
-var shelfN = document.getElementById("shelfN");
-
-function renderShelf(){
-  shelfN.textContent = S.shelf.length;
-  if (!S.shelf.length){
-    shelfGrid.innerHTML = '<p class="shelf-empty">لسه فاضي. افتح كتاب ودوس «احفظها».</p>';
-    return;
-  }
-  shelfGrid.innerHTML = "";
-  S.shelf.forEach(function(i){
-    var b = books[i];
-    var d = document.createElement("button");
-    d.className = "shelf-item";
-    d.title = b.data.title;
-    d.style.backgroundColor = b.data.c[0];
-    d.style.backgroundImage = "url(" + img(b.data.cover, 200) + ")";
-    d.addEventListener("click", function(){
-      shelfPanel.classList.remove("on");
-      shelfEl.setAttribute("aria-expanded", "false");
-      openBook(i);
-    });
-    shelfGrid.appendChild(d);
-  });
-}
-function syncShelfBtn(){
-  if (S.focus < 0) return;
-  var on = S.shelf.indexOf(S.focus) > -1;
-  shelfBtnPanel.textContent = on ? "محفوظة ✓" : "احفظها";
-  shelfBtnPanel.classList.toggle("saved", on);
-}
-function flyToShelf(b){
-  var r = b.node.getBoundingClientRect();
-  var t = shelfEl.getBoundingClientRect();
-  var w = Math.min(r.width, 170), h = w * 1.327;
-  var f = document.createElement("div");
-  f.className = "flyer";
-  f.style.width = w + "px"; f.style.height = h + "px";
-  f.style.left = (r.left + r.width / 2 - w / 2) + "px";
-  f.style.top = (r.top + r.height / 2 - h / 2) + "px";
-  f.style.backgroundColor = b.data.c[0];
-  f.style.backgroundImage = "url(" + img(b.data.cover, 300) + ")";
-  document.body.appendChild(f);
-  var dx = (t.left + t.width / 2) - (r.left + r.width / 2);
-  var dy = (t.top + t.height / 2) - (r.top + r.height / 2);
-  var a = f.animate([
-    { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 },
-    { transform: "translate(" + (dx * .5) + "px," + (dy * .5 - 90) + "px) rotate(-18deg) scale(.42)", opacity: 1, offset: .58 },
-    { transform: "translate(" + dx + "px," + dy + "px) rotate(-42deg) scale(.08)", opacity: 0 }
-  ], { duration: 900, easing: "cubic-bezier(.4,0,.5,1)" });
-  a.onfinish = function(){ f.remove(); };
-}
-function saveShelf(){
-  try{ localStorage.setItem("anwar-occ-shelf", JSON.stringify(S.shelf)); }catch(e){}
-}
-shelfBtnPanel.addEventListener("click", function(){
-  if (S.focus < 0) return;
-  var i = S.focus;
-  if (S.shelf.indexOf(i) > -1){
-    S.shelf.splice(S.shelf.indexOf(i), 1);
-    saveShelf();
-    syncShelfBtn(); renderShelf();
-    return;
-  }
-  S.shelf.push(i);
-  flyToShelf(books[i]);
-  shelfEl.classList.add("bump");
-  setTimeout(function(){ shelfEl.classList.remove("bump"); }, 520);
-  saveShelf();
-  syncShelfBtn();
-  renderShelf();
-});
-shelfEl.addEventListener("click", function(){
-  var on = shelfPanel.classList.toggle("on");
-  shelfEl.setAttribute("aria-expanded", on ? "true" : "false");
-});
 
 /* ------------------------------------------------------------------ focus */
 closeBtn.addEventListener("click", closeBook);
@@ -1663,13 +1553,6 @@ document.addEventListener("pointerdown", function(e){
   if (t === stageEl || t.classList.contains("hero") || t.tagName === "H1" || t.closest(".hero")) closeBook();
 });
 
-/* ------------------------------------------------------- close on outside */
-document.addEventListener("pointerdown", function(e){
-  if (!e.target.closest(".shelf-btn") && !e.target.closest(".shelf-panel")){
-    shelfPanel.classList.remove("on");
-    shelfEl.setAttribute("aria-expanded", "false");
-  }
-});
 
 /* ------------------------------------------------------------------ chips */
 var chipsEl = document.getElementById("chips");
@@ -1734,7 +1617,6 @@ window.addEventListener("resize", function(){
 /* ------------------------------------------------------------------- boot */
 buildBooks();
 measure();
-renderShelf();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); });
 setTimeout(function(){ measure(); }, 900);
 setTimeout(function(){ measure(); }, 2400);

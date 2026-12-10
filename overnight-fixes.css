@@ -665,32 +665,117 @@ html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line{font-size:min(14.
 }
 
 
-/* ── ٣١) صفحة الفروع: الساعات والخريطة جوه الكارت نفسه (١٠ ديسمبر، Moo) ──
-   التقسيمة زي ما هي بالحرف: الصورة على جنب والاسم والهاتف والأزرار على الجنب
-   التاني. اللي اتضاف جوه نفس الكارت: الساعات بخط كبير، وخريطة صغيرة، والأزرار
-   بقت أصغر عشان تاخد مكانها. مفيش كارت جديد ومفيش تغيير في الهيرو. */
-#pgBranches .pg-binfo{padding:20px 22px 22px}
-#pgBranches .pg-binfo h3{font-size:clamp(20px,2.1vw,26px)}
-#pgBranches .pg-brow{margin-bottom:7px}
+/* ── ٣١) صفحة الفروع: كارت الفرع (١٠ ديسمبر، Moo) ──
+   الصورة جنب عمود النص، الاسم كامل مع المنطقة، ساعات العمل في شريحة جنب الاسم
+   على الديسك وسطر لوحدها على الموبايل، خريطة صغيرة، ورقم الفرع في زرار أحمر
+   بيفتح واتساب. على الموبايل نفس تقسيمة الديسك: الرئيسي فوق والفرعين جنبه تحته.
+   مفيش أي تغيير في الهيرو ولا في باقي الصفحات. */
+#pgBranches .pg-feat,#pgBranches .pg-bcard{
+  display:grid;direction:ltr;padding:0;overflow:hidden;border-radius:18px;border:1px solid #efe6d8;background:#fff;
+  box-shadow:0 1px 2px rgba(28,43,39,.05),0 10px 26px rgba(28,43,39,.06);
+  grid-template-columns:52% 1fr;grid-template-areas:"photo head" "photo map" "photo btns";grid-template-rows:auto 1fr auto}
+#pgBranches .pg-feat{margin:0 0 22px}
+#pgBranches .pg-bgrid.pg-bgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:22px!important;width:100%!important;max-width:none!important;margin:0!important}
+/* الكارتين الصغيرين: جريد مش flex — ستايل قديم كان بيخليهم عمود */
+#pgBranches .pg-bgrid > .pg-bcard{display:grid!important;flex-direction:row!important;width:auto!important;margin:0!important;min-width:0!important}
 
-/* الساعات: بلوك صغير بخط كبير */
-#pgBranches .pg-bhrs{margin:12px 0 0;background:#fbf7f0;border:1px solid #efe6d8;border-radius:12px;padding:9px 14px}
-#pgBranches .pg-bhrs .lbl{display:block;font:500 11px var(--ds-font-ui);color:#8a7a63;margin:0 0 2px}
-#pgBranches .pg-bhrs strong{font:700 clamp(19px,2.1vw,25px)/1.25 var(--ds-font-ui);color:#3a2314;letter-spacing:.01em}
+/* الصورة: عمود كامل الارتفاع على جنب */
+#pgBranches .pg-bphoto{grid-area:photo;position:relative;background:#f1ece4;overflow:hidden}
+#pgBranches .pg-feat .pg-bphoto,#pgBranches .pg-bgrid .pg-bphoto{
+  min-height:0!important;max-height:none!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
+#pgBranches .pg-bphoto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* عمود النص */
+#pgBranches .pg-bhead{grid-area:head;padding:18px 20px 0;min-width:0;direction:rtl;text-align:right}
+html[lang="en"] #pgBranches .pg-bhead{direction:ltr;text-align:left}
+#pgBranches .pg-bhead .pg-bst{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--ds-font-ui);padding:4px 10px;border-radius:999px;margin:0}
+#pgBranches .pg-bhead .pg-bst::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+#pgBranches .pg-btop{display:flex;align-items:center;gap:14px;margin:8px 0 2px;min-width:0;flex-wrap:wrap}
+#pgBranches .pg-btop h3{margin:0;min-width:0;text-align:inherit;unicode-bidi:plaintext;
+  font:600 clamp(20px,2.1vw,26px)/1.15 var(--ds-font-display);color:var(--ds-green)}
+#pgBranches .pg-bhead .pg-brow{margin:6px 0 0;font:400 14px/1.45 var(--ds-font-ui);gap:9px}
+
+/* شريحة ساعات العمل */
+#pgBranches .pg-bhrs{display:flex;align-items:center;gap:9px;margin:0;min-width:0;
+  background:#fbf7f0;border:1px solid #efe6d8;border-radius:12px;padding:7px 11px;direction:rtl}
+html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
+#pgBranches .pg-bhrs .lbl{font:500 10.5px var(--ds-font-ui);color:#8a7a63;padding-inline-start:9px;
+  border-inline-start:1px solid #e7dbc9;white-space:nowrap}
+#pgBranches .pg-bhrs strong{font:700 17px/1.2 var(--ds-font-ui);color:#3a2314;letter-spacing:.01em;white-space:nowrap}
+#pgBranches .pg-bhrs .bclock{width:15px;height:15px;flex:none}
+#pgBranches .pg-btop .pg-bhrs{flex:none}
+#pgBranches .pg-bhrs-m{display:none}
+
+/* رقم الفرع: زرار أحمر بلون الموقع، بيفتح واتساب */
+#pgBranches .pg-bwa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;
+  margin:12px 0 0;border-radius:11px;background:var(--ds-red);color:#fff;text-decoration:none;
+  font:600 15px var(--ds-font-ui);letter-spacing:.01em;box-shadow:0 4px 10px rgba(140,15,20,.28)}
+#pgBranches .pg-bwa svg{width:17px;height:17px;flex:none}
+#pgBranches .pg-bwa:active{transform:scale(.98)}
 
 /* خريطة صغيرة جوه الكارت: للعرض بس، اللمس بيروح للصفحة فمفيش سحب بالغلط */
-#pgBranches .pg-bmapmini{position:relative;margin:12px 0 0;height:clamp(118px,13vh,150px);border-radius:12px;overflow:hidden;background:#e8e8e4;box-shadow:inset 0 0 0 1px #e2e0dc}
+#pgBranches .pg-bmapmini{grid-area:map;position:relative;margin:14px 20px 0;height:clamp(140px,17vh,180px);
+  border-radius:14px;overflow:hidden;background:#e8e8e4;box-shadow:inset 0 0 0 1px #e6e2da}
 #pgBranches .pg-bmapmini iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
 
-/* الأزرار أصغر عشان تاخد مكانها جوه الكارت */
-#pgBranches .pg-bbt{margin-top:12px;gap:8px}
-#pgBranches .pg-bbt a{height:34px;padding:0 16px;border-radius:9px;font:600 13px var(--ds-font-ui)}
-#pgBranches .pg-bgrid .pg-bbt a{height:34px}
+/* الأزرار */
+#pgBranches .pg-bbt{grid-area:btns;margin:14px 20px 20px;display:flex;gap:10px}
+#pgBranches .pg-bbt a{flex:1 1 0;height:40px;padding:0 14px;border-radius:10px;font:600 14px var(--ds-font-ui);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+#pgBranches .pg-bbt a svg{width:15px;height:15px;flex:none}
+#pgBranches .pg-bbt .s{background:#fff;color:var(--ds-red);border:1.5px solid var(--ds-red);box-shadow:none}
+
+/* الكارتين الصغيرين: خط أصغر عشان كل حاجة تدخل من غير قص */
+#pgBranches .pg-bgrid .pg-bhead{padding:12px 12px 0}
+#pgBranches .pg-bgrid .pg-bhead .pg-bst{font-size:9.5px;padding:3px 8px;gap:5px}
+#pgBranches .pg-bgrid .pg-bhead .pg-bst::before{width:5px;height:5px}
+#pgBranches .pg-bgrid .pg-btop{gap:9px;margin:6px 0 2px}
+#pgBranches .pg-bgrid .pg-btop h3{font-size:15px}
+#pgBranches .pg-bgrid .pg-bhrs{padding:5px 9px;gap:7px}
+#pgBranches .pg-bgrid .pg-bhrs .lbl{display:none}
+#pgBranches .pg-bgrid .pg-bhrs strong{font-size:15px}
+#pgBranches .pg-bgrid .pg-bhrs .bclock{width:13px;height:13px}
+#pgBranches .pg-bgrid .pg-bhead .pg-brow{font-size:11.5px;gap:6px;margin-top:4px}
+#pgBranches .pg-bgrid .pg-bwa{margin-top:9px;height:36px;font-size:13px;gap:6px;border-radius:9px}
+#pgBranches .pg-bgrid .pg-bwa svg{width:14px;height:14px}
+#pgBranches .pg-bgrid .pg-bmapmini{margin:10px 12px 0;height:clamp(120px,14vh,150px);border-radius:11px}
+#pgBranches .pg-bgrid .pg-bbt{margin:10px 12px 12px;gap:8px}
+#pgBranches .pg-bgrid .pg-bbt a{height:34px;font-size:12px;gap:5px;border-radius:9px}
+#pgBranches .pg-bgrid .pg-bbt a svg{width:12px;height:12px}
+
+@media (max-width:1099px){
+  #pgBranches .pg-bbt a{font-size:13px}
+}
+
+/* الموبايل: الرئيسي فوق بعرض الصفحة والفرعين جنبه تحته، وجوه الكارت الصورة جنب النص */
 @media (max-width:699px){
-  /* على الموبايل الكارتين تحت الرئيسي بيقفوا تحت بعض بعرض الصفحة:
-     جنب بعض عرض الكارت ١٧٣px والساعات كانت بتتكسّر على ٣ سطور
-     والخريطة تبقى شريحة ١٢٩px. تحت بعض الساعات تفضل ٢١px زي الرئيسي. */
-  #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important;gap:14px!important}
-  #pgBranches .pg-bhrs strong{font-size:21px}
-  #pgBranches .pg-bmapmini{height:130px}
+  #pgBranches .pg-feat,#pgBranches .pg-bcard{grid-template-columns:44% 1fr;
+    grid-template-areas:"photo head" "hrs hrs" "map map" "btns btns";grid-template-rows:auto auto auto auto}
+  #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  #pgBranches .pg-bhead{padding:12px 12px 0}
+  #pgBranches .pg-btop{flex-direction:column;align-items:flex-start;gap:5px;margin:6px 0 0}
+  #pgBranches .pg-btop h3{font-size:19px}
+  #pgBranches .pg-btop .pg-bhrs{display:none}
+  #pgBranches .pg-bhrs-m{display:flex;grid-area:hrs;justify-self:end;max-width:calc(100% - 24px);
+    margin:8px 12px 0;padding:4px 9px;gap:6px}
+  #pgBranches .pg-bhrs-m strong{font-size:13.5px}
+  #pgBranches .pg-bhrs-m .bclock{width:11px;height:11px}
+  #pgBranches .pg-bwa{margin-top:10px;height:40px;font-size:13.5px}
+  #pgBranches .pg-bmapmini{margin:10px 12px 0;height:118px;border-radius:11px}
+  #pgBranches .pg-bbt{margin:10px 12px 12px;gap:8px}
+  #pgBranches .pg-bbt a{height:36px;font-size:12.5px}
+  /* الكارتين الصغيرين */
+  #pgBranches .pg-bgrid .pg-bhead{padding:10px 10px 0}
+  #pgBranches .pg-bgrid .pg-bhead .pg-bst{font-size:9px;padding:3px 7px;gap:4px}
+  #pgBranches .pg-bgrid .pg-btop{margin:4px 0 0}
+  #pgBranches .pg-bgrid .pg-btop h3{font-size:14.5px}
+  #pgBranches .pg-bgrid .pg-bhrs-m{margin:7px 10px 0;padding:3px 7px;gap:4px;max-width:calc(100% - 20px)}
+  #pgBranches .pg-bgrid .pg-bhrs-m strong{font-size:11.5px}
+  #pgBranches .pg-bgrid .pg-bhrs-m .bclock{width:9px;height:9px}
+  #pgBranches .pg-bgrid .pg-bwa{margin-top:8px;height:32px;font-size:11px;gap:4px;border-radius:8px}
+  #pgBranches .pg-bgrid .pg-bwa svg{width:11px;height:11px}
+  #pgBranches .pg-bgrid .pg-bmapmini{margin:8px 10px 0;height:86px;border-radius:10px}
+  #pgBranches .pg-bgrid .pg-bbt{margin:8px 10px 10px;gap:6px}
+  #pgBranches .pg-bgrid .pg-bbt a{height:30px;font-size:10.5px;gap:4px;border-radius:8px}
+  #pgBranches .pg-bgrid .pg-bbt a svg{width:10px;height:10px}
 }

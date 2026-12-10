@@ -2341,6 +2341,23 @@ function branchPhoto(b) {
 /* كارت الفرع زي ما هو: الصورة على جنب، والاسم والهاتف والأزرار على الجنب التاني.
    اللي اتضاف جوه نفس الكارت: الساعات بخط كبير، وخريطة صغيرة، والأزرار بقت أصغر
    عشان تاخد مكانها. أي حقل فاضي في اللوحة بيتشال من الكارت خالص. */
+/* أيقونات الكارت الجديد: ساعة للشريحة، سهم للاتجاهات، وواتساب أبيض جوه الزرار الأحمر */
+const PG_CLOCK = '<svg class="bclock" viewBox="0 0 24 24" fill="none" stroke="#a8703f" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+const PG_NAV = '<svg viewBox="0 0 24 24" fill="none" stroke="#8c0f14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2.5-7.5L3 11z"/></svg>';
+const PG_WA_W = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>';
+const PG_PH_W = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+/* رقم الفرع في زرار: الموبايل بيفتح واتساب على +971، والأرضي (زي ٠٩...) بيفتح
+   اتصال لأن واتساب مش بيشتغل على الخطوط الأرضية. */
+function branchPhoneLink(p) {
+  let d = String(p || '').replace(/[^0-9]/g, '');
+  if (d.indexOf('971') === 0) d = d.slice(3);
+  d = d.replace(/^0+/, '');
+  if (!d) return '';
+  const intl = '971' + d;
+  return /^5[0-9]{8}$/.test(d) ? 'https://wa.me/' + intl : 'tel:+' + intl;
+}
+/* كارت الفرع: الصورة على جنب، وعمود النص فيه الحالة والاسم (مع المنطقة) وساعات
+   العمل في شريحة وخريطة صغيرة، والرقم بقى زرار أحمر. أي حقل فاضي مش بيظهر. */
 function branchCardHtml(b, feat, multi) {
   const cid = branchCidDec(branchMapCid(b));
   const hours = branchHours(b);
@@ -2360,14 +2377,24 @@ function branchCardHtml(b, feat, multi) {
   const map = cid
     ? `<div class="pg-bmapmini"><iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(b.name || '')}"></iframe></div>`
     : '';
-  return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap">${photo}${tag}</div>
-      <div class="pg-binfo">${st}<h3 dir="auto">${escapeHtml(b.name)}</h3>${b.area ? `<p class="pg-bsub" dir="auto">${escapeHtml(b.area)}</p>` : ''}
-      ${b.address ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(b.address)}</span></p>` : ''}
-      ${b.phone ? `<p class="pg-brow">${PG_ICON.ph}<span dir="ltr">${escapeHtml(b.phone)}</span></p>` : ''}
-      ${hours ? `<div class="pg-bhrs"><span class="lbl">${L2('Opening hours · every day', 'ساعات العمل · يوميًا')}</span><strong dir="auto">${escapeHtml(hours)}</strong></div>` : ''}
-      ${sv.length ? `<div class="pg-bsv">${sv.map(x => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : ''}
+  /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
+  const nm = b.area ? `${b.name} - ${b.area}` : b.name;
+  const tel = branchPhoneLink(b.phone);
+  const isWa = tel.indexOf('https://wa.me/') === 0;
+  const phoneBtn = tel
+    ? `<a class="pg-bwa" href="${escapeHtml(tel)}"${isWa ? ' target="_blank" rel="noopener noreferrer"' : ''}>${isWa ? PG_WA_W : PG_PH_W}<span dir="ltr">${escapeHtml(b.phone)}</span></a>`
+    : '';
+  const chip = hours ? `<div class="pg-bhrs">${PG_CLOCK}<span class="lbl">${L2('every day', 'يوميًا')}</span><strong dir="auto">${escapeHtml(hours)}</strong></div>` : '';
+  return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap pg-bphoto">${photo}${tag}</div>
+      <div class="pg-bhead">${st}
+        <div class="pg-btop"><h3 dir="auto">${escapeHtml(nm)}</h3>${chip}</div>
+        ${b.address ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(b.address)}</span></p>` : ''}
+        ${phoneBtn}
+      </div>
+      ${chip.replace('class="pg-bhrs"', 'class="pg-bhrs pg-bhrs-m"').replace(/<span class="lbl">[^<]*<\/span>/, '')}
       ${map}
-      ${(b.mapUrl || b.phone) ? `<div class="pg-bbt">${b.mapUrl ? `<a class="p" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">${L2('Get directions', 'الاتجاهات')}</a>` : ''}${b.phone ? `<a class="s" href="tel:${escapeHtml(b.phone)}">${L2('Call', 'اتصل')}</a>` : ''}</div>` : ''}</div></article>`;
+      ${b.mapUrl ? `<div class="pg-bbt"><a class="s" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">${PG_NAV}<span>${L2('Get directions', 'الاتجاهات')}</span></a></div>` : ''}
+      </article>`;
 }
 function renderBranchesPage(p) {
   p = pageHeroCopy('branches', p);

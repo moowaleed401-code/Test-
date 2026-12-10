@@ -9,6 +9,7 @@
     card.style.removeProperty('--ry');
     card.style.removeProperty('--ty');
     card.style.removeProperty('--sc');
+    card.style.removeProperty('transform');
   }
   function resetAll() {
     document.querySelectorAll(SEL + '.is-3d').forEach(reset);
@@ -21,10 +22,15 @@
     var b = card.getBoundingClientRect();
     var px = (e.clientX - b.left) / b.width - 0.5;
     var py = (e.clientY - b.top) / b.height - 0.5;
-    card.style.setProperty('--ry', (px * MAX * 2).toFixed(2) + 'deg');
-    card.style.setProperty('--rx', (-py * MAX * 2).toFixed(2) + 'deg');
+    var ry = (px * MAX * 2).toFixed(2);
+    var rx = (-py * MAX * 2).toFixed(2);
+    card.style.setProperty('--ry', ry + 'deg');
+    card.style.setProperty('--rx', rx + 'deg');
     card.style.setProperty('--ty', '-10px');
     card.style.setProperty('--sc', '1.045');
+    card.style.setProperty('transform',
+      'perspective(820px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-10px) scale(1.045)',
+      'important');
     card.classList.add('is-3d');
   }, { passive: true });
   document.addEventListener('pointerout', function (e) {

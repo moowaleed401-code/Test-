@@ -1,0 +1,51 @@
+/* ══════════════════════════════════════════════════════════════
+   owner-picks-20261210.css
+   الحاجتين اللي المالك اعتمدهم من معاينة V2، وبس:
+   ١) شاشة البداية (A1)   ٢) عدّاد نتايج البحث (B5)
+   ما فيهاش أي لمس للهيرو، ولا الأسعار، ولا التخطيط الإنجليزي، ولا لوحة التحكم.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ─────────── ١) شاشة البداية ─────────── */
+#kioskStartOverlay .ks-slide.on{ animation:piKsZoom 12s linear both !important }
+@keyframes piKsZoom{ from{ transform:scale(1.02) } to{ transform:scale(1.22) } }
+
+#kioskStartOverlay .ks-progress{
+  position:absolute; left:0; right:0; bottom:0; height:6px !important; z-index:3;
+  background:rgba(255,255,255,.18) !important; pointer-events:none;
+}
+#kioskStartOverlay .ks-progress i{
+  display:block; height:100%;
+  background:linear-gradient(90deg,#C79A2E,#F3E7C6,#E4C55A) !important;
+  transform:scaleX(0); transform-origin:right center;
+  animation:piKsBar 6s linear infinite;
+}
+@keyframes piKsBar{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
+
+#kioskStartOverlay .kiosk-start-title{
+  font-size:clamp(30px,4vw,44px) !important;
+  background:linear-gradient(180deg,#FFF6DA,#E4C55A 55%,#B8830A) !important;
+  -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));
+}
+#kioskStartOverlay .kiosk-start-btn{
+  background:linear-gradient(135deg,#E4C55A,#C79A2E) !important; color:#2A1B05 !important; font-weight:900 !important;
+  box-shadow:0 16px 36px rgba(228,197,90,.42) !important;
+}
+#kioskStartOverlay .ks-hint{ color:#F3E7C6 !important; font-weight:800 !important; animation:piPulse 2.4s cubic-bezier(.22,.61,.36,1) infinite }
+@keyframes piPulse{ 0%,100%{ opacity:.62 } 50%{ opacity:1 } }
+
+@media (prefers-reduced-motion: reduce){
+  #kioskStartOverlay .ks-slide.on{ animation:none !important }
+  #kioskStartOverlay .ks-hint{ animation:none !important }
+  #kioskStartOverlay .ks-progress{ display:none !important }
+}
+
+/* ─────────── ٢) عدّاد نتايج البحث ─────────── */
+.pi-count{
+  display:flex; align-items:center; gap:8px;
+  max-width:1000px; margin:0 auto; padding:4px 16px 2px;
+  font:700 13.5px 'Tajawal','Cairo',sans-serif; color:#3d5c4b;
+  opacity:0; translate:0 -4px; transition:opacity .18s ease, translate .18s ease;
+}
+.pi-count.is-on{ opacity:1; translate:0 0 }
+.pi-count b{ color:#0A3626; font-weight:900 }

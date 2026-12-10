@@ -334,7 +334,14 @@ body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
    بدل ما يفضل ثابت فوق الأغلفة */
 @media (max-width:500px){
   body.orbitmode:not(.gridmode) .switch{position:static;left:auto;right:auto;bottom:auto;
-    transform:none;margin:10px auto 18px;justify-content:center}
+    transform:none;margin:6px auto 10px;justify-content:center}
+  /* الشيبس سطر واحد بسكرول أفقي: بتوفّر سطر كامل للحلقة */
+  .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none;
+    padding:0 12px 2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;scroll-snap-align:start}
+  /* الهيرو أقصر شوية على الموبايل عشان الحلقة تكسب الطول */
+  .pg-hero{aspect-ratio:2.72/1;max-height:146px;min-height:104px}
 }
 
 
@@ -705,7 +712,7 @@ function measure(){
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
     if (S.W <= 500){
       var swEl0 = document.querySelector(".switch");
-      var swH0 = swEl0 ? Math.round(swEl0.offsetHeight + 28) : 70;
+      var swH0 = swEl0 ? Math.round(swEl0.offsetHeight + 16) : 60;
       var top0 = Math.round(theaterEl.getBoundingClientRect().top);
       stageH = Math.round(clamp(vh - top0 - swH0, 360, 2400));
     }
@@ -729,7 +736,7 @@ function measure(){
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (S.W <= 500){
       var swEl = document.querySelector(".switch");
-      var swH = swEl ? Math.round(swEl.offsetHeight + 28) : 70;
+      var swH = swEl ? Math.round(swEl.offsetHeight + 16) : 60;
       theaterEl.style.height = (stageH + swH) + "px";
     }
   }
@@ -875,7 +882,7 @@ function ringGeomFor(bw, H, W){
     /* الموبايل: هامش جانبي أضيق عشان القطع الناقص ياخد عرض الشاشة */
     /* هامش بيحسب الصندوق بعد الدوران (الكارت على الجنب بيتلف 8 درجات) */
     var mH2 = bw * 1.327 * .5 + 8, mW2 = phone ? bw * .34 + 8 : bw * .46 + 10;
-    var topC2 = 6, botC2 = phone ? 6 : 82;
+    var topC2 = 2, botC2 = phone ? 2 : 82;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
     var b2 = Math.max(70, (boxB2 - boxT2) / 2 - 10);

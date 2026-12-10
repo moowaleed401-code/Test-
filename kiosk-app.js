@@ -1084,6 +1084,62 @@ window.goHome = goHome;
   window.addEventListener('load', fresh);
 })();
 
+/* ── ريست تلقائي عند السكون (١٠ ديسمبر، Moo) ──────────────────────────────
+   الزبون بيسيب الشاشة واقفة على قسم أو صفحة داخلية أو نازل في الصفحة، فبعد
+   دقيقة من غير أي لمس الموقع يرجع للرئيسية، من فوق، والهيرو يبدأ من أول طبق.
+   مفيش MutationObserver ومفيش أي لوب: مؤقت واحد بيتعاد ضبطه مع كل لمسة
+   (pointerdown / keydown / wheel)، فمفيش حاجة تقدر تعلّق التاب.
+   زر الشات مش بنلمسه خالص: مكانه المحفوظ وتخبّيه على الحرف زي ما هما. لو
+   الشات مفتوح وقت الريست بنقفله بزرار الإغلاق بتاعه نفسه. */
+(function kioskIdleReset() {
+  const IDLE_MS = 60 * 1000;
+  const ACTIVITY = ['pointerdown', 'keydown', 'wheel'];
+  let timer = null;
+
+  /* أول طبق: صفّر أنيميشنات الهيرو وسطر الكابشن واسم البراند لنفس اللحظة —
+     كلهم ٣٠ ثانية وبيبدأوا من الحالة الأولى، فالريست بيساويهم من جديد. */
+  function restartHero() {
+    const els = document.querySelectorAll('#menuHero .hero-state, #view-home .home-promo-band .hpb-state, .site-header .brand .bt-name > .bn');
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      if (!el.getAnimations) continue;
+      const anims = el.getAnimations();
+      for (let j = 0; j < anims.length; j++) {
+        try { anims[j].currentTime = 0; } catch (err) {}
+      }
+    }
+  }
+
+  function closeChatIfOpen() {
+    const panel = document.getElementById('anwarBotPanel');
+    if (!panel || !panel.classList.contains('is-open')) return;
+    const closeBtn = panel.querySelector('.anwar-bot-close');
+    if (closeBtn) closeBtn.click();
+  }
+
+  function onIdle() {
+    timer = null;
+    try {
+      closeChatIfOpen();
+      safeInvoke(goHome);   // بيرجّع الرئيسية من أي قسم أو صفحة داخلية وبيرجّع السكرول لفوق
+      restartHero();
+    } catch (err) { /* الريست عمره ما يكسر الصفحة */ }
+    arm();
+  }
+
+  function arm() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(onIdle, IDLE_MS);
+  }
+
+  ACTIVITY.forEach(function (evt) {
+    document.addEventListener(evt, arm, { passive: true, capture: true });
+  });
+  window.addEventListener('pageshow', arm);
+  arm();
+  window.__kioskIdle = { ms: IDLE_MS, arm: arm, isArmed: function () { return !!timer; } };
+})();
+
 /* ══════════════════════════════════════
    صفحة تفاصيل الصنف
 ══════════════════════════════════════ */

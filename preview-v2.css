@@ -186,6 +186,7 @@
   color:#F6EBCB !important; background:linear-gradient(135deg,#0A3626,#14573a);
   padding:7px 12px; border-radius:10px; line-height:1.35;
   box-shadow:0 8px 18px rgba(10,54,38,.20);
+  white-space:normal !important; overflow:visible !important; text-overflow:clip !important; max-width:100%;
 }
 .prod-card .prod-img-wrap{
   border:2px solid rgba(199,154,46,.55) !important;

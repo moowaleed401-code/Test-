@@ -2381,7 +2381,10 @@ function branchCardHtml(b, feat, multi) {
   /* الخريطة الصغيرة للفرجة بس: الإطار نفسه مالوش لمس (pointer-events:none)، والكارت
      كله لينك على صفحة المكان الحقيقية في جوجل. كده لو حد داس على «خرائط Google»
      جوه الإطار مش هيطلع لصفحة الإيمبد اللي جوجل بترفضها. */
-  const mapFrame = `<iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(b.name || '')}"></iframe>`;
+  /* sandbox من غير allow-top-navigation: إطار جوجل عمره ما يقدر يودّي الصفحة كلها
+     لصفحة الإمبيد (كان بيحصل على الموبايل: الصفحة تفتح ثانية وبعدها تقفز لصفحة
+     «The Google Maps Embed API must be used in an iframe»). */
+  const mapFrame = `<iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" title="${escapeHtml(b.name || '')}"></iframe>`;
   const map = cid
     ? (b.mapUrl
       ? `<a class="pg-bmapmini" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(b.name || '')}">${mapFrame}</a>`

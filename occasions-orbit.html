@@ -891,6 +891,8 @@ function measure(){
     theaterEl.style.marginTop = (-toolsH) + "px";
     S.mtLast = -toolsH;
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
+    /* المسرح يبقى طويل كفاية للحلقة كلها + الزرار تحتها — السكرول مسموح */
+    if (S.W > 500) stageH = Math.max(stageH, S.W >= 1200 ? 880 : 800);
     /* الديسكتوب: المسرح يبقى طويل كفاية للحلقة الدايرية بالكتب، والصفحة تسكرول لو الشاشة قصيرة */
     /* المسرح ياخد المتاح في الشاشة — الحلقة المضموّمة بتدخل كلها من غير سكرول */
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
@@ -920,7 +922,7 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = tTopPre - mtPrev + S.mtLast;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr > 0 && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (vw <= 500){
       var swH = swHM ? (swHM + 16) : 60;
@@ -1020,18 +1022,9 @@ function measure(){
     if (S.focus < 0){
       /* عرض الكتاب من الهندسة مباشرة: دايرة بنصف قطر ياخد المسرح، و٩ كتب بزاوية
          متساوية على المحيط — الوتر بين كتابين لازم يعدّي عرض الكتاب + هامش */
-      var hbW = document.getElementById("headblock");
-      var topCW = headTopOffset() + (hbW ? hbW.offsetHeight : 0) + 14, botCW = 16;
-      var availR = (stageH - topCW - botCW) / 2;
-      var targetW = S.W >= 1200 ? 300 : (S.W <= 500 ? 150 : 200);
-      var geomW = (0.684 * (availR - 10)) / (1.15 + 0.684 * 0.663);
-      S.BW = Math.max(40, Math.min(targetW, geomW));
-      /* الموبايل: الحلقة صغيرة والكتب بتلمس بعض، فالتصغير لازم ياخد ارتفاع الكتاب في الحسبان */
-      if (S.W <= 760){
-        var rr = Math.min(S.W / 2 - S.BW / 2 - 18, availR - S.BW * 0.664 - 10);
-        var maxW = (0.684 * Math.max(40, rr)) / 1.30;
-        S.BW = Math.max(30, Math.min(S.BW, maxW));
-      }
+      /* مقاس الكتاب ثابت ومفصول عن نصف القطر: الكتاب ١٤٥px على الديسكتوب،
+         ونصف القطر هو اللي بيتحدد من عدد الكتب والفراغ بينها */
+      S.BW = S.W >= 1200 ? 145 : (S.W >= 761 ? 130 : (S.W >= 421 ? 104 : 92));
     }
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
@@ -1109,8 +1102,10 @@ function ringGeomFor(bw, H, W){
     /* دايرة حقيقية: نفس نصف القطر أفقي ورأسي، ومركز واحد */
     /* الحلقة مضموّمة: المسافة بين كل كتاب واللي جنبه ١٣px بس، فالقطر ينزل
        والحفرة تبقى صغيرة — إكليل كتب مش دونات فاضي */
-    var chord = bw + 13;
-    var R2 = Math.max(60, Math.min(W / 2 - mW2 - 6, (boxB2 - boxT2) / 2 - mH2, chord / 0.684));
+    /* نصف القطر من عدد الكتب والفراغ بس: ٩ كتب، فراغ ٢٢px، وتر = ٢R sin(π/9) */
+    var nB = 9, gapB = bw >= 120 ? 22 : 14;
+    var R2 = Math.max(70, (bw + gapB) / (2 * Math.sin(Math.PI / nB)));
+    cy2 = topC2 + mH2 + R2;
     return { cx: W / 2, cy: cy2, a: R2, b: R2, r: 0, seg: [], ellipse: true, total: 0 };
   }
   var BH2 = bw * 1.327, hy = BH2 * .58;

@@ -255,9 +255,15 @@ body.focus .theater{z-index:45}
 .fnav svg{width:15px;height:15px}
 /* ديسكتوب: السهمين تحت الشيت وبحجم أكبر زي الموبايل */
 @media (min-width:761px){
-  body.focus .fnav{left:50%;right:auto;top:var(--fnavTopD,72vh);bottom:auto;transform:translateX(-50%);
-    flex-direction:row;gap:14px}
-  body.focus .fnav button{width:56px;height:56px;box-shadow:0 14px 30px -18px rgba(18,58,48,.9)}
+  /* الأسهم على جنبين الكتاب، في نص الارتفاع بـclamp عشان مايلمسوش الهيدر ولا الفوتر */
+  body.focus .fnav{left:0;right:0;top:0;bottom:0;transform:none;display:block;padding:0;
+    pointer-events:none;background:none;border:0;box-shadow:none}
+  body.focus .fnav button{position:fixed;width:56px;height:56px;pointer-events:auto;
+    top:clamp(104px,50vh,calc(100vh - 104px));transform:translateY(-50%);
+    box-shadow:0 14px 30px -18px rgba(18,58,48,.9)}
+  body.focus .fnav button:hover{transform:translateY(-50%) scale(1.06)}
+  body.focus #prev{left:clamp(10px,1.5vw,30px)}
+  body.focus #next{right:calc(min(44vw,640px) + 5.5%)}
   body.focus .fnav svg{width:20px;height:20px}
 }
 

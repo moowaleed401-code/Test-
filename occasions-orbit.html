@@ -388,10 +388,20 @@ html.embed .site-header{display:none!important}
 @media (max-width:500px){.pg-hero .inner-back-btn{top:8px;inset-inline-start:8px;width:34px;height:34px;font-size:15px;border-radius:11px}}
 </style>
 <style id="occasions-hero-svg-css">
-#pgHero.pg-hero{height:clamp(176px,calc(100vw / 3.4),760px)!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important;background:#123a30!important;overflow:hidden!important;display:block!important}
+#pgHero.pg-hero{height:clamp(230px,calc(100vw / 4),420px)!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important;background:#123a30!important;overflow:hidden!important;display:block!important}
 #pgHero .hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;max-height:none!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 #pgHero .hero-media svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
 #pgHero::before{display:none!important}
+/* الموبايل: الرسمة فوق والعنوان تحتها في مساحة مخصّصة */
+#pgHero .pg-hero-title{display:none}
+@media (max-width:760px){
+  #pgHero.pg-hero{height:calc(100vw / 3.404 + 94px)!important}
+  #pgHero svg .ttl{display:none}
+  #pgHero .pg-hero-title{display:block;position:absolute;left:0;right:0;top:calc(100vw / 3.404 + 8px);
+    margin:0;text-align:center;font-family:"El Messiri",serif;font-weight:700;
+    font-size:clamp(27px,8.6vw,42px);line-height:1.12;color:#f4d98a;letter-spacing:.01em}
+  html[lang="en"] #pgHero .pg-hero-title{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+}
 /* الإنجليزية: خط الموقع اللاتيني بدل الخط العربي */
 html[lang="en"] #pgHero .ttl text{font-family:"Playfair Display",Georgia,serif!important;font-size:132px!important;letter-spacing:.005em}
 html[lang="en"] .p-title,html[lang="en"] .headblock h1.head,html[lang="en"] .page1 .pt,html[lang="en"] .cov .ct,html[lang="en"] .inside .iname{font-family:"Playfair Display",Georgia,serif!important}
@@ -433,7 +443,7 @@ html[lang="en"] .p-title,html[lang="en"] .headblock h1.head,html[lang="en"] .pag
 
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
   <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
-  <div class="hero-media"><svg viewBox="0 0 1600 470" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+  <div class="hero-media"><svg viewBox="0 0 1600 470" preserveAspectRatio="xMidYMin meet" style="position:absolute;inset:0;width:100%;height:100%;display:block">
 <rect width="1600" height="470" fill="#123a30"/>
 <g class="s"><g fill="#0c2b24" opacity=".5">
   <path d="M1596,6 c-64,18 -110,84 -88,158 c56,-28 92,-92 88,-158z"/>
@@ -523,9 +533,9 @@ html[lang="en"] .p-title,html[lang="en"] .headblock h1.head,html[lang="en"] .pag
   <text x="1312" y="204" font-size="136" text-anchor="middle">المناسبات</text>
 </g><path d="M1200,234 q150,34 296,-6" fill="none" stroke="#f4d98a" stroke-width="5.5" stroke-linecap="round" opacity=".95"/></g></g>
 </g>
-<style>@media (max-width:520px){.s{transform:translate(800px,235px) scale(.56) translate(-800px,-235px)}.ttl{transform:translate(-512px,0)}}</style>
 </svg>
 </div>
+<h1 class="pg-hero-title">المناسبات</h1>
 </section>
 
 <main class="hero" id="hero">
@@ -1000,7 +1010,7 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 300 : (S.W <= 500 ? 160 : 240), stageH, S.W, headCopyBox);
+    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 220 : (S.W <= 500 ? 150 : 190), stageH, S.W, null);
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
@@ -1050,7 +1060,7 @@ function placeHead(){
   var hr = document.getElementById("hero").getBoundingClientRect();
   var sr = stage.getBoundingClientRect();
   var hh = headBlock.offsetHeight;
-  var y = (sr.top - hr.top) + ring.cy - hh / 2;
+  var y = (sr.top - hr.top) + 2;
   headBlock.style.transform = "translate3d(0," + Math.round(y) + "px,0)";
 }
 
@@ -1059,16 +1069,16 @@ var ring = { total: 0 };
 /* هندسة الحلقة: نفس المعادلة بتتستخدم في القياس وفي الرسم */
 function ringGeomFor(bw, H, W){
   var mobile = W <= 760, phone = W <= 500;
-  if (!mobile || (phone && S.ringNew)){
-    /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
-    /* الموبايل: هامش جانبي أضيق عشان القطع الناقص ياخد عرض الشاشة */
-    /* هامش بيحسب الصندوق بعد الدوران (الكارت على الجنب بيتلف 8 درجات) */
-    var mH2 = bw * 1.327 * .5 + 8, mW2 = phone ? bw * .34 + 8 : bw * .46 + 10;
-    var topC2 = 2, botC2 = phone ? 2 : (84 + Math.max(0, bw - 160) * 0.13);
+  if (true){
+    /* حلقة واحدة على قطع ناقص: العنوان فوقها بره الحلقة، والكتب بتاخد عرض المسرح كله */
+    var hbEl = document.getElementById("headblock");
+    var headH = hbEl ? hbEl.offsetHeight : 0;
+    var mH2 = bw * 1.327 * .5 + 10, mW2 = bw * .5 + 12;
+    var topC2 = headH + 16, botC2 = 20;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
-    var b2 = Math.max(70, (boxB2 - boxT2) / 2 - 10);
-    var a2 = Math.max(70, W / 2 - mW2 - 6);
+    var b2 = Math.max(46, (boxB2 - boxT2) / 2);
+    var a2 = Math.max(60, W / 2 - mW2 - 6);
     return { cx: W / 2, cy: cy2, a: a2, b: b2, r: 0, seg: [], ellipse: true, total: 0 };
   }
   var BH2 = bw * 1.327, hy = BH2 * .58;

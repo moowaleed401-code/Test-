@@ -864,6 +864,14 @@ function measure(){
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
+  /* شبكة أمان: لو أي فرع من فروع التركيب رجّع قيمة صفر أو سالبة (بيحصل لما القياس
+     يشتغل على تخطيط لسه مش مكتمل)، منسيبش الكتب بعرض صفر — بنحسب من الصندوق الفعلي */
+  if (!(S.BW > 40)){
+    S.BW = S.W <= 520 ? Math.min(S.W * .30, 132)
+         : S.W <= 760 ? Math.min(S.W * .27, 200)
+         : clamp(Math.min(Math.max(S.W * .135, 180), 300), 83, 300);
+    S.BH = S.BW * 1.327; S.D = S.BW * .085;
+  }
   for (var i = 0; i < books.length; i++){
     books[i].lastW = "";
     if (i === S.focus) continue;

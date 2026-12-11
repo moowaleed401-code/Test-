@@ -3118,7 +3118,10 @@ window.addEventListener('message', function (ev) {
     var d = ev.data || {};
     if (d.type === 'anwar:frameH' && d.h > 200) {
       var fr = document.getElementById('occasionsFrame');
-      if (fr) fr.style.setProperty('height', Math.ceil(d.h) + 'px', 'important');
+      if (fr) {
+        fr.style.setProperty('height', 'auto', 'important');
+        fr.style.setProperty('min-height', Math.ceil(d.h) + 'px', 'important');
+      }
     }
   } catch (e) {}
 });

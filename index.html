@@ -4187,7 +4187,57 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 @media (max-width:1000px){#view-branches .pgf-in, #view-social .pgf-in{flex-direction:column;text-align:center;gap:12px}#view-branches .pgf-brand, #view-social .pgf-brand{flex-direction:column;gap:8px}}
 </style>
 
-</body>
+<style id="hg-reveal-css">
+/* ظهور متدرّج لكروت أقسام الرئيسية أول ما تدخل الشاشة — مرة واحدة لكل كارت.
+   بيشتغل بس لما JS يضيف hg-reveal، فلو الجافاسكريبت وقع الكروت بتظهر عادي. */
+html.hg-reveal .home-grid.hg-stagger .hg-card{
+  animation:none!important;animation-delay:0s!important;
+  opacity:0;transform:translateY(22px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+html.hg-reveal .home-grid.hg-stagger .hg-card.gi-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html.hg-reveal .home-grid.hg-stagger .hg-card{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  var root=document.documentElement,io=null,cards=[];
+  function ioFor(){
+    if(io)return io;
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;io.unobserve(el);
+        var i=cards.indexOf(el);i=(i<0?0:i)%6;
+        el.style.transitionDelay=(i*70)+"ms";
+        el.classList.add("gi-in");
+        setTimeout(function(){el.style.transitionDelay="";},900+i*70);
+      });
+    },{threshold:0.12,rootMargin:"0px 0px -8% 0px"});
+    return io;
+  }
+  function scan(){
+    var gs=document.querySelectorAll(".home-grid.hg-stagger");
+    if(!gs.length)return;
+    var found=0;
+    for(var g=0;g<gs.length;g++){
+      var kids=gs[g].children;
+      for(var k=0;k<kids.length;k++){
+        var el=kids[k];
+        if(!el.classList||!el.classList.contains("hg-card"))continue;
+        if(el.dataset.hgSeen)continue;
+        el.dataset.hgSeen="1";cards.push(el);found++;
+      }
+    }
+    if(found){root.classList.add("hg-reveal");for(var i=0;i<cards.length;i++){if(!cards[i].classList.contains("gi-in"))ioFor().observe(cards[i]);}}
+  }
+  scan();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);
+  try{new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  var n=0,t=setInterval(function(){scan();if(++n>30)clearInterval(t);},400);
+  setTimeout(function(){for(var i=0;i<cards.length;i++)cards[i].classList.add("gi-in");},4000);
+})();
+</script></body>
 </html>
 
 

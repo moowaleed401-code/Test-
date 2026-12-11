@@ -2571,7 +2571,7 @@ function socialCard(s) {
   const cta = href
     ? `<a class="ds-btn ds-btn--primary" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.cta || 'تابعنا')}</a>`
     : `<span class="ds-btn ds-btn--primary is-pending" aria-disabled="true">تابعنا</span>`;
-  return `<article class="pg-sc" data-kind="${escapeHtml(s.kind||'')}" style="--tint:${TINT[s.kind]||'#174648'};--tint-a:${TINT_A[s.kind]||'12%'}"><div class="pg-si-wrap">${ic}</div><div class="pg-sc-t"><h3>${escapeHtml(s.name)}</h3><p class="pg-hd" dir="${dir}"${sub.full ? ` title="${escapeHtml(sub.full)}"` : ''}>${escapeHtml(sub.text)}</p></div>${cta}</article>`;
+  return `<article class="pg-sc" data-kind="${escapeHtml(s.kind||'')}" style="--tint:${TINT[s.kind]||'#174648'};--tint-a:${TINT_A[s.kind]||'12%'}"><div class="pg-si-wrap">${ic}</div><div class="pg-sc-t"><h3>${escapeHtml(s.name)}</h3><p class="pg-hd" dir="${dir}"${sub.full ? ` title="${escapeHtml(sub.full)}"` : ''}>${escapeHtml(sub.text || tr('توصيل عبر طلبات'))}</p></div>${cta}</article>`;
 }
 function renderSocialPage(p) {
   p = pageHeroCopy('social', p);

@@ -1231,8 +1231,10 @@ function computeGrid(actives){
     sc = clamp(effW / S.BW, .4, 2.6);
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
+  var GH = mobile ? 1 : 1.10; /* الديسكتوب: الكارت يطول شوية من غير ما عرضه يتغير */
+  S.gH = GH;
   function gridLayout(){
-    bw = S.BW * sc; bh = S.BH * sc;
+    bw = S.BW * sc; bh = S.BH * sc * GH;
     capW = Math.max(84, Math.min(gapX - 16, bw * 1.18));
     rowCap = []; rowTop = [];
     for (r = 0; r < rows; r++) rowCap[r] = 0;
@@ -1275,7 +1277,7 @@ function computeGrid(actives){
     }
   }
   var room = (fitH - top - botPad) - blockH;
-  var shift = 0; /* مفيش توسيط رأسي: الشبكة بتقعد تحت الشيبس على طول والفراغ الزايد يروح تحت */
+  var shift = room > 0 ? room / 2 : 0; /* الصف بيتوسّط رأسيًا بين الشيبس والزرار: مفيش فراغ كبير فوق ولا تحت */
   for (i = 0; i < books.length; i++){
     var b = books[i], t = b.target;
     if (!b.active){
@@ -1396,16 +1398,17 @@ function render(){
   for (var i = 0; i < books.length; i++){
     var b = books[i], p = b.p;
     /* الكتاب بيرسم بحجمه الحقيقي (مش scale) عشان النص يفضل حاد */
-    var ow = S.BW * p.s, oh = S.BH * p.s;
+    var hf = (S.layout === "grid" && S.gH) ? S.gH : 1;
+    var ow = S.BW * p.s, oh = S.BH * p.s * hf;
     /* الصندوق بيتغيّر بخطوات ٥٪ بدل كل فريم: كتابة width/height كل فريم بتعمل reflow
        لكل الكتب وده كان سبب الجينك. الحركة نفسها بالـtransform، فالفرق مش باين */
     var q = Math.max(.05, Math.round(p.s * 20) / 20);
     var nw = (S.BW * q).toFixed(1) + "px";
-    if (b.lastW !== nw){
+    if (b.lastW !== nw + "|" + hf){
       b.node.style.setProperty("--w", nw);
-      b.node.style.setProperty("--h", (S.BH * q).toFixed(1) + "px");
+      b.node.style.setProperty("--h", (S.BH * q * hf).toFixed(1) + "px");
       b.node.style.setProperty("--d", (S.D * q).toFixed(1) + "px");
-      b.lastW = nw;
+      b.lastW = nw + "|" + hf;
     }
     b.node.style.transform = "translate3d(" + (p.x - ow / 2).toFixed(2) + "px," + (p.y - oh / 2).toFixed(2) +
       "px," + p.z.toFixed(2) + "px) rotateZ(" + p.rz.toFixed(2) + "deg) rotateX(" + p.rx.toFixed(2) +

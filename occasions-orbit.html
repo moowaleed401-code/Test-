@@ -373,6 +373,19 @@ html.embed .site-header{display:none!important}
 .pg-hero .inner-back-btn:focus-visible{outline:2px solid #8c0f14;outline-offset:2px}
 @media (max-width:500px){.pg-hero .inner-back-btn{top:8px;inset-inline-start:8px;width:34px;height:34px;font-size:15px;border-radius:11px}}
 </style>
+<style id="v6-hero-band">
+/* هيرو المناسبات: الرسمة العريضة 2400×240 (10:1) زي ما هي — مفيش بلوك أخضر طويل ولا فراغ */
+.pg-hero{height:auto!important;aspect-ratio:10/1!important;min-height:0!important;max-height:none!important;background:#17484c!important;overflow:hidden!important}
+.pg-hero::before{display:none!important}
+.pg-hero .hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;max-height:none!important;margin:0!important;mask-image:none!important;-webkit-mask-image:none!important}
+.pg-hero .hero-media img,.pg-hero img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;mask-image:none!important;-webkit-mask-image:none!important}
+/* الموبايل: نفس الرسمة مقصوصة من النص — الاسم والخط تحته في النص بالظبط */
+@media (max-width:900px){
+  .pg-hero{height:120px!important;aspect-ratio:auto!important}
+  .pg-hero .hero-media img,.pg-hero img{object-fit:cover!important;object-position:center!important}
+}
+@media (max-width:400px){.pg-hero{height:112px!important}}
+</style>
 </head>
 <body>
 <script>if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("embed");</script>
@@ -410,10 +423,7 @@ html.embed .site-header{display:none!important}
 
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
   <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
-  <div class="hero-media"><picture>
-    <source media="(min-width:761px)" srcset="img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp">
-    <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="المناسبات" loading="eager" fetchpriority="high" decoding="async">
-  </picture></div>
+  <div class="hero-media"><img src="img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp" alt="المناسبات" loading="eager" fetchpriority="high" decoding="async"></div>
 </section>
 
 <main class="hero" id="hero">

@@ -4139,6 +4139,17 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 #view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important}
 @media (min-width:760px){#view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:repeat(2,1fr)!important}}
 @media (max-width:500px){#view-branches .pg-hero,#view-social .pg-hero{height:180px!important}}
+/* زرار التثبيت على الموبايل: جوه الصفحة في آخر المحتوى — مش طايف فوق الكروت */
+@media (max-width:600px){
+  body #appInstallWrap.is-inflow{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:18px auto 6px!important;width:auto!important;max-width:100%!important;justify-content:center!important;animation:none!important;opacity:1!important;visibility:visible!important}
+}
+/* هيرو الفروع: الرسمة بتملا الإطار من الحافة للحافة، وكلمة «فروعنا» عند 65% من عرضها.
+   عشان المحور يتوسّط لازم الهيرو يبقى بنسبة الصورة نفسها (1600×679) وبعدها نكبّر ونزحزح،
+   وإلا الزحزحة بتقصّ الشرارة من فوق أو تسيب شق على اليمين. */
+@media (min-width:601px){
+  body #view-branches .pg-hero{height:calc(100vw / 2.357)!important;max-height:none!important}
+  body #view-branches .pg-hero>img{object-position:center 50%!important;transform:translate(-22.6%,13%) scale(1.47)!important;transform-origin:center center!important}
+}
 /* كروت الفروع بنفس الارتفاع الداخلي */
 #view-branches .pg-bgrid{align-items:stretch!important}
 #view-branches .pg-bcard{height:100%!important}
@@ -4156,7 +4167,6 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 #view-social .pg-si{width:clamp(56px,5.4vw,74px)!important;height:clamp(56px,5.4vw,74px)!important}
 #view-social .pg-sc-t h3{margin:0 0 3px!important}
 #view-social .pg-hd{margin:0!important;line-height:1.35}
-#view-social .pg-sc .pg-hd:empty::after{content:"توصيل عبر طلبات"}
 
 /* site footer (full-bleed) on branches + social */
 #view-branches .pg-footer, #view-social .pg-footer{width:auto;margin-left:calc(-50vw + 50%);margin-right:calc(-50vw + 50%);margin-top:clamp(20px,3.4vh,40px);background:#123a30;color:#e7efe9;padding:clamp(18px,2.6vh,28px) clamp(18px,3vw,36px) calc(clamp(16px,2.2vh,24px) + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(18,58,48,.12)}

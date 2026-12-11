@@ -4120,8 +4120,8 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 /* زرار تثبيت التطبيق: بعيد عن الكروت (كان واقف فوق شريط الساعات) */
 #appInstallWrap{left:12px!important;right:auto!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
 /* كروت الفروع: عمود واحد على الموبايل، اتنين من 760px */
-#view-branches .pg-bgrid{grid-template-columns:1fr!important}
-@media (min-width:760px){#view-branches .pg-bgrid{grid-template-columns:repeat(2,1fr)!important}}
+#view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important}
+@media (min-width:760px){#view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:repeat(2,1fr)!important}}
 @media (max-width:500px){#view-branches .pg-hero,#view-social .pg-hero{height:180px!important}}
 /* كروت الفروع بنفس الارتفاع الداخلي */
 #view-branches .pg-bgrid{align-items:stretch!important}

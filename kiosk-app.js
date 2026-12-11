@@ -3093,7 +3093,7 @@ function syncFrameHeight() {
     var last = sw ? sw.getBoundingClientRect().bottom : 0;
     var st = d.getElementById('stage');
     if (st) last = Math.max(last, st.getBoundingClientRect().bottom);
-    if (last > 200) fr.style.height = Math.ceil(last + 28) + 'px';
+    if (last > 200) fr.style.setProperty('height', Math.ceil(last + 28) + 'px', 'important');
   } catch (e) {}
 }
 try {

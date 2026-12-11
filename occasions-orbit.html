@@ -1387,11 +1387,14 @@ function render(){
     var b = books[i], p = b.p;
     /* الكتاب بيرسم بحجمه الحقيقي (مش scale) عشان النص يفضل حاد */
     var ow = S.BW * p.s, oh = S.BH * p.s;
-    var nw = ow.toFixed(1) + "px";
+    /* الصندوق بيتغيّر بخطوات ٥٪ بدل كل فريم: كتابة width/height كل فريم بتعمل reflow
+       لكل الكتب وده كان سبب الجينك. الحركة نفسها بالـtransform، فالفرق مش باين */
+    var q = Math.max(.05, Math.round(p.s * 20) / 20);
+    var nw = (S.BW * q).toFixed(1) + "px";
     if (b.lastW !== nw){
       b.node.style.setProperty("--w", nw);
-      b.node.style.setProperty("--h", oh.toFixed(1) + "px");
-      b.node.style.setProperty("--d", (S.D * p.s).toFixed(1) + "px");
+      b.node.style.setProperty("--h", (S.BH * q).toFixed(1) + "px");
+      b.node.style.setProperty("--d", (S.D * q).toFixed(1) + "px");
       b.lastW = nw;
     }
     b.node.style.transform = "translate3d(" + (p.x - ow / 2).toFixed(2) + "px," + (p.y - oh / 2).toFixed(2) +
@@ -1756,6 +1759,8 @@ function relayout(delay){
 if (window.ResizeObserver && stage && stage.parentElement){
   var roW = -1, roH = -1;
   var roBox = new ResizeObserver(function(){
+    /* وقت فتح كتاب الصفحة نفسها بتغيّر ارتفاع المسرح — مش عايزين قياس كامل هنا */
+    if (S.focus >= 0) return;
     var r = stage.parentElement.getBoundingClientRect();
     var w = Math.round(r.width), h = Math.round(r.height);
     if (Math.abs(w - roW) <= 1 && Math.abs(h - roH) <= 1) return;

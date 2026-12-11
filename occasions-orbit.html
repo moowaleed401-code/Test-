@@ -714,6 +714,14 @@ function ringFitBW(bw0, k, stageH, W){
 
 function measure(){
   var vw = window.innerWidth, vh = window.innerHeight;
+  /* عرض الحاوية الحقيقي من أول سطر: كل القرارات اللي بعد كده بتعتمد عليه،
+     وكانت بتقرأ قيمة متخزنة من قياس قديم فتطلع الصفحة بشكل مختلف حسب مسار التحميل */
+  var stageEl0 = stage;
+  var thEl0 = stageEl0 ? stageEl0.parentElement : null;
+  S.W = Math.round((thEl0 || stageEl0 || document.body).getBoundingClientRect().width) || vw;
+  /* نصفّر أي ارتفاع inline قديم قبل أي حساب، عشان القياس ما يبنش على حالة سابقة */
+  if (thEl0) thEl0.style.height = "";
+  if (stageEl0) stageEl0.style.height = "";
   var hb = document.getElementById("hero");
   var heroBottom = hb ? Math.round(hb.getBoundingClientRect().bottom + window.scrollY) : 0;
   /* توزيعة Folio Room: المسرح بياخد كل المساحة تحت البانر، والفلاتر عايمة فوقه */
@@ -755,9 +763,9 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = theaterEl.getBoundingClientRect().top;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr && S.W > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
-    if (S.W <= 500){
+    if (vw <= 500){
       var swEl = document.querySelector(".switch");
       var swH = swEl ? Math.round(swEl.offsetHeight + 16) : 60;
       theaterEl.style.height = (stageH + swH) + "px";
@@ -1726,10 +1734,25 @@ window.addEventListener("scroll", function(){
 
 /* ----------------------------------------------------------------- resize */
 var rT = 0;
-window.addEventListener("resize", function(){
+/* مصدر واحد للقياس: أي تغيير في المقاس أو الاتجاه أو رجوع للصفحة بيعمل نفس الشيء */
+function relayout(delay){
   clearTimeout(rT);
-  rT = setTimeout(function(){ measure(); }, 120);
-});
+  rT = setTimeout(function(){
+    measure();
+    requestAnimationFrame(function(){ measure(); });
+  }, delay || 120);
+}
+window.addEventListener("resize", function(){ relayout(120); });
+window.addEventListener("orientationchange", function(){ relayout(180); });
+window.addEventListener("pageshow", function(){ relayout(60); });
+window.addEventListener("load", function(){ relayout(60); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) relayout(80); });
+if (window.matchMedia){
+  var mqO = window.matchMedia("(orientation: portrait)");
+  var onMq = function(){ relayout(180); };
+  if (mqO.addEventListener) mqO.addEventListener("change", onMq);
+  else if (mqO.addListener) mqO.addListener(onMq);
+}
 
 /* ------------------------------------------------------------------- boot */
 buildBooks();

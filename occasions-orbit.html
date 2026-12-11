@@ -929,8 +929,9 @@ function placeHead(){
   var sr = stage.getBoundingClientRect();
   var hh = headBlock.offsetHeight;
   /* العنوان فوق الحلقة: ٤٠px فوق أعلى كارت */
-  var topCard = ring.cy - ring.a - S.BH * 0.62;
-  var y = (sr.top - hr.top) + Math.max(0, topCard - 40 - hh);
+  var chipsEl = document.querySelector(".hero-tools");
+  var chipsH = chipsEl ? chipsEl.offsetHeight : 0;
+  var y = (sr.top - hr.top) + chipsH + 10;
   headBlock.style.transform = "translate3d(0," + Math.round(y) + "px,0)";
 }
 
@@ -1042,13 +1043,14 @@ function buildRing(){
   /* الحلقة تحت العنوان بـ٤٠px، والمسرح يكبر لو مش داخلة */
   var hbEl2 = document.querySelector(".headblock");
   var hbH2 = hbEl2 ? hbEl2.offsetHeight : 90;
-  var cyR = Math.max(g.cy, hbH2 + 40 + halfBH + Rc);
+  var chipsEl2 = document.querySelector(".hero-tools");
+  var chipsH2 = chipsEl2 ? chipsEl2.offsetHeight : 0;
+  var cyR = Math.max(g.cy, chipsH2 + 10 + hbH2 + 40 + halfBH + Rc);
   var needH2 = Math.ceil(cyR + Rc + halfBH + 26);
-  if (needH2 > S.H){
-    stage.style.height = needH2 + "px";
-    var sw9 = document.querySelector(".switch");
-    if (sw9) stage.parentElement.style.height = (needH2 + (sw9.offsetHeight || 42) + 24) + "px";
-  }
+  if (needH2 > S.H) stage.style.height = needH2 + "px";
+  var sw9 = document.querySelector(".switch");
+  var thEl = stage.parentElement;
+  if (thEl) thEl.style.height = (Math.max(needH2, S.H) + (sw9 ? sw9.offsetHeight : 42) + 24) + "px";
   ring.cx = S.W / 2; ring.cy = cyR; ring.a = Rc; ring.b = Rc; ring.r = 0;
   ring.seg = []; ring.total = 0; ring.ellipse = true;
   ring.n = 720; ring.pts = [];

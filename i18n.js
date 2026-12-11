@@ -97,6 +97,7 @@
     'عروض على أقسام مختارة': 'Offers on selected categories',
     'انتهى العرض': 'Offer ended',
     'طلبات': 'Orders',
+    'توصيل عبر طلبات': 'Delivery via Talabat',
     'الأحجام والأسعار': 'Sizes and prices',
     'القيمة الغذائية': 'Nutrition',
     'سعرة حرارية': 'kcal',

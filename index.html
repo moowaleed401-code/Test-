@@ -4147,8 +4147,8 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
    عشان المحور يتوسّط لازم الهيرو يبقى بنسبة الصورة نفسها (1600×679) وبعدها نكبّر ونزحزح،
    وإلا الزحزحة بتقصّ الشرارة من فوق أو تسيب شق على اليمين. */
 @media (min-width:601px){
-  body #view-branches .pg-hero{height:calc(100vw / 2.357)!important;max-height:none!important}
-  body #view-branches .pg-hero>img{object-position:center 50%!important;transform:translate(-22.6%,13%) scale(1.47)!important;transform-origin:center center!important}
+  body #view-branches .pg-hero{height:clamp(300px,36.5vw,520px)!important;max-height:520px!important}
+  body #view-branches .pg-hero>img{object-position:center 50%!important;transform:none!important}
 }
 /* كروت الفروع بنفس الارتفاع الداخلي */
 #view-branches .pg-bgrid{align-items:stretch!important}

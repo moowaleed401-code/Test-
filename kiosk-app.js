@@ -2794,6 +2794,11 @@ let attractClockTimer = null;
 function buildAttractSlides() {
   const box = document.getElementById('ksSlides');
   if (!box) return;
+  /* شاشة البداية ثابتة على الأخضر: مفيش سلايدر صور أقسام ولا زخرفة ذهبية ورا الشعار (11 ديسمبر) */
+  box.style.display = 'none';
+  const ov = document.getElementById('kioskStartOverlay');
+  if (ov) ov.style.background = '#123a30';
+  return;
   const withImg = (liveState.categories || [])
     .filter(c => c && (c.imageUrl || c.bannerImageUrl) && c.displayType !== 'offers')
     .slice(0, 5);

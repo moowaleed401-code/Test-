@@ -300,7 +300,7 @@
     'اسحب الكتاب وارميه · دوس عليه يفتح':'Drag the book and flick it · tap to open',
     'الباقات':'Packages','باقات جاهزة':'Ready packages','باقات':'Packages',
     'خطوات الطلب':'How to order','الطلب':'Order','الأعراس':'Weddings','عنا':'About us',
-    'فرع':'Branch','صواني':'Trays','كيك':'Cake','ضيافة':'Hospitality','حلويات':'Sweets'
+    'فرع':'Branch','الفرع':'Branch','صواني':'Trays','كيك':'Cake','ضيافة':'Hospitality','حلويات':'Sweets'
   };
   for (var o in OCC) if (!Object.prototype.hasOwnProperty.call(DICT, o)) DICT[o] = OCC[o];
   for (var k in EXTRA) if (!Object.prototype.hasOwnProperty.call(DICT, k)) DICT[k] = EXTRA[k];

@@ -109,7 +109,7 @@ h1.head{font-size:clamp(24px,3.2vw,50px);margin:0 0 5px;max-width:100%}
 
 /* corners */
 .theater{position:relative;z-index:1}
-.hints{position:absolute;right:26px;bottom:22px;z-index:60;font-size:11.5px;color:var(--mute)}
+.hints{position:absolute;left:26px;right:auto;bottom:22px;z-index:60;font-size:11.5px;color:var(--mute)}
 .switch{position:fixed;left:50%;right:auto;bottom:22px;transform:translateX(-50%);z-index:70;display:flex;gap:4px;padding:4px;border-radius:999px;
   border:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
   box-shadow:0 10px 28px -20px rgba(18,58,48,.55)}
@@ -186,6 +186,10 @@ body.focus .theater{z-index:45}
 .page1 .pn{color:#6d6a62;font-size:.86em;line-height:1.5}
 .page1 .pl{margin-top:.6em;font-size:.72em;color:#8b877d;line-height:1.6}
 .page1 .pa{margin-top:.7em;font-size:.62em;color:#a09578}
+.inside .ipl{list-style:none;margin:calc(var(--w) * .05) 0 0;padding:0;text-align:center;
+  font-size:calc(var(--w) * .062);line-height:2.05;color:#6d6a62}
+.inside .ipl li{border-bottom:1px solid rgba(168,112,63,.18);padding-bottom:.1em}
+.inside .ipl li:last-child{border-bottom:0}
 .back{width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);margin-top:calc(var(--h) / -2);
   transform:translateZ(calc(var(--d) / -2)) rotateY(180deg);background:var(--sc);border-radius:2px 5px 5px 2px}
 .spine{width:var(--d);height:var(--h);margin-left:calc(var(--d) / -2);margin-top:calc(var(--h) / -2);
@@ -382,10 +386,13 @@ html.embed .site-header{display:none!important}
 @media (max-width:500px){.pg-hero .inner-back-btn{top:8px;inset-inline-start:8px;width:34px;height:34px;font-size:15px;border-radius:11px}}
 </style>
 <style id="occasions-hero-svg-css">
-#pgHero.pg-hero{height:clamp(150px,calc(100vw / 3.4),760px)!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important;background:#123a30!important;overflow:hidden!important;display:block!important}
+#pgHero.pg-hero{height:clamp(176px,calc(100vw / 3.4),760px)!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important;background:#123a30!important;overflow:hidden!important;display:block!important}
 #pgHero .hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;max-height:none!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 #pgHero .hero-media svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
 #pgHero::before{display:none!important}
+/* الإنجليزية: خط الموقع اللاتيني بدل الخط العربي */
+html[lang="en"] #pgHero .ttl text{font-family:"Playfair Display",Georgia,serif!important;font-size:132px!important;letter-spacing:.005em}
+html[lang="en"] .p-title,html[lang="en"] .headblock h1.head,html[lang="en"] .page1 .pt,html[lang="en"] .cov .ct,html[lang="en"] .inside .iname{font-family:"Playfair Display",Georgia,serif!important}
 </style>
 </head>
 <body>
@@ -514,7 +521,7 @@ html.embed .site-header{display:none!important}
   <text x="1312" y="204" font-size="136" text-anchor="middle">المناسبات</text>
 </g><path d="M1200,234 q150,34 296,-6" fill="none" stroke="#f4d98a" stroke-width="5.5" stroke-linecap="round" opacity=".95"/></g></g>
 </g>
-<style>@media (max-width:520px){.ttl{transform:translate(-449px,-38px)}.el2,.el3,.el7{display:none}.el1{transform:translate(360px,400px) scale(1.35)}.el4{transform:translate(620px,400px) scale(1.45)}.el5{transform:translate(830px,400px) scale(1.45)}.el6{transform:translate(1030px,400px)}}</style>
+<style>@media (max-width:520px){.s{transform:translate(800px,235px) scale(.56) translate(-800px,-235px)}.ttl{transform:translate(-512px,0)}}</style>
 </svg>
 </div>
 </section>
@@ -734,8 +741,6 @@ function buildBooks(){
     var p1 = el("div","face page1",
       '<div class="pc">' + b.kicker + '</div>' +
       '<div class="pt">' + b.title + '</div>' +
-      '<div class="pn">' + b.note + '</div>' +
-      (b.desc ? '' : '<div class="pl">' + b.rows.slice(0,3).map(function(r){ return r.a; }).join(" · ") + '</div>') +
       '<div class="pa">أنوار لبنان · المناسبات</div>');
     var front = el("div","face front");
     var cv = el("div","cv");
@@ -744,7 +749,8 @@ function buildBooks(){
     cv.style.backgroundPosition = "center";
     cv.appendChild(el("div","cov",'<span class="ck">' + b.kicker + '</span><span class="ct">' + b.title + '</span>'));
     front.appendChild(cv);
-    front.appendChild(el("div","inside",'<div class="imk"><span class="ibrand">أنوار لبنان</span><span class="isub">المناسبات</span><span class="iname">' + b.title + '</span></div>'));
+    front.appendChild(el("div","inside",'<div class="imk"><span class="ibrand">أنوار لبنان</span><span class="isub">المناسبات</span></div>' +
+      '<ul class="ipl">' + b.rows.slice(0,6).map(function(r){ return '<li>' + r.a + '</li>'; }).join('') + '</ul>'));
     b3d.appendChild(p1);
     b3d.appendChild(front);
     b3d.appendChild(el("div","face back"));
@@ -992,7 +998,7 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 300 : (S.W <= 500 ? 160 : 240), stageH, S.W, textZoneOf());
+    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 300 : (S.W <= 500 ? 160 : 240), stageH, S.W, headCopyBox);
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
@@ -1094,6 +1100,16 @@ function ringGeomFor(bw, H, W){
 }
 /* أكبر عرض وش أمامي يخلّي الحلقة نضيفة على أي درجة دوران: مفيش صندوقين متلامسين
    ومفيش غلاف جوه صندوق النص، على المسرح الحالي */
+/* صندوق النص في إحداثيات المسرح: بيتحسب من ارتفاع بلوك العنوان ومتوسّط على
+   مركز الحلقة نفسه، مش من موضعه القديم — عشان القياس يبقى على المكان الصح */
+function headCopyBox(g, W){
+  var hb = document.getElementById("headblock"); if (!hb) return null;
+  var hh = hb.offsetHeight; if (!hh) return null;
+  var h1 = hb.querySelector("h1.head"), sub = hb.querySelector(".subline");
+  var hw = Math.max(h1 ? h1.offsetWidth : 0, sub ? sub.offsetWidth : 0); if (!hw) return null;
+  var pad = 20, halfH = hh / 2 + pad, halfW = Math.min(W - 24, hw) / 2 + pad;
+  return { l: W / 2 - halfW, r: W / 2 + halfW, t: g.cy - halfH, b: g.cy + halfH };
+}
 function ringFit2(fwTarget, stageH, W, copyBox){
   var front0 = fwTarget, back0 = fwTarget * .585;
   function clean(fw){
@@ -1129,9 +1145,10 @@ function ringFit2(fwTarget, stageH, W, copyBox){
         if (Math.min(A[2], B[2]) - Math.max(A[0], B[0]) > 0 &&
             Math.min(A[3], B[3]) - Math.max(A[1], B[1]) > 0) return false;
       }
-      if (copyBox) for (var ci = 0; ci < k; ci++){
+      var cb = (typeof copyBox === "function") ? copyBox(g, W) : copyBox;
+      if (cb) for (var ci = 0; ci < k; ci++){
         var C = boxes[ci];
-        if (C[2] > copyBox.l && C[0] < copyBox.r && C[3] > copyBox.t && C[1] < copyBox.b) return false;
+        if (C[2] > cb.l && C[0] < cb.r && C[3] > cb.t && C[1] < cb.b) return false;
       }
     }
     return true;

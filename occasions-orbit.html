@@ -1259,6 +1259,26 @@ function ringPos(u){
   return { x: p0.x + (p1.x - p0.x) * k, y: p0.y + (p1.y - p0.y) * k };
 }
 
+/* الموبايل: المسرح ياخد ارتفاع الحلقة الحقيقي بالظبط + الزرار تحته —
+   هندسة الحلقة على الموبايل مش بتعتمد على ارتفاع المسرح، فالتعديل ده مابيحركش أي كتاب */
+function fitMobileStage(){
+  try{
+    if (!stage || window.innerWidth > 500 || S.layout === "grid") return;
+    var sr = stage.getBoundingClientRect(), mx = 0;
+    for (var i = 0; i < stage.children.length; i++){
+      var r = stage.children[i].getBoundingClientRect();
+      if (r.height > 4 && r.bottom > mx) mx = r.bottom;
+    }
+    if (mx <= sr.top + 80) return;
+    var need = Math.ceil(mx - sr.top + 16);
+    if (Math.abs(need - (parseFloat(stage.style.height) || 0)) > 3) stage.style.height = need + "px";
+    var sw = document.querySelector(".switch");
+    var swH = sw ? sw.offsetHeight : 42;
+    var th = stage.parentElement;
+    if (th) th.style.height = (need + swH + 16) + "px";
+  } catch (e) {}
+}
+
 /* بلّغ الصفحة الأم بارتفاع المحتوى الحقيقي — الأيفريم ما بيقيسش نفسه من بره */
 function postFrameHeight(){
   try {
@@ -1274,9 +1294,9 @@ function postFrameHeight(){
   } catch (e) {}
 }
 try {
-  window.addEventListener('load', function(){ setTimeout(postFrameHeight, 150); setTimeout(postFrameHeight, 800); setTimeout(postFrameHeight, 2000); });
+  window.addEventListener('load', function(){ setTimeout(function(){fitMobileStage();postFrameHeight();}, 150); setTimeout(function(){fitMobileStage();postFrameHeight();}, 800); setTimeout(function(){fitMobileStage();postFrameHeight();}, 2000); });
   window.addEventListener('resize', function(){ setTimeout(postFrameHeight, 250); });
-  var _fhN = 0, _fhT = setInterval(function(){ postFrameHeight(); if (++_fhN > 40) clearInterval(_fhT); }, 500);
+  var _fhN = 0, _fhT = setInterval(function(){ fitMobileStage(); postFrameHeight(); if (++_fhN > 40) clearInterval(_fhT); }, 500);
 } catch (e) {}
 
 /* -------------------------------------------------------------- filtering */

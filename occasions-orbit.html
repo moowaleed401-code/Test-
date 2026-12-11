@@ -1303,8 +1303,11 @@ function computeGrid(actives){
   if (pageScroll){
     thEl.style.maxHeight = "none";
     thEl.style.overflowY = "visible";
-    /* +150px عشان آخر صف وكابشنه يطلعوا فوق شريط التبديل الثابت */
-    growStage(needH + 150);
+    /* المساحة تحت = ارتفاع شريط التبديل الثابت + 16px، محسوبة من آخر كابشن مش رقم ثابت */
+    var swM = document.querySelector(".switch");
+    var swHM = swM ? Math.round(swM.getBoundingClientRect().height) : 56;
+    if (!(swHM > 20)) swHM = 56;
+    growStage(needH + swHM + 16);
   }
   else if (needH > fitH + 2 && S.layout === "grid" && needH > S.H + 2) growStage(needH);
   /* لو الصفوف دخلت: المسرح يرجع بالظبط على قد المساحة، فمفيش سكرول فاضي ولا صف مقطوع */

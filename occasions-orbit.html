@@ -1048,6 +1048,14 @@ function buildRing(){
   var cyR = Math.max(g.cy, chipsH2 + 10 + hbH2 + 40 + halfBH + Rc);
   var needH2 = Math.ceil(cyR + Rc + halfBH + 26);
   stage.style.height = Math.max(needH2, S.H) + "px";
+  /* الصفحة لازم تسكرول لو الحلقة أطول من الشاشة — من غير كده القاع بيتقص */
+  if (needH2 + 60 > window.innerHeight){
+    document.documentElement.style.height = "auto";
+    document.documentElement.style.overflowY = "auto";
+    var topOff = stage.getBoundingClientRect().top + (window.scrollY || 0);
+    var minH = Math.ceil(topOff + needH2 + (document.querySelector(".switch") ? document.querySelector(".switch").offsetHeight : 42) + 60);
+    if (document.body){ document.body.style.height = "auto"; document.body.style.overflowY = "auto"; document.body.style.minHeight = minH + "px"; }
+  }
   var sw9 = document.querySelector(".switch");
   var thEl = stage.parentElement;
   if (thEl) thEl.style.height = (Math.max(needH2, S.H) + (sw9 ? sw9.offsetHeight : 42) + 24) + "px";
@@ -1067,10 +1075,10 @@ function buildRing(){
   var sw3 = document.querySelector(".switch");
   if (sw3){
     sw3.style.position = "absolute";
-    sw3.style.left = "0"; sw3.style.right = "0"; sw3.style.bottom = "auto";
+    sw3.style.left = "50%"; sw3.style.right = "auto"; sw3.style.bottom = "auto";
     sw3.style.top = Math.round(ring.cy + ring.a + halfBH + 24) + "px";
-    sw3.style.transform = "none";
-    sw3.style.margin = "0 auto";
+    sw3.style.transform = "translateX(-50%)";
+    sw3.style.margin = "0";
   }
 }
 /* s: كسر من طول المسار -> بارامتر المسار */

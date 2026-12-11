@@ -368,7 +368,9 @@ body.gridmode .theater::-webkit-scrollbar{display:none}
     transform:none;margin:6px auto 10px;justify-content:center}
   /* الشيبس سطر واحد بسكرول أفقي: بتوفّر سطر كامل للحلقة */
   .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none;
-    padding:0 12px 2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+    padding:0 16px 2px;scroll-padding-inline:16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;scroll-snap-align:start}
   /* الهيرو أقصر شوية على الموبايل عشان الحلقة تكسب الطول */

@@ -3351,24 +3351,16 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
     
 
     <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
-      <img class="hero-state-base" id="menuHeroBase" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
-           src="img/hero/state-1-owner-780.webp?v=20261210c">
       <div class="menu-hero-bg" id="menuHeroBg"></div>
-      <img class="hero-state hero-state-1 is-on" id="menuHeroState1" alt="" width="1450" height="616" decoding="async" fetchpriority="high"
-           src="img/hero/state-1-owner.webp?v=20261210c"
-           srcset="img/hero/state-1-owner-780.webp?v=20261210c 780w, img/hero/state-1-owner.webp?v=20261210c 1450w" sizes="100vw">
-      <img class="hero-state hero-state-4" id="menuHeroState4" alt="" width="1450" height="616" decoding="async"
-           src="img/hero/state-4-pizza-feteer-v3.webp?v=20261210c"
-           srcset="img/hero/state-4-pizza-feteer-v3-780.webp?v=20261210c 780w, img/hero/state-4-pizza-feteer-v3.webp?v=20261210c 1450w" sizes="100vw">
-      <img class="hero-state hero-state-5" id="menuHeroState5" alt="" width="1450" height="616" decoding="async"
-           src="img/hero/state-5-sharqi.webp?v=20261210c"
-           srcset="img/hero/state-5-sharqi-780.webp?v=20261210c 780w, img/hero/state-5-sharqi.webp?v=20261210c 1450w" sizes="100vw">
-      <img class="hero-state hero-state-6" id="menuHeroState6" alt="" width="1450" height="616" decoding="async"
-           src="img/hero/state-6-western.webp?v=20261210c"
-           srcset="img/hero/state-6-western-780.webp?v=20261210c 780w, img/hero/state-6-western.webp?v=20261210c 1450w" sizes="100vw">
       <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
       <div class="menu-hero-glow" id="menuHeroGlow"></div>
-      <div class="menu-hero-content" id="menuHeroContent">
+      <div class="h3" id="homeHero3">
+        <div class="h3-lock"><picture><source media="(max-width:520px)" srcset="img/hero/lockup-mobile.webp"><img src="img/hero/lockup-full.webp" alt="أنوار لبنان — مخبز وحلويات" decoding="async"></picture></div>
+        <div class="h3-slot" data-slot="0"><div class="h3-plate"><img alt="" decoding="async"><img alt="" decoding="async"></div><div class="h3-cap"></div></div>
+        <div class="h3-slot" data-slot="1"><div class="h3-plate"><img alt="" decoding="async"><img alt="" decoding="async"></div><div class="h3-cap"></div></div>
+        <div class="h3-slot" data-slot="2"><div class="h3-plate"><img alt="" decoding="async"><img alt="" decoding="async"></div><div class="h3-cap"></div></div>
+      </div>
+      <div class="menu-hero-content" id="menuHeroContent" hidden>
         <img class="menu-hero-logo" id="menuHeroLogo" src="img/logo-256.webp" alt="أنوار لبنان"/>
         <div class="menu-hero-name" id="menuHeroName"></div>
         <div class="menu-hero-tagline" id="menuHeroTagline"></div>
@@ -4004,6 +3996,70 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 <link rel="stylesheet" href="./owner-picks-20261210.css?v=20261210b">
 <script src="./owner-picks-20261210.js?v=20261210b" defer></script>
 
+<style id="home-hero3-css">
+/* ═══ هيرو الرئيسية: خلفية خضرا ثابتة + لوك-أب ثابت + ٣ خانات أطباق بتتبدّل بكروسفيد ═══ */
+#menuHero .hero-state, #menuHero .hero-state-base{display:none!important}
+#menuHero .menu-hero-bg{background-image:url(img/hero/hero-bg.webp)!important;background-size:cover!important;background-position:center center!important}
+#menuHero .menu-hero-content{display:none!important}
+#menuHero .h3{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.6vw;padding:1.2vh 2.2vw 3vh}
+#menuHero .h3-lock{flex:0 0 19%;height:100%;display:flex;align-items:center;justify-content:center}
+#menuHero .h3-lock img{max-height:96%;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.32))}
+#menuHero .h3-slot{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh}
+#menuHero .h3-plate{position:relative;width:100%;flex:1 1 auto;min-height:0}
+#menuHero .h3-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s ease;will-change:opacity}
+#menuHero .h3-plate img.is-on{opacity:1}
+#menuHero .h3-cap{flex:0 0 auto;font-family:'Cairo',sans-serif;font-weight:700;color:#F4E4B0;font-size:clamp(11px,1.05vw,17px);line-height:1.35;text-align:center;opacity:.85;transition:opacity .4s ease,transform .4s ease;transform:translateY(3px);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#menuHero .h3-cap.is-in{opacity:1;transform:none}
+@media (max-width:700px){
+  #menuHero .h3{flex-direction:column;gap:.8vh;padding:1.4vh 4vw 2.6vh}
+  #menuHero .h3-lock{flex:0 0 auto;height:30%}
+  #menuHero .h3-slot{display:none}
+  #menuHero .h3-slot[data-slot="0"]{display:flex;flex:1 1 auto}
+  #menuHero .h3-cap{font-size:clamp(12px,3.6vw,16px)}
+}
+@media (prefers-reduced-motion:reduce){#menuHero .h3-plate img,#menuHero .h3-cap{transition:none}}
+</style>
+<script id="home-hero3-js">
+(function(){
+  var G=[
+    {p:['feteer','fatayer','pizza'],c:['فطير مشلتت طازج','معجنات ساخنة من الفرن','بيتزا بعجينة الفرن']},
+    {p:['cakes','chocolate','western','nawashif'],c:['قوالب كيك لكل مناسبة','شوكولاتة للهدايا والضيافة','حلويات غربية متنوعة','نواشف وكعك للبيت']},
+    {p:['nuts','pantry','drinks'],c:['مكسرات محمّصة','مواد غذائية للبيت','مشروبات وتحلية باردة']}
+  ];
+  var base='img/hero/plates/norm/', q='?v=20261208n20';
+  function url(n){ return base+n+'.webp'+q; }
+  function start(){
+    var root=document.getElementById('homeHero3');
+    if(!root || root.dataset.on==='1') return;
+    root.dataset.on='1';
+    var slots=[].slice.call(root.querySelectorAll('.h3-slot'));
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    G.forEach(function(g){ g.p.forEach(function(n){ var im=new Image(); im.src=url(n); }); });
+    var st=slots.map(function(s,k){
+      var imgs=s.querySelectorAll('.h3-plate img'), cap=s.querySelector('.h3-cap');
+      imgs[0].src=url(G[k].p[0]); imgs[0].classList.add('is-on');
+      cap.textContent=G[k].c[0]; cap.classList.add('is-in');
+      return {s:s,imgs:imgs,cap:cap,front:0,idx:0};
+    });
+    if(reduce) return;
+    function tick(k){
+      var o=st[k], g=G[k];
+      o.idx=(o.idx+1)%g.p.length;
+      var nxt=1-o.front;
+      o.imgs[nxt].src=url(g.p[o.idx]);
+      o.imgs[nxt].classList.add('is-on');
+      o.imgs[o.front].classList.remove('is-on');
+      o.front=nxt;
+      o.cap.classList.remove('is-in');
+      o.cap.textContent=g.c[o.idx];
+      void o.cap.offsetWidth;
+      o.cap.classList.add('is-in');
+    }
+    st.forEach(function(o,k){ setTimeout(function(){ tick(k); setInterval(function(){ if(!document.hidden) tick(k); },4600); }, 900+k*1400); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
 </body>
 </html>
 

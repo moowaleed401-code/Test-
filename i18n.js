@@ -699,6 +699,81 @@
     [/عروضنا \(Offers Experience\)$/, '🎁 Offers (Offers Experience)']
   ];
 
+  /* ── Site pages: branches, follow us, occasions book ──────────────── */
+  function ar2en(v) {
+    return String(v).replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); });
+  }
+
+  var PAGES = {
+    /* shared shell + footer */
+    'حلويات ومخبوزات لبنانية': 'Lebanese sweets and bakery',
+    'تذييل الصفحة': 'Page footer',
+    'اقفل': 'Close',
+    'أنور لبنان': 'Anwar Lebanon',
+
+    /* branches */
+    'الفرع الرئيسي - دبا': 'Main branch - Dibba',
+    'فرع مربح': 'Marbah branch',
+    'فرع الرفاعة': 'Al Rifaah branch',
+
+    /* occasions — the book showcase */
+    'كل مناسبة ليها كتابها': 'Every occasion has its book',
+    'حلويات ومقبلات لبنانية طازجة، تتجهز لمناسبتك وتوصلك بعناية.': 'Fresh Lebanese sweets and bites, made for your occasion and delivered with care.',
+    'حلويات': 'Sweets',
+    'ضيافة': 'Catering',
+    'كيك': 'Cakes',
+    'صواني': 'Trays',
+    'باقات': 'Packages',
+    'الفرع': 'Branch',
+    'الطلب': 'Order',
+    'زفاف وخطوبة': 'Weddings & engagements',
+    'الأعراس والخطوبة': 'Weddings and engagements',
+    'طاولات حلويات ومقبلات أنيقة ليومك الكبير.': 'Elegant sweet and savoury tables for your big day.',
+    'أنوار لبنان · المناسبات': 'Anwar Lebanon · Occasions',
+    'شركات ومكاتب': 'Companies & offices',
+    'فعاليات الشركات': 'Corporate events',
+    'بوكسات إفطار وأطباق اجتماعات وضيافة للمكاتب.': 'Breakfast boxes, meeting platters and office catering.',
+    'أعياد وحفلات': 'Birthdays & parties',
+    'أعياد الميلاد والحفلات': 'Birthdays and parties',
+    'كيك ومعجنات ومقبلات خفيفة يحبها الجميع.': 'Cakes, pastries and light bites everyone loves.',
+    'لمة العيلة': 'Family gatherings',
+    'التجمعات العائلية': 'Family gatherings',
+    'صواني سخية للمشاركة حول المائدة.': 'Generous trays to share around the table.',
+    'رمضان والعيد': 'Ramadan & Eid',
+    'حلويات العيد وسفرة الإفطار بالصينية.': 'Eid sweets and iftar spreads by the tray.',
+    'على مزاجك': 'Your way',
+    'طلبات خاصة': 'Custom orders',
+    'أخبرنا بما تحتاجه وسنحققه لك.': 'Tell us what you need and we will make it.',
+    'باقات جاهزة': 'Ready packages',
+    'الباقات': 'Packages',
+    'اختر الصينية.': 'Pick your tray.',
+    'عننا': 'About us',
+    '٣ فروع، وطعم طازج واحد. اختار الأقرب ليك.': 'Three branches, one fresh taste. Pick the nearest one.',
+    'الفرع الرئيسي - دبا · فرع مربح · فرع الرفاعة': 'Main branch - Dibba · Marbah branch · Al Rifaah branch',
+    'خطوات الطلب': 'How to order',
+    'الطلب قبل ٢٤ ساعة على الأقل.': 'Order at least 24 hours ahead.',
+    '١. اختار المنيو · ٢. ابعت الطلب · ٣. بنأكدلك': '1. Pick from the menu · 2. Send the order · 3. We confirm',
+    'اسحب الكتاب وارميه · دوس عليه يفتح': 'Drag a book to throw it · tap it to open',
+    'حلقة': 'Ring',
+    'شبكة': 'Grid',
+    'مناسبة': 'Occasion',
+    'شوف المنيو كامل': 'See the full menu',
+
+    /* occasions — book controls */
+    'رجوع': 'Back',
+    'مسرح الكتب': 'Book stage',
+    'شكل العرض': 'View mode',
+    'اقفل الكتاب': 'Close the book',
+    'اللي قبله': 'Previous',
+    'اللي بعده': 'Next'
+  };
+  for (var pg in PAGES) if (!Object.prototype.hasOwnProperty.call(DICT, pg)) DICT[pg] = PAGES[pg];
+
+  /* footer copyright: phone · © year brand — all rights reserved */
+  RULES.push([/^(.+?)\s*·\s*©\s*([^·]+?)\s+(.+?)\s*—\s*كل الحقوق محفوظة$/, function (m) {
+    return ar2en(m[1]) + ' · © ' + ar2en(m[2]) + ' ' + (lookup(norm(m[3])) || m[3]) + ' — All rights reserved';
+  }]);
+
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
   function lookup(key) {
@@ -879,6 +954,19 @@
     misses: misses,
     dict: DICT
   };
+
+  /* The occasions page runs in an iframe inside the site: follow a live
+     language switch made in the parent document. */
+  try {
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin) return;
+      var d = e.data;
+      if (!d || d.type !== 'anwar:lang') return;
+      if (d.lang !== 'en' && d.lang !== 'ar') return;
+      if (d.lang === lang) return;
+      setLang(d.lang, { silent: true });
+    });
+  } catch (err) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

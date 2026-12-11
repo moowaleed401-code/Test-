@@ -3061,8 +3061,25 @@ function syncSearchPlaceholder() {
   el.placeholder = en ? 'Search dishes...' : '\u0627\u0628\u062d\u062b \u0639\u0646 \u0635\u0646\u0641...';
   el.setAttribute('aria-label', en ? 'Search dishes' : '\u0627\u0628\u062d\u062b \u0639\u0646 \u0635\u0646\u0641');
 }
+/* يبعت اللغة الحالية لصفحة المناسبات جوه الأيفريم (وتاني لما الأيفريم يحمّل) */
+function syncFrameLang() {
+  var fr = document.getElementById('occasionsFrame');
+  if (!fr || !fr.contentWindow) return;
+  var l = 'ar';
+  try { l = (window.AnwarI18n && window.AnwarI18n.lang) || 'ar'; } catch (e) {}
+  try { fr.contentWindow.postMessage({ type: 'anwar:lang', lang: l }, location.origin); } catch (e) {}
+}
+try {
+  var _of = document.getElementById('occasionsFrame');
+  if (_of) {
+    _of.addEventListener('load', function () { try { syncFrameLang(); } catch (e) {} });
+  }
+} catch (e) {}
+
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();
+  /* the occasions page lives in an iframe: tell it about the switch */
+  try { syncFrameLang(); } catch (e) {}
   try { renderSitePages(); } catch (e) {}
   try { renderHomeGrid(); renderHomeChips(); } catch (e) {}
   try {

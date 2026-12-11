@@ -9,6 +9,23 @@
 
   var KEY = 'anwarInstallHidden';
   /* النص بيتبع لغة الصفحة */
+  /* الاسم بيتغير لو المستخدم بدّل اللغة بعد ما الزرار اتعمل */
+  function syncLabels() {
+    try {
+      var t = document.querySelector('#appInstallPill .aib-txt') || document.querySelector('.aib-txt');
+      if (t) t.textContent = isEn() ? 'Install the app' : 'ثبّت التطبيق';
+      var h = document.getElementById('appInstallHint');
+      if (h) h.innerHTML = isEn()
+        ? '<b>Install the app on your device</b><span>Tap the Share button in Safari, then “Add to Home Screen”.</span>'
+        : '<b>ثبّت التطبيق على جهازك</b><span>اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة الرئيسية».</span>';
+    } catch (e) {}
+  }
+  try {
+    document.addEventListener('anwar:lang', syncLabels);
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'langToggle') setTimeout(syncLabels, 120);
+    }, true);
+  } catch (e) {}
   function isEn() {
     try {
       if (window.AnwarI18n && window.AnwarI18n.lang) return window.AnwarI18n.lang === 'en';

@@ -397,10 +397,13 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
 }
 
 /* ── تركاية 3D خفيفة على كروت الشبكة: الكتاب يبان مفتوح سنة ── */
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion:no-preference){
   #stage > .book .cv{transform-origin:100% 50%;transition:transform .28s cubic-bezier(.16,1,.3,1)}
+  /* الضغط بيشتغل على الموبايل كمان (مفيش hover على التاتش) */
+  #stage > .book:active .cv{transform:perspective(760px) rotateY(-6deg) rotateX(2deg) scale(.985);transition-duration:.09s}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
   #stage > .book:hover .cv{transform:perspective(760px) rotateY(calc(-7deg + var(--tx,0deg))) rotateX(var(--ty,0deg)) translateZ(3px)}
-  #stage > .book:active .cv{transform:perspective(760px) rotateY(-3deg) scale(.985);transition-duration:.09s}
 }
 @media (prefers-reduced-motion:reduce){
   #stage > .book .cv{transition:none!important;transform:none!important}

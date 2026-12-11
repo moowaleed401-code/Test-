@@ -765,10 +765,16 @@ function measure(){
   theaterEl.style.height = stageH + "px";
   stage.style.height = stageH + "px";
   if (S.layout === "grid"){
-    /* شريط السويتش له مساحة محفوظة: الشبكة بتتسكرول جوه مساحة بتنتهي فوقه */
-    var tTop = theaterEl.getBoundingClientRect().top;
-    theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTop - 73)) + "px";
-    theaterEl.style.overflowY = "auto";
+    if (document.body.classList.contains("scrollpage")){
+      /* شاشة قصيرة: مفيش قص ولا سكرول جوّه المسرح — الصفحة كلها هي اللي بتسكرول */
+      theaterEl.style.maxHeight = "none";
+      theaterEl.style.overflowY = "visible";
+    } else {
+      /* شريط السويتش له مساحة محفوظة: الشبكة بتتسكرول جوه مساحة بتنتهي فوقه */
+      var tTop = theaterEl.getBoundingClientRect().top;
+      theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTop - 73)) + "px";
+      theaterEl.style.overflowY = "auto";
+    }
   } else {
     theaterEl.style.maxHeight = "";
     theaterEl.style.overflowY = "";
@@ -1286,7 +1292,11 @@ function computeGrid(actives){
      والمسرح يطول على قد المحتوى — مفيش سكرول جوّه صندوق ولا كارت مقطوع */
   var pageScroll = mobile && S.layout === "grid" && (window.innerHeight < 700 || needH > fitH + 2);
   if (S.layout === "grid") document.body.classList.toggle("scrollpage", pageScroll);
-  if (pageScroll) growStage(needH);
+  if (pageScroll){
+    thEl.style.maxHeight = "none";
+    thEl.style.overflowY = "visible";
+    growStage(needH);
+  }
   else if (needH > fitH + 2 && S.layout === "grid" && needH > S.H + 2) growStage(needH);
   /* لو الصفوف دخلت: المسرح يرجع بالظبط على قد المساحة، فمفيش سكرول فاضي ولا صف مقطوع */
   if (S.layout === "grid" && thEl && needH <= fitH + 2){

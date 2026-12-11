@@ -54,6 +54,11 @@ a{color:inherit}
 .pg-hero.has-img::after{content:"";position:absolute;inset:0;background:none}
 .pg-hero .hero-media{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:1600/680;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .pg-hero .hero-media img{mask-image:none;-webkit-mask-image:none}
+/* ديسكتوب: صورة عريضة 10:1 بتملّي الشريط بالكامل من غير فراغ */
+@media (min-width:761px){
+  .pg-hero .hero-media{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:200px;margin:0;-webkit-mask-image:none;mask-image:none}
+  .pg-hero .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+}
 .pg-hero .pg-copy{display:none}
 
 /* hero */
@@ -392,7 +397,10 @@ html.embed .site-header{display:none!important}
 
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
   <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
-  <div class="hero-media"><img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="المناسبات" decoding="async"></div>
+  <div class="hero-media"><picture>
+    <source media="(min-width:761px)" srcset="img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp">
+    <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="المناسبات" decoding="async">
+  </picture></div>
 </section>
 
 <main class="hero" id="hero">

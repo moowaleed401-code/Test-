@@ -316,8 +316,8 @@ body.gridmode .switch::before{content:"";position:absolute;left:0;right:0;bottom
   background:linear-gradient(180deg,rgba(251,248,241,0),var(--paper));pointer-events:none}
 body.gridmode .hints{display:none}
 /* شاشة قصيرة: الصفحة كلها تسكرول طبيعي، مفيش سكرول جوّه المسرح ومفيش فيد ولا قطع */
-body.gridmode.scrollpage{overflow:visible;height:auto;min-height:0}
-html:has(body.gridmode.scrollpage){overflow-y:auto;overflow-x:hidden;height:auto}
+body.gridmode.scrollpage{overflow:visible!important;height:auto!important;min-height:0!important}
+html:has(body.gridmode.scrollpage){overflow-y:auto!important;overflow-x:hidden!important;height:auto!important}
 body.gridmode.scrollpage .theater{overflow:visible;height:auto;max-height:none;overscroll-behavior:auto;padding-bottom:74px}
 body.gridmode.scrollpage .switch{position:fixed;left:0;right:0;bottom:0;z-index:940}
 body.gridmode.scrollpage .switch::before{display:none}
@@ -735,8 +735,9 @@ function measure(){
   var thEl0 = stageEl0 ? stageEl0.parentElement : null;
   S.W = Math.round((thEl0 || stageEl0 || document.body).getBoundingClientRect().width) || vw;
   /* نصفّر أي ارتفاع inline قديم قبل أي حساب، عشان القياس ما يبنش على حالة سابقة */
-  if (thEl0) thEl0.style.height = "";
-  if (stageEl0) stageEl0.style.height = "";
+  var _sp = document.body.classList.contains("scrollpage");
+  if (thEl0 && !_sp) thEl0.style.height = "";
+  if (stageEl0 && !_sp) stageEl0.style.height = "";
   var hb = document.getElementById("hero");
   var heroBottom = hb ? Math.round(hb.getBoundingClientRect().bottom + window.scrollY) : 0;
   /* توزيعة Folio Room: المسرح بياخد كل المساحة تحت البانر، والفلاتر عايمة فوقه */
@@ -753,7 +754,8 @@ function measure(){
     var tTopNow = theaterEl.getBoundingClientRect().top;
     if (document.body.classList.contains("scrollpage")){
       /* شاشة قصيرة: الارتفاع بيتحدد على قد المحتوى في computeGrid، فما نرجّعهوش هنا */
-      stageH = Math.round(theaterEl.getBoundingClientRect().height) || Math.round(Math.max(320, vh - tTopNow - 73));
+      stageH = Math.round(theaterEl.getBoundingClientRect().height);
+      if (!(stageH > 200)) stageH = Math.round(Math.max(320, vh - tTopNow - 73));
     } else {
       stageH = Math.round(Math.max(320, vh - tTopNow - 73));
     }

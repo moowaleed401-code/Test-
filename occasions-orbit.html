@@ -896,6 +896,12 @@ function measure(){
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
     /* المسرح يبقى طويل كفاية للحلقة كلها + الزرار تحتها — السكرول مسموح */
     if (S.W > 500) stageH = Math.max(stageH, S.W >= 1200 ? 880 : 800);
+    /* الموبايل: ارتفاع المسرح من المحتوى بس — مفيش فراغ ميت تحت الحلقة */
+    else {
+      var bwM = S.W >= 421 ? 104 : 92, gapM = 14;
+      var Rm = (bwM + gapM) / 0.684;
+      stageH = Math.round(56 + 74 + 2 * Rm + bwM * 1.327 + 34);
+    }
     /* الديسكتوب: المسرح يبقى طويل كفاية للحلقة الدايرية بالكتب، والصفحة تسكرول لو الشاشة قصيرة */
     /* المسرح ياخد المتاح في الشاشة — الحلقة المضموّمة بتدخل كلها من غير سكرول */
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
@@ -1253,6 +1259,22 @@ function ringPos(u){
   var p0 = ring.pts[i0], p1 = ring.pts[i1];
   return { x: p0.x + (p1.x - p0.x) * k, y: p0.y + (p1.y - p0.y) * k };
 }
+
+/* بلّغ الصفحة الأم بارتفاع المحتوى الحقيقي — الأيفريم ما بيقيسش نفسه من بره */
+function postFrameHeight(){
+  try {
+    if (window.parent === window) return;
+    var sw = document.querySelector('.switch');
+    var b = stage ? stage.getBoundingClientRect().bottom : 0;
+    if (sw) b = Math.max(b, sw.getBoundingClientRect().bottom);
+    if (b > 100) parent.postMessage({ type: 'anwar:frameH', h: Math.ceil(b + 26) }, location.origin);
+  } catch (e) {}
+}
+try {
+  window.addEventListener('load', function(){ setTimeout(postFrameHeight, 150); setTimeout(postFrameHeight, 800); setTimeout(postFrameHeight, 2000); });
+  window.addEventListener('resize', function(){ setTimeout(postFrameHeight, 250); });
+  var _fhN = 0, _fhT = setInterval(function(){ postFrameHeight(); if (++_fhN > 40) clearInterval(_fhT); }, 500);
+} catch (e) {}
 
 /* -------------------------------------------------------------- filtering */
 function norm(s){

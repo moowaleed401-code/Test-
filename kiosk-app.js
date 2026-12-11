@@ -2791,13 +2791,39 @@ window.addEventListener('hero-settings-updated', () => { renderHomeGrid(); rende
 /* ── شاشة الجذب: صور الأقسام بتتقلب كل شوية، وأي لمسة تبدأ ── */
 let attractTimer = null;
 let attractClockTimer = null;
+/* شاشة البداية: الاسم والزرار أبيض بدل الذهبي (11 ديسمبر) */
+(function ksNoGold(){
+  const css = '#kioskStartOverlay .kiosk-start-title{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;}'
+    + '#kioskStartOverlay .kiosk-start-btn{background:#fff !important;color:#123a30 !important;box-shadow:0 8px 26px rgba(0,0,0,.26) !important;}'
+    + '#kioskStartOverlay .kiosk-start-btn::before{background:none !important;opacity:0 !important;}';
+  if (document.getElementById('ksNoGold')) return;
+  const st = document.createElement('style');
+  st.id = 'ksNoGold'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+})();
 function buildAttractSlides() {
   const box = document.getElementById('ksSlides');
   if (!box) return;
-  /* شاشة البداية ثابتة على الأخضر: مفيش سلايدر صور أقسام ولا زخرفة ذهبية ورا الشعار (11 ديسمبر) */
-  box.style.display = 'none';
   const ov = document.getElementById('kioskStartOverlay');
   if (ov) ov.style.background = '#123a30';
+  /* شاشة البداية: صورة خضرا واحدة ثابتة — بانر «الحلويات الشرقية» من نفس داتا الأقسام،
+     مش سلايدر ومفيش دوران. الحاوية نفسها #123a30 عشان مفيش فلاش أبيض لو الصورة اتأخرت. */
+  const cats = (liveState && liveState.categories) || [];
+  const pick = cats.find(c => c && /الحلويات\s*الشرقية/.test(String(c.name || c.title || '')))
+            || cats.find(c => c && c.bannerImageUrl && c.displayType !== 'offers');
+  const raw = pick ? String(pick.bannerImageUrl || pick.imageUrl || '').trim() : '';
+  const url = /^https?:\/\//i.test(raw) ? raw.replace(/["'()\\<>\s]/g, ch => encodeURIComponent(ch)) : '';
+  box.style.display = 'block';
+  box.innerHTML = '';
+  const one = document.createElement('div');
+  one.className = 'ks-slide on';
+  one.style.backgroundImage = url ? 'url("' + url + '")' : 'none';
+  one.style.backgroundSize = 'cover';
+  one.style.backgroundPosition = 'center center';
+  one.style.backgroundRepeat = 'no-repeat';
+  one.style.opacity = '1';
+  box.appendChild(one);
+  if (attractTimer) { clearInterval(attractTimer); attractTimer = null; }
   return;
   const withImg = (liveState.categories || [])
     .filter(c => c && (c.imageUrl || c.bannerImageUrl) && c.displayType !== 'offers')

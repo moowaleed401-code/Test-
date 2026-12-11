@@ -4188,27 +4188,27 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 </style>
 
 <style id="hg-reveal-css">
-/* ظهور متدرّج لكروت أقسام الرئيسية أول ما تدخل الشاشة — مرة واحدة لكل كارت.
-   بيشتغل بس لما JS يضيف hg-reveal، فلو الجافاسكريبت وقع الكروت بتظهر عادي. */
-html.hg-reveal .home-grid.hg-stagger .hg-card{
+/* ظهور متدرّج لكروت شبكة الأقسام أول ما تدخل الشاشة — مرة واحدة لكل كارت.
+   العلامة على الحاوية نفسها (مش على html) لأن أبلكيشن الموقع بيعيد كتابة كلاس <html>. */
+.home-grid.hg-stagger.hg-reveal .hg-card{
   animation:none!important;animation-delay:0s!important;
   opacity:0;transform:translateY(22px);
   transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
-html.hg-reveal .home-grid.hg-stagger .hg-card.gi-in{opacity:1;transform:none}
+.home-grid.hg-stagger.hg-reveal .hg-card.gi-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  html.hg-reveal .home-grid.hg-stagger .hg-card{opacity:1!important;transform:none!important;transition:none!important}}
+  .home-grid.hg-stagger.hg-reveal .hg-card{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 <script>
 (function(){
   if(!("IntersectionObserver" in window))return;
-  var root=document.documentElement,io=null,cards=[];
+  var io=null,all=[];
   function ioFor(){
     if(io)return io;
     io=new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(!e.isIntersecting)return;
         var el=e.target;io.unobserve(el);
-        var i=cards.indexOf(el);i=(i<0?0:i)%6;
+        var i=all.indexOf(el);i=(i<0?0:i)%6;
         el.style.transitionDelay=(i*70)+"ms";
         el.classList.add("gi-in");
         setTimeout(function(){el.style.transitionDelay="";},900+i*70);
@@ -4217,25 +4217,26 @@ html.hg-reveal .home-grid.hg-stagger .hg-card.gi-in{opacity:1;transform:none}
     return io;
   }
   function scan(){
-    var gs=document.querySelectorAll(".home-grid.hg-stagger");
-    if(!gs.length)return;
-    var found=0;
+    var gs=document.querySelectorAll(".home-grid.hg-stagger"),any=0;
     for(var g=0;g<gs.length;g++){
-      var kids=gs[g].children;
+      var kids=gs[g].children,has=0;
       for(var k=0;k<kids.length;k++){
         var el=kids[k];
         if(!el.classList||!el.classList.contains("hg-card"))continue;
+        has++;
         if(el.dataset.hgSeen)continue;
-        el.dataset.hgSeen="1";cards.push(el);found++;
+        el.dataset.hgSeen="1";all.push(el);any++;
       }
+      if(has)gs[g].classList.add("hg-reveal");
     }
-    if(found){root.classList.add("hg-reveal");for(var i=0;i<cards.length;i++){if(!cards[i].classList.contains("gi-in"))ioFor().observe(cards[i]);}}
+    for(var i=0;i<all.length;i++){if(!all[i].classList.contains("gi-in"))ioFor().observe(all[i]);}
+    return any;
   }
   scan();
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);
-  try{new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
-  var n=0,t=setInterval(function(){scan();if(++n>30)clearInterval(t);},400);
-  setTimeout(function(){for(var i=0;i<cards.length;i++)cards[i].classList.add("gi-in");},4000);
+  try{new MutationObserver(function(){scan();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  var n=0,t=setInterval(function(){scan();if(++n>90)clearInterval(t);},400);
+  setTimeout(function(){for(var i=0;i<all.length;i++)all[i].classList.add("gi-in");},4000);
 })();
 </script></body>
 </html>

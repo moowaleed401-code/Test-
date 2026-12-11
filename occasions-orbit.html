@@ -397,6 +397,9 @@ html.embed .site-header{display:none!important}
 #pgHero .hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;max-height:none!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 #pgHero .hero-media svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
 #pgHero::before{display:none!important}
+/* جوه الأيفريم: الصفحة تسكرول لتحت عشان الحلقة كلها + زرار حلقة/شبكة يبقوا قابلين للوصول */
+html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
+body.focus{overflow:hidden!important}
 /* الموبايل: الرسمة فوق والعنوان تحتها في مساحة مخصّصة */
 #pgHero .pg-hero-title{display:none}
 @media (max-width:760px){

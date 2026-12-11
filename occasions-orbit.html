@@ -1017,7 +1017,16 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 340 : (S.W <= 500 ? 150 : 240), stageH, S.W, null);
+    if (S.focus < 0){
+      /* عرض الكتاب من الهندسة مباشرة: دايرة بنصف قطر ياخد المسرح، و٩ كتب بزاوية
+         متساوية على المحيط — الوتر بين كتابين لازم يعدّي عرض الكتاب + هامش */
+      var hbW = document.getElementById("headblock");
+      var topCW = headTopOffset() + (hbW ? hbW.offsetHeight : 0) + 14, botCW = 16;
+      var availR = (stageH - topCW - botCW) / 2;
+      var targetW = S.W >= 1200 ? 300 : (S.W <= 500 ? 150 : 200);
+      var geomW = (0.684 * (availR - 10)) / (1.15 + 0.684 * 0.663);
+      S.BW = Math.max(40, Math.min(targetW, geomW));
+    }
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }

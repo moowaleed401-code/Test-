@@ -1047,7 +1047,7 @@ function buildRing(){
   var chipsH2 = chipsEl2 ? chipsEl2.offsetHeight : 0;
   var cyR = Math.max(g.cy, chipsH2 + 10 + hbH2 + 40 + halfBH + Rc);
   var needH2 = Math.ceil(cyR + Rc + halfBH + 26);
-  if (needH2 > S.H) stage.style.height = needH2 + "px";
+  stage.style.height = Math.max(needH2, S.H) + "px";
   var sw9 = document.querySelector(".switch");
   var thEl = stage.parentElement;
   if (thEl) thEl.style.height = (Math.max(needH2, S.H) + (sw9 ? sw9.offsetHeight : 42) + 24) + "px";

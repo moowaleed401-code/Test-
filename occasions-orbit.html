@@ -1029,11 +1029,18 @@ function ringFit2(fwTarget, stageH, W, copyBox){
 }
 function buildRing(){
   var g = ringGeomFor(S.BW, S.H, S.W);
-  ring.cx = g.cx; ring.cy = g.cy; ring.a = g.a; ring.b = g.b; ring.r = g.r;
-  ring.seg = g.seg; ring.total = g.total; ring.ellipse = g.ellipse;
+  /* الهندسة: دايرة حقيقية بنصف قطر واحد لكل الكروت، والفرق الزاوي 360/عدد الكروت.
+     المقاسات نفسها (عرض الكتاب) زي ما هي — الطريق بس اللي بقى دايرة. */
+  var nB = 9, gapB = S.BW >= 120 ? 22 : 14;
+  var Rc = Math.max(60, (S.BW + gapB) / (2 * Math.sin(Math.PI / nB)));
+  var maxRw = (S.W - S.BW) / 2 - 8;
+  var maxRv = Math.max(90, S.H - g.cy - S.BH * 0.62 - 8);
+  Rc = Math.max(60, Math.min(Rc, maxRw, maxRv));
+  ring.cx = S.W / 2; ring.cy = g.cy; ring.a = Rc; ring.b = Rc; ring.r = 0;
+  ring.seg = []; ring.total = 0; ring.ellipse = true;
   ring.n = 720; ring.pts = [];
   for (var i = 0; i < ring.n; i++) ring.pts.push(ringAt(i / ring.n));
-  /* جدول أطوال القوس: التوزيع بيبقى بطول المسار مش بالزاوية، فالكروت مش بتتكدس عند الأطراف */
+  /* جدول أطوال القوس (على الدايرة = زوايا متساوية بالظبط) */
   var NT = 720, tab = [0], tot = 0, px = ring.a, py = 0;
   for (var ti = 1; ti <= NT; ti++){
     var tt = ti / NT * Math.PI * 2, xx = ring.a * Math.cos(tt), yy = ring.b * Math.sin(tt);

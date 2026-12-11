@@ -4092,6 +4092,8 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 #view-social #pgSocial .pg-grid.pg-grid{display:grid!important;grid-template-columns:1fr!important}
 @media (min-width:560px){#view-social #pgSocial .pg-grid.pg-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important}}
 @media (min-width:1000px){#view-social #pgSocial .pg-grid.pg-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important}}
+/* الشاشات العريضة جدًا: نوسّع المحتوى بدل ما يبقى عمود ضيق في النص */
+@media (min-width:1900px){#view-branches .pg-wrap{max-width:1520px!important;margin-left:auto!important;margin-right:auto!important}#view-social .pg-wrap{max-width:1400px!important;margin-left:auto!important;margin-right:auto!important}}
 /* نهاية الصفحة: شريط تعريفي قصير بدل الفراغ */
 #view-branches, #view-social{display:flex!important;flex-direction:column!important}
 #view-branches .pg-wrap, #view-social .pg-wrap{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
@@ -4123,7 +4125,7 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 </style>
 <style id="pages-branches-social-css2">
 /* ── هيرو كامل من غير قص (نسبة الصورة نفسها) + رجوع صور الكروت + كروت متساوية ── */
-#view-branches .pg-hero, #view-social .pg-hero{height:clamp(150px,calc(100vw / 3.5),500px)!important;max-height:none!important;background:#123a30!important;overflow:hidden!important;display:block!important}
+#view-branches .pg-hero, #view-social .pg-hero{height:clamp(150px,calc(100vw / 3.5),660px)!important;max-height:none!important;background:#123a30!important;overflow:hidden!important;display:block!important}
 #view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:cover!important;object-position:center 50%!important;width:100%!important;height:100%!important;display:block!important}
 /* زرار تثبيت التطبيق: بعيد عن الكروت (كان واقف فوق شريط الساعات) */
 #appInstallWrap{left:12px!important;right:auto!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;animation:instHide .5s ease 10s forwards!important}

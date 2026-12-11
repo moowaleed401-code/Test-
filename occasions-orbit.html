@@ -1745,7 +1745,6 @@ function relayout(delay){
 /* إعادة قياس بعد ما الهيدر والهيرو يستقروا: أول measure بتحصل قبل ما بيانات الموقع
    تترسم، فالمسرح بيطلع فاضي والكتب بعرض صفر لحد ما حد يعمل resize. الحل: قياسات
    متأخرة + مراقبة صندوق المسرح نفسه. */
-[350, 1100, 2600].forEach(function(t){ setTimeout(function(){ measure(); }, t); });
 if (window.ResizeObserver && stage && stage.parentElement){
   var roW = -1, roH = -1;
   var roBox = new ResizeObserver(function(){
@@ -1756,7 +1755,22 @@ if (window.ResizeObserver && stage && stage.parentElement){
     relayout(80);
   });
   roBox.observe(stage.parentElement);
+  /* الهيدر/الهيرو بيترسموا بعد البيانات، فأي تغير في صندوقهم = قياس جديد */
+  var roHdr = new ResizeObserver(function(){ relayout(60); });
+  ["#pgHero", ".hero", "#siteHeader", "header"].forEach(function(sel){
+    var el = document.querySelector(sel);
+    if (el) roHdr.observe(el);
+  });
 }
+/* صور الهيرو بتغيّر ارتفاع البانر لما توصل، سواء وصلت قبل أو بعد */
+(function(){
+  var imgs = document.querySelectorAll("#pgHero img, .hero img");
+  for (var i = 0; i < imgs.length; i++){
+    var im = imgs[i];
+    if (!im.complete) im.addEventListener("load", function(){ relayout(60); });
+    else if (!im.naturalWidth) im.addEventListener("error", function(){ relayout(60); });
+  }
+})();
 window.addEventListener("resize", function(){ relayout(120); });
 window.addEventListener("orientationchange", function(){ relayout(180); });
 window.addEventListener("pageshow", function(){ relayout(60); });

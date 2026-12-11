@@ -817,3 +817,9 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 #homePromoBand .hpb-line > span + span{margin-inline-start:.5em}
 /* وانت بتدور، كروت الأقسام تنساب من اليمين للشمال زي نتائج البحث */
 #view-home.is-searching .home-grid{direction:rtl}
+
+/* شرائح الأقسام: مسافة في الطرفين عشان آخر شريحة ما تتقصّش على حرف الشاشة */
+.hb-chips{padding-inline:52px!important;scroll-padding-inline:52px!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)!important}
+@media (max-width:560px){.hb-chips{padding-inline:46px!important;scroll-padding-inline:46px!important}}

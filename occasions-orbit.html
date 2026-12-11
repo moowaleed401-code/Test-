@@ -750,7 +750,12 @@ function measure(){
     /* الشبكة بتاخد كل المساحة لحد ما فوق شريط السويتش بالظبط،
        فالشريط ليه شريطته لوحده ومش بيعدي على أي كارت */
     var tTopNow = theaterEl.getBoundingClientRect().top;
-    stageH = Math.round(Math.max(320, vh - tTopNow - 73));
+    if (document.body.classList.contains("scrollpage")){
+      /* شاشة قصيرة: الارتفاع بيتحدد على قد المحتوى في computeGrid، فما نرجّعهوش هنا */
+      stageH = Math.round(theaterEl.getBoundingClientRect().height) || Math.round(Math.max(320, vh - tTopNow - 73));
+    } else {
+      stageH = Math.round(Math.max(320, vh - tTopNow - 73));
+    }
   } else {
     theaterEl.style.marginTop = (-toolsH) + "px";
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));

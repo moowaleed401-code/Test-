@@ -21,16 +21,19 @@
 }
 @keyframes piKsBar{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
 
+/* ١١ ديسمبر: الاسم والزرار أبيض — شيلنا الذهبي من شاشة البداية */
 #kioskStartOverlay .kiosk-start-title{
   font-size:clamp(30px,4vw,44px) !important;
-  background:linear-gradient(180deg,#FFF6DA,#E4C55A 55%,#B8830A) !important;
-  -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
+  background:none !important;
+  -webkit-background-clip:border-box !important; background-clip:border-box !important;
+  color:#fff !important; -webkit-text-fill-color:#fff !important;
   filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));
 }
 #kioskStartOverlay .kiosk-start-btn{
-  background:linear-gradient(135deg,#E4C55A,#C79A2E) !important; color:#2A1B05 !important; font-weight:900 !important;
-  box-shadow:0 16px 36px rgba(228,197,90,.42) !important;
+  background:#fff !important; background-image:none !important; color:#123a30 !important; font-weight:900 !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.28) !important;
 }
+#kioskStartOverlay .kiosk-start-btn::before{ background:none !important; background-image:none !important; opacity:0 !important; }
 #kioskStartOverlay .ks-hint{ color:#F3E7C6 !important; font-weight:800 !important; animation:piPulse 2.4s cubic-bezier(.22,.61,.36,1) infinite }
 @keyframes piPulse{ 0%,100%{ opacity:.62 } 50%{ opacity:1 } }
 

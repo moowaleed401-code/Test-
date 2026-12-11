@@ -1192,14 +1192,14 @@ function computeGrid(actives){
       var cc = Math.ceil(actives.length / rr);
       var rowH = (fitH - top - botPad - (rr - 1) * gapMin) / rr;
       var wH = (rowH - 58) / 1.327;
-      var wW = (availW / cc) * .96;
+      var wW = (availW - (cc - 1) * 18) / cc; /* فراغ 18px بين كل كروتين على الأقل */
       var ww = Math.min(wH, wW);
       if (ww > bestW + .5){ bestW = ww; bestC = cc; }
     }
     cols = bestC;
     rows = Math.ceil(actives.length / cols) || 1;
     gapX = availW / cols;
-    effW = gapX * .96;
+    effW = bestW;
     sc = clamp(effW / S.BW, .4, 2.6);
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;

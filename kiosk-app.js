@@ -2871,20 +2871,27 @@ window.startKiosk = function () {
   if (reqFS) { try { const _p = reqFS.call(el); if (_p && typeof _p.catch === 'function') _p.catch(() => {}); } catch (e) {} }
 };
 
-const KIOSK_IDLE_MS = 60000;
+const KIOSK_IDLE_MS = 300000;
 let kioskIdleTimer = null;
 function resetKioskIdleTimer() {
   if (kioskIdleTimer) clearTimeout(kioskIdleTimer);
+  if (document.hidden) { kioskIdleTimer = null; return; }
   kioskIdleTimer = setTimeout(() => {
     const overlay = document.getElementById('adminOverlay');
     if (overlay && overlay.classList.contains('show')) return;
+    if (document.hidden) { resetKioskIdleTimer(); return; }
     kioskSoftReset();
   }, KIOSK_IDLE_MS);
 }
 window.resetKioskIdleTimer = resetKioskIdleTimer;
-['click', 'touchstart', 'pointerdown', 'scroll'].forEach(evt => {
-  window.addEventListener(evt, () => { resetKioskIdleTimer(); }, { passive: true });
+/* أي تفاعل حقيقي بيصفّر المؤقت: على document بالـcapture عشان يلتقط
+   الأحداث من أي عنصر، وكمان رسايل من الأيفريمات (صفحة المناسبات) لأن
+   أحداث جواها مش بتوصل للـwindow الأم */
+['pointerdown', 'touchstart', 'touchmove', 'mousemove', 'wheel', 'scroll', 'keydown', 'click'].forEach(evt => {
+  document.addEventListener(evt, () => { resetKioskIdleTimer(); }, { passive: true, capture: true });
 });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resetKioskIdleTimer(); });
+window.addEventListener('message', (e) => { if (e && e.data === 'kiosk-activity') resetKioskIdleTimer(); });
 resetKioskIdleTimer();
 
 /* ══════════════════════════════════════

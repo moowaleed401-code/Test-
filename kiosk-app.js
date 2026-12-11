@@ -2637,6 +2637,8 @@ function showSitePage(name) {
   target.classList.add('active');
   updateNavActive(name);
   window.scrollTo(0, 0);
+  /* المناسبات: الأيفريم بياخد ارتفاع محتواه بعد ما الصفحة تظهر وتتقاس */
+  if (name === 'catering') { setTimeout(function(){ try { syncFrameHeight(); } catch(e){} }, 350); setTimeout(function(){ try { syncFrameHeight(); } catch(e){} }, 1200); setTimeout(function(){ try { syncFrameHeight(); } catch(e){} }, 2400); }
 }
 (function initSitePages() {
   document.getElementById('siteNav')?.addEventListener('click', (e) => {

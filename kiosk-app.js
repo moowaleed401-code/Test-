@@ -2550,7 +2550,7 @@ const SOCIAL_LINKS = {
   snapchat: 'https://www.snapchat.com/add/anwarlebanon?share_id=r_ux18DiS8g&locale=ar-EG'
 };
 const SOCIAL_SUBS = {
-  facebook: { text: 'مخبز وحلويات أنوار لبنان', full: 'مخبز وحلويات أنوار لبنان - Anwar Lebanon Bakery & Sweets' },
+  facebook: { text: 'anwarlebanon_bakery', full: 'Anwar Lebanon Bakery & Sweets' },
   instagram: { text: 'anwarlebanon_bakery' },
   tiktok: { text: 'anwarlebanon' },
   snapchat: { text: 'anwarlebanon' }

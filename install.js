@@ -107,6 +107,7 @@
 
   function showAll() {
     if (!canShow()) return;
+    place();
     wrap.classList.add('is-on');
     if (sync) { clearInterval(sync); sync = null; }
   }
@@ -116,6 +117,37 @@
     wrap.classList.remove('is-on');
     hint.classList.remove('is-on');
   }
+
+  /* على الموبايل الزر بيقعد جوه الصفحة في آخر المحتوى بدل ما يطفو فوق الكروت */
+  function pageSlot() {
+    try {
+      var v = document.querySelector('.menu-view.active') || document.querySelector('.menu-view:not([hidden])');
+      if (!v) return null;
+      var w = v.querySelector('.pg-wrap');
+      return w || v;
+    } catch (e) { return null; }
+  }
+  function place() {
+    try {
+      if (!wrap) return;
+      var mobile = window.matchMedia('(max-width:600px)').matches;
+      var slot = mobile ? pageSlot() : null;
+      if (slot) {
+        if (wrap.parentNode !== slot) slot.appendChild(wrap);
+        wrap.classList.add('is-inflow');
+      } else {
+        if (wrap.parentNode !== document.body) document.body.appendChild(wrap);
+        wrap.classList.remove('is-inflow');
+      }
+    } catch (e) {}
+  }
+  try {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('#siteNav a, [data-v]')) setTimeout(place, 600);
+    }, true);
+    window.addEventListener('resize', function () { setTimeout(place, 200); });
+  } catch (e) {}
 
   function refresh() {
     if (!wrap) return;

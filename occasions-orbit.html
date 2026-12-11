@@ -878,7 +878,7 @@ function measure(){
   /* الحلقة الجديدة: عرض الكتاب = عرض الوش الأمامي، والتكبير/التصغير بالزاوية */
   if (S.ringNew && S.layout !== "grid"){
     /* الكتاب المفتوح بيفضل بمقاس الحلقة: حسابات الحلقة مش لازم تصغّره وهو مفتوح */
-    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 300 : (S.W <= 500 ? 160 : 240), stageH, S.W, textZoneOf());
+    if (S.focus < 0) S.BW = ringFit2(S.W >= 1200 ? 300 : (S.W <= 500 ? 160 : 240), stageH, S.W, null);
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;
   }
@@ -928,7 +928,9 @@ function placeHead(){
   var hr = document.getElementById("hero").getBoundingClientRect();
   var sr = stage.getBoundingClientRect();
   var hh = headBlock.offsetHeight;
-  var y = (sr.top - hr.top) + ring.cy - hh / 2;
+  /* العنوان فوق الحلقة: ٤٠px فوق أعلى كارت */
+  var topCard = ring.cy - ring.a - S.BH * 0.62;
+  var y = (sr.top - hr.top) + Math.max(0, topCard - 40 - hh);
   headBlock.style.transform = "translate3d(0," + Math.round(y) + "px,0)";
 }
 
@@ -1034,9 +1036,20 @@ function buildRing(){
   var nB = 9, gapB = S.BW >= 120 ? 22 : 14;
   var Rc = Math.max(60, (S.BW + gapB) / (2 * Math.sin(Math.PI / nB)));
   var maxRw = (S.W - S.BW) / 2 - 8;
-  var maxRv = Math.max(90, S.H - g.cy - S.BH * 0.62 - 8);
+  var halfBH = S.BH * 0.62;
+  var maxRv = Math.max(90, S.H - g.cy - halfBH - 8);
   Rc = Math.max(60, Math.min(Rc, maxRw, maxRv));
-  ring.cx = S.W / 2; ring.cy = g.cy; ring.a = Rc; ring.b = Rc; ring.r = 0;
+  /* الحلقة تحت العنوان بـ٤٠px، والمسرح يكبر لو مش داخلة */
+  var hbEl2 = document.querySelector(".headblock");
+  var hbH2 = hbEl2 ? hbEl2.offsetHeight : 90;
+  var cyR = Math.max(g.cy, hbH2 + 40 + halfBH + Rc);
+  var needH2 = Math.ceil(cyR + Rc + halfBH + 26);
+  if (needH2 > S.H){
+    stage.style.height = needH2 + "px";
+    var sw9 = document.querySelector(".switch");
+    if (sw9) stage.parentElement.style.height = (needH2 + (sw9.offsetHeight || 42) + 24) + "px";
+  }
+  ring.cx = S.W / 2; ring.cy = cyR; ring.a = Rc; ring.b = Rc; ring.r = 0;
   ring.seg = []; ring.total = 0; ring.ellipse = true;
   ring.n = 720; ring.pts = [];
   for (var i = 0; i < ring.n; i++) ring.pts.push(ringAt(i / ring.n));
@@ -1048,6 +1061,15 @@ function buildRing(){
     tab.push(tot); px = xx; py = yy;
   }
   ring.arcTab = tab; ring.arcTot = tot; ring.arcNT = NT;
+
+  var sw3 = document.querySelector(".switch");
+  if (sw3){
+    sw3.style.position = "absolute";
+    sw3.style.left = "0"; sw3.style.right = "0"; sw3.style.bottom = "auto";
+    sw3.style.top = Math.round(ring.cy + ring.a + halfBH + 24) + "px";
+    sw3.style.transform = "none";
+    sw3.style.margin = "0 auto";
+  }
 }
 /* s: كسر من طول المسار -> بارامتر المسار */
 function eqArc(s){
@@ -1152,7 +1174,7 @@ function computeTargets(){
       var qq = Math.pow((sinT + 1) / 2, 2.6); /* منحنى ناعم: الجناب أصغر بكتير من النص */
       s = (backW + (frontW - backW) * qq) / Math.max(1, S.BW);
     }
-    if (!b.dragging){
+    if (!b.dragging && S.hover >= 0){
       var dx = x - S.mx * W, dy = y - S.my * H;
       var dist = Math.sqrt(dx * dx + dy * dy), rad = 1.25 * BW;
       if (dist < rad && dist > .001){

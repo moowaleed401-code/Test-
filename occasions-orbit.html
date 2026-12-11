@@ -199,7 +199,8 @@ body.focus .theater{z-index:45}
 .edge-t{transform:translateY(calc(var(--h) / -2 + var(--d) / 2)) rotateX(90deg)}
 .edge-b{transform:translateY(calc(var(--h) / 2 - var(--d) / 2)) rotateX(-90deg)}
 .book.hot .cv::after{background:linear-gradient(115deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.42) 48%,rgba(255,255,255,0) 62%)}
-.shadow{position:absolute;left:0;top:0;z-index:0;pointer-events:none;filter:blur(16px);background:rgba(58,44,28,.34);
+.shadow{position:absolute;left:0;top:0;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(58,44,28,.40),rgba(58,44,28,.18) 55%,rgba(58,44,28,0) 100%);
   border-radius:50%;will-change:transform,opacity}
 
 /* panel */
@@ -1414,9 +1415,14 @@ function render(){
       b.cap.style.opacity = showCap ? "1" : "0";
     }
     var sh = b.shadow;
-    var sw = S.BW * .92 * p.s, shh = S.BH * .13 * p.s;
-    sh.style.width = sw + "px"; sh.style.height = shh + "px";
-    sh.style.transform = "translate3d(" + (p.x - sw / 2).toFixed(2) + "px," + (p.y + S.BH * p.s * .47).toFixed(2) + "px,0)";
+    /* الظل بحجم ثابت وبيتدرّج بالـtransform: كتابة width/height كل فريم + فلتر blur
+       كانت بتعمل layout ورسم جديد لكل الكتب = الجينك */
+    var bw0 = S.BW * .92, bh0 = S.BH * .13;
+    var shKey = bw0.toFixed(1) + "x" + bh0.toFixed(1);
+    if (b.shKey !== shKey){ sh.style.width = bw0 + "px"; sh.style.height = bh0 + "px"; b.shKey = shKey; }
+    var sw = bw0 * p.s;
+    sh.style.transform = "translate3d(" + (p.x - sw / 2).toFixed(2) + "px," + (p.y + S.BH * p.s * .47).toFixed(2) +
+      "px,0) scale(" + p.s.toFixed(3) + ")";
     sh.style.opacity = clamp(1 - p.z / 320, .1, 1) * p.o * (S.layout === "grid" ? .55 : .95);
     sh.style.zIndex = Math.round(590 + p.z);
   }

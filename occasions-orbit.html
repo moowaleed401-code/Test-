@@ -1059,6 +1059,16 @@ function measure(){
     S.textZone = (S.layout === "grid") ? null : textZoneOf();
   }
   S.heroRect = null;
+  /* الموبايل: المسرح ياخد ارتفاع الحلقة الحقيقي بالظبط والزرار يقع تحته على طول.
+     هندسة الحلقة على الموبايل مش بتعتمد على ارتفاع المسرح، فالتعديل ده مابيحركش أي كتاب. */
+  if (S.W <= 500 && S.layout !== "grid" && ring.a){
+    var needH = Math.round(ring.cy + ring.a + S.BH * 0.62 + 18);
+    if (needH > 200 && Math.abs(needH - stageH) > 3){
+      stage.style.height = needH + "px";
+      var swH9 = swElM ? swElM.offsetHeight : 42;
+      theaterEl.style.height = (needH + swH9 + 16) + "px";
+    }
+  }
 }
 
 /* حدود نص العنوان والوصف الحقيقية (مش صندوق بعرض الشاشة) عشان الكتب تفضل برّه */

@@ -2791,19 +2791,6 @@ window.addEventListener('hero-settings-updated', () => { renderHomeGrid(); rende
 /* ── شاشة الجذب: صور الأقسام بتتقلب كل شوية، وأي لمسة تبدأ ── */
 let attractTimer = null;
 let attractClockTimer = null;
-/* شاشة البداية: الاسم والزرار أبيض بدل الذهبي (11 ديسمبر) */
-(function ksNoGold(){
-  const P = 'html #kioskStartOverlay ';
-  const css = P + '.kiosk-start-title{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 2px 16px rgba(0,0,0,.45) !important;}'
-    + P + '.kiosk-start-btn{background:#fff !important;background-image:none !important;color:#123a30 !important;box-shadow:0 10px 28px rgba(0,0,0,.26) !important;}'
-    + P + '.kiosk-start-btn::before{background:none !important;background-image:none !important;opacity:0 !important;}';
-  let st = document.getElementById('ksNoGold');
-  if (!st){ st = document.createElement('style'); st.id = 'ksNoGold'; st.textContent = css; }
-  const put = () => { (document.head || document.documentElement).appendChild(st); };
-  put();
-  if (document.readyState !== 'complete') window.addEventListener('load', put);
-  setTimeout(put, 2500);
-})();
 function buildAttractSlides() {
   const box = document.getElementById('ksSlides');
   if (!box) return;

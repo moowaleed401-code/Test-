@@ -3111,6 +3111,17 @@ try {
   }
 } catch (e) {}
 window.addEventListener('resize', function () { setTimeout(syncFrameHeight, 200); });
+/* مراقبة مستمرة خفيفة: طول ما صفحة المناسبات ظاهرة، الأيفريم بياخد أقصى ارتفاع لمحتواه */
+try {
+  var _fhN = 0;
+  var _fhT = setInterval(function () {
+    try {
+      var v = document.getElementById('view-catering');
+      if (v && v.classList.contains('active')) syncFrameHeight();
+    } catch (e) {}
+    if (++_fhN > 240) clearInterval(_fhT);
+  }, 500);
+} catch (e) {}
 
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();

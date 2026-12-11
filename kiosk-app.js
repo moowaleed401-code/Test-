@@ -2617,14 +2617,24 @@ function updateNavActive(name) {
   document.querySelectorAll('#siteNav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === name));
   document.querySelectorAll('#navDrawerList .nav-item-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === name));
 }
-function hideSitePages() { SITE_PAGE_IDS.forEach(id => document.getElementById(id)?.classList.remove('active')); }
+function hideSitePages() {
+  SITE_PAGE_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('active');
+    /* إجباري: بعض قواعد الموقع بتخلي الصفحة القديمة ظاهرة فوق الجديدة */
+    el.style.setProperty('display', 'none', 'important');
+  });
+}
 function showSitePage(name) {
   if (!sitePageAvailable(name)) return;
   goHome();
   /* الصفحة القديمة لازم تتشال، وإلا تفضل ظاهرة فوق الجديدة (الفروع كانت بتغطي المناسبات) */
   hideSitePages();
   document.getElementById('view-home').classList.remove('active');
-  document.getElementById('view-' + name).classList.add('active');
+  const target = document.getElementById('view-' + name);
+  target.style.removeProperty('display');
+  target.classList.add('active');
   updateNavActive(name);
   window.scrollTo(0, 0);
 }

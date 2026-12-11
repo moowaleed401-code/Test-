@@ -4055,10 +4055,14 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 #view-branches .pg-bphoto{background:#0d2f26}
 #view-branches .pg-bphoto img{display:block;transition:transform .6s ease}
 @media (hover:hover){ #view-branches .pg-bcard:hover .pg-bphoto img{transform:scale(1.03)} }
-#view-branches .pg-bhead{padding:clamp(10px,1.2vw,16px) clamp(14px,1.6vw,20px) 0}
+#view-branches .pg-bhead{position:static!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 12px!important;padding:clamp(12px,1.3vw,18px) clamp(14px,1.6vw,20px) 0!important}
+#view-branches .pg-btop{order:1!important;flex:1 1 100%!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:6px 12px!important;margin:0!important}
+#view-branches .pg-bst{order:2!important}
+#view-branches .pg-bwa{order:3!important;margin-inline-start:auto!important}
+#view-branches .pg-bhrs-m{display:none!important}
 #view-branches .pg-hero, #view-social .pg-hero{width:100%!important;height:clamp(170px,27vh,300px)!important;max-height:clamp(170px,27vh,300px)!important;overflow:hidden;display:block!important}
-#view-branches .pg-hero>img, #view-social .pg-hero>img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;display:block}
-#view-branches .pg-btop{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin:6px 0 0!important}
+#view-branches .pg-hero>img, #view-social .pg-hero>img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%!important;display:block}
+#view-branches .pg-btop .pg-bhrs{display:inline-flex!important;align-items:center!important;gap:6px!important}
 #view-branches .pg-btop .pg-bhrs{position:static!important;flex:0 0 auto;transform:none!important}
 #view-branches .pg-btop h3{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;color:#f4d98a;font-size:clamp(19px,2vw,27px);line-height:1.25;margin:0}
 #view-branches .pg-bhrs{color:#dfe9e2;font-size:clamp(12px,1.05vw,15px)}

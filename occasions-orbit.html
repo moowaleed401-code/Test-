@@ -117,7 +117,7 @@ h1.head{font-size:clamp(24px,3.2vw,50px);margin:0 0 5px;max-width:100%}
 body.orbitmode:not(.gridmode) .switch{position:static;left:auto;right:auto;bottom:auto;
   transform:none;margin:8px auto 14px;justify-content:center;width:max-content}
 /* الديسكتوب: المسرح ياخد طوله عشان الحلقة تبقى دايرة حقيقية بالكتب */
-@media (min-width:761px){body.orbitmode #stage{min-height:700px}}
+
 .switch button{height:38px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.1px;color:var(--mute);
   transition:background .3s var(--out),color .3s var(--out),transform .3s var(--out)}
 .switch button:hover{color:var(--ink)}
@@ -892,7 +892,7 @@ function measure(){
     S.mtLast = -toolsH;
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
     /* الديسكتوب: المسرح يبقى طويل كفاية للحلقة الدايرية بالكتب، والصفحة تسكرول لو الشاشة قصيرة */
-    if (S.W > 500) stageH = Math.max(stageH, 700);
+    /* المسرح ياخد المتاح في الشاشة — الحلقة المضموّمة بتدخل كلها من غير سكرول */
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
     if (S.W <= 500){
       var swH0 = swHM ? (swHM + 16) : 60;
@@ -920,7 +920,7 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = tTopPre - mtPrev + S.mtLast;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr && vw > 500 && stageH < 700){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (vw <= 500){
       var swH = swHM ? (swHM + 16) : 60;

@@ -315,6 +315,9 @@ body.gridmode .switch{left:0;right:0;transform:none;bottom:0;justify-content:cen
 body.gridmode .switch::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:30px;
   background:linear-gradient(180deg,rgba(251,248,241,0),var(--paper));pointer-events:none}
 body.gridmode .hints{display:none}
+/* لو الصفوف مش داخلة خلاص (شاشة قصيرة جدًا): فيد واضح فوق شريط السويتش بدل قطع حاد */
+body.gridmode.scrollgrid .switch::before{height:72px;
+  background:linear-gradient(180deg,rgba(251,248,241,0),rgba(251,248,241,.86) 55%,var(--paper))}
 /* البانر بيفضل ظاهر في الشبكة زي الحلقة */
 body.gridmode .theater{padding-bottom:0}
 
@@ -334,6 +337,8 @@ body.gridmode .theater::-webkit-scrollbar{display:none}
 @media (max-width:760px){
   .gcap .gt{font-size:12.5px}
   .gcap .gd{font-size:10.5px;-webkit-line-clamp:2}
+  /* الموبايل في وضع الشبكة: العنوان بس تحت الكارت عشان الكروت تفضل بحجم مقروء */
+  body.gridmode .gcap .gd{display:none}
 }
 /* تابلت بالطول (وأي شاشة ضيقة بالطول): البانل شيت من تحت والكتاب فوق */
 @media (min-width:761px) and (max-width:1024px) and (orientation:portrait){
@@ -1201,9 +1206,9 @@ function computeGrid(actives){
   var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
   var rows = Math.ceil(actives.length / cols) || 1;
   var top = mobile ? 12 : 14; /* الكروت بتطلع لفوق: الفراغ اللي كان بين الشيبس والكروت اتشال */
-  var botPad = mobile ? 10 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
+  var botPad = mobile ? 8 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
   var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
-  var gapMin = mobile ? 12 : 22;
+  var gapMin = mobile ? 10 : 22;
   var gapX = availW / cols;
   var effW = gapX * (mobile ? .84 : .96);
   var minSc = mobile ? .5 : .56;
@@ -1260,7 +1265,7 @@ function computeGrid(actives){
   gridLayout();
   /* الكروت بتصغّر لحد ما كل الصفوف تدخل المساحة اللي فوق شريط السويتش،
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
-  var fitFloor = mobile ? .42 : .52; /* الموبايل: الكروت تصغّر لحد ما الصفوف تدخل كلها، مفيش سكرول جوّه المسرح */
+  var fitFloor = mobile ? Math.max(.42, 90 / S.BW) : .52; /* الموبايل: الكارت ما ينزلش تحت 90px عرض، والصفوف تدخل كلها */
   for (var pass = 0; pass < 8; pass++){
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;
@@ -1275,6 +1280,7 @@ function computeGrid(actives){
   }
   /* لو لسه ما دخلتش (شاشة قصيرة جدًا أو موبايل) المسرح يطول ونعمل سكرول */
   var needH = top + blockH + botPad;
+  if (S.layout === "grid") document.body.classList.toggle("scrollgrid", needH > fitH + 2);
   if (needH > fitH + 2 && S.layout === "grid" && needH > S.H + 2) growStage(needH);
   /* لو الصفوف دخلت: المسرح يرجع بالظبط على قد المساحة، فمفيش سكرول فاضي ولا صف مقطوع */
   if (S.layout === "grid" && thEl && needH <= fitH + 2){

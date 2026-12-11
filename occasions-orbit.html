@@ -809,7 +809,8 @@ function measure(){
       var bwMax2 = (per2 / kk) / cellF * (S.W > 760 ? .70 : .82);
       S.BW = Math.min(S.BW, Math.max(40, bwMax2));
     }
-    if (S.ringNew && kk){
+    /* وقت فتح كتاب الحلقة مخفية ورا الصفحة، فحسابات التركيب مش مستحقة وتاخد وقت */
+    if (S.ringNew && kk && S.focus < 0){
       S.BW = ringFitBW(S.BW, kk, stageH, S.W);
     }
     var wantBW = Math.min(S.W * (mobile ? .30 : .19), stageH * .40);
@@ -881,10 +882,12 @@ function measure(){
     n.style.setProperty("--h", S.BH + "px");
     n.style.setProperty("--d", S.D + "px");
   }
-  buildRing();
-  placeHead();
+  if (S.focus < 0){
+    buildRing();
+    placeHead();
+    S.textZone = (S.layout === "grid") ? null : textZoneOf();
+  }
   S.heroRect = null;
-  S.textZone = (S.layout === "grid") ? null : textZoneOf();
 }
 
 /* حدود نص العنوان والوصف الحقيقية (مش صندوق بعرض الشاشة) عشان الكتب تفضل برّه */

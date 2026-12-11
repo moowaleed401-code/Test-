@@ -829,3 +829,11 @@ html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{opacity:1!important;t
 html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{display:none!important}
 html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{display:none!important}
 html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1!important;transform:none!important;animation:none!important;display:block!important}
+
+/* صفحة المناسبات: الأيفريم ياخد طول محتواه على الديسكتوب، والسكرول على .menu-view */
+@media (min-width:1200px){
+  #view-catering iframe#occasionsFrame{flex:0 0 auto!important;height:1330px!important;min-height:1330px!important}
+}
+@media (min-width:761px) and (max-width:1199px){
+  #view-catering iframe#occasionsFrame{flex:0 0 auto!important;height:1180px!important;min-height:1180px!important}
+}

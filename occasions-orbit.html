@@ -891,6 +891,8 @@ function measure(){
     theaterEl.style.marginTop = (-toolsH) + "px";
     S.mtLast = -toolsH;
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
+    /* الديسكتوب: المسرح يبقى طويل كفاية للحلقة الدايرية بالكتب، والصفحة تسكرول لو الشاشة قصيرة */
+    if (S.W > 500) stageH = Math.max(stageH, 840);
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
     if (S.W <= 500){
       var swH0 = swHM ? (swHM + 16) : 60;
@@ -918,7 +920,7 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = tTopPre - mtPrev + S.mtLast;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr && vw > 500 && stageH < 840){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (vw <= 500){
       var swH = swHM ? (swHM + 16) : 60;

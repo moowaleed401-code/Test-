@@ -1598,11 +1598,15 @@ function fillPanel(d){
 function openBook(i){
   if (i < 0 || i > books.length - 1) return;
   var b = books[i];
+  var __t0 = performance.now();
   S.focus = i;
   b.openWanted = true;
   document.body.classList.add("focus", "noanim");
+  window.__t = {cls: Math.round(performance.now() - __t0)}; __t0 = performance.now();
   measure();
+  window.__t.measure = Math.round(performance.now() - __t0); __t0 = performance.now();
   panel.classList.add("on");
+  window.__t.panelOn = Math.round(performance.now() - __t0); __t0 = performance.now();
   closeBtn.classList.add("on");
   fnav.classList.add("on");
   tipEl.classList.remove("on");
@@ -1617,8 +1621,10 @@ function openBook(i){
   /* الرسم الأول للغلاف المقفول بيحصل في الفريم الجاي، ومحتوى الشيت بيتبني معاه —
      كده مفيش layout إجباري جوّه نفس الفريم (كان بيعمل وقفة ~200ms) */
   requestAnimationFrame(function(){
+    var __f0 = performance.now();
     fillPanel(b.data);
     S.panelContentH = Math.round(panel.offsetHeight) || 0;
+    window.__t.fill = Math.round(performance.now() - __f0);
     requestAnimationFrame(function(){
       document.body.classList.remove("noanim");
       if (b.front) b.front.style.transition = "";

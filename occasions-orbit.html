@@ -318,6 +318,10 @@ body.gridmode .theater{padding-bottom:0}
   font-family:"El Messiri",serif;font-weight:700;font-size:13.5px;line-height:1.28;color:var(--ink)}
 .gcap .gd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:var(--mute);margin-top:2px}
 body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
+@media (min-width:761px){
+  .gcap .gt{font-size:15px;-webkit-line-clamp:1;line-height:1.3}
+  .gcap .gd{font-size:12.5px;-webkit-line-clamp:2;line-height:1.42}
+}
 @media (max-width:760px){
   .gcap .gt{font-size:12.5px}
   .gcap .gd{font-size:10.5px;-webkit-line-clamp:2}
@@ -1168,18 +1172,36 @@ function computeGrid(actives){
   var W = S.W, mobile = W <= 760;
   var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
   var rows = Math.ceil(actives.length / cols) || 1;
-  var top = mobile ? 18 : 30;
-  var botPad = mobile ? 18 : 20; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
-  var availW = W - (mobile ? 26 : Math.min(W * .085, 135));
+  var top = mobile ? 18 : 26;
+  var botPad = mobile ? 18 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
+  var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
+  var gapMin = mobile ? 20 : 22;
   var gapX = availW / cols;
-  var effW = gapX * (mobile ? .84 : .92);
-  var gapMin = mobile ? 20 : 30;
+  var effW = gapX * (mobile ? .84 : .96);
   var minSc = mobile ? .5 : .56;
   var sc = clamp(effW / S.BW, .4, mobile ? 3.4 : 2.6);
   /* الارتفاع المتاح فعليًا للشبكة = اللي باين من المسرح فوق شريط السويتش */
   var thEl = stage.parentElement;
   var visH = (S.layout === "grid" && thEl && thEl.clientHeight) ? Math.round(thEl.clientHeight) : S.H;
   var fitH = Math.min(S.H, visH);
+  /* ديسكتوب: عدد الصفوف والأعمدة يتحدد بالحساب — نختار التوزيع اللي بيكبّر الكارت
+     فعلًا جوه المساحة المتاحة بدل ما نثبّت ٥ أعمدة والكارت يفضل صغير */
+  if (!mobile && actives.length > 3){
+    var bestC = cols, bestW = 0;
+    for (var rr = 1; rr <= actives.length; rr++){
+      var cc = Math.ceil(actives.length / rr);
+      var rowH = (fitH - top - botPad - (rr - 1) * gapMin) / rr;
+      var wH = (rowH - 58) / 1.327;
+      var wW = (availW / cc) * .96;
+      var ww = Math.min(wH, wW);
+      if (ww > bestW + .5){ bestW = ww; bestC = cc; }
+    }
+    cols = bestC;
+    rows = Math.ceil(actives.length / cols) || 1;
+    gapX = availW / cols;
+    effW = gapX * .96;
+    sc = clamp(effW / S.BW, .4, 2.6);
+  }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
   function gridLayout(){
     bw = S.BW * sc; bh = S.BH * sc;
@@ -1200,7 +1222,7 @@ function computeGrid(actives){
   gridLayout();
   /* الكروت بتصغّر لحد ما كل الصفوف تدخل المساحة اللي فوق شريط السويتش،
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
-  var fitFloor = mobile ? .85 : .40; /* على الموبايل نكبّر الكروت ونسيبلها سكرول */
+  var fitFloor = mobile ? .85 : .52; /* على الموبايل نكبّر الكروت ونسيبلها سكرول */
   for (var pass = 0; pass < 8; pass++){
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;

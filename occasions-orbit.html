@@ -1052,6 +1052,13 @@ function textZoneOf(){
 
 /* بلوك العنوان: في الحلقة بيتوسّط قلب الحلقة، وفي الشبكة فوق الكروت */
 var headBlock = document.getElementById("headblock");
+/* مسافة العنوان من أول المسرح: بعد ما تخلص شرائح الأقسام */
+function headTopOffset(){
+  var tools = document.querySelector(".hero-tools");
+  if (!tools || !stage) return 8;
+  var sr = stage.getBoundingClientRect();
+  return Math.max(8, Math.round(tools.getBoundingClientRect().bottom - sr.top) + 8);
+}
 function placeHead(){
   if (!headBlock) return;
   var orbit = (S.layout === "orbit");
@@ -1060,7 +1067,7 @@ function placeHead(){
   var hr = document.getElementById("hero").getBoundingClientRect();
   var sr = stage.getBoundingClientRect();
   var hh = headBlock.offsetHeight;
-  var y = (sr.top - hr.top) + 2;
+  var y = (sr.top - hr.top) + headTopOffset();
   headBlock.style.transform = "translate3d(0," + Math.round(y) + "px,0)";
 }
 
@@ -1074,7 +1081,7 @@ function ringGeomFor(bw, H, W){
     var hbEl = document.getElementById("headblock");
     var headH = hbEl ? hbEl.offsetHeight : 0;
     var mH2 = bw * 1.327 * .5 + 10, mW2 = bw * .5 + 12;
-    var topC2 = headH + 16, botC2 = 20;
+    var topC2 = headTopOffset() + headH + 14, botC2 = 20;
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
     var b2 = Math.max(46, (boxB2 - boxT2) / 2);

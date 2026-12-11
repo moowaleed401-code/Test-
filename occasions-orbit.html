@@ -1636,7 +1636,19 @@ function fillPanel(d){
   document.getElementById("pKicker").textContent = d.kicker;
   document.getElementById("pTitle").textContent = d.title;
   document.getElementById("pNote").textContent = d.note;
-  document.getElementById("pShots").innerHTML = H.shots;
+  /* الصور بعد ما الشيت يفتح: النص الأول، والصور في وقت الفراغ
+     عشان مسار الفتح ما يدفعش تمن فك تشفير الصور */
+  var shotsEl = document.getElementById("pShots");
+  shotsEl.innerHTML = "";
+  S.shotTok = (S.shotTok || 0) + 1;
+  var tok = S.shotTok, shotsHTML = H.shots;
+  var putShots = function(){
+    if (S.shotTok !== tok) return;
+    shotsEl.innerHTML = shotsHTML;
+    S.panelContentH = Math.round(panel.offsetHeight) || 0;
+  };
+  if (window.requestIdleCallback) requestIdleCallback(putShots, { timeout: 700 });
+  else setTimeout(putShots, 320);
   var descEl = document.getElementById("pDesc");
   var rowsEl = document.getElementById("pRows");
   if (d.desc){

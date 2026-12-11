@@ -837,3 +837,9 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1!important;t
 @media (min-width:761px) and (max-width:1199px){
   #view-catering iframe#occasionsFrame{flex:0 0 auto!important;height:1180px!important;min-height:1180px!important}
 }
+
+/* بيل ساعات الفرع: النص ما يتضغطش جوه البيل */
+#view-branches .pg-btop .pg-bhrs{flex-wrap:wrap!important;white-space:normal!important;
+  padding:4px 12px!important;border-radius:999px!important;row-gap:2px!important;min-height:34px}
+#view-branches .pg-bhrs strong{white-space:nowrap!important}
+#view-branches .pg-bhrs .lbl{white-space:nowrap!important}

@@ -1647,6 +1647,18 @@ function step(dir){
 closeBtn.addEventListener("click", closeBook);
 document.getElementById("prev").addEventListener("click", function(){ step(-1); });
 document.getElementById("next").addEventListener("click", function(){ step(1); });
+/* أي تفاعل جوه الصفحة يصفّر مؤقت السكون بتاع الموقع الأم (الأيفريم مش بيوصل أحداثه للـwindow الأم) */
+(function(){
+  var ping = function(){
+    try {
+      if (parent && typeof parent.resetKioskIdleTimer === "function") parent.resetKioskIdleTimer();
+      else if (parent && parent !== window) parent.postMessage("kiosk-activity", "*");
+    } catch (err) {}
+  };
+  ["pointerdown", "touchstart", "touchmove", "wheel", "keydown", "scroll"].forEach(function(ev){
+    window.addEventListener(ev, ping, { passive: true, capture: true });
+  });
+})();
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape"){ closeBook(); return; }
   if (S.focus > -1 && e.key === "ArrowLeft"){ e.preventDefault(); step(1); return; }

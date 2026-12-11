@@ -1570,14 +1570,28 @@ var closeBtn = document.getElementById("close");
 var fnav = document.getElementById("fnav");
 var openTimer = 0, closeTimer = 0;
 
-function fillPanel(d){
-  document.getElementById("pKicker").textContent = d.kicker;
-  document.getElementById("pTitle").textContent = d.title;
-  document.getElementById("pNote").textContent = d.note;
-  document.getElementById("pShots").innerHTML = d.shots.map(function(s){
+function panelHTML(d){
+  if (d.__h) return d.__h;
+  var shots = d.shots.map(function(s){
     return '<figure class="p-shot"><img src="' + img(s.s, 520) + '" alt="' + s.t + '" loading="lazy" decoding="async">' +
       '<figcaption>' + s.t + '</figcaption></figure>';
   }).join("");
+  var rows = d.desc ? "" : d.rows.map(function(r){
+    var detail = r.phone ? '<a class="branch-number" dir="ltr" href="tel:+971' + r.b.slice(1) + '">' + r.b + '</a>' : '<span>' + r.b + '</span>';
+    return '<li><b>' + r.a + (r.d ? '<i>' + r.d + '</i>' : '') + '</b>' + detail + '</li>';
+  }).join("");
+  d.__h = { shots: shots, rows: rows };
+  return d.__h;
+}
+function prepPanels(){
+  for (var i = 0; i < books.length; i++){ try { panelHTML(books[i].data); } catch(e){} }
+}
+function fillPanel(d){
+  var H = panelHTML(d);
+  document.getElementById("pKicker").textContent = d.kicker;
+  document.getElementById("pTitle").textContent = d.title;
+  document.getElementById("pNote").textContent = d.note;
+  document.getElementById("pShots").innerHTML = H.shots;
   var descEl = document.getElementById("pDesc");
   var rowsEl = document.getElementById("pRows");
   if (d.desc){
@@ -1589,10 +1603,7 @@ function fillPanel(d){
   }
   descEl.hidden = true;
   rowsEl.hidden = false;
-  rowsEl.innerHTML = d.rows.map(function(r){
-    var detail = r.phone ? '<a class="branch-number" dir="ltr" href="tel:+971' + r.b.slice(1) + '">' + r.b + '</a>' : '<span>' + r.b + '</span>';
-    return '<li><b>' + r.a + (r.d ? '<i>' + r.d + '</i>' : '') + '</b>' + detail + '</li>';
-  }).join("");
+  rowsEl.innerHTML = H.rows;
 }
 
 function openBook(i){
@@ -1821,6 +1832,9 @@ if (window.matchMedia){
 buildBooks();
 measure();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); });
+/* نجهّز محتوى الشيت لكل الكتب في وقت فراغ، عشان الفتح مايبنيش HTML في نفس الفريم */
+if (window.requestIdleCallback) requestIdleCallback(function(){ prepPanels(); }, { timeout: 2500 });
+else setTimeout(prepPanels, 1800);
 setTimeout(function(){ measure(); }, 900);
 setTimeout(function(){ measure(); }, 2400);
 requestAnimationFrame(frame);

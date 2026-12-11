@@ -316,7 +316,8 @@ body.gridmode .switch::before{content:"";position:absolute;left:0;right:0;bottom
   background:linear-gradient(180deg,rgba(251,248,241,0),var(--paper));pointer-events:none}
 body.gridmode .hints{display:none}
 /* شاشة قصيرة: الصفحة كلها تسكرول طبيعي، مفيش سكرول جوّه المسرح ومفيش فيد ولا قطع */
-body.gridmode.scrollpage{overflow-y:auto;overflow-x:hidden;height:100dvh;min-height:0;-webkit-overflow-scrolling:touch}
+body.gridmode.scrollpage{overflow:visible;height:auto;min-height:0}
+html:has(body.gridmode.scrollpage){overflow-y:auto;overflow-x:hidden;height:auto}
 body.gridmode.scrollpage .theater{overflow:visible;height:auto;max-height:none;overscroll-behavior:auto;padding-bottom:74px}
 body.gridmode.scrollpage .switch{position:fixed;left:0;right:0;bottom:0;z-index:940}
 body.gridmode.scrollpage .switch::before{display:none}

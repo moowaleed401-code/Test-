@@ -1602,7 +1602,6 @@ function openBook(i){
   b.openWanted = true;
   document.body.classList.add("focus", "noanim");
   measure();
-  fillPanel(b.data);
   panel.classList.add("on");
   closeBtn.classList.add("on");
   fnav.classList.add("on");
@@ -1615,9 +1614,10 @@ function openBook(i){
   b.node.classList.remove("isopen");
   if (b.front) b.front.style.transition = "none";
   if (panel) panel.style.top = "";
-  /* إجبار رسم الغلاف المقفول الأول، وبعدين نشيل منع الانتقال */
-  if (b.front) b.front.getBoundingClientRect();
+  /* الرسم الأول للغلاف المقفول بيحصل في الفريم الجاي، ومحتوى الشيت بيتبني معاه —
+     كده مفيش layout إجباري جوّه نفس الفريم (كان بيعمل وقفة ~200ms) */
   requestAnimationFrame(function(){
+    fillPanel(b.data);
     S.panelContentH = Math.round(panel.offsetHeight) || 0;
     requestAnimationFrame(function(){
       document.body.classList.remove("noanim");

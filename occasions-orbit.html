@@ -1026,6 +1026,12 @@ function measure(){
       var targetW = S.W >= 1200 ? 300 : (S.W <= 500 ? 150 : 200);
       var geomW = (0.684 * (availR - 10)) / (1.15 + 0.684 * 0.663);
       S.BW = Math.max(40, Math.min(targetW, geomW));
+      /* الموبايل: الحلقة صغيرة والكتب بتلمس بعض، فالتصغير لازم ياخد ارتفاع الكتاب في الحسبان */
+      if (S.W <= 760){
+        var rr = Math.min(S.W / 2 - S.BW / 2 - 18, availR - S.BW * 0.664 - 10);
+        var maxW = (0.684 * Math.max(40, rr)) / 1.30;
+        S.BW = Math.max(30, Math.min(S.BW, maxW));
+      }
     }
     else if (prevBW > 0) S.BW = prevBW;
     S.BH = S.BW * 1.327; S.D = S.BW * .085;

@@ -1200,10 +1200,10 @@ function computeGrid(actives){
   var W = S.W, mobile = W <= 760;
   var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
   var rows = Math.ceil(actives.length / cols) || 1;
-  var top = mobile ? 18 : 14; /* الكروت بتطلع لفوق: الفراغ اللي كان بين الشيبس والكروت اتشال */
-  var botPad = mobile ? 18 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
+  var top = mobile ? 12 : 14; /* الكروت بتطلع لفوق: الفراغ اللي كان بين الشيبس والكروت اتشال */
+  var botPad = mobile ? 10 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
   var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
-  var gapMin = mobile ? 20 : 22;
+  var gapMin = mobile ? 12 : 22;
   var gapX = availW / cols;
   var effW = gapX * (mobile ? .84 : .96);
   var minSc = mobile ? .5 : .56;
@@ -1212,6 +1212,14 @@ function computeGrid(actives){
   var thEl = stage.parentElement;
   var visH = (S.layout === "grid" && thEl && thEl.clientHeight) ? Math.round(thEl.clientHeight) : S.H;
   var fitH = Math.min(S.H, visH);
+  /* الموبايل: المسرح ممكن يمتد تحت الشاشة، فبنحسب المساحة الظاهرة فعلًا
+     (من أول المسرح لحد شريط السويتش) عشان التلات صفوف تدخل كلها من غير سكرول جوّه المسرح */
+  if (mobile && S.layout === "grid" && thEl){
+    var sbEl = document.querySelector(".switch");
+    var sbH = sbEl ? Math.round(sbEl.getBoundingClientRect().height) : 0;
+    var bandH = Math.round(window.innerHeight - thEl.getBoundingClientRect().top - sbH - 6);
+    if (bandH > 200 && bandH < fitH) fitH = bandH;
+  }
   /* ديسكتوب: عدد الصفوف والأعمدة يتحدد بالحساب — نختار التوزيع اللي بيكبّر الكارت
      فعلًا جوه المساحة المتاحة بدل ما نثبّت ٥ أعمدة والكارت يفضل صغير */
   if (!mobile && actives.length > 3){
@@ -1252,7 +1260,7 @@ function computeGrid(actives){
   gridLayout();
   /* الكروت بتصغّر لحد ما كل الصفوف تدخل المساحة اللي فوق شريط السويتش،
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
-  var fitFloor = mobile ? .85 : .52; /* على الموبايل نكبّر الكروت ونسيبلها سكرول */
+  var fitFloor = mobile ? .42 : .52; /* الموبايل: الكروت تصغّر لحد ما الصفوف تدخل كلها، مفيش سكرول جوّه المسرح */
   for (var pass = 0; pass < 8; pass++){
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;

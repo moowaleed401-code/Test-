@@ -1266,6 +1266,16 @@ function computeGrid(actives){
     gapX = availW / cols;
     effW = bestW;
     sc = clamp(effW / S.BW, .4, 2.6);
+    /* صف واحد لكل الكروت هو الأصل على الديسكتوب: بنقبله لو عرض الكارت
+       مقبول وقريب من أفضل توزيع، بدل ما نقسّم المجموعة على صفين */
+    var ccAll = actives.length;
+    var wH1 = (fitH - top - botPad - 82) / 1.327;
+    var wW1 = (availW - (ccAll - 1) * 18) / ccAll;
+    var singleW = Math.min(wH1, wW1);
+    if (cols !== ccAll && singleW >= 200){
+      cols = ccAll; rows = 1; gapX = availW / cols;
+      effW = singleW; sc = clamp(effW / S.BW, .4, 2.6);
+    }
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
   var GH = mobile ? 1 : 1.10; /* الديسكتوب: الكارت يطول شوية من غير ما عرضه يتغير */

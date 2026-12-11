@@ -8,6 +8,13 @@
   window.__anwarInstall = true;
 
   var KEY = 'anwarInstallHidden';
+  /* النص بيتبع لغة الصفحة */
+  function isEn() {
+    try {
+      if (window.AnwarI18n && window.AnwarI18n.lang) return window.AnwarI18n.lang === 'en';
+      return document.documentElement.lang === 'en';
+    } catch (e) { return false; }
+  }
   var deferred = null;
   var wrap = null, pill = null, hint = null, sync = null;
 
@@ -55,13 +62,13 @@
     pill.innerHTML = '<span class="aib-ico" aria-hidden="true">' +
       '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg></span>' +
-      '<span class="aib-txt">ثبّت التطبيق</span>';
+      '<span class="aib-txt">' + (isEn() ? 'Install the app' : 'ثبّت التطبيق') + '</span>';
     pill.addEventListener('click', onPill);
 
     var x = document.createElement('button');
     x.type = 'button';
     x.id = 'appInstallClose';
-    x.setAttribute('aria-label', 'إغلاق');
+    x.setAttribute('aria-label', isEn() ? 'Close' : 'إغلاق');
     x.innerHTML = '&times;';
     x.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -71,7 +78,9 @@
 
     hint = document.createElement('div');
     hint.id = 'appInstallHint';
-    hint.innerHTML = '<b>ثبّت التطبيق على جهازك</b><span>اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة الرئيسية».</span>';
+    hint.innerHTML = isEn()
+      ? '<b>Install the app on your device</b><span>Tap the Share button in Safari, then “Add to Home Screen”.</span>'
+      : '<b>ثبّت التطبيق على جهازك</b><span>اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة الرئيسية».</span>';
 
     wrap.appendChild(pill);
     wrap.appendChild(x);

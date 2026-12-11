@@ -1303,8 +1303,8 @@ function computeGrid(actives){
   if (pageScroll){
     thEl.style.maxHeight = "none";
     thEl.style.overflowY = "visible";
-    /* +78px عشان آخر صف يقدر يطلع فوق شريط التبديل الثابت */
-    growStage(needH + 78);
+    /* +150px عشان آخر صف وكابشنه يطلعوا فوق شريط التبديل الثابت */
+    growStage(needH + 150);
   }
   else if (needH > fitH + 2 && S.layout === "grid" && needH > S.H + 2) growStage(needH);
   /* لو الصفوف دخلت: المسرح يرجع بالظبط على قد المساحة، فمفيش سكرول فاضي ولا صف مقطوع */

@@ -733,40 +733,50 @@ function measure(){
      وكانت بتقرأ قيمة متخزنة من قياس قديم فتطلع الصفحة بشكل مختلف حسب مسار التحميل */
   var stageEl0 = stage;
   var thEl0 = stageEl0 ? stageEl0.parentElement : null;
-  S.W = Math.round((thEl0 || stageEl0 || document.body).getBoundingClientRect().width) || vw;
-  /* نصفّر أي ارتفاع inline قديم قبل أي حساب، عشان القياس ما يبنش على حالة سابقة */
   var _sp = document.body.classList.contains("scrollpage");
+  /* ---- كل القراءات في بلوك واحد قبل أي كتابة: مفيش layout إجباري بين قراءة وكتابة ---- */
+  var thR = thEl0 ? thEl0.getBoundingClientRect() : null;
+  var hb = document.getElementById("hero");
+  var hbR = hb ? hb.getBoundingClientRect() : null;
+  var band = document.getElementById("pgHero");
+  var bandR = band ? band.getBoundingClientRect() : null;
+  var toolsEl = document.querySelector(".hero-tools");
+  var swElM = document.querySelector(".switch");
+  var toolsH = toolsEl ? Math.round(toolsEl.offsetHeight) : 0;
+  var swHM = swElM ? Math.round(swElM.offsetHeight) : 0;
+  var syM = window.scrollY || 0;
+  var mtPrev = S.mtLast || 0;
+  S.W = Math.round(thR ? thR.width : vw) || vw;
+  var heroBottom = hbR ? Math.round(hbR.bottom + syM) : 0;
+  var bandBottom = bandR ? Math.round(bandR.bottom + syM) : heroBottom;
+  var tTopPre = thR ? Math.round(thR.top) : 0;
+  var thHPre = thR ? Math.round(thR.height) : 0;
+  /* ---- من هنا كتابة بس ---- */
   if (thEl0 && !_sp) thEl0.style.height = "";
   if (stageEl0 && !_sp) stageEl0.style.height = "";
-  var hb = document.getElementById("hero");
-  var heroBottom = hb ? Math.round(hb.getBoundingClientRect().bottom + window.scrollY) : 0;
-  /* توزيعة Folio Room: المسرح بياخد كل المساحة تحت البانر، والفلاتر عايمة فوقه */
-  var band = document.getElementById("pgHero");
-  var bandBottom = band ? Math.round(band.getBoundingClientRect().bottom + window.scrollY) : heroBottom;
-  var toolsEl = document.querySelector(".hero-tools");
-  var toolsH = toolsEl ? Math.round(toolsEl.offsetHeight) : 0;
   var theaterEl = stage.parentElement;
   var stageH;
   if (S.layout === "grid"){
     theaterEl.style.marginTop = "0px";
     /* الشبكة بتاخد كل المساحة لحد ما فوق شريط السويتش بالظبط،
        فالشريط ليه شريطته لوحده ومش بيعدي على أي كارت */
-    var tTopNow = theaterEl.getBoundingClientRect().top;
-    if (document.body.classList.contains("scrollpage")){
+    var tTopNow = tTopPre - mtPrev;
+    S.mtLast = 0;
+    if (_sp){
       /* شاشة قصيرة: الارتفاع بيتحدد على قد المحتوى في computeGrid، فما نرجّعهوش هنا */
-      stageH = Math.round(theaterEl.getBoundingClientRect().height);
+      stageH = thHPre;
       if (!(stageH > 200)) stageH = Math.round(Math.max(320, vh - tTopNow - 73));
     } else {
       stageH = Math.round(Math.max(320, vh - tTopNow - 73));
     }
   } else {
     theaterEl.style.marginTop = (-toolsH) + "px";
+    S.mtLast = -toolsH;
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
     if (S.W <= 500){
-      var swEl0 = document.querySelector(".switch");
-      var swH0 = swEl0 ? Math.round(swEl0.offsetHeight + 16) : 60;
-      var top0 = Math.round(theaterEl.getBoundingClientRect().top);
+      var swH0 = swHM ? (swHM + 16) : 60;
+      var top0 = tTopPre - mtPrev - toolsH;
       stageH = Math.round(clamp(vh - top0 - swH0, 360, 2400));
     }
   }
@@ -779,8 +789,7 @@ function measure(){
       theaterEl.style.overflowY = "visible";
     } else {
       /* شريط السويتش له مساحة محفوظة: الشبكة بتتسكرول جوه مساحة بتنتهي فوقه */
-      var tTop = theaterEl.getBoundingClientRect().top;
-      theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTop - 73)) + "px";
+      theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTopNow - 73)) + "px";
       theaterEl.style.overflowY = "auto";
     }
   } else {
@@ -789,13 +798,12 @@ function measure(){
   }
   if (S.layout !== "grid"){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
-    var topNow = theaterEl.getBoundingClientRect().top;
+    var topNow = tTopPre - mtPrev + S.mtLast;
     var corr = Math.round(vh - (topNow + stageH));
     if (corr && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (vw <= 500){
-      var swEl = document.querySelector(".switch");
-      var swH = swEl ? Math.round(swEl.offsetHeight + 16) : 60;
+      var swH = swHM ? (swHM + 16) : 60;
       theaterEl.style.height = (stageH + swH) + "px";
     }
   }

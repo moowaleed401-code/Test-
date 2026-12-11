@@ -932,7 +932,7 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = tTopPre - mtPrev + S.mtLast;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr > 0 && vw > 500){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr > 0 && vw > 500 && S.layout === "grid"){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (vw <= 500){
       var swH = swHM ? (swHM + 16) : 60;
@@ -1268,7 +1268,7 @@ function postFrameHeight(){
     var sw = document.querySelector('.switch');
     var b = stage ? stage.getBoundingClientRect().bottom : 0;
     if (sw) b = Math.max(b, sw.getBoundingClientRect().bottom);
-    var want = Math.ceil(b + 26);
+    var want = Math.min(1400, Math.ceil(b + 26));
     if (b > 100 && Math.abs(want - (window.__fhLast || 0)) > 60) {
       window.__fhLast = want;
       parent.postMessage({ type: 'anwar:frameH', h: want }, location.origin);

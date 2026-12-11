@@ -4125,8 +4125,9 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 </style>
 <style id="pages-branches-social-css2">
 /* ── هيرو كامل من غير قص (نسبة الصورة نفسها) + رجوع صور الكروت + كروت متساوية ── */
-#view-branches .pg-hero, #view-social .pg-hero{height:clamp(150px,calc(100vw / 3.5),660px)!important;max-height:none!important;background:#123a30!important;overflow:hidden!important;display:block!important}
-#view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:cover!important;object-position:center 50%!important;width:100%!important;height:100%!important;display:block!important}
+#view-branches .pg-hero, #view-social .pg-hero{height:clamp(150px,calc(100vw / 3.4),760px)!important;max-height:none!important;background:#123a30!important;overflow:hidden!important;display:block!important}
+#view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:cover!important;object-position:center 29.5%!important;width:100%!important;height:100%!important;display:block!important}
+#view-branches .pg-hero>img{object-position:center 27%!important}
 /* زرار تثبيت التطبيق: بعيد عن الكروت (كان واقف فوق شريط الساعات) */
 #appInstallWrap{left:12px!important;right:auto!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;animation:instHide .5s ease 10s forwards!important}
 @keyframes instHide{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -4141,6 +4142,17 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 #view-branches .pg-wrap .pg-bphoto{display:block!important;width:100%!important;height:clamp(150px,20vh,230px)!important;min-height:clamp(150px,20vh,230px)!important;max-height:clamp(150px,20vh,230px)!important;flex:0 0 auto!important;overflow:hidden!important}
 #view-branches .pg-wrap .pg-bphoto img{display:block!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center!important}
 #view-branches .pg-wrap .pg-bbt{margin-top:auto!important}
+
+/* social cards: fill the card, no dead space inside */
+#view-social .pg-grid.pg-grid{align-items:stretch!important;grid-auto-rows:auto!important}
+#view-social .pg-sc{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center!important;justify-content:initial!important;justify-items:stretch;gap:clamp(10px,1vw,14px) clamp(10px,1.2vw,16px)!important;padding:clamp(14px,1.3vw,18px)!important;min-height:0!important;height:auto!important;text-align:start!important;flex-direction:row!important}
+#view-social .pg-si-wrap{grid-column:1;grid-row:1;justify-self:center;align-self:center}
+#view-social .pg-sc-t{grid-column:2;grid-row:1;text-align:start}
+#view-social .pg-sc>a.ds-btn,#view-social .pg-sc>.pg-bbt{grid-column:1 / -1;grid-row:2;width:100%!important;margin:0!important;justify-content:center!important}
+#view-social .pg-si{width:clamp(56px,5.4vw,74px)!important;height:clamp(56px,5.4vw,74px)!important}
+#view-social .pg-sc-t h3{margin:0 0 3px!important}
+#view-social .pg-hd{margin:0!important;line-height:1.35}
+#view-social .pg-sc .pg-hd:empty::after{content:"توصيل عبر طلبات"}
 </style>
 
 </body>

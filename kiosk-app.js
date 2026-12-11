@@ -3111,6 +3111,17 @@ try {
   }
 } catch (e) {}
 window.addEventListener('resize', function () { setTimeout(syncFrameHeight, 200); });
+/* صفحة المناسبات بتبعت ارتفاعها الحقيقي — الأم بتحطه زي ما هو */
+window.addEventListener('message', function (ev) {
+  try {
+    if (ev.origin !== location.origin) return;
+    var d = ev.data || {};
+    if (d.type === 'anwar:frameH' && d.h > 200) {
+      var fr = document.getElementById('occasionsFrame');
+      if (fr) fr.style.setProperty('height', Math.ceil(d.h) + 'px', 'important');
+    }
+  } catch (e) {}
+});
 /* مراقبة مستمرة خفيفة: طول ما صفحة المناسبات ظاهرة، الأيفريم بياخد أقصى ارتفاع لمحتواه */
 try {
   var _fhN = 0;

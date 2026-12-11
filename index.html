@@ -4029,8 +4029,11 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
   var base='img/hero/plates/norm/', q='?v=20261208n20';
   function url(n){ return base+n+'.webp'+q; }
   function start(){
-    var root=document.getElementById('homeHero3');
-    if(!root || root.dataset.on==='1') return;
+    /* الصفحة فيها أكتر من نسخة من الهيرو (كيوسك + الصفحة)، فبنهيّئ كل نسخة لوحدها */
+    var roots=[].slice.call(document.querySelectorAll('.h3'));
+    roots.forEach(function(root){ if(root.dataset.on!=='1') init(root); });
+  }
+  function init(root){
     root.dataset.on='1';
     var slots=[].slice.call(root.querySelectorAll('.h3-slot'));
     var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

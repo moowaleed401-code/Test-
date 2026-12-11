@@ -1200,7 +1200,7 @@ function computeGrid(actives){
   var W = S.W, mobile = W <= 760;
   var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
   var rows = Math.ceil(actives.length / cols) || 1;
-  var top = mobile ? 18 : 26;
+  var top = mobile ? 18 : 14; /* الكروت بتطلع لفوق: الفراغ اللي كان بين الشيبس والكروت اتشال */
   var botPad = mobile ? 18 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
   var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
   var gapMin = mobile ? 20 : 22;
@@ -1275,7 +1275,7 @@ function computeGrid(actives){
     }
   }
   var room = (fitH - top - botPad) - blockH;
-  var shift = room > 0 ? room / 2 : 0;
+  var shift = 0; /* مفيش توسيط رأسي: الشبكة بتقعد تحت الشيبس على طول والفراغ الزايد يروح تحت */
   for (i = 0; i < books.length; i++){
     var b = books[i], t = b.target;
     if (!b.active){

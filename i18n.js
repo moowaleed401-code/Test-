@@ -292,6 +292,17 @@
     'الأحدث': 'Latest',
     'الصور': 'Photos'
   };
+  /* ── مراجعة 2:58: ترجمات ناقصة في صفحة المناسبات ── */
+  var OCC = {
+    'حلقة':'Ring','شبكة':'Grid','شكل العرض':'View mode',
+    'كل مناسبة ليها كتابها':'Every occasion has its own book',
+    'حلويات ومقبلات لبنانية طازجة، تتجهز لمناسبتك وتوصلك بعناية.':'Fresh Lebanese sweets and appetizers, prepared for your occasion and delivered with care.',
+    'اسحب الكتاب وارميه · دوس عليه يفتح':'Drag the book and flick it · tap to open',
+    'الباقات':'Packages','باقات جاهزة':'Ready packages','باقات':'Packages',
+    'خطوات الطلب':'How to order','الطلب':'Order','الأعراس':'Weddings','عنا':'About us',
+    'فرع':'Branch','صواني':'Trays','كيك':'Cake','ضيافة':'Hospitality','حلويات':'Sweets'
+  };
+  for (var o in OCC) if (!Object.prototype.hasOwnProperty.call(DICT, o)) DICT[o] = OCC[o];
   for (var k in EXTRA) if (!Object.prototype.hasOwnProperty.call(DICT, k)) DICT[k] = EXTRA[k];
   var MONTHS = { 'يناير': 'January', 'فبراير': 'February', 'مارس': 'March', 'أبريل': 'April', 'ابريل': 'April', 'مايو': 'May', 'يونيو': 'June', 'يوليو': 'July', 'أغسطس': 'August', 'سبتمبر': 'September', 'أكتوبر': 'October', 'نوفمبر': 'November', 'ديسمبر': 'December' };
 

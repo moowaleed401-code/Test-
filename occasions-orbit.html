@@ -895,7 +895,8 @@ function measure(){
     S.mtLast = -toolsH;
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
     /* المسرح يبقى طويل كفاية للحلقة كلها + الزرار تحتها — السكرول مسموح */
-    if (S.W > 500) stageH = Math.max(stageH, S.W >= 1200 ? 880 : 800);
+    /* الديسكتوب: ارتفاع المسرح ثابت — لو اتبع ارتفاع الأيفريم بيعمل حلقة تغذية راجعة */
+    if (S.W > 500) stageH = S.W >= 1200 ? 880 : 800;
     /* الموبايل: ارتفاع المسرح من المحتوى بس — مفيش فراغ ميت تحت الحلقة */
     else {
       var bwM = S.W >= 421 ? 104 : 92, gapM = 14;
@@ -1267,7 +1268,11 @@ function postFrameHeight(){
     var sw = document.querySelector('.switch');
     var b = stage ? stage.getBoundingClientRect().bottom : 0;
     if (sw) b = Math.max(b, sw.getBoundingClientRect().bottom);
-    if (b > 100) parent.postMessage({ type: 'anwar:frameH', h: Math.ceil(b + 26) }, location.origin);
+    var want = Math.ceil(b + 26);
+    if (b > 100 && Math.abs(want - (window.__fhLast || 0)) > 60) {
+      window.__fhLast = want;
+      parent.postMessage({ type: 'anwar:frameH', h: want }, location.origin);
+    }
   } catch (e) {}
 }
 try {

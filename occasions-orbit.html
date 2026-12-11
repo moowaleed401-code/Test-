@@ -1034,12 +1034,14 @@ function buildRing(){
   var g = ringGeomFor(S.BW, S.H, S.W);
   /* الهندسة: دايرة حقيقية بنصف قطر واحد لكل الكروت، والفرق الزاوي 360/عدد الكروت.
      المقاسات نفسها (عرض الكتاب) زي ما هي — الطريق بس اللي بقى دايرة. */
-  var nB = 9, gapB = S.BW >= 120 ? 22 : 14;
-  var Rc = Math.max(60, (S.BW + gapB) / (2 * Math.sin(Math.PI / nB)));
-  var maxRw = (S.W - S.BW) / 2 - 8;
+  var nB = 9, gapB = 64;
+  /* العرض الفعّال للكارت المائل = w*cos + h*sin، والكروت الأمامية أكبر بـ~13% */
+  var lean = 8 * Math.PI / 180;
+  var effW = (S.BW * Math.cos(lean) + S.BH * Math.sin(lean)) * 1.13;
+  var Rc = Math.max(60, (gapB + effW) / (2 * Math.sin(Math.PI / nB)));
+  var maxRw = (S.W - effW) / 2 - 8;
   var halfBH = S.BH * 0.62;
-  var maxRv = Math.max(90, S.H - g.cy - halfBH - 8);
-  Rc = Math.max(60, Math.min(Rc, maxRw, maxRv));
+  Rc = Math.max(60, Math.min(Rc, maxRw));
   /* الحلقة تحت العنوان بـ٤٠px، والمسرح يكبر لو مش داخلة */
   var hbEl2 = document.querySelector(".headblock");
   var hbH2 = hbEl2 ? hbEl2.offsetHeight : 90;

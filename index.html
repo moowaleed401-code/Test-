@@ -4113,6 +4113,20 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
   #view-branches .pg-feat, #view-branches .pg-bcard, #view-branches .pg-bphoto img, #view-social .pg-sc{transition:none}
 }
 </style>
+<style id="pages-branches-social-css2">
+/* ── كروت الفروع متساوية ٣ أعمدة على الديسكتوب + هيرو كامل من غير قص + رجوع صورة الكارت ── */
+#view-branches .pg-hero, #view-social .pg-hero{height:clamp(170px,min(calc(100vw / 2.36),46vh),620px)!important;max-height:none!important;background:#123a30!important}
+#view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important}
+#view-branches .pg-wrap{display:grid!important;grid-template-columns:1fr!important;gap:clamp(12px,1.4vw,20px)!important;align-items:stretch!important}
+#view-branches .pg-bgrid{display:contents!important}
+@media (min-width:900px) and (max-width:1199px){#view-branches .pg-wrap{grid-template-columns:repeat(2,1fr)!important}#view-branches .pg-feat{grid-column:1/-1!important}}
+@media (min-width:1200px){#view-branches .pg-wrap{grid-template-columns:repeat(3,1fr)!important}}
+#view-branches .pg-wrap .pg-feat, #view-branches .pg-wrap .pg-bcard{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-areas:none!important;height:100%!important}
+#view-branches .pg-wrap .pg-bphoto{display:block!important;width:100%!important;height:clamp(150px,20vh,230px)!important;min-height:clamp(150px,20vh,230px)!important;max-height:clamp(150px,20vh,230px)!important;flex:0 0 auto!important;overflow:hidden!important}
+#view-branches .pg-wrap .pg-bphoto img{display:block!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center!important}
+#view-branches .pg-wrap .pg-bbt{margin-top:auto!important}
+</style>
+
 </body>
 </html>
 

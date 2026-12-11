@@ -315,9 +315,11 @@ body.gridmode .switch{left:0;right:0;transform:none;bottom:0;justify-content:cen
 body.gridmode .switch::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:30px;
   background:linear-gradient(180deg,rgba(251,248,241,0),var(--paper));pointer-events:none}
 body.gridmode .hints{display:none}
-/* لو الصفوف مش داخلة خلاص (شاشة قصيرة جدًا): فيد واضح فوق شريط السويتش بدل قطع حاد */
-body.gridmode.scrollgrid .switch::before{height:72px;
-  background:linear-gradient(180deg,rgba(251,248,241,0),rgba(251,248,241,.86) 55%,var(--paper))}
+/* شاشة قصيرة: الصفحة كلها تسكرول طبيعي، مفيش سكرول جوّه المسرح ومفيش فيد ولا قطع */
+body.gridmode.scrollpage{overflow-y:auto;overflow-x:hidden;height:auto;min-height:100dvh}
+body.gridmode.scrollpage .theater{overflow:visible;height:auto;max-height:none;overscroll-behavior:auto}
+body.gridmode.scrollpage .switch{position:sticky;bottom:0}
+body.gridmode.scrollpage .switch::before{display:none}
 /* البانر بيفضل ظاهر في الشبكة زي الحلقة */
 body.gridmode .theater{padding-bottom:0}
 
@@ -1280,8 +1282,12 @@ function computeGrid(actives){
   }
   /* لو لسه ما دخلتش (شاشة قصيرة جدًا أو موبايل) المسرح يطول ونعمل سكرول */
   var needH = top + blockH + botPad;
-  if (S.layout === "grid") document.body.classList.toggle("scrollgrid", needH > fitH + 2);
-  if (needH > fitH + 2 && S.layout === "grid" && needH > S.H + 2) growStage(needH);
+  /* شاشة قصيرة (موبايل قصير أو الصفوف مش داخلة): الصفحة كلها تسكرول طبيعي
+     والمسرح يطول على قد المحتوى — مفيش سكرول جوّه صندوق ولا كارت مقطوع */
+  var pageScroll = mobile && S.layout === "grid" && (window.innerHeight < 700 || needH > fitH + 2);
+  if (S.layout === "grid") document.body.classList.toggle("scrollpage", pageScroll);
+  if (pageScroll) growStage(needH);
+  else if (needH > fitH + 2 && S.layout === "grid" && needH > S.H + 2) growStage(needH);
   /* لو الصفوف دخلت: المسرح يرجع بالظبط على قد المساحة، فمفيش سكرول فاضي ولا صف مقطوع */
   if (S.layout === "grid" && thEl && needH <= fitH + 2){
     var curH = Math.round(thEl.getBoundingClientRect().height);

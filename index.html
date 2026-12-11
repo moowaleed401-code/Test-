@@ -1,3 +1,1372 @@
+debar{width:74px;flex-basis:74px;padding:12px 7px;}#adminOverlay .sidebar .brand{justify-content:center;padding:0 0 18px;}#adminOverlay .sidebar .brand .txt{display:none;}#adminOverlay .nav-item{justify-content:center;padding:10px 6px;}#adminOverlay .nav-item .ic{width:auto;}#adminOverlay .nav-item span:not(.ic){display:none;}#adminOverlay .nav-group-title{display:none;}#adminOverlay .admin-mail{display:none;}#adminOverlay .logout-btn{justify-content:center;padding:10px 6px;}#adminOverlay .logout-btn span:last-child{display:none;}#adminOverlay .topbar{padding:14px 16px;}#adminOverlay .topbar h1{font-size:15px;}#adminOverlay .search-box{display:none;}#adminOverlay .content{padding:16px 12px 32px;}#adminOverlay .stats-grid{grid-template-columns:1fr;}#adminOverlay .settings-hub{grid-template-columns:1fr;}#adminOverlay .settings-card{min-height:160px;}}
+@media(max-width:650px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-toolbar{align-items:flex-start}.settings-actions{position:sticky;bottom:8px;background:rgba(255,255,255,.96);padding:10px;border-radius:12px;z-index:4}.backup-actions .btn{flex:1;text-align:center}.health-card{padding:12px}}
+
+
+<style id="admin-erp-overhaul">
+
+/* FINAL ERP SHELL FIX — sidebar stays vertical on the RIGHT at every breakpoint */
+#adminOverlay #appRoot.show{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 272px;
+  grid-template-areas:"main sidebar";
+  flex-direction:unset !important;
+  width:100%;
+  min-height:100vh;
+  direction:ltr;
+}
+#adminOverlay #appRoot.show > .sidebar{
+  grid-area:sidebar;
+  order:initial !important;
+  width:auto !important;
+  flex:initial !important;
+  min-height:100vh;
+  direction:rtl;
+}
+#adminOverlay #appRoot.show > .main{
+  grid-area:main;
+  order:initial !important;
+  min-width:0;
+  width:auto;
+  height:100vh;
+  direction:rtl;
+}
+
+@media (max-width:1099px){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 220px;}
+  #adminOverlay #appRoot.show > .sidebar{
+    width:auto !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    overflow:hidden !important;
+    padding:16px 11px !important;
+  }
+  #adminOverlay #appRoot.show > .main{height:100vh !important;}
+}
+
+@media (max-width:700px){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 72px;}
+  #adminOverlay #appRoot.show > .sidebar{
+    width:auto !important;
+    padding:12px 7px !important;
+    overflow:hidden !important;
+  }
+  #adminOverlay #appRoot.show > .sidebar .brand{justify-content:center;padding:0 0 18px;margin-bottom:4px;}
+  #adminOverlay #appRoot.show > .sidebar .brand .txt{display:none;}
+  #adminOverlay #appRoot.show > .sidebar .nav-item{justify-content:center;padding:10px 6px;height:42px;}
+  #adminOverlay #appRoot.show > .sidebar .nav-item .nav-label,
+  #adminOverlay #appRoot.show > .sidebar .nav-item .nav-arrow,
+  #adminOverlay #appRoot.show > .sidebar .nav-group-title,
+  #adminOverlay #appRoot.show > .sidebar .admin-user-copy,
+  #adminOverlay #appRoot.show > .sidebar .logout-btn span:last-child{display:none !important;}
+  #adminOverlay #appRoot.show > .sidebar .admin-user{justify-content:center;padding:7px 0 10px;}
+  #adminOverlay #appRoot.show > .sidebar .logout-btn{justify-content:center;padding:10px 6px;}
+  #adminOverlay #appRoot.show > .main{height:100vh !important;}
+  #adminOverlay .topbar{padding:14px 16px !important;}
+  #adminOverlay .content{padding:16px 12px 32px !important;}
+}
+
+
+/* ══ Image loading: shimmer skeleton (same palette as the old pulse), stops once the image is shown ══ */
+@keyframes imgShimmer { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.prod-img-wrap::before, .cat-img-wrap::before {
+  background: linear-gradient(100deg, #EFE8D8 30%, #F9F5EA 50%, #EFE8D8 70%) 0 0 / 200% 100%;
+  animation: imgShimmer 1.3s linear infinite;
+}
+.prod-img-wrap.img-ready::before, .cat-img-wrap.img-ready::before { animation: none; opacity: 0; }
+.gallery-item::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(100deg, #14211A 30%, #1F3329 50%, #14211A 70%) 0 0 / 200% 100%;
+  animation: imgShimmer 1.4s linear infinite;
+}
+.gallery-item img { position: relative; z-index: 1; }
+.gallery-item:not(.img-ready) { min-height: 180px; }
+.gallery-item.img-ready::before { animation: none; opacity: 0; }
+.image-menu-photo:not(.img-loaded) {
+  background: linear-gradient(100deg, var(--cream-d) 30%, #F4EBDD 50%, var(--cream-d) 70%) 0 0 / 200% 100%;
+  animation: imgShimmer 1.3s linear infinite;
+}
+.pd-hero-wrap::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(100deg, #14100F 30%, #231C19 50%, #14100F 70%) 0 0 / 200% 100%;
+  animation: imgShimmer 1.4s linear infinite;
+}
+.pd-hero-img { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .prod-img-wrap::before, .cat-img-wrap::before, .gallery-item::before, .pd-hero-wrap::before,
+  .image-menu-photo:not(.img-loaded) { animation: none; }
+}
+
+</style>
+
+<style id="admin-erp-overhaul">
+/* ═══════════════════════════════════════════════════════════════
+   ADMIN ERP UI — visual/UX layer only
+   لا يغيّر أي data flow أو Firebase handlers
+═══════════════════════════════════════════════════════════════ */
+#adminOverlay{
+  --erp-bg:#f6f7f5; --erp-card:#fff; --erp-line:#e5e8e3;
+  --erp-sidebar:#0d1712; --erp-sidebar-2:#111e18; --erp-text:#18211c;
+  --erp-muted:#778078; --erp-gold:#c7a447; --erp-green:#1f7a4d;
+  --erp-green-soft:#eaf5ee; --erp-shadow:0 10px 30px rgba(20,31,25,.06);
+  direction:rtl;
+}
+#adminOverlay .sidebar{
+  width:272px; padding:20px 14px 14px; background:linear-gradient(180deg,#0d1712 0%,#101b16 100%);
+  border-left:1px solid rgba(255,255,255,.04); box-shadow:12px 0 35px rgba(0,0,0,.06); position:relative;
+}
+#adminOverlay .sidebar .brand{padding:0 8px 20px; margin-bottom:4px; border-bottom:1px solid rgba(255,255,255,.08);}
+#adminOverlay .sidebar .brand .mark{width:42px;height:42px;border-radius:13px;box-shadow:0 8px 18px rgba(199,164,71,.18);}
+#adminOverlay .sidebar .brand .txt{font-size:15px;letter-spacing:-.2px;}
+#adminOverlay .sidebar .brand .txt small{font-size:9.5px;color:rgba(255,255,255,.38);margin-top:2px;}
+#adminOverlay .nav-scroll{overflow:auto;flex:1;padding:8px 0 14px;scrollbar-width:thin;}
+#adminOverlay .nav-group{margin:0 0 18px;}
+#adminOverlay .nav-group-title{font-size:9.5px;font-weight:800;color:rgba(255,255,255,.3);letter-spacing:.7px;padding:7px 13px 8px;text-transform:uppercase;}
+#adminOverlay .nav-item{height:43px;padding:0 12px;gap:11px;border-radius:10px;margin:2px 0;color:rgba(255,255,255,.58);font-size:12.5px;font-weight:700;position:relative;}
+#adminOverlay .nav-item .ic{font-size:16px;width:20px;color:rgba(255,255,255,.43);}
+#adminOverlay .nav-item .nav-label{flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#adminOverlay .nav-item .nav-arrow{font-size:17px;opacity:0;transform:translateX(4px);transition:.18s;color:var(--gold-l);}
+#adminOverlay .nav-item:hover{background:rgba(255,255,255,.055);color:#fff;}
+#adminOverlay .nav-item:hover .nav-arrow,#adminOverlay .nav-item.active .nav-arrow{opacity:.85;transform:none;}
+#adminOverlay .nav-item.active{background:linear-gradient(90deg,rgba(199,164,71,.18),rgba(199,164,71,.07));color:#f1d879;box-shadow:inset -3px 0 0 var(--gold);}
+#adminOverlay .nav-item.active .ic{color:#e4c55a;}
+#adminOverlay .sidebar-foot{padding:13px 4px 2px;border-top:1px solid rgba(255,255,255,.08);}
+#adminOverlay .admin-user{display:flex;align-items:center;gap:9px;padding:7px 7px 10px;min-width:0;}
+#adminOverlay .admin-avatar{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#d7bb62,#9c7a0b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex:0 0 auto;}
+#adminOverlay .admin-user-copy{display:flex;flex-direction:column;min-width:0;gap:1px;}
+#adminOverlay .admin-user-copy b{font-size:10.5px;color:rgba(255,255,255,.78);}
+#adminOverlay .admin-user-copy span{font-size:9px;color:rgba(255,255,255,.34);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right;}
+#adminOverlay .logout-btn{height:38px;padding:0 10px;border-radius:9px;color:rgba(255,255,255,.42);font-size:11.5px;}
+#adminOverlay .logout-btn:hover{background:rgba(217,67,46,.12);color:#ff9a87;}
+#adminOverlay .main{background:var(--erp-bg);}
+#adminOverlay .topbar{height:82px;padding:14px 32px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--erp-line);box-shadow:0 2px 12px rgba(15,25,20,.025);}
+#adminOverlay .topbar-title{min-width:0;}
+#adminOverlay .breadcrumb{display:flex;align-items:center;gap:7px;font-size:9.5px;color:#a0a79f;margin-bottom:2px;}
+#adminOverlay .breadcrumb b{font-size:12px;color:#c0c5c0;}
+#adminOverlay .title-row{display:flex;align-items:center;gap:10px;}
+#adminOverlay .topbar h1{font-size:18px;line-height:1.25;letter-spacing:-.25px;color:var(--erp-text);}
+#adminOverlay .topbar .sub{font-size:10.5px;color:var(--erp-muted);margin-top:2px;}
+#adminOverlay .live-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #dbeadf;background:#f4faf6;color:#32714f;border-radius:20px;padding:3px 8px;font-size:9px;font-weight:800;}
+#adminOverlay .live-pill i{width:5px;height:5px;border-radius:50%;background:#36a269;box-shadow:0 0 0 3px rgba(54,162,105,.10);}
+#adminOverlay .topbar-tools{display:flex;align-items:center;gap:12px;direction:ltr;}
+#adminOverlay .admin-date{font-size:9.5px;color:#a0a79f;white-space:nowrap;direction:rtl;}
+#adminOverlay .admin-date b{color:#5d675f;font-weight:800;}
+#adminOverlay .search-box{width:270px;order:-1;}
+#adminOverlay .search-box input{height:38px;padding:0 38px 0 14px;border-radius:10px;border:1px solid var(--erp-line);background:#f8f9f7;font-size:11.5px;box-shadow:none;}
+#adminOverlay .search-box input:focus{background:#fff;border-color:#c8d5cc;box-shadow:0 0 0 3px rgba(31,122,77,.06);}
+#adminOverlay .search-box .ic{right:auto;left:13px;font-size:17px;color:#8d978f;}
+#adminOverlay .content{padding:25px 32px 50px;max-width:1600px;width:100%;margin:0 auto;}
+#adminOverlay .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px;}
+#adminOverlay .stat-card{border:1px solid var(--erp-line);border-radius:14px;padding:16px 17px;box-shadow:var(--erp-shadow);min-height:92px;transition:transform .18s,box-shadow .18s;}
+#adminOverlay .stat-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(20,31,25,.09);}
+#adminOverlay .stat-card .ic{width:38px;height:38px;border-radius:10px;font-size:16px;}
+#adminOverlay .stat-num{font-size:20px;color:#1a241f;}
+#adminOverlay .stat-label{font-size:10px;color:#818981;}
+#adminOverlay .panel{border:1px solid var(--erp-line);border-radius:14px;box-shadow:var(--erp-shadow);margin-bottom:16px;}
+#adminOverlay .panel-head{padding:15px 18px;min-height:58px;}
+#adminOverlay .panel-head h3{font-size:13px;color:#26312b;}
+#adminOverlay .panel-head .cnt{font-size:10px;color:#929a94;}
+#adminOverlay th{font-size:9.5px;padding:10px 18px;color:#89918b;background:#fafbf9;}
+#adminOverlay td{padding:11px 18px;font-size:11.5px;}
+#adminOverlay .cell-thumb{width:38px;height:38px;border-radius:9px;}
+#adminOverlay .cell-name{gap:10px;}
+#adminOverlay .cell-name .n{font-size:11.5px;}
+#adminOverlay .cell-name .s{font-size:9px;}
+#adminOverlay .btn{min-height:36px;padding:8px 14px;border-radius:9px;font-size:11px;}
+#adminOverlay .btn.gold{box-shadow:0 7px 16px rgba(201,162,39,.2);}
+#adminOverlay .btn.ghost{border:1px solid #e3e6e1;background:#f7f8f6;}
+#adminOverlay .badge{padding:4px 8px;font-size:9px;}
+#adminOverlay .icon-btn{width:29px;height:29px;border-radius:8px;font-size:11px;}
+#adminOverlay .admin-health-grid{gap:12px;margin-bottom:16px;}
+#adminOverlay .health-card{border:1px solid var(--erp-line);box-shadow:none;border-radius:12px;background:#fff;padding:12px 14px;}
+#adminOverlay .health-card b{font-size:10.5px;}
+#adminOverlay .health-card small{font-size:9px;}
+#adminOverlay .settings-hub-intro{margin-bottom:18px;}
+#adminOverlay .settings-hub-intro h2{font-size:20px;font-weight:900;color:#1b241f;}
+#adminOverlay .settings-hub-intro p{font-size:12px;color:var(--text-mid);margin-top:5px;}
+#adminOverlay .settings-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1050px;}
+#adminOverlay .settings-card{appearance:none;width:100%;min-height:190px;text-align:right;background:#fff;border:1px solid var(--erp-line);border-radius:16px;padding:22px;box-shadow:var(--erp-shadow);display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,box-shadow .18s,border-color .18s;cursor:pointer;color:var(--text);}
+#adminOverlay .settings-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,31,25,.10);border-color:#d6c58d;}
+#adminOverlay .settings-card .sc-icon{width:46px;height:46px;border-radius:13px;background:#f5f1e3;color:var(--green-d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin-bottom:18px;}
+#adminOverlay .settings-card h3{font-size:14px;font-weight:900;margin-bottom:7px;color:#1e2822;}
+#adminOverlay .settings-card p{font-size:11.5px;line-height:1.8;color:var(--text-mid);flex:1;}
+#adminOverlay .settings-card .sc-arrow{font-size:11px;font-weight:800;color:var(--green-d);margin-top:16px;}
+#adminOverlay .settings-section-head{display:flex;align-items:center;gap:13px;margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid var(--line);}
+#adminOverlay .settings-section-head h2{font-size:18px;font-weight:900;color:#1b241f;}
+#adminOverlay .settings-back{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-mid);cursor:pointer;}
+#adminOverlay .settings-back:hover{background:#f6f5f1;color:var(--green-d);}
+#adminOverlay #siteSettingsMount .panel{padding:0;}
+#adminOverlay #siteSettingsMount .settings-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px;}
+#adminOverlay #siteSettingsMount .settings-form-grid .field.full{grid-column:1/-1;}
+#adminOverlay #siteSettingsMount .settings-field{background:#fbfaf7;border:1px solid #e5e1d7;border-radius:12px;padding:13px 14px;}
+#adminOverlay #siteSettingsMount .settings-field label{display:block;font-size:11px;font-weight:800;color:#4f584f;margin-bottom:7px;}
+#adminOverlay #siteSettingsMount .settings-field input,#adminOverlay #siteSettingsMount .settings-field textarea{width:100%;border:1px solid #ded9cd;background:#fff;border-radius:9px;padding:10px 11px;font-size:12.5px;color:#1b211d;}
+#adminOverlay #siteSettingsMount .settings-field input:focus,#adminOverlay #siteSettingsMount .settings-field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.10);}
+#adminOverlay #siteSettingsMount .settings-actions{padding:15px 20px;margin:0;border-top:1px solid var(--line);background:#fff;}
+#adminOverlay #siteSettingsMount .settings-field.color-field{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+#adminOverlay #siteSettingsMount .settings-field.color-field input{width:72px;height:42px;padding:4px;}
+#adminOverlay .settings-grid-simple{gap:16px;}
+#adminOverlay .media-grid{gap:12px;}
+#adminOverlay .media-card{border:1px solid var(--erp-line);border-radius:12px;box-shadow:var(--erp-shadow);}
+#adminOverlay .drawer{border-radius:18px 0 0 18px;box-shadow:-20px 0 50px rgba(0,0,0,.18);}
+
+/* tablet/mobile: keep the ERP visual language but turn navigation into a compact rail */
+@media (max-width:1099px){
+  #adminOverlay #appRoot.show{flex-direction:row;}
+  #adminOverlay .sidebar{width:210px;flex-basis:210px;min-height:100vh;padding:16px 11px;}
+  #adminOverlay .sidebar .brand{padding:0 6px 20px;}
+  #adminOverlay .sidebar .brand .txt{font-size:13px;}
+  #adminOverlay .nav-item{padding:10px 11px;font-size:12px;gap:9px;}
+  #adminOverlay .content{padding:22px 22px 40px;}
+  #adminOverlay .topbar{padding:17px 22px;}
+  #adminOverlay .search-box{width:220px;}
+  #adminOverlay .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #adminOverlay .media-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
+@media (max-width:700px){
+  #adminOverlay .topbar{display:block;}
+  #adminOverlay .topbar-tools{margin-top:10px;display:block;}
+  #adminOverlay .search-box{width:100%;}
+  #adminOverlay .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  #adminOverlay .stat-card{min-height:78px;padding:12px;border-radius:11px;}
+  #adminOverlay .stat-card .ic{width:33px;height:33px;font-size:14px;}
+  #adminOverlay .stat-num{font-size:17px;}
+  #adminOverlay .stat-label{font-size:9px;}
+  #adminOverlay .content{padding:14px 10px 34px;}
+  #adminOverlay .panel{border-radius:11px;}
+}
+
+/* ERP dashboard refinement */
+#adminOverlay .erp-dashboard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+#adminOverlay .erp-dashboard-head .eyebrow{font-size:9px;font-weight:900;color:#9b8b55;letter-spacing:1px;margin-bottom:5px}
+#adminOverlay .erp-dashboard-head h2{font-size:23px;line-height:1.2;font-weight:900;color:#172019;letter-spacing:-.5px}
+#adminOverlay .erp-dashboard-head p{font-size:11px;color:#7f8881;margin-top:5px}
+#adminOverlay .dashboard-actions{display:flex;gap:8px}
+#adminOverlay .dashboard-actions .btn{white-space:nowrap}
+#adminOverlay .kpi-card{position:relative;overflow:hidden}
+#adminOverlay .kpi-card .kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#adminOverlay .kpi-card .kpi-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px}
+#adminOverlay .kpi-card .kpi-trend{font-size:9px;font-weight:800;color:#7b847d;background:#f2f5f2;border-radius:20px;padding:4px 7px}
+#adminOverlay .kpi-card .kpi-num{font-family:'Cairo',sans-serif;font-size:22px;font-weight:900;color:#172019;line-height:1}
+#adminOverlay .kpi-card .kpi-name{font-size:10px;color:#7d867f;margin-top:5px}
+#adminOverlay .dashboard-main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);gap:14px}
+#adminOverlay .dashboard-side-stack{display:flex;flex-direction:column;gap:14px}
+#adminOverlay .dashboard-side-stack .panel{margin-bottom:0}
+#adminOverlay .quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}
+#adminOverlay .quick-action{display:flex;align-items:center;gap:9px;padding:11px 10px;border:1px solid #e8ebe7;background:#fcfdfb;border-radius:10px;text-align:right;transition:.16s ease}
+#adminOverlay .quick-action:hover{transform:translateY(-1px);border-color:#d9c680;box-shadow:0 7px 18px rgba(20,31,25,.05)}
+#adminOverlay .quick-action .qa-ic{width:31px;height:31px;border-radius:9px;background:#f1f4f0;color:#536158;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+#adminOverlay .quick-action b{display:block;font-size:10.5px;color:#263029}.quick-action span{display:block;font-size:8.8px;color:#98a099;margin-top:2px}
+#adminOverlay .ops-list{padding:3px 15px 10px}
+#adminOverlay .ops-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 1px;border-bottom:1px solid #edf0ed}
+#adminOverlay .ops-row:last-child{border-bottom:0}
+#adminOverlay .ops-main{display:flex;align-items:center;gap:8px;min-width:0}
+#adminOverlay .ops-icon{width:28px;height:28px;border-radius:8px;background:#f1f4f0;color:#59645d;display:flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto}
+#adminOverlay .ops-main b{display:block;font-size:10.5px;color:#2a342d}.ops-main small{display:block;font-size:8.8px;color:#98a099;margin-top:2px}
+#adminOverlay .status-ok,#adminOverlay .status-warn{font-size:8.5px;font-weight:900;padding:4px 7px;border-radius:20px;white-space:nowrap}
+#adminOverlay .status-ok{color:#247149;background:#eaf6ee}.status-warn{color:#927113;background:#fbf2d8}
+#adminOverlay .dashboard-table .panel-head{padding-bottom:12px}
+#adminOverlay .dashboard-table .table-scroll{max-height:330px;overflow:auto}
+#adminOverlay .dashboard-table table th:last-child,#adminOverlay .dashboard-table table td:last-child{text-align:center}
+#adminOverlay .dashboard-note{padding:11px 14px;background:#fbfaf5;border-top:1px solid #edf0ed;font-size:9px;color:#8b928d}
+#adminOverlay .page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#adminOverlay .page-toolbar-title b{font-size:15px;color:#27312b}.page-toolbar-title span{display:block;font-size:10px;color:#8d958f;margin-top:3px}
+#adminOverlay .toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}
+#adminOverlay .drawer-head{background:#fcfdfb}.drawer-head h3{letter-spacing:-.2px}
+#adminOverlay .field label{font-size:10.5px;color:#667068}.field input,.field textarea,.field select{transition:border-color .15s,box-shadow .15s}
+#adminOverlay .field input:focus,#adminOverlay .field textarea:focus,#adminOverlay .field select:focus{box-shadow:0 0 0 3px rgba(31,122,77,.06)}
+#adminOverlay .drawer-foot{background:#fcfdfb}
+#adminOverlay #adminOverlayClose{opacity:.72;transition:.15s;backdrop-filter:blur(8px)}
+#adminOverlay #adminOverlayClose:hover{opacity:1;transform:scale(1.04)}
+@media(max-width:900px){#adminOverlay .dashboard-main-grid{grid-template-columns:1fr}.dashboard-side-stack{display:grid!important;grid-template-columns:1fr 1fr}.erp-dashboard-head{align-items:flex-start!important;display:block!important}.dashboard-actions{margin-top:12px}}
+@media(max-width:650px){#adminOverlay .dashboard-side-stack{grid-template-columns:1fr}.dashboard-actions{width:100%}.dashboard-actions .btn{flex:1;justify-content:center}.quick-actions{grid-template-columns:1fr!important}.erp-dashboard-head h2{font-size:20px}}
+
+
+/* FINAL RESPONSIVE ERP LAYOUT */
+#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 272px;grid-template-areas:"main sidebar";direction:ltr;}
+#adminOverlay #appRoot.show > .main{min-width:0;min-height:0;height:100vh;direction:rtl;overflow:hidden;}
+#adminOverlay #appRoot.show > .sidebar{min-width:0;min-height:100vh;direction:rtl;overflow:hidden;}
+#adminOverlay .topbar{position:relative;padding-right:62px;}
+#adminOverlay .sidebar-toggle{position:absolute;right:-17px;top:22px;width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid #dfe4df;box-shadow:0 8px 22px rgba(20,31,25,.12);z-index:50;display:flex;align-items:center;justify-content:center;color:#26312b;font-size:22px;line-height:1;transition:.2s;cursor:pointer;}
+#adminOverlay .sidebar-toggle:hover{transform:translateX(-2px);border-color:#cdbb78;color:var(--erp-green);}
+#adminOverlay .sidebar-toggle span{display:block;transform:translateY(-1px);}
+#adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 76px;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar{width:76px;padding-left:7px;padding-right:7px;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .brand{justify-content:center;padding-left:0;padding-right:0;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .brand .txt,
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .nav-label,
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .nav-arrow,
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .nav-group-title,
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .admin-user-copy,
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .logout-btn span:last-child{display:none!important;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .nav-item{justify-content:center;padding:0 6px;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .admin-user{justify-content:center;padding-left:0;padding-right:0;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar .logout-btn{justify-content:center;padding-left:6px;padding-right:6px;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar-toggle{right:-17px;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar-toggle span{transform:rotate(180deg) translateY(1px);}
+#adminOverlay .dashboard-summary-full{width:100%;}
+#adminOverlay .dashboard-summary-full .panel{margin-bottom:14px;}
+#adminOverlay .dashboard-lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;}
+#adminOverlay .dashboard-lower-grid .panel{margin-bottom:0;min-width:0;}
+#adminOverlay .dashboard-lower-grid .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));}
+#adminOverlay .dashboard-lower-grid .ops-list{min-height:150px;}
+
+/* large tablets / landscape tablets */
+@media (max-width:1100px){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 220px;}
+  #adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 76px;}
+  #adminOverlay .content{padding:20px 20px 42px;}
+  #adminOverlay .topbar{padding-right:58px;padding-left:20px;}
+  #adminOverlay .dashboard-lower-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  #adminOverlay .dashboard-lower-grid .quick-actions{grid-template-columns:1fr;}
+  #adminOverlay .settings-hub{max-width:none;}
+}
+/* iPad portrait / narrow tablet */
+@media (max-width:850px){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 200px;}
+  #adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 72px;}
+  #adminOverlay .topbar{height:auto;min-height:74px;padding:14px 54px 14px 16px;}
+  #adminOverlay .topbar-tools{gap:8px;}
+  #adminOverlay .search-box{width:210px;}
+  #adminOverlay .content{padding:18px 16px 38px;}
+  #adminOverlay .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #adminOverlay .dashboard-lower-grid{grid-template-columns:1fr;}
+  #adminOverlay .dashboard-lower-grid .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* phones — keep rail on the right, never a bottom navigation */
+@media (max-width:600px){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 64px;}
+  #adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 64px;}
+  #adminOverlay .sidebar{width:64px!important;padding:12px 6px!important;}
+  #adminOverlay .sidebar .brand{justify-content:center!important;padding:0 0 16px!important;}
+  #adminOverlay .sidebar .brand .txt,
+  #adminOverlay .sidebar .nav-label,
+  #adminOverlay .sidebar .nav-arrow,
+  #adminOverlay .sidebar .nav-group-title,
+  #adminOverlay .sidebar .admin-user-copy,
+  #adminOverlay .sidebar .logout-btn span:last-child{display:none!important;}
+  #adminOverlay .sidebar .nav-item{justify-content:center!important;padding:0 5px!important;height:42px;}
+  #adminOverlay .sidebar .admin-user{justify-content:center!important;padding:7px 0 10px!important;}
+  #adminOverlay .sidebar .logout-btn{justify-content:center!important;padding:10px 5px!important;}
+  #adminOverlay .sidebar-toggle{right:-17px;top:18px;width:32px;height:32px;}
+  #adminOverlay .topbar{min-height:68px;padding:11px 48px 11px 12px;}
+  #adminOverlay .topbar h1{font-size:14px;}
+  #adminOverlay .topbar .sub{font-size:9px;}
+  #adminOverlay .breadcrumb{font-size:8px;}
+  #adminOverlay .topbar-tools{display:none;}
+  #adminOverlay .content{padding:12px 9px 28px;}
+  #adminOverlay .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  #adminOverlay .stat-card{min-height:76px;padding:10px;border-radius:11px;}
+  #adminOverlay .stat-card .kpi-top{margin-bottom:8px;}
+  #adminOverlay .stat-card .kpi-icon{width:30px;height:30px;font-size:12px;}
+  #adminOverlay .stat-card .kpi-num{font-size:17px;}
+  #adminOverlay .stat-card .kpi-name{font-size:9px;}
+  #adminOverlay .dashboard-lower-grid .quick-actions{grid-template-columns:1fr;}
+  #adminOverlay .dashboard-table .table-scroll{max-height:none;overflow-x:auto;}
+  #adminOverlay .dashboard-table table{min-width:570px;}
+  #adminOverlay .erp-dashboard-head{margin-bottom:12px;}
+  #adminOverlay .erp-dashboard-head h2{font-size:19px;}
+  #adminOverlay .dashboard-actions{width:100%;}
+  #adminOverlay .dashboard-actions .btn{flex:1;justify-content:center;}
+}
+/* very short landscape phones: save vertical room without changing orientation */
+@media (max-height:520px) and (orientation:landscape){
+  #adminOverlay .sidebar{padding-top:10px;padding-bottom:8px;}
+  #adminOverlay .sidebar .brand{padding-bottom:10px;}
+  #adminOverlay .nav-item{height:36px;}
+  #adminOverlay .topbar{min-height:62px;height:62px;padding-top:9px;padding-bottom:9px;}
+  #adminOverlay .content{padding-top:12px;}
+  #adminOverlay .panel-head{padding-top:11px;padding-bottom:11px;}
+}
+
+/* FINAL SIDEBAR TOGGLE — fully hide/show without changing page structure */
+#adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 0px!important;}
+#adminOverlay #appRoot.sidebar-collapsed > .sidebar{width:0!important;min-width:0!important;padding:0!important;border:0!important;box-shadow:none!important;overflow:hidden!important;pointer-events:none;}
+#adminOverlay #appRoot.sidebar-collapsed > .main{grid-column:1/-1;}
+#adminOverlay #appRoot.sidebar-collapsed .sidebar-toggle{right:-17px;pointer-events:auto;}
+@media (max-width:1100px){#adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 0!important;}}
+@media (max-width:600px){#adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 0!important;}#adminOverlay #appRoot.sidebar-collapsed .sidebar-toggle{right:-16px;}}
+/* landscape optimization for tablets / iPads / phones */
+@media (min-width:601px) and (max-width:1100px) and (orientation:landscape){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 210px;}
+  #adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 0!important;}
+  #adminOverlay .content{padding:18px 22px 36px;}
+  #adminOverlay .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  #adminOverlay .stat-card{min-height:84px;padding:13px;}
+  #adminOverlay .dashboard-summary-full .table-scroll{max-height:285px;}
+  #adminOverlay .dashboard-lower-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #adminOverlay .dashboard-lower-grid .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-height:620px) and (orientation:landscape){
+  #adminOverlay .sidebar{padding-top:10px!important;padding-bottom:8px!important;}
+  #adminOverlay .sidebar .brand{padding-bottom:10px!important;}
+  #adminOverlay .nav-group{margin-bottom:8px;}
+  #adminOverlay .nav-item{height:35px!important;}
+  #adminOverlay .topbar{min-height:60px;height:60px;padding-top:8px;padding-bottom:8px;}
+  #adminOverlay .content{padding-top:10px;padding-bottom:22px;}
+  #adminOverlay .erp-dashboard-head{margin-bottom:10px;}
+  #adminOverlay .stats-grid{margin-bottom:10px;}
+}
+/* FINAL LANDSCAPE SIDEBAR COMPACTNESS — fit the rail to its content */
+@media (min-width:601px) and (orientation:landscape){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) max-content!important;}
+  #adminOverlay #appRoot.show > .sidebar{width:max-content!important;min-width:190px!important;max-width:208px!important;}
+  #adminOverlay #appRoot.sidebar-collapsed{grid-template-columns:minmax(0,1fr) 0!important;}
+}
+@media (min-width:851px) and (orientation:landscape){
+  #adminOverlay #appRoot.show > .sidebar{min-width:198px!important;max-width:208px!important;}
+}
+@media (max-width:850px) and (orientation:landscape){
+  #adminOverlay #appRoot.show > .sidebar{min-width:184px!important;max-width:198px!important;padding-left:9px!important;padding-right:9px!important;}
+  #adminOverlay .sidebar .nav-item{font-size:12px;}
+}
+</style>
+
+<style id="install-button-css">
+/* ── زر تثبيت التطبيق (PWA) — بيظهر بس لما المتصفح يقول إن الموقع قابل للتثبيت ── */
+#appInstallWrap{
+  position:fixed; left:50%; right:auto; bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%); z-index:2147481900; display:none; align-items:center; gap:6px;
+}
+#appInstallWrap.is-on{display:flex}
+/* صفحة المناسبات: شريط تثبيت التطبيق بيقعد فوق زرار (حلقة/شبكة) فبيخفيه هنا بس */
+body:has(#view-catering.active) #appInstallWrap{display:none!important}
+#appInstallBtn{
+  display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 15px;
+  border:0; border-radius:999px; background:#0A3626; color:#fff;
+  font-family:'Cairo',system-ui,-apple-system,sans-serif; font-size:13px; font-weight:700;
+  box-shadow:0 10px 24px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.14);
+  cursor:pointer; -webkit-tap-highlight-color:transparent; opacity:.96;
+}
+#appInstallBtn:hover{opacity:1}
+#appInstallBtn .aib-ico{display:inline-flex}
+#appInstallClose{
+  width:26px; height:26px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(10,54,38,.12); color:#0A3626; font-size:16px; line-height:1;
+  display:grid; place-items:center; padding:0;
+}
+#appInstallHint{
+  position:absolute; bottom:52px; left:50%; transform:translateX(-50%);
+  width:min(300px, calc(100vw - 32px)); display:none;
+  background:#fff; color:#1c2b27; border-radius:14px; padding:12px 14px;
+  box-shadow:0 14px 34px rgba(0,0,0,.22); font-family:'Cairo',system-ui,sans-serif;
+  font-size:12.5px; line-height:1.7; text-align:center;
+}
+#appInstallHint.is-on{display:block}
+#appInstallHint b{display:block; font-size:13.5px; margin-bottom:2px}
+/* ── زر ملء الشاشة في الهيدر (جنب زر القائمة) ── */
+#siteHeader .sh-fs{
+  width:32px; height:32px; padding:0; margin-inline-start:-6px; flex:0 0 auto;
+  display:grid; place-items:center; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(10,54,38,.20); background:rgba(255,255,255,.72); color:#0A3626;
+  -webkit-tap-highlight-color:transparent; transition:background .15s, color .15s, border-color .15s;
+}
+#siteHeader .sh-fs:hover{background:#fff}
+/* الزر بقى بند في قائمة الهامبرجر: نص على اليمين وأيقونة على الشمال، نفس صفوف القايمة */
+#navDrawer .sh-fs-item{justify-content:space-between}
+#navDrawer .sh-fs-item .sh-fs-ico{display:inline-flex;align-items:center;flex:0 0 auto}
+#navDrawer .sh-fs-item .sh-fs-ico svg{width:19px;height:19px;color:#E4C55A}
+#navDrawer .sh-fs-item.is-fs{background:rgba(228,197,90,.14)}
+#siteHeader .sh-fs.is-fs{background:#0A3626; border-color:#0A3626; color:#fff}
+#siteHeader .sh-fs svg{width:17px; height:17px; display:block}
+@media (max-width:400px){
+  #siteHeader .sh-fs{width:29px; height:29px; margin-inline-start:-9px}
+  #siteHeader .sh-fs svg{width:15px; height:15px}
+}
+</style>
+<style>
+/* الجملة تحت الهيرو: تنزيل بسيط بدون أي تغيير في المقاسات */
+html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY(12px)!important}
+@media (max-width:760px){html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY(8px)!important}}
+</style>
+</head>
+<body>
+
+<div class="nav-backdrop" id="navBackdrop" hidden></div>
+<aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية" aria-hidden="true" inert>
+  <div class="nav-drawer-head">
+    <div class="bt"><b>Anwar Lebanon</b><span>BAKERY &amp; SWEETS</span></div>
+    <button class="nav-drawer-close" id="navDrawerClose" type="button" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="nav-drawer-list" id="navDrawerList" aria-label="التنقل"></nav>
+  <p class="dl">تابعنا</p>
+  <div class="drawer-social" id="navDrawerSocial"><a class="ds-social" href="https://www.facebook.com/share/1GuWtZqcrY/" target="_blank" rel="noopener noreferrer" aria-label="فيس بوك مخبز وحلويات أنوار لبنان"><span class="social-mini-icon facebook" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-7h2.35l.35-2.75H13.4V9.5c0-.8.22-1.34 1.42-1.34h1.48V5.7c-.26-.04-1.16-.12-2.2-.12-2.18 0-3.67 1.33-3.67 3.77v1.9H8v2.75h2.43v7h2.97Z"/></svg></span></a><a class="ds-social" href="https://www.instagram.com/anwarlebanon_bakery/" target="_blank" rel="noopener noreferrer" aria-label="انستجرام anwarlebanon_bakery"><span class="social-mini-icon instagram" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.55" cy="6.55" r="1" fill="currentColor" stroke="none"/></svg></span></a><a class="ds-social" href="https://www.tiktok.com/@anwarlebanon" target="_blank" rel="noopener noreferrer" aria-label="تيك توك anwarlebanon"><span class="social-mini-icon tiktok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.8 3h3.05c.2 1.55 1.02 2.72 2.45 3.48v3.04c-1.3-.08-2.5-.45-3.55-1.1v6.16a5.42 5.42 0 1 1-5.42-5.42c.28 0 .55.02.82.06v3.1a2.36 2.36 0 1 0 1.55 2.22V3h1.1Z"/></svg></span></a><a class="ds-social" href="https://www.snapchat.com/add/anwarlebanon" target="_blank" rel="noopener noreferrer" aria-label="سناب شات anwarlebanon"><span class="social-mini-icon snapchat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-3.1 0-5.25 2.25-5.25 5.55v2.05c0 .55-.3 1.03-.8 1.32l-1.5.87c-.55.32-.43 1.12.18 1.28l2.12.56c.25 1.1.84 1.92 1.78 2.5.55.35 1.12.58 1.58.72-.18.62-.67.94-1.5 1.17-.36.1-.53.5-.34.82.15.25.48.36.78.32 1.28-.17 2.18-.58 2.95-1.28.77.7 1.67 1.11 2.95 1.28.3.04.63-.07.78-.32.19-.32.02-.72-.34-.82-.83-.23-1.32-.55-1.5-1.17.46-.14 1.03-.37 1.58-.72.94-.58 1.53-1.4 1.78-2.5l2.12-.56c.61-.16.73-.96.18-1.28l-1.5-.87c-.5-.29-.8-.77-.8-1.32V8.75C17.25 5.45 15.1 3.2 12 3.2Z"/></svg></span></a></div>
+  <div class="drawer-ctas" id="navDrawerCtas"></div>
+  <p class="dfoot">© <span id="dfYear"></span> أنوار لبنان — مخبز وحلويات</p>
+</aside>
+<button class="back-to-top" id="backToTop" type="button" aria-label="الرجوع للأعلى" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<div id="kioskStartOverlay">
+  <div class="ks-slides" id="ksSlides" aria-hidden="true"></div>
+  <div class="ks-veil" aria-hidden="true"></div>
+  <div class="ks-content">
+    <img src="img/logo-256.webp" class="kiosk-start-logo" alt="Anwar Lebanon">
+    <div class="kiosk-start-title">أنوار لبنان<br>مخبز وحلويات</div>
+    <div class="ks-hint">المس الشاشة وابدأ تصفح المنيو</div>
+    <button class="kiosk-start-btn" data-act="startKiosk">ابدأ</button>
+    <div class="ks-foot"><span id="ksClock">--:--</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN PAGE
+══════════════════════════════════════ -->
+
+<!-- ══════════════════════════════════════
+     MENU PAGE
+══════════════════════════════════════ -->
+<div id="page-menu" class="page active">
+
+  <header class="site-header" id="siteHeader">
+    <div class="sh-left">
+      <button class="burger" id="navMenuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navDrawer"><i></i><i></i><i></i></button>
+      <div class="clock" role="button" tabindex="0" aria-label="الساعة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="kiosk-clock" id="kioskClock"><span class="kiosk-clock-time"></span><span class="kiosk-clock-date"></span></span></div>
+    </div>
+    <nav class="sh-nav" id="siteNav" aria-label="التنقل الرئيسي">
+      <a href="./" data-v="home" class="on">الرئيسية</a><a href="#branches" data-v="branches" hidden>الفروع</a><a href="#catering" data-v="catering" hidden>المناسبات</a><a href="#social" data-v="social" hidden>تابعنا</a>
+    </nav>
+    <a class="brand kt-logo-link" id="logoTapTarget" href="./" aria-label="الصفحة الرئيسية — أنوار لبنان">
+      <span class="bt"><b class="bt-name"><i class="bn bn-ar">أنوار لبنان</i><i class="bn bn-en">Anwar Lebanon</i></b><span>BAKERY &amp; SWEETS</span></span>
+      <span class="kt-logo"><img class="logo" src="img/logo-256.webp" alt="Anwar Lebanon"></span>
+    </a>
+  </header>
+
+  <div class="menu-view active" id="view-home">
+    
+
+    <div class="menu-hero hero-states-on" id="menuHero" aria-label="Hero">
+      <div class="menu-hero-bg" id="menuHeroBg"></div>
+      <div class="menu-hero-overlay" id="menuHeroOverlay"></div>
+      <div class="menu-hero-glow" id="menuHeroGlow"></div>
+      <div class="h3" id="homeHero3">
+        <div class="h3-lock"><picture><source media="(max-width:520px)" srcset="img/hero/lockup-mobile.webp"><img src="img/hero/lockup-full.webp" alt="أنوار لبنان — مخبز وحلويات" decoding="async"></picture></div>
+        <div class="h3-slot" data-slot="0"><div class="h3-plate"><img class="is-on" src="img/hero/plates/norm/feteer.webp?v=20261208n20" alt="" decoding="async"><img alt="" decoding="async"></div><div class="h3-cap is-in">فطير مشلتت طازج</div></div>
+        <div class="h3-slot" data-slot="1"><div class="h3-plate"><img class="is-on" src="img/hero/plates/norm/cakes.webp?v=20261208n20" alt="" decoding="async"><img alt="" decoding="async"></div><div class="h3-cap is-in">قوالب كيك لكل مناسبة</div></div>
+        <div class="h3-slot" data-slot="2"><div class="h3-plate"><img class="is-on" src="img/hero/plates/norm/nuts.webp?v=20261208n20" alt="" decoding="async"><img alt="" decoding="async"></div><div class="h3-cap is-in">مكسرات محمّصة</div></div>
+      </div>
+      <div class="menu-hero-content" id="menuHeroContent" hidden>
+        <img class="menu-hero-logo" id="menuHeroLogo" src="img/logo-256.webp" alt="أنوار لبنان"/>
+        <div class="menu-hero-name" id="menuHeroName"></div>
+        <div class="menu-hero-tagline" id="menuHeroTagline"></div>
+        <div class="menu-hero-since" id="menuHeroSince"></div>
+      </div>
+    </div>
+
+    <!-- شريط تحت الهيرو: بياخد الفراغ الزايد. النص ده مؤقت لحد ما صاحب الموقع يبعت الجملة -->
+    <div class="home-promo-band" id="homePromoBand"><div class="hpb-stack"><div class="hpb-state hpb-s1"><p class="hpb-title">أصالة لبنانية في كل قطعة</p></div><div class="hpb-state hpb-s4"><p class="hpb-title">رائحة الفرن تسبقك إلى بابنا</p></div><div class="hpb-state hpb-s5"><p class="hpb-title">حلاوة على الأصول لا تُنسى</p></div><div class="hpb-state hpb-s6"><p class="hpb-title">لحظة حلوة تستحق أن تُحكى</p></div></div><p class="hpb-line"><span>الطعم الأصيل بنكهة لبنانية لا تُقاوم</span> <span>مخبز لبناني يقدم الخبز الطازج والكيك والحلويات</span></p></div>
+
+    <div class="home-menu">
+    <div class="hb-bar" id="homeBar"><div class="hb-chips" id="homeChips" role="tablist" aria-label="أقسام المنيو"></div></div>
+    <div class="home-search" id="homeSearch" hidden>
+      <label class="home-search-box" for="homeSearchInput">
+        <svg class="hsb-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="homeSearchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search dishes..." aria-label="ابحث عن صنف"/>
+        <button class="hsb-clear" id="homeSearchClear" type="button" aria-label="مسح البحث" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </label>
+    </div>
+
+    <div style="background:var(--cream);flex:1;">
+      <div class="home-grid" id="homeGrid"><!-- تُبنى تلقائياً من JS --></div>
+      <div class="home-search-results" id="homeSearchResults" aria-live="polite" hidden></div>
+      <div class="home-banner-gap" id="homeBannerGap" aria-hidden="true"></div>
+      <div class="home-promo" id="homePromo" hidden></div>
+
+      <div class="scroll-more-indicator" id="scrollMoreIndicator">
+        <span>في المزيد بالأسفل</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#B8830A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    </div>
+
+      
+</div>
+
+  <div class="menu-view" id="view-branches"><div class="site-page" id="pgBranches"></div><footer class="pg-footer" aria-label="تذييل الصفحة"><div class="pgf-in"><div class="pgf-brand"><img class="pgf-logo" src="img/favicon-96.png" alt="أنور لبنان" width="44" height="44" loading="lazy" decoding="async"><div class="pgf-tt"><b>أنور لبنان</b><span>حلويات ومخبوزات لبنانية</span></div></div><div class="pgf-social"><a href="https://www.instagram.com/anwarlebanon_bakery?igsh=Ynk2NzFobnBjNTB0" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0069" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg></a><a href="https://www.tiktok.com/@anwarlebanon?_r=1&amp;_t=ZS-93tVNM4qtjp" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a><a href="https://www.snapchat.com/add/anwarlebanon?share_id=r_ux18DiS8g&amp;locale=ar-EG" target="_blank" rel="noopener" aria-label="سناب شات"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFC00" d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"></path></svg></a><a href="https://www.threads.com/@anwarlebanon_bakery" target="_blank" rel="noopener" aria-label="ثريد"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EDEDED" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"></path></svg></a></div><div class="pgf-copy">٠٥٠٧٠٨٢٠٥٦ · © ٢٠٢٦ أنور لبنان — كل الحقوق محفوظة</div></div></footer></div>
+  <div class="menu-view" id="view-catering"><iframe id="occasionsFrame" src="./occasions-orbit.html?embed=1" title="المناسبات" loading="eager"></iframe></div>
+  <div class="menu-view" id="view-social"><div class="site-page" id="pgSocial"></div><footer class="pg-footer" aria-label="تذييل الصفحة"><div class="pgf-in"><div class="pgf-brand"><img class="pgf-logo" src="img/favicon-96.png" alt="أنور لبنان" width="44" height="44" loading="lazy" decoding="async"><div class="pgf-tt"><b>أنور لبنان</b><span>حلويات ومخبوزات لبنانية</span></div></div><div class="pgf-social"><a href="https://www.instagram.com/anwarlebanon_bakery?igsh=Ynk2NzFobnBjNTB0" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0069" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg></a><a href="https://www.tiktok.com/@anwarlebanon?_r=1&amp;_t=ZS-93tVNM4qtjp" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a><a href="https://www.snapchat.com/add/anwarlebanon?share_id=r_ux18DiS8g&amp;locale=ar-EG" target="_blank" rel="noopener" aria-label="سناب شات"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFC00" d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"></path></svg></a><a href="https://www.threads.com/@anwarlebanon_bakery" target="_blank" rel="noopener" aria-label="ثريد"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EDEDED" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"></path></svg></a></div><div class="pgf-copy">٠٥٠٧٠٨٢٠٥٦ · © ٢٠٢٦ أنور لبنان — كل الحقوق محفوظة</div></div></footer></div>
+
+  <div class="menu-view" id="view-inner">
+    <button class="gallery-back-btn" id="galleryBackBtn" data-act="goHome" style="display:none;">→</button>
+    <span class="gallery-view-label" id="galleryViewLabel"></span>
+    <div class="inner-banner-wrap pg-hero has-img">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="inner-banner" id="inner-banner" alt="" fetchpriority="high" decoding="async"/>
+      <div class="inner-banner-overlay"></div>
+      <div class="inner-header pg-copy">
+        <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
+        <p class="pg-eyebrow banner-tag" id="inner-tag"></p>
+        <h1 class="inner-title" id="inner-title"></h1>
+        <p class="pg-sub inner-sub" id="inner-sub"></p>
+        <span class="inner-emoji" id="inner-emoji" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="products-wrap" id="products-grid"></div>
+  </div>
+
+  <div class="menu-view" id="view-image">
+    <div class="inner-header">
+      <div class="inner-back-btn" data-act="closeImageMenu">→</div>
+      <span class="inner-emoji" id="image-emoji">🍕</span>
+      <span class="inner-title" id="image-title"></span>
+    </div>
+    <div class="image-menu-wrap">
+      <button class="img-nav-btn prev" id="imgNavPrev" data-act="navImageMenu" data-arg="-1" style="display:none;" aria-label="السابق">‹</button>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="image-menu-photo" id="image-menu-photo" alt="" fetchpriority="high" decoding="async"/>
+      <button class="img-nav-btn next" id="imgNavNext" data-act="navImageMenu" data-arg="1" style="display:none;" aria-label="التالي">›</button>
+      <div class="image-menu-counter" id="image-menu-counter" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="menu-view" id="view-product">
+    <div class="pd-hero-wrap">
+      <div class="pd-hero-top">
+        <button class="pd-round-btn" data-act="closeProduct">→</button>
+        <button class="pd-round-btn fav" id="pd-fav-btn" data-act="toggleProductFav">🤍</button>
+      </div>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="pd-hero-img" id="pd-hero-img" alt="" fetchpriority="high" decoding="async"/>
+    </div>
+    <div class="pd-body">
+      <div class="pd-title-row">
+        <div class="pd-name" id="pd-name"></div>
+        <div class="pd-price" id="pd-price"></div>
+      </div>
+      <div class="pd-meta-row" id="pd-rating-row" style="display:none;">
+        <div class="pd-rating"><span class="stars" id="pd-stars"></span><span id="pd-rating-num"></span></div>
+      </div>
+      <div id="pd-chips"></div>
+      <div id="pd-sizeprices-block" style="display:none;">
+        <div class="pd-section-label">الأحجام والأسعار</div>
+        <div class="pd-sizeprices-list" id="pd-sizeprices-list"></div>
+      </div>
+      <div id="pd-nutrition-block" style="display:none;">
+        <div class="pd-section-label">القيمة الغذائية</div>
+        <div class="pd-nutrition-grid" id="pd-nutrition-grid"></div>
+      </div>
+      <div id="pd-desc-block" style="display:none;">
+        <div class="pd-section-label">الوصف</div>
+        <div class="pd-desc" id="pd-desc"></div>
+        <ul class="pd-details" id="pd-details" style="display:none;"></ul>
+      </div>
+      <p class="pd-allergy" id="pd-allergy">إذا كانت لديك حساسية من أي مكوّن، يُرجى سؤال الفرع قبل الطلب.</p>
+    </div>
+  </div>
+
+</div>
+
+
+<div id="adminOverlay">
+  <button id="adminOverlayClose" style="position:fixed;top:14px;left:14px;z-index:600;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.9);box-shadow:0 4px 14px rgba(0,0,0,0.25);font-size:15px;display:flex;align-items:center;justify-content:center;">✕</button>
+
+
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="brand-mark">🥐</div>
+    <h1>لوحة تحكم أنوار لبنان</h1>
+    <div class="sub">سجل دخول بحساب الأدمن</div>
+    <input id="loginEmail" type="email" placeholder="الإيميل"/>
+    <input id="loginPassword" type="password" placeholder="الباسورد"/>
+    <div class="login-err" id="loginErr"></div>
+    <button class="login-btn" id="loginBtn">دخول</button>
+  </div>
+</div>
+
+<div id="appRoot">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">🥐</div>
+      <div class="txt">أنوار لبنان<small>ERP • إدارة الموقع</small></div>
+    </div>
+
+    <div class="nav-scroll">
+      <div class="nav-group">
+        <div class="nav-group-title">الرئيسية</div>
+        <button class="nav-item active" data-view="overview"><span class="ic">▦</span><span class="nav-label">نظرة عامة</span><span class="nav-arrow">‹</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">الكتالوج</div>
+        <button class="nav-item" data-view="categories"><span class="ic">▤</span><span class="nav-label">الأقسام</span><span class="nav-arrow">‹</span></button>
+        <button class="nav-item" data-view="products"><span class="ic">✦</span><span class="nav-label">الأصناف</span><span class="nav-arrow">‹</span></button>
+        <button class="nav-item" data-view="offers"><span class="ic">◇</span><span class="nav-label">العروض</span><span class="nav-arrow">‹</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">المحتوى والوسائط</div>
+        <button class="nav-item" data-view="westernGallery"><span class="ic">▧</span><span class="nav-label">معرض حلويات غربية</span><span class="nav-arrow">‹</span></button>
+        <button class="nav-item" data-view="media"><span class="ic">▥</span><span class="nav-label">مكتبة الصور</span><span class="nav-arrow">‹</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">النظام</div>
+        <button class="nav-item" data-view="siteSettings"><span class="ic">⚙</span><span class="nav-label">الإعدادات</span><span class="nav-arrow">‹</span></button>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="admin-user">
+        <div class="admin-avatar">A</div>
+        <div class="admin-user-copy"><b>Administrator</b><span id="adminMailLabel"></span></div>
+      </div>
+      <button class="logout-btn" id="logoutBtn"><span class="ic">↪</span><span>تسجيل خروج</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="إخفاء القائمة الجانبية" aria-expanded="true" title="إخفاء القائمة الجانبية"><span>‹</span></button>
+      <div class="topbar-title">
+        <div class="breadcrumb"><span>لوحة التحكم</span><b>›</b><span id="pageTitleCrumb">نظرة عامة</span></div>
+        <div class="title-row"><h1 id="pageTitle">نظرة عامة</h1><span class="live-pill"><i></i> متصل</span></div>
+        <div class="sub" id="pageSub">ملخص سريع على حالة المنيو</div>
+      </div>
+      <div class="topbar-tools">
+        <div class="admin-date">آخر تحديث <b id="adminLastUpdate">الآن</b></div>
+        <div class="search-box" id="topSearchWrap" style="display:none;">
+          <span class="ic">⌕</span><input id="topSearchInput" type="text" placeholder="ابحث في البيانات..."/>
+        </div>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">تعديل</h3>
+      <button class="icon-btn" id="drawerClose">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <button class="btn ghost" id="drawerCancel">إلغاء</button>
+      <button class="btn gold" id="drawerSave">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="visual-reorder-backdrop" id="visualReorderBackdrop">
+  <div class="visual-reorder-panel">
+    <div class="vr-head">
+      <h3>رتّب الأقسام بالسحب</h3>
+      <p>الشكل ده بالظبط زي ما هيظهر في المنيو — اسحب أي كارت لمكانه اللي عايزه</p>
+    </div>
+    <div class="vr-body">
+      <div class="home-grid" id="visualReorderGrid"></div>
+    </div>
+    <div class="vr-foot">
+      <button class="btn ghost" id="vrCancel">إلغاء</button>
+      <button class="btn gold" id="vrSave">حفظ الترتيب</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</div>
+
+<div class="conn-status-dot" id="connStatusDot" title="حالة الاتصال"></div>
+
+<link rel="stylesheet" href="./enhancements.css?v=20261210h3">
+<link rel="preload" as="image" href="./img/promo/napkin.webp?v=20261210h3" fetchpriority="high">
+<link rel="preload" as="image" href="./img/hero/plates/norm/sharqiya.webp?v=20261210h3" fetchpriority="high">
+<link rel="stylesheet" href="./design-system.css?v=20261210h3">
+<link rel="stylesheet" href="./i18n.css?v=20261210h3">
+<script src="./boot.js?v=20261210h3"></script>
+<script src="./fullscreen.js?v=20261210h3" defer></script>
+<script src="./install.js?v=20261210h3" defer></script>
+<link rel="stylesheet" href="./menu-bot.css?v=20261210h3">
+<link rel="stylesheet" href="./admin-bot.css?v=20261210h3">
+<link rel="stylesheet" href="./admin-layout.css?v=20261210h3">
+<script type="module" src="./menu-bot.js?v=20261210h3"></script>
+<script src="./bot-drag.js?v=20261210h3" defer></script>
+<script type="module" src="./admin-bot.js?v=20261210h3"></script>
+<script type="module" src="./firebase-app.js?v=20261210h3"></script>
+<script type="module" src="./kiosk-app.js?v=20261210h5"></script>
+<script type="module" src="./admin.js?v=20261210h3"></script>
+<script src="./enhancements.js?v=20261210h3" defer></script>
+<script src="./i18n.js?v=20261210h3" defer></script>
+
+
+<style id="admin-sidebar-width-final">
+/* Compact ERP sidebar: width follows the navigation content on desktop/tablet */
+@media (min-width: 601px){
+  #adminOverlay #appRoot.show{
+    grid-template-columns:minmax(0,1fr) max-content !important;
+    grid-template-areas:"main sidebar";
+  }
+  #adminOverlay #appRoot.show > .sidebar{
+    width:max-content !important;
+    min-width:196px !important;
+    max-width:228px !important;
+    box-sizing:border-box;
+  }
+  #adminOverlay #appRoot.show > .sidebar .nav-item{
+    width:100%;
+    box-sizing:border-box;
+  }
+}
+@media (min-width: 851px){
+  #adminOverlay #appRoot.show > .sidebar{
+    min-width:204px !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 850px){
+  #adminOverlay #appRoot.show{
+    grid-template-columns:minmax(0,1fr) max-content !important;
+  }
+  #adminOverlay #appRoot.show > .sidebar{
+    min-width:190px !important;
+    max-width:212px !important;
+    padding-left:10px !important;
+    padding-right:10px !important;
+  }
+  #adminOverlay .sidebar .brand .txt{font-size:12.5px !important;}
+  #adminOverlay .nav-item{font-size:11.5px !important;padding-left:9px !important;padding-right:9px !important;}
+}
+</style>
+
+<style id="final-landscape-and-kiosk-bar-fix">
+/* FINAL FIX — landscape admin + homepage top bar */
+#adminOverlay #appRoot.show{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) max-content !important;
+  grid-template-areas:"main sidebar" !important;
+  direction:ltr !important;
+  width:100% !important;
+  min-height:100vh !important;
+}
+#adminOverlay #appRoot.show > .main{
+  grid-area:main !important; min-width:0 !important; width:auto !important;
+  height:100vh !important; overflow:hidden !important; direction:rtl !important;
+}
+#adminOverlay #appRoot.show > .sidebar{
+  grid-area:sidebar !important; order:initial !important; width:max-content !important;
+  min-width:196px !important; max-width:228px !important; min-height:100vh !important;
+  height:100vh !important; flex:none !important; flex-direction:column !important;
+  align-items:stretch !important; overflow:hidden !important; padding:18px 10px 12px !important;
+  direction:rtl !important;
+}
+#adminOverlay #appRoot.show > .sidebar .nav-scroll{
+  display:block !important; flex:1 1 auto !important; min-height:0 !important;
+  overflow-y:auto !important; overflow-x:hidden !important;
+}
+@media (min-width:601px) and (max-width:1100px) and (orientation:landscape){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) max-content !important;}
+  #adminOverlay #appRoot.show > .sidebar{min-width:188px !important;max-width:208px !important;padding:14px 9px 10px !important;}
+  #adminOverlay .sidebar .brand{padding-bottom:14px !important;}
+  #adminOverlay .sidebar .brand .txt{font-size:13px !important;}
+  #adminOverlay .sidebar .brand .txt small{font-size:8.5px !important;}
+  #adminOverlay .nav-group{margin-bottom:10px !important;}
+  #adminOverlay .nav-group-title{padding:5px 10px 6px !important;font-size:8.5px !important;}
+  #adminOverlay .nav-item{height:37px !important;padding:0 9px !important;font-size:11px !important;gap:8px !important;}
+  #adminOverlay .nav-item .ic{font-size:14px !important;width:18px !important;}
+  #adminOverlay .sidebar-foot{padding-top:9px !important;}
+}
+@media (max-height:620px) and (orientation:landscape){
+  #adminOverlay #appRoot.show > .sidebar{padding-top:9px !important;padding-bottom:7px !important;}
+  #adminOverlay .sidebar .brand{padding-bottom:9px !important;margin-bottom:2px !important;}
+  #adminOverlay .nav-group{margin-bottom:6px !important;}
+  #adminOverlay .nav-item{height:32px !important;margin:1px 0 !important;}
+  #adminOverlay .nav-group-title{padding-top:3px !important;padding-bottom:3px !important;}
+}
+@media (max-width:600px){
+  #adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) 64px !important;}
+  #adminOverlay #appRoot.show > .sidebar{min-width:64px !important;max-width:64px !important;width:64px !important;padding:12px 6px !important;}
+}
+
+/* Homepage green bar */
+.kiosk-top-bar{padding:12px 10px 12px 14px !important;gap:12px !important;}
+.kiosk-brand-text{font-size:17px !important;font-weight:900 !important;}
+.kiosk-brand-textwrap{min-width:130px !important;height:21px !important;}
+.kiosk-logo-img{width:36px !important;height:36px !important;}
+.kiosk-social-title,.kiosk-social-title::after{display:none !important;}
+.kiosk-social-area{margin-inline-start:auto !important;margin-inline-end:2px !important;gap:10px !important;align-items:center !important;}
+.kiosk-social-rotator{width:200px !important;height:43px !important;}
+.kiosk-clock{
+  min-width:68px !important;width:68px !important;padding:0 9px 0 0 !important;
+  border-inline-start:0 !important;border-inline-end:1px solid rgba(255,255,255,.28) !important;
+  text-align:center !important;display:flex !important;flex-direction:column !important;
+  align-items:center !important;justify-content:center !important;gap:1px !important;line-height:1.05 !important;
+}
+.kiosk-clock-time{display:block !important;font-family:'Tajawal',sans-serif !important;font-size:17px !important;font-weight:900 !important;color:#fff !important;direction:ltr !important;white-space:nowrap !important;}
+.kiosk-clock-date{display:block !important;font-family:'Tajawal',sans-serif !important;font-size:9.5px !important;font-weight:700 !important;color:rgba(255,255,255,.78) !important;direction:rtl !important;white-space:nowrap !important;}
+@media (min-width:600px){
+  .kiosk-top-bar{padding-left:18px !important;}
+  .kiosk-clock{min-width:74px !important;width:74px !important;}
+  .kiosk-clock-time{font-size:18px !important;}.kiosk-clock-date{font-size:10px !important;}
+  .kiosk-social-area{gap:11px !important;margin-inline-end:0 !important;}
+}
+@media (max-width:560px){
+  .kiosk-top-bar{padding:9px 7px 9px 10px !important;gap:7px !important;}
+  .kiosk-logo-img{width:30px !important;height:30px !important;}
+  .kiosk-brand-text{font-size:14.5px !important;}.kiosk-brand-textwrap{min-width:110px !important;height:18px !important;}
+  .kiosk-social-area{gap:6px !important;margin-inline-end:0 !important;}
+  .kiosk-social-rotator{width:145px !important;height:38px !important;}
+  .kiosk-social-link{font-size:8.8px !important;}
+  .kiosk-clock{min-width:58px !important;width:58px !important;padding-right:5px !important;}
+  .kiosk-clock-time{font-size:14px !important;}.kiosk-clock-date{font-size:8px !important;}
+}
+</style>
+
+<style id="admin-rail-final-fix">
+/* Rail/dock fix: the older inline blocks above use !important (height/width/grid/labels) and were
+   overriding enhancements.css. These rules add one class (.rail) so they win on specificity. */
+/* ── Collapsible sidebar dashboard (tablet / desktop). Phones keep the top dock below. ── */
+.nav-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
+.nav-backdrop.show{opacity:1;pointer-events:auto}
+#adminOverlay .nav-toggle{display:none}
+@media (min-width:651px){
+  #adminOverlay#adminOverlay #appRoot.show{--nav-w:256px;grid-template-columns:minmax(0,1fr) var(--nav-w) !important}
+  #adminOverlay#adminOverlay #appRoot.show.nav-collapsed{--nav-w:68px}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail{position:relative !important;top:auto !important;bottom:auto !important;right:auto !important;left:auto !important;
+    grid-area:sidebar !important;justify-self:end !important;align-self:start !important;z-index:60 !important;
+    width:var(--nav-w) !important;min-width:0 !important;max-width:none !important;height:100vh !important;padding:8px !important;
+    display:flex !important;flex-direction:column !important;transform:none !important;border-radius:0 !important;
+    background:var(--erp-card,#fff) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+    border-inline-start:1px solid var(--erp-line,#e5e8e3) !important;box-shadow:0 1px 2px rgba(0,0,0,.05) !important;
+    color:var(--erp-text,#18211c) !important;transition:width .3s ease,box-shadow .3s !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .rail-pill{display:none !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand{display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:12px !important;padding:8px !important;margin:0 0 16px !important;border-bottom:1px solid var(--erp-line,#e5e8e3) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand .mark{width:40px !important;height:40px !important;border-radius:10px !important;flex:none !important;display:grid !important;place-items:center !important;font-size:20px !important;background:linear-gradient(135deg,var(--ds-red-500),var(--ds-red)) !important;box-shadow:none !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand .txt{display:block !important;min-width:0 !important;font-size:14px !important;font-weight:800 !important;color:var(--erp-text,#18211c) !important;white-space:nowrap !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand .txt small{display:block !important;font-size:11px !important;font-weight:500 !important;color:var(--erp-muted,#6b766e) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-scroll{padding:0 !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-group{margin:0 0 4px !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-group-title{display:block !important;opacity:1 !important;height:auto !important;margin:14px 0 4px !important;padding:0 12px !important;font-size:11px !important;font-weight:700 !important;color:var(--erp-muted,#6b766e) !important}
+  /* width:100% عشان اسم العنصر يبان جنب الأيقونة — enhancements.css بيحط width:auto!important وده كان بيخلي عرض العنصر عرض الأيقونة بس */
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item,#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn{width:100% !important;height:44px !important;margin:2px 0 !important;border-radius:8px !important;gap:0 !important;background:transparent !important;color:var(--erp-muted,#6b766e) !important;box-shadow:none !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item:hover,#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn:hover{background:color-mix(in srgb,var(--erp-text,#18211c) 6%,transparent) !important;color:var(--erp-text,#18211c) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item.active{background:rgba(140,15,20,.10) !important;color:var(--ds-red-700) !important;box-shadow:inset 2px 0 0 var(--ds-red-500) !important}
+  #adminOverlay#adminOverlay[data-theme="dark"] #appRoot.show > .sidebar.rail .nav-item.active{background:rgba(140,15,20,.18) !important;color:#ff9aa0 !important}
+  /* max-width:none عشان enhancements.css بيحط max-width:0 على الاسم (نسخة من قواعد الموبايل من غير media) */
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-label,#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn span:last-child{max-width:none !important;white-space:nowrap !important;opacity:1 !important;transform:none !important;flex:1 !important;min-width:0 !important;font-size:14px !important;font-weight:600 !important;text-align:start !important;overflow:hidden !important;text-overflow:ellipsis !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .sidebar-foot{margin-top:auto !important;padding:8px 0 0 !important;border-top:1px solid var(--erp-line,#e5e8e3) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .admin-user{display:flex !important;align-items:center !important;gap:10px !important;padding:4px 0 8px !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .admin-avatar{margin:0 4px !important;flex:none !important}
+  #adminOverlay#adminOverlay #appRoot.show:not(.nav-collapsed) > .sidebar.rail .admin-user-copy{display:block !important;min-width:0 !important}
+  #adminOverlay#adminOverlay #appRoot.show:not(.nav-collapsed) > .sidebar.rail .admin-user-copy span{display:block !important;max-width:150px !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;font-size:11px !important;color:var(--erp-muted,#6b766e) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle{display:flex !important;align-items:center !important;flex:none !important;width:100% !important;height:48px !important;margin-top:8px !important;border:0 !important;border-top:1px solid var(--erp-line,#e5e8e3) !important;border-radius:0 !important;background:transparent !important;color:var(--erp-muted,#6b766e) !important;cursor:pointer !important;font:inherit !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle:hover{background:color-mix(in srgb,var(--erp-text,#18211c) 6%,transparent) !important;color:var(--erp-text,#18211c) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle .nt-ic{width:48px;height:44px;display:grid;place-items:center;flex:none}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle .nt-label{font-size:14px;font-weight:600}
+  /* collapsed = icons only */
+  #adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .brand{justify-content:center !important;padding:8px 0 !important}
+  #adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .brand .txt,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-label,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .logout-btn span:last-child,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-group-title,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-toggle .nt-label,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .admin-user-copy{display:none !important}
+  #adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-item,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .logout-btn,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-toggle,#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .admin-user{justify-content:center !important}
+  #adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-group + .nav-group{border-top:1px solid var(--erp-line,#e5e8e3);margin-top:6px !important;padding-top:6px}
+  #adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-toggle svg{transform:rotate(180deg)}
+  /* cards */
+  #adminOverlay .dsh-card,#adminOverlay .dsh-panel{border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  #adminOverlay .dsh-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.08);transform:none}
+}
+/* tablets: sidebar sits collapsed (68px) and opens as an overlay with a backdrop */
+@media (min-width:651px) and (max-width:1023px){
+  /* التابلت بقى زي الديسكتوب: الشريط واخد مساحته في الشبكة بالاسم والأيقونة،
+     ومش بيغطي المحتوى. لو المستخدم ضغط "إخفاء" بيتصغّر لـ 68px. */
+  #adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) var(--nav-w) !important}
+  #adminOverlay#adminOverlay #appRoot.show:not(.nav-collapsed) > .sidebar.rail{box-shadow:none !important}
+}
+@media (max-width:650px){
+  #adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"main" !important}
+  #adminOverlay#adminOverlay #appRoot.show > .main{grid-area:main !important;padding-top:calc(62px + env(safe-area-inset-top,0px)) !important;box-sizing:border-box !important}
+  #adminOverlay#adminOverlay #appRoot.show > .main .content{padding-bottom:32px !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:auto !important;transform:none !important;
+    grid-area:auto !important;justify-self:auto !important;width:100% !important;min-width:0 !important;max-width:none !important;
+    height:calc(62px + env(safe-area-inset-top,0px)) !important;min-height:0 !important;
+    padding:env(safe-area-inset-top,0px) 52px 0 8px !important;display:flex !important;flex-direction:row !important;align-items:center !important;gap:2px !important;
+    overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none;
+    background:var(--erp-card,#fff) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+    border:0 !important;border-bottom:1px solid var(--erp-line,#e5e7eb) !important;border-radius:0 !important;box-shadow:0 1px 2px rgba(0,0,0,.05) !important;
+    color:var(--erp-muted,#6b7280) !important;z-index:60 !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-scroll{display:flex !important;flex-direction:row !important;flex:none !important;min-height:0 !important;overflow:visible !important;padding:0 !important;gap:2px !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item,#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn{width:auto !important;height:44px !important;padding:0 !important;margin:0 !important;justify-content:flex-start !important;border-radius:10px !important;background:transparent !important;color:var(--erp-muted,#6b7280) !important;box-shadow:none !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item .nav-label,#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn span:last-child{display:block !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item.peek,#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn.peek{background:color-mix(in srgb,var(--erp-text,#111827) 6%,transparent) !important;color:var(--erp-text,#111827) !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item.active{background:rgba(140,15,20,.10) !important;color:var(--ds-red-700) !important;box-shadow:none !important}
+  #adminOverlay#adminOverlay[data-theme="dark"] #appRoot.show > .sidebar.rail .nav-item.active{background:rgba(140,15,20,.18) !important;color:#ff9aa0 !important}
+  #adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .sidebar-foot{display:flex !important;flex:none !important;margin:0 4px !important;padding:0 0 0 6px !important;border-top:0 !important;border-inline-start:1px solid var(--erp-line,#e5e7eb) !important}
+}
+</style>
+
+<style id="admin-ui-v2">
+/* ══ Dashboard look v2 — slate/white cards, blue accent (matches the reference component) ══ */
+#adminOverlay{
+  --bg:#f9fafb;--card:#fff;--line:#e5e7eb;--text:#111827;--text-mid:#4b5563;--text-dim:#9ca3af;--green-pale:#f0fdf4;--red-pale:#fef2f2;
+  --erp-bg:#f9fafb;--erp-card:#fff;--erp-line:#e5e7eb;--erp-text:#111827;--erp-muted:#6b7280;--erp-green:var(--ds-red);--erp-green-soft:var(--ds-red-50);--erp-shadow:0 1px 2px rgba(0,0,0,.05);
+  --dsh-blue:var(--ds-red);--dsh-green:#16a34a;--dsh-purple:var(--ds-accent);--dsh-orange:#ea580c;
+}
+#adminOverlay[data-theme="dark"]{
+  --bg:#030712;--card:#111827;--line:#1f2937;--text:#f3f4f6;--text-mid:#9ca3af;--text-dim:#6b7280;--green-pale:#052e16;--red-pale:#2a1512;
+  --erp-bg:#030712;--erp-card:#111827;--erp-line:#1f2937;--erp-text:#f3f4f6;--erp-muted:#9ca3af;--erp-shadow:0 1px 2px rgba(0,0,0,.4);
+  --dsh-blue:var(--ds-red-light);--dsh-green:#4ade80;--dsh-purple:#d6a273;--dsh-orange:#fb923c;
+}
+#adminOverlay,#adminOverlay .main,#adminOverlay .content{background:var(--erp-bg)}
+/* top bar */
+#adminOverlay#adminOverlay .topbar{height:auto !important;min-height:72px;background:var(--erp-card) !important;border-bottom:1px solid var(--erp-line) !important;box-shadow:none !important}
+#adminOverlay#adminOverlay .topbar h1{font-size:20px !important;font-weight:700 !important;color:var(--erp-text) !important}
+#adminOverlay#adminOverlay .breadcrumb,#adminOverlay#adminOverlay .topbar .sub,#adminOverlay#adminOverlay .admin-date{color:var(--erp-muted) !important}
+#adminOverlay#adminOverlay .live-pill{background:#f0fdf4 !important;border-color:#bbf7d0 !important;color:#15803d !important}
+#adminOverlay[data-theme="dark"] .live-pill{background:rgba(34,197,94,.12) !important;border-color:rgba(34,197,94,.3) !important;color:#4ade80 !important}
+/* page header */
+#adminOverlay#adminOverlay .erp-dashboard-head .eyebrow{display:none}
+#adminOverlay#adminOverlay .erp-dashboard-head h2{font-size:28px;font-weight:800;color:var(--erp-text);letter-spacing:-.3px}
+#adminOverlay#adminOverlay .erp-dashboard-head p{font-size:14px;color:var(--erp-muted);margin-top:4px}
+/* buttons */
+#adminOverlay#adminOverlay .btn{min-height:38px;border-radius:8px;font-size:13px;font-weight:600}
+#adminOverlay#adminOverlay .btn.gold{background:var(--ds-red) !important;color:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.08) !important}
+#adminOverlay#adminOverlay .btn.gold:hover{background:var(--ds-red-700) !important}
+#adminOverlay#adminOverlay .btn.ghost{background:var(--erp-card) !important;border:1px solid var(--erp-line) !important;color:var(--erp-muted) !important}
+#adminOverlay#adminOverlay .btn.ghost:hover{background:color-mix(in srgb,var(--erp-text) 5%,transparent) !important;color:var(--erp-text) !important}
+#adminOverlay#adminOverlay .btn.danger{background:#fef2f2 !important;color:#dc2626 !important}
+#adminOverlay[data-theme="dark"] .btn.danger{background:rgba(220,38,38,.15) !important;color:#f87171 !important}
+#adminOverlay .dsh-theme{width:40px;height:40px;border-radius:8px;background:var(--erp-card);border:1px solid var(--erp-line);color:var(--erp-muted)}
+#adminOverlay .dsh-theme:hover{background:color-mix(in srgb,var(--erp-text) 5%,transparent);transform:none}
+/* cards & panels */
+#adminOverlay .dsh-stats{gap:24px;margin:0 0 24px}
+#adminOverlay .dsh-grid{gap:24px;margin-bottom:24px}
+#adminOverlay .dsh-side{gap:24px}
+#adminOverlay .dsh-card,#adminOverlay .dsh-panel,#adminOverlay .panel{background:var(--erp-card);border:1px solid var(--erp-line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#adminOverlay .dsh-card{padding:24px;transition:box-shadow .2s}
+#adminOverlay .dsh-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08);transform:none}
+#adminOverlay .dsh-card-top{margin-bottom:16px}
+#adminOverlay .dsh-card h3{font-size:14px;font-weight:600;color:var(--erp-muted);margin:0 0 4px}
+#adminOverlay .dsh-num{font-size:26px;font-weight:800;color:var(--erp-text)}
+#adminOverlay .dsh-sub{font-size:13px;font-weight:500;color:#16a34a}
+#adminOverlay[data-theme="dark"] .dsh-sub{color:#4ade80}
+#adminOverlay .dsh-trend{color:#22c55e}
+#adminOverlay .dsh-panel{padding:24px}
+#adminOverlay .dsh-panel-head{margin-bottom:20px}
+#adminOverlay .dsh-panel-head h3{font-size:18px;font-weight:700}
+#adminOverlay .dsh-link{color:var(--ds-red);font-size:14px;font-weight:600}
+#adminOverlay[data-theme="dark"] .dsh-link{color:var(--ds-red-light)}
+#adminOverlay .dsh-chip{border-radius:8px}
+#adminOverlay .dsh-chip.blue{background:var(--ds-red-50);color:var(--ds-red)}#adminOverlay .dsh-chip.green{background:#f0fdf4;color:#16a34a}
+#adminOverlay .dsh-chip.purple{background:#f7efe6;color:var(--ds-accent)}#adminOverlay .dsh-chip.orange{background:#fff7ed;color:#ea580c}
+#adminOverlay[data-theme="dark"] .dsh-chip.blue{background:rgba(140,15,20,.2);color:var(--ds-red-light)}#adminOverlay[data-theme="dark"] .dsh-chip.green{background:rgba(34,197,94,.2);color:#4ade80}
+#adminOverlay[data-theme="dark"] .dsh-chip.purple{background:rgba(168,85,247,.2);color:#d6a273}#adminOverlay[data-theme="dark"] .dsh-chip.orange{background:rgba(249,115,22,.2);color:#fb923c}
+#adminOverlay .dsh-row{padding:12px;border-radius:8px;gap:16px}
+#adminOverlay .dsh-row:hover{background:color-mix(in srgb,var(--erp-text) 5%,transparent)}
+#adminOverlay .dsh-row-title{font-size:14px;font-weight:600}
+#adminOverlay .dsh-row-sub,#adminOverlay .dsh-time{font-size:12px;color:var(--erp-muted)}
+#adminOverlay .dsh-track{height:8px;background:#e5e7eb}
+#adminOverlay[data-theme="dark"] .dsh-track{background:#374151}
+#adminOverlay .dsh-track i.blue{background:var(--ds-red-500)}#adminOverlay .dsh-track i.green{background:#22c55e}
+#adminOverlay .dsh-track i.purple{background:var(--ds-accent)}#adminOverlay .dsh-track i.orange{background:#f97316}
+#adminOverlay .dsh-review-row{border-radius:8px}
+/* forms & tables */
+#adminOverlay :is(input,select,textarea):focus{outline:none;border-color:var(--ds-red-500) !important;box-shadow:0 0 0 3px rgba(140,15,20,.15)}
+#adminOverlay th{background:color-mix(in srgb,var(--erp-text) 4%,transparent);color:var(--erp-muted);font-size:12px;font-weight:600}
+#adminOverlay tbody tr:hover{background:color-mix(in srgb,var(--erp-text) 3%,transparent)}
+/* spacing per screen */
+@media (min-width:651px){#adminOverlay#adminOverlay .content{padding:24px 32px 48px !important}}
+@media (min-width:651px) and (max-width:1023px){#adminOverlay#adminOverlay .content{padding:20px 20px 40px !important}#adminOverlay .dsh-stats,#adminOverlay .dsh-grid,#adminOverlay .dsh-side{gap:16px}#adminOverlay#adminOverlay .erp-dashboard-head h2{font-size:24px}}
+@media (max-width:650px){#adminOverlay .dsh-stats{gap:10px}#adminOverlay .dsh-card{padding:14px}#adminOverlay .dsh-panel{padding:16px}#adminOverlay .dsh-num{font-size:22px}#adminOverlay#adminOverlay .erp-dashboard-head h2{font-size:22px}}
+</style>
+
+<style id="admin-nav-polish">
+/* ═══ Admin nav polish: light-blue bar, full-width phone bar, section names on desktop, settings cards ═══ */
+#adminOverlay{
+  --nv-bg:linear-gradient(180deg,#eef5ff 0%,#dfeaff 100%);--nv-border:#e6c9ca;--nv-text:#42587f;--nv-text-hi:#0f2a5c;
+  --nv-muted:#6b84ad;--nv-hover:rgba(140,15,20,.10);--nv-active-bg:#fff;--nv-active-tx:var(--ds-red-700);--nv-active-sh:0 2px 8px rgba(140,15,20,.18);
+}
+#adminOverlay[data-theme="dark"]{
+  --nv-bg:linear-gradient(180deg,#10203d 0%,#0b1730 100%);--nv-border:#1f3b6d;--nv-text:#9db6df;--nv-text-hi:#e3edff;
+  --nv-muted:#7189b3;--nv-hover:rgba(96,165,250,.12);--nv-active-bg:rgba(140,15,20,.24);--nv-active-tx:#e6c9ca;--nv-active-sh:none;
+}
+
+/* ── shared (rail + dock) colors ── */
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail{background:var(--nv-bg) !important;border-color:var(--nv-border) !important;color:var(--nv-text) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn{color:var(--nv-text) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item:hover,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn:hover,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item.peek{background:var(--nv-hover) !important;color:var(--nv-text-hi) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item.active{background:var(--nv-active-bg) !important;color:var(--nv-active-tx) !important;box-shadow:var(--nv-active-sh) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item .ic svg{stroke:currentColor}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .sidebar-foot,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle{border-color:var(--nv-border) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand .txt{color:var(--nv-text-hi) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand .txt small,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-group-title,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle,
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .admin-user-copy span{color:var(--nv-muted) !important}
+#adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .admin-user-copy b{color:var(--nv-text-hi) !important}
+
+/* ── PHONE: bar spans the full width (no dead gap on the right; ✕ button keeps its slot on the left) ── */
+@media (max-width:650px){
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail{
+    left:0 !important;right:0 !important;width:100% !important;
+    padding:env(safe-area-inset-top,0px) 8px 0 54px !important;gap:4px !important;
+    border-width:0 0 1px 0 !important;border-style:solid !important;box-shadow:0 2px 10px rgba(140,15,20,.10) !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .brand,
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-toggle{display:none !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-scroll{flex:1 0 auto !important;gap:4px !important;direction:rtl}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-group{display:contents !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item{
+    flex:1 0 auto !important;height:42px !important;padding:0 11px !important;gap:6px !important;justify-content:center !important;border-radius:10px !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item .ic{width:20px !important;height:20px !important;display:grid !important;place-items:center !important;flex:none !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item .ic svg{width:18px !important;height:18px !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item .nav-label{
+    display:block !important;max-width:none !important;opacity:1 !important;padding:0 !important;flex:none !important;font-size:12px !important;font-weight:700 !important;white-space:nowrap !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .sidebar-foot{flex:none !important;margin:0 !important;padding:0 0 0 6px !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn{width:42px !important;height:42px !important;flex:none !important;justify-content:center !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .logout-btn span:last-child{display:none !important}
+}
+
+/* ── TABLET / DESKTOP: section names stay visible even when the rail is collapsed ── */
+@media (min-width:651px){
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed{--nav-w:92px}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail{box-shadow:-6px 0 24px rgba(140,15,20,.07) !important;border-inline-start:1px solid var(--nv-border) !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show > .sidebar.rail .nav-item{transition:background .15s,color .15s !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail{padding:8px 6px !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-item,
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .logout-btn{
+    flex-direction:column !important;height:auto !important;min-height:58px !important;padding:7px 3px !important;gap:3px !important;justify-content:center !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-item .ic,
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .logout-btn .ic{width:24px !important;height:24px !important;display:grid !important;place-items:center !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-item .nav-label,
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .logout-btn span:last-child{
+    display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden !important;white-space:normal !important;
+    width:100% !important;flex:none !important;text-align:center !important;font-size:10.5px !important;font-weight:700 !important;line-height:1.25 !important;opacity:1 !important}
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show.nav-collapsed > .sidebar.rail .nav-item.active{box-shadow:var(--nv-active-sh) !important}
+}
+@media (min-width:651px) and (max-width:1023px){
+  /* التابلت زي الديسكتوب: مساحة الشريط بتتحدد بـ --nav-w (256px مفتوح / 92px مطوي)
+     عشان الأسماء تبان جنب الأيقونات ومحدش يغطي التاني. */
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) var(--nav-w) !important}
+}
+@media (min-width:1024px){
+  #adminOverlay#adminOverlay#adminOverlay #appRoot.show{grid-template-columns:minmax(0,1fr) var(--nav-w) !important}
+}
+
+/* ── Settings hub cards: same look as the dashboard cards ── */
+#adminOverlay#adminOverlay .settings-hub-intro h2{font-size:24px;font-weight:800;color:var(--erp-text)}
+#adminOverlay#adminOverlay .settings-hub-intro p{font-size:14px;color:var(--erp-muted);margin-top:4px}
+#adminOverlay#adminOverlay .settings-hub{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:none}
+#adminOverlay#adminOverlay .settings-card{min-height:0;padding:24px;gap:0;align-items:stretch;background:var(--erp-card);border:1px solid var(--erp-line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--erp-text);transition:box-shadow .2s,border-color .2s}
+#adminOverlay#adminOverlay .settings-card:hover{transform:none;border-color:#e6c9ca;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+#adminOverlay#adminOverlay .settings-card:focus-visible{outline:2px solid var(--ds-red-500);outline-offset:2px}
+#adminOverlay#adminOverlay .settings-card .sc-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;font-size:0}
+#adminOverlay .sc-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#adminOverlay .sc-icon.blue{background:var(--ds-red-50);color:var(--ds-red)}
+#adminOverlay .sc-icon.purple{background:#f7efe6;color:var(--ds-accent)}
+#adminOverlay .sc-icon.green{background:#f0fdf4;color:#16a34a}
+#adminOverlay .sc-icon.orange{background:#fff7ed;color:#ea580c}
+#adminOverlay[data-theme="dark"] .sc-icon.blue{background:rgba(140,15,20,.2);color:var(--ds-red-light)}
+#adminOverlay[data-theme="dark"] .sc-icon.purple{background:rgba(168,85,247,.2);color:#d6a273}
+#adminOverlay[data-theme="dark"] .sc-icon.green{background:rgba(34,197,94,.2);color:#4ade80}
+#adminOverlay[data-theme="dark"] .sc-icon.orange{background:rgba(249,115,22,.2);color:#fb923c}
+#adminOverlay#adminOverlay .settings-card h3{font-size:16px;font-weight:700;color:var(--erp-text);margin:0 0 6px}
+#adminOverlay#adminOverlay .settings-card p{font-size:13px;line-height:1.7;color:var(--erp-muted);flex:1}
+#adminOverlay#adminOverlay .settings-card .sc-arrow{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:14px;border-top:1px solid var(--erp-line);font-size:13px;font-weight:600;color:var(--ds-red)}
+#adminOverlay[data-theme="dark"] .settings-card .sc-arrow{color:var(--ds-red-light)}
+#adminOverlay .settings-card .sc-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#adminOverlay .settings-card:hover .sc-arrow svg{transform:translateX(-3px)}
+/* inner settings pages: same card language */
+#adminOverlay#adminOverlay .settings-section-head{border-bottom:1px solid var(--erp-line)}
+#adminOverlay#adminOverlay .settings-section-head h2{font-size:20px !important;font-weight:700 !important;color:var(--erp-text)}
+#adminOverlay#adminOverlay .settings-back{border-radius:8px;background:var(--erp-card);border:1px solid var(--erp-line);color:var(--erp-muted)}
+#adminOverlay#adminOverlay .settings-back:hover{background:var(--erp-green-soft);color:var(--ds-red);border-color:#e6c9ca}
+#adminOverlay#adminOverlay .hero-settings-card{background:var(--erp-card);border:1px solid var(--erp-line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#adminOverlay#adminOverlay .hero-settings-card .hs-head h3{font-size:16px;font-weight:700}
+#adminOverlay#adminOverlay #siteSettingsMount .settings-field{border-radius:10px;background:color-mix(in srgb,var(--erp-text) 3%,transparent);border-color:var(--erp-line)}
+#adminOverlay#adminOverlay #siteSettingsMount .settings-field input:focus,
+#adminOverlay#adminOverlay #siteSettingsMount .settings-field textarea:focus{border-color:var(--ds-red-500);box-shadow:0 0 0 3px rgba(140,15,20,.15)}
+@media (max-width:650px){#adminOverlay#adminOverlay .settings-hub{grid-template-columns:1fr;gap:12px}#adminOverlay#adminOverlay .settings-card{padding:18px}#adminOverlay#adminOverlay .settings-hub-intro h2{font-size:22px}}
+</style>
+
+<link rel="stylesheet" href="./overnight-fixes.css?v=20261210h3">
+<link rel="stylesheet" href="./owner-picks-20261210.css?v=20261210b">
+<script src="./owner-picks-20261210.js?v=20261210b" defer></script>
+
+<style id="home-hero3-css">
+/* ═══ هيرو الرئيسية: خلفية خضرا ثابتة + لوك-أب ثابت + ٣ خانات أطباق بتتبدّل بكروسفيد ═══ */
+#menuHero .hero-state, #menuHero .hero-state-base{display:none!important}
+#menuHero{height:clamp(320px,40vh,430px)!important;max-height:none!important;min-height:300px!important}
+#menuHero .menu-hero-bg{background-image:url(img/hero/hero-bg.webp)!important;background-size:cover!important;background-position:center center!important}
+#menuHero .menu-hero-content{display:none!important}
+#menuHero .h3{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.2vw;padding:0 2.2vw}
+#menuHero .h3-lock{flex:0 0 18%;height:82%;display:flex;align-items:center;justify-content:center}
+#menuHero .h3-lock picture{display:flex;align-items:center;justify-content:center;height:100%;max-width:100%}
+#menuHero .h3-lock img{height:100%;width:auto;max-height:100%;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.32))}
+#menuHero .h3-slot{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+/* قصّ الحشو الشفاف: محتوى الطبق في كل الصور = 39.5% عرض × 88.8% ارتفاع من الكانفس،
+   ومركزه عند 25.6% / 53.7% — فالتحويل ده بيوسّط الطبق نفسه ويملّي الخانة */
+#menuHero .h3-plate{position:relative;width:100%;height:70%;flex:0 0 auto}
+#menuHero .h3-plate img{position:absolute;height:112%;width:auto;max-width:none;left:50%;top:50%;transform:translate(-25.6%,-53.7%);opacity:0;transition:opacity .8s ease;will-change:opacity}
+#menuHero .h3-plate img.is-on{opacity:1}
+#menuHero .h3-cap{flex:0 0 auto;font-family:'Cairo',sans-serif;font-weight:700;color:#F4E4B0;font-size:clamp(13px,1.15vw,18px);line-height:1.3;text-align:center;opacity:.85;transition:opacity .4s ease,transform .4s ease;transform:translateY(3px);text-shadow:0 2px 10px rgba(0,0,0,.45)}
+#menuHero .h3-cap.is-in{opacity:1;transform:none}
+@media (max-width:700px){
+  #menuHero{height:clamp(300px,46vh,400px)!important}
+  #menuHero .h3{flex-direction:column;gap:8px;padding:2vh 4vw 2.4vh}
+  #menuHero .h3-lock{flex:0 0 auto;height:24%}
+  #menuHero .h3-slot{display:none}
+  #menuHero .h3-slot[data-slot="0"]{display:flex;flex:1 1 auto;gap:14px}
+  #menuHero .h3-plate{height:74%}
+  #menuHero .h3-cap{font-size:clamp(13px,3.8vw,17px)}
+}
+@media (min-width:1900px){
+  #menuHero .h3{gap:.6vw}
+  #menuHero .h3-lock{flex:0 0 25%;height:90%}
+  #menuHero .h3-slot{gap:22px}
+  #menuHero .h3-plate{height:84%}
+}
+/* المقاسات المتوسطة: اللوجو في صف لوحده فوق، والتلات خانات جنب بعض في صف تاني —
+   كل خانة بحجمها فمستحيل يحصل تقاطع */
+@media (min-width:701px) and (max-width:1100px){
+  #menuHero .h3{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:27% 1fr;gap:8px 14px;padding:8px 3vw 12px;align-items:center}
+  #menuHero .h3-lock{grid-column:1 / -1;grid-row:1;height:100%;flex:none}
+  #menuHero .h3-slot{grid-row:2;height:100%;flex:none;gap:14px}
+  #menuHero .h3-plate{height:70%;flex:0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){#menuHero .h3-plate img,#menuHero .h3-cap{transition:none}}
+</style>
+<script src="./home-hero3.js?v=20261211a" defer></script>
+<style id="pages-branches-social-css">
+/* ═══ الفروع + السوشيال: نفس روح المناسبات (أخضر غامق + ذهبي + Lalezar) بس أبسط وأنضف ═══ */
+#view-branches, #view-social{background:#faf6ec}
+#view-branches .pg-wrap, #view-social .pg-wrap{padding:clamp(14px,2.2vh,26px) clamp(14px,2.4vw,40px) clamp(22px,3vh,40px)}
+/* ── الفروع ── */
+#view-branches .pg-bgrid{display:grid;grid-template-columns:1fr;gap:clamp(12px,1.4vw,20px)}
+@media (min-width:900px){ #view-branches .pg-bgrid{grid-template-columns:repeat(2,1fr)} }
+#view-branches .pg-feat, #view-branches .pg-bcard{
+  position:relative;background:#123a30;border:1px solid rgba(228,197,90,.30);
+  border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(18,58,48,.16);
+  transition:transform .35s ease,box-shadow .35s ease;will-change:transform}
+@media (hover:hover){ #view-branches .pg-feat:hover, #view-branches .pg-bcard:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(18,58,48,.22)} }
+#view-branches .pg-bphoto{background:#0d2f26;width:100%!important;max-width:none!important;flex:0 0 auto!important;height:clamp(150px,20vh,230px)!important;overflow:hidden}
+#view-branches .pg-bphoto img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center}
+#view-branches .pg-feat, #view-branches .pg-bcard, #view-branches .pg-bgrid .pg-bcard{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-areas:none!important}
+#view-branches .pg-feat .pg-bphoto{height:clamp(180px,26vh,280px)!important}
+#view-branches .pg-bphoto img{display:block;transition:transform .6s ease}
+@media (hover:hover){ #view-branches .pg-bcard:hover .pg-bphoto img{transform:scale(1.03)} }
+#view-branches .pg-bhead{position:static!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 12px!important;padding:clamp(12px,1.3vw,18px) clamp(14px,1.6vw,20px) 0!important}
+#view-branches .pg-btop{order:1!important;flex:1 1 100%!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:6px 12px!important;margin:0!important}
+#view-branches .pg-bst{order:2!important}
+#view-branches .pg-bwa{order:3!important;margin-inline-start:auto!important}
+#view-branches .pg-bhrs-m{display:none!important}
+#view-branches .pg-hero, #view-social .pg-hero{width:100%!important;height:clamp(170px,27vh,300px)!important;max-height:clamp(170px,27vh,300px)!important;overflow:hidden;display:block!important}
+#view-branches .pg-hero>img, #view-social .pg-hero>img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%!important;display:block}
+#view-branches .pg-btop .pg-bhrs{display:inline-flex!important;align-items:center!important;gap:6px!important}
+#view-branches .pg-btop .pg-bhrs{position:static!important;flex:0 0 auto;transform:none!important}
+#view-branches .pg-btop h3{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;color:#f4d98a;font-size:clamp(19px,2vw,27px);line-height:1.25;margin:0}
+#view-branches .pg-bhrs{color:#dfe9e2;font-size:clamp(12px,1.05vw,15px)}
+#view-branches .pg-bhrs .lbl{opacity:.72}
+#view-branches .pg-bhrs strong{color:#f4d98a;font-weight:700}
+#view-branches .pg-bst{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;
+  font-size:12.5px;font-weight:700;background:rgba(228,197,90,.16);color:#f4d98a;border:1px solid rgba(228,197,90,.35)}
+#view-branches .pg-bst::before{content:'';width:7px;height:7px;border-radius:50%;background:#7fd6a3;box-shadow:0 0 0 3px rgba(127,214,163,.18)}
+#view-branches .pg-bst:not(.o)::before{background:#e8877f;box-shadow:0 0 0 3px rgba(232,135,127,.18)}
+#view-branches .pg-bwa{margin-top:2px;align-self:flex-start;width:auto;max-width:100%;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  background:#1f7a4d;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:clamp(13px,1.1vw,15px);
+  transition:transform .2s ease,background .2s ease}
+#view-branches .pg-bwa:hover{background:#249058;transform:translateY(-1px)}
+#view-branches .pg-bwa svg{width:18px;height:18px}
+#view-branches .pg-bmapmini{margin:clamp(10px,1.3vw,16px) clamp(14px,1.6vw,20px) 0;border-radius:14px;overflow:hidden;border:1px solid rgba(228,197,90,.22);min-height:clamp(130px,16vh,190px);background:#dfe7dd}
+#view-branches .pg-bmapmini iframe{display:block;width:100%;height:clamp(130px,16vh,190px);border:0}
+#view-branches .pg-bbt{gap:10px;padding:clamp(10px,1.3vw,16px) clamp(14px,1.6vw,20px) clamp(14px,1.6vw,20px)}
+#view-branches .pg-bbt .s{align-self:flex-start;width:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;padding:9px 18px;
+  font-weight:700;font-size:clamp(13px,1.1vw,15px);color:#123a30;background:#e4c55a;border:1px solid #e4c55a;
+  transition:transform .2s ease,background .2s ease}
+#view-branches .pg-bbt .s:hover{background:#f0d675;transform:translateY(-1px)}
+#view-branches .pg-bbt .s svg{width:17px;height:17px;stroke:#123a30!important}
+/* سوشيال: كارت لكل بلاتفورم على الموبايل، ٢ على التابلت، ٣ على الديسكتوب */
+#view-social #pgSocial .pg-grid.pg-grid{display:grid!important;grid-template-columns:1fr!important}
+@media (min-width:560px){#view-social #pgSocial .pg-grid.pg-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important}}
+@media (min-width:1000px){#view-social #pgSocial .pg-grid.pg-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important}}
+/* الشاشات العريضة جدًا: نوسّع المحتوى بدل ما يبقى عمود ضيق في النص */
+@media (min-width:1900px){#view-branches .pg-wrap{max-width:1520px!important;margin-left:auto!important;margin-right:auto!important}#view-social .pg-wrap{max-width:1400px!important;margin-left:auto!important;margin-right:auto!important}}
+/* نهاية الصفحة: شريط تعريفي قصير بدل الفراغ */
+#view-branches, #view-social{display:flex!important;flex-direction:column!important}
+#view-branches .pg-wrap, #view-social .pg-wrap{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+
+/* ── السوشيال ── */
+#view-social .pg-sh{text-align:center;margin:0 0 clamp(12px,1.6vh,20px)}
+#view-social .pg-sh h2{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;color:#123a30;font-size:clamp(24px,3vw,40px);margin:0}
+#view-social .pg-grid{display:grid;grid-template-columns:1fr;gap:clamp(12px,1.4vw,20px)}
+@media (min-width:700px){ #view-social .pg-grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1200px){ #view-social .pg-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))} }
+#view-social .pg-sc{display:flex;align-items:center;gap:clamp(12px,1.3vw,18px);background:#123a30;border:1px solid rgba(228,197,90,.30);
+  border-radius:20px;padding:clamp(12px,1.4vw,18px);box-shadow:0 12px 28px rgba(18,58,48,.14);
+  transition:transform .35s ease,box-shadow .35s ease}
+@media (hover:hover){ #view-social .pg-sc:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(18,58,48,.2)} }
+#view-social .pg-si-wrap{flex:0 0 auto}
+#view-social .pg-si{width:clamp(48px,5vw,64px);height:clamp(48px,5vw,64px);border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(228,197,90,.55)}
+#view-social .pg-si svg{width:60%;height:60%}
+#view-social .pg-sc-t{flex:1 1 auto;min-width:0;text-align:start}
+#view-social .pg-sc-t h3{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;color:#f4d98a;font-size:clamp(18px,1.9vw,24px);margin:0 0 2px}
+#view-social .pg-hd{color:#dfe9e2;font-size:clamp(12px,1.05vw,14px);margin:0;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-social .ds-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  border-radius:999px;padding:9px 18px;font-weight:700;font-size:clamp(13px,1.1vw,15px);
+  background:#e4c55a;color:#123a30;border:1px solid #e4c55a;transition:transform .2s ease,background .2s ease}
+#view-social .ds-btn:hover{background:#f0d675;transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){
+  #view-branches .pg-feat, #view-branches .pg-bcard, #view-branches .pg-bphoto img, #view-social .pg-sc{transition:none}
+}
+</style>
+<style id="pages-branches-social-css2">
+/* ── هيرو كامل من غير قص (نسبة الصورة نفسها) + رجوع صور الكروت + كروت متساوية ── */
+#view-branches .pg-hero, #view-social .pg-hero{height:clamp(150px,calc(100vw / 3.4),760px)!important;max-height:none!important;background:#123a30!important;overflow:hidden!important;display:block!important}
+#view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:cover!important;object-position:center 29.5%!important;width:100%!important;height:100%!important;display:block!important}
+#view-branches .pg-hero>img{object-position:center 27%!important}
+/* زرار تثبيت التطبيق: بعيد عن الكروت (كان واقف فوق شريط الساعات) */
+#appInstallWrap{left:12px!important;right:auto!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;animation:instHide .5s ease 10s forwards!important}
+@keyframes instHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* كروت الفروع: عمود واحد على الموبايل، اتنين من 760px */
+#view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important}
+@media (min-width:760px){#view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:500px){#view-branches .pg-hero,#view-social .pg-hero{height:180px!important}}
+/* كروت الفروع بنفس الارتفاع الداخلي */
+#view-branches .pg-bgrid{align-items:stretch!important}
+#view-branches .pg-bcard{height:100%!important}
+#view-branches .pg-wrap .pg-feat, #view-branches .pg-wrap .pg-bcard{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-areas:none!important}
+#view-branches .pg-wrap .pg-bphoto{display:block!important;width:100%!important;height:clamp(150px,20vh,230px)!important;min-height:clamp(150px,20vh,230px)!important;max-height:clamp(150px,20vh,230px)!important;flex:0 0 auto!important;overflow:hidden!important}
+#view-branches .pg-wrap .pg-bphoto img{display:block!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center!important}
+#view-branches .pg-wrap .pg-bbt{margin-top:auto!important}
+
+/* social cards: fill the card, no dead space inside */
+#view-social .pg-grid.pg-grid{align-items:stretch!important;grid-auto-rows:auto!important}
+#view-social .pg-sc{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center!important;justify-content:initial!important;justify-items:stretch;gap:clamp(10px,1vw,14px) clamp(10px,1.2vw,16px)!important;padding:clamp(14px,1.3vw,18px)!important;min-height:0!important;height:auto!important;text-align:start!important;flex-direction:row!important}
+#view-social .pg-si-wrap{grid-column:1;grid-row:1;justify-self:center;align-self:center}
+#view-social .pg-sc-t{grid-column:2;grid-row:1;text-align:start}
+#view-social .pg-sc>a.ds-btn,#view-social .pg-sc>.pg-bbt{grid-column:1 / -1;grid-row:2;width:100%!important;margin:0!important;justify-content:center!important}
+#view-social .pg-si{width:clamp(56px,5.4vw,74px)!important;height:clamp(56px,5.4vw,74px)!important}
+#view-social .pg-sc-t h3{margin:0 0 3px!important}
+#view-social .pg-hd{margin:0!important;line-height:1.35}
+#view-social .pg-sc .pg-hd:empty::after{content:"توصيل عبر طلبات"}
+
+/* site footer (full-bleed) on branches + social */
+#view-branches .pg-footer, #view-social .pg-footer{width:auto;margin-left:calc(-50vw + 50%);margin-right:calc(-50vw + 50%);margin-top:clamp(20px,3.4vh,40px);background:#123a30;color:#e7efe9;padding:clamp(18px,2.6vh,28px) clamp(18px,3vw,36px) calc(clamp(16px,2.2vh,24px) + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(18,58,48,.12)}
+#view-branches .pgf-in, #view-social .pgf-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px clamp(16px,2.4vw,32px);max-width:1000px;margin:0 auto}
+#view-branches .pgf-brand, #view-social .pgf-brand{display:flex;align-items:center;gap:12px;min-width:0}
+#view-branches .pgf-logo, #view-social .pgf-logo{width:44px;height:44px;border-radius:50%;background:#fff;padding:4px;object-fit:contain;flex:0 0 auto}
+#view-branches .pgf-tt b, #view-social .pgf-tt b{display:block;font-family:'Lalezar','Cairo',sans-serif;font-weight:400;color:#f4d98a;font-size:clamp(16px,1.6vw,21px);line-height:1.25}
+#view-branches .pgf-tt span, #view-social .pgf-tt span{display:block;font-size:clamp(11px,1vw,13px);color:#cfe0d6;margin-top:2px}
+#view-branches .pgf-social, #view-social .pgf-social{display:flex;gap:10px;flex:0 0 auto}
+#view-branches .pgf-social a, #view-social .pgf-social a{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(244,217,138,.35);transition:transform .25s ease}
+#view-branches .pgf-social a:hover, #view-social .pgf-social a:hover{transform:translateY(-3px)}
+#view-branches .pgf-social svg, #view-social .pgf-social svg{width:62%;height:62%}
+#view-branches .pgf-social a:nth-child(2) svg path, #view-social .pgf-social a:nth-child(2) svg path,#view-branches .pgf-social a:nth-child(4) svg path, #view-social .pgf-social a:nth-child(4) svg path{fill:#123a30!important}
+#view-branches, #view-social{overflow-x:clip!important}
+#view-branches .pgf-copy, #view-social .pgf-copy{width:100%;font-size:clamp(11px,1vw,13px);color:#b9cfc4;border-top:1px solid rgba(244,217,138,.22);padding-top:12px;text-align:center}
+@media (min-width:1900px){#view-branches .pgf-in, #view-social .pgf-in{max-width:1520px}}
+@media (max-width:1000px){#view-branches .pgf-in, #view-social .pgf-in{flex-direction:column;text-align:center;gap:12px}#view-branches .pgf-brand, #view-social .pgf-brand{flex-direction:column;gap:8px}}
+</style>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>

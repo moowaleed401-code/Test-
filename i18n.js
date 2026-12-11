@@ -300,6 +300,14 @@
     'اسحب الكتاب وارميه · دوس عليه يفتح':'Drag the book and flick it · tap to open',
     'الباقات':'Packages','باقات جاهزة':'Ready packages','باقات':'Packages',
     'خطوات الطلب':'How to order','الطلب':'Order','الأعراس':'Weddings','عنا':'About us',
+    'اختر الصينية.':'Choose your tray.','عننا':'About us','٣ فروع، وطعم طازج واحد. اختار الأقرب ليك.':'3 branches, one fresh taste. Pick the closest to you.',
+    'الطلب قبل ٢٤ ساعة على الأقل.':'Order at least 24 hours ahead.',
+    '١. اختار المنيو':'1. Choose your menu','باقة أو طلب على مزاجك':'A package or a custom order',
+    '٢. ابعت الطلب':'2. Send your order','التاريخ وعدد الضيوف والتفاصيل':'Date, number of guests and details',
+    '٣. بنأكدلك':'3. We confirm','فريقنا يأكد ويجهّز الطلب':'Our team confirms and prepares your order',
+    '٤. توصلك طازة':'4. Delivered fresh','في الوقت المظبوط وتغليف يليق':'On time, in proper packaging',
+    'تشكيلة أساور وأعشاش':'Assorted bracelets and nests','كيكة تهنئة':'Congratulations cake','بوكس عش البلبل':'Bulbul nest box',
+    'الفرع الرئيسي - دبا':'Main branch – Dibba',
     'فرع':'Branch','الفرع':'Branch','صواني':'Trays','كيك':'Cake','ضيافة':'Hospitality','حلويات':'Sweets'
   };
   for (var o in OCC) if (!Object.prototype.hasOwnProperty.call(DICT, o)) DICT[o] = OCC[o];

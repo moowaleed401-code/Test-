@@ -4096,7 +4096,9 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 @media (min-width:1900px){#view-branches .pg-wrap{max-width:1520px!important;margin-left:auto!important;margin-right:auto!important}#view-social .pg-wrap{max-width:1400px!important;margin-left:auto!important;margin-right:auto!important}}
 /* نهاية الصفحة: شريط تعريفي قصير بدل الفراغ */
 #view-branches, #view-social{display:flex!important;flex-direction:column!important}
-#view-branches .pg-wrap, #view-social .pg-wrap{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+#view-branches .pg-wrap, #view-social .pg-wrap{flex:1 0 auto!important;display:flex!important;flex-direction:column!important}
+/* الفوتر كان بيقعد على حد الصندوق (flex-shrink) والكروت بتطلع فوقه؛ مع shrink 0 الصندوق بيكبر مع محتواه */
+#view-branches .pg-footer, #view-social .pg-footer{flex:0 0 auto!important;position:relative!important;z-index:2}
 
 /* ── السوشيال ── */
 #view-social .pg-sh{text-align:center;margin:0 0 clamp(12px,1.6vh,20px)}

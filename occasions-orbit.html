@@ -1742,6 +1742,21 @@ function relayout(delay){
     requestAnimationFrame(function(){ measure(); });
   }, delay || 120);
 }
+/* إعادة قياس بعد ما الهيدر والهيرو يستقروا: أول measure بتحصل قبل ما بيانات الموقع
+   تترسم، فالمسرح بيطلع فاضي والكتب بعرض صفر لحد ما حد يعمل resize. الحل: قياسات
+   متأخرة + مراقبة صندوق المسرح نفسه. */
+[350, 1100, 2600].forEach(function(t){ setTimeout(function(){ measure(); }, t); });
+if (window.ResizeObserver && stage && stage.parentElement){
+  var roW = -1, roH = -1;
+  var roBox = new ResizeObserver(function(){
+    var r = stage.parentElement.getBoundingClientRect();
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if (Math.abs(w - roW) <= 1 && Math.abs(h - roH) <= 1) return;
+    roW = w; roH = h;
+    relayout(80);
+  });
+  roBox.observe(stage.parentElement);
+}
 window.addEventListener("resize", function(){ relayout(120); });
 window.addEventListener("orientationchange", function(){ relayout(180); });
 window.addEventListener("pageshow", function(){ relayout(60); });

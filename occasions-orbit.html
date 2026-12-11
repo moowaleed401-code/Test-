@@ -117,7 +117,7 @@ h1.head{font-size:clamp(24px,3.2vw,50px);margin:0 0 5px;max-width:100%}
 body.orbitmode:not(.gridmode) .switch{position:static;left:auto;right:auto;bottom:auto;
   transform:none;margin:8px auto 14px;justify-content:center;width:max-content}
 /* الديسكتوب: المسرح ياخد طوله عشان الحلقة تبقى دايرة حقيقية بالكتب */
-@media (min-width:761px){body.orbitmode #stage{min-height:840px}}
+@media (min-width:761px){body.orbitmode #stage{min-height:700px}}
 .switch button{height:38px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.1px;color:var(--mute);
   transition:background .3s var(--out),color .3s var(--out),transform .3s var(--out)}
 .switch button:hover{color:var(--ink)}
@@ -393,7 +393,7 @@ html.embed .site-header{display:none!important}
 @media (max-width:500px){.pg-hero .inner-back-btn{top:8px;inset-inline-start:8px;width:34px;height:34px;font-size:15px;border-radius:11px}}
 </style>
 <style id="occasions-hero-svg-css">
-#pgHero.pg-hero{height:clamp(230px,calc(100vw / 4),420px)!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important;background:#123a30!important;overflow:hidden!important;display:block!important}
+#pgHero.pg-hero{height:clamp(230px,calc(100vw / 4.5),420px)!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important;background:#123a30!important;overflow:hidden!important;display:block!important}
 #pgHero .hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;max-height:none!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 #pgHero .hero-media svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
 #pgHero::before{display:none!important}
@@ -892,7 +892,7 @@ function measure(){
     S.mtLast = -toolsH;
     stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
     /* الديسكتوب: المسرح يبقى طويل كفاية للحلقة الدايرية بالكتب، والصفحة تسكرول لو الشاشة قصيرة */
-    if (S.W > 500) stageH = Math.max(stageH, 840);
+    if (S.W > 500) stageH = Math.max(stageH, 700);
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
     if (S.W <= 500){
       var swH0 = swHM ? (swHM + 16) : 60;
@@ -920,7 +920,7 @@ function measure(){
     /* ضبط دقيق: المسرح يقف عند آخر بيكسل في الشاشة من غير سكرول */
     var topNow = tTopPre - mtPrev + S.mtLast;
     var corr = Math.round(vh - (topNow + stageH));
-    if (corr && vw > 500 && stageH < 840){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
+    if (corr && vw > 500 && stageH < 700){ stageH += corr; theaterEl.style.height = stageH + "px"; stage.style.height = stageH + "px"; }
     /* موبايل: السويتش بقى في التدفق تحت الحلقة، فالمسرح ياخد ارتفاعه كمان */
     if (vw <= 500){
       var swH = swHM ? (swHM + 16) : 60;
@@ -1161,8 +1161,8 @@ function ringFit2(fwTarget, stageH, W, copyBox){
         var sinT = Math.sin(te), q = Math.pow((sinT + 1) / 2, 2.6);
         var sc = (backW + (fw - backW) * q) / bw;
         var w = bw * sc, h = bh * sc, rz = 8 * (X - g.cx) / Math.max(1, g.a) * Math.PI / 180;
-        var cc = Math.abs(Math.cos(rz)), ss = Math.abs(Math.sin(rz));
-        var aw = w * cc + h * ss + 8, ah = w * ss + h * cc + 8;
+        /* القياس بعرض الكتاب الحقيقي قبل الدوران — الدوران ±8° كان بيكبّر الصندوق ويرجّع false بدري */
+        var aw = w + 10, ah = h + 10;
         if (X - aw / 2 < 6 || X + aw / 2 > W - 6 || Y - ah / 2 < 2) return false;
         boxes.push([X - aw / 2, Y - ah / 2, X + aw / 2, Y + ah / 2]);
       }

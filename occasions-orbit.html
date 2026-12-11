@@ -387,12 +387,11 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
   body.gridmode .theater::after{content:"";display:block;position:sticky;bottom:0;height:34px;margin-top:-34px;pointer-events:none;
     background:linear-gradient(to bottom,rgba(255,255,255,0),var(--paper,#fff))}
 }
-@media (max-width:500px){
-  .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:safe center;max-width:none;width:100%;
-    padding-inline:20px;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
-  .chips::-webkit-scrollbar{display:none}
+@media (max-width:560px){
+  /* تحت 560: الشرائح بتلف على سطرين/تلاتة في النص — كل السبع ظاهرة ومفيش سكرول أفقي */
+  .chips{flex-wrap:wrap;overflow:visible;justify-content:center;max-width:none;width:100%;
+    padding-inline:12px;box-sizing:border-box;row-gap:8px;column-gap:8px;
+    -webkit-mask-image:none;mask-image:none}
   .chip{flex:0 0 auto}
 }
 

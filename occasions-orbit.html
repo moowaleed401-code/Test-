@@ -912,7 +912,8 @@ function measure(){
       stageH = Math.round(clamp(vh - top0 - swH0, 360, 2400));
     }
   }
-  theaterEl.style.height = stageH + "px";
+  /* الزرار بيقعد تحت الحلقة جوه المسرح، فالمسرح لازم يشيل ارتفاعه وإلا يتقصّ */
+  theaterEl.style.height = (S.layout === "grid" ? stageH : stageH + 62) + "px";
   stage.style.height = stageH + "px";
   if (S.layout === "grid"){
     if (document.body.classList.contains("scrollpage")){

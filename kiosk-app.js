@@ -3081,12 +3081,31 @@ function syncFrameLang() {
   try { l = (window.AnwarI18n && window.AnwarI18n.lang) || 'ar'; } catch (e) {}
   try { fr.contentWindow.postMessage({ type: 'anwar:lang', lang: l }, location.origin); } catch (e) {}
 }
+/* ارتفاع الأيفريم = ارتفاع محتواه الحقيقي، عشان الحلقة والزرار يبقوا كاملين
+   والسكرول يحصل على .menu-view زي باقي الصفحات */
+function syncFrameHeight() {
+  var fr = document.getElementById('occasionsFrame');
+  if (!fr) return;
+  try {
+    var d = fr.contentDocument;
+    if (!d) return;
+    var sw = d.querySelector('.switch');
+    var last = sw ? sw.getBoundingClientRect().bottom : 0;
+    var st = d.getElementById('stage');
+    if (st) last = Math.max(last, st.getBoundingClientRect().bottom);
+    if (last > 200) fr.style.height = Math.ceil(last + 28) + 'px';
+  } catch (e) {}
+}
 try {
   var _of = document.getElementById('occasionsFrame');
   if (_of) {
-    _of.addEventListener('load', function () { try { syncFrameLang(); } catch (e) {} });
+    _of.addEventListener('load', function () {
+      try { syncFrameLang(); } catch (e) {}
+      setTimeout(syncFrameHeight, 300); setTimeout(syncFrameHeight, 1400);
+    });
   }
 } catch (e) {}
+window.addEventListener('resize', function () { setTimeout(syncFrameHeight, 200); });
 
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();

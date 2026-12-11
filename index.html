@@ -4088,6 +4088,12 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
   transition:transform .2s ease,background .2s ease}
 #view-branches .pg-bbt .s:hover{background:#f0d675;transform:translateY(-1px)}
 #view-branches .pg-bbt .s svg{width:17px;height:17px;stroke:#123a30!important}
+/* سوشيال: كارت لكل بلاتفورم على الموبايل، ٢ على التابلت، ٣ على الديسكتوب */
+#view-social #pgSocial .pg-grid.pg-grid{grid-template-columns:1fr!important}
+@media (min-width:560px){#view-social #pgSocial .pg-grid.pg-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media (min-width:1000px){#view-social #pgSocial .pg-grid.pg-grid{grid-template-columns:repeat(3,1fr)!important}}
+/* نهاية الصفحة: شريط تعريفي قصير بدل الفراغ */
+#view-branches .pg-wrap::after, #view-social .pg-wrap::after{content:"أنور لبنان • حلويات ومخبوزات • ٠٥٠٧٠٨٢٠٥٦";display:block;margin-top:clamp(20px,3.4vh,40px);padding-top:clamp(14px,2vh,22px);border-top:1px solid rgba(18,58,48,.16);text-align:center;font-family:'Lalezar','Cairo',sans-serif;color:#123a30;opacity:.72;font-size:clamp(13px,1.2vw,17px);letter-spacing:.2px}
 /* ── السوشيال ── */
 #view-social .pg-sh{text-align:center;margin:0 0 clamp(12px,1.6vh,20px)}
 #view-social .pg-sh h2{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;color:#123a30;font-size:clamp(24px,3vw,40px);margin:0}
@@ -4116,9 +4122,10 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 <style id="pages-branches-social-css2">
 /* ── هيرو كامل من غير قص (نسبة الصورة نفسها) + رجوع صور الكروت + كروت متساوية ── */
 #view-branches .pg-hero, #view-social .pg-hero{height:clamp(150px,calc(100vw / 3.5),500px)!important;max-height:none!important;background:#123a30!important;overflow:hidden!important;display:block!important}
-#view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:cover!important;object-position:center 44%!important;width:100%!important;height:100%!important;display:block!important}
+#view-branches .pg-hero>img, #view-social .pg-hero>img{object-fit:cover!important;object-position:center 50%!important;width:100%!important;height:100%!important;display:block!important}
 /* زرار تثبيت التطبيق: بعيد عن الكروت (كان واقف فوق شريط الساعات) */
-#appInstallWrap{left:12px!important;right:auto!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+#appInstallWrap{left:12px!important;right:auto!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;animation:instHide .5s ease 10s forwards!important}
+@keyframes instHide{to{opacity:0;visibility:hidden;pointer-events:none}}
 /* كروت الفروع: عمود واحد على الموبايل، اتنين من 760px */
 #view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important}
 @media (min-width:760px){#view-branches #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:repeat(2,1fr)!important}}

@@ -823,3 +823,9 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)!important;
   mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)!important}
 @media (max-width:560px){.hb-chips{padding-inline:46px!important;scroll-padding-inline:46px!important}}
+
+/* اسم البراند في الهيدر ثابت: عربي في AR وإنجليزي في EN — مفيش تبديل ولا اختفاء */
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-ar{opacity:1!important;transform:none!important;animation:none!important;display:block!important}
+html[lang="ar"] .site-header .brand .bt b.bt-name > .bn-en{display:none!important}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-ar{display:none!important}
+html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1!important;transform:none!important;animation:none!important;display:block!important}

@@ -2621,6 +2621,8 @@ function hideSitePages() { SITE_PAGE_IDS.forEach(id => document.getElementById(i
 function showSitePage(name) {
   if (!sitePageAvailable(name)) return;
   goHome();
+  /* الصفحة القديمة لازم تتشال، وإلا تفضل ظاهرة فوق الجديدة (الفروع كانت بتغطي المناسبات) */
+  hideSitePages();
   document.getElementById('view-home').classList.remove('active');
   document.getElementById('view-' + name).classList.add('active');
   updateNavActive(name);

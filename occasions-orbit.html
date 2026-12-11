@@ -1692,7 +1692,9 @@ function openBook(i){
       if (b.front) b.front.style.transition = "";
     });
   });
-  openTimer = setTimeout(function(){ if (S.focus === i) b.node.classList.add("isopen"); }, 520);
+  /* الكتب ثابتة عند الفتح: مفيش دوران 3D للغلاف — الشيت هو اللي بيظهر
+     بـopacity/transform بس. ده اللي بيخلّي مسار الفتح مفيهوش إطار تقيل. */
+  openTimer = 0;
 }
 function closeBook(){
   if (S.focus < 0) return;
@@ -1742,7 +1744,7 @@ function step(dir){
   fillPanel(b.data);
   panel.classList.add("on");
   S.hover = -1;
-  openTimer = setTimeout(function(){ if (S.focus === nxt) b.node.classList.add("isopen"); }, 760);
+  openTimer = 0; /* نفس القاعدة عند التنقل بالأسهم: مفيش دوران 3D */
 }
 
 /* ------------------------------------------------------------------ focus */

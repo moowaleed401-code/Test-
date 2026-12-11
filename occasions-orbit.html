@@ -378,6 +378,21 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
   .pg-hero{max-height:64px;overflow:hidden}
   .hints{display:none}
 }
+
+/* ── دفعة 2: الشبكة على الموبايل + الشرائح الأفقية ── */
+@media (max-width:760px){
+  body.gridmode #stage{margin-bottom:24px}
+  body.gridmode .theater::after{content:"";display:block;position:sticky;bottom:0;height:34px;margin-top:-34px;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(255,255,255,0),var(--paper,#fff))}
+}
+@media (max-width:500px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:safe center;max-width:none;width:100%;
+    padding-inline:20px;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -752,7 +767,7 @@ function measure(){
     stageH = Math.round(Math.max(320, vh - tTopNow - 73));
   } else {
     theaterEl.style.marginTop = (-toolsH) + "px";
-    stageH = Math.round(clamp(vh - bandBottom, 430, 2400));
+    stageH = Math.round(clamp(vh - bandBottom, Math.min(430, Math.max(220, vh - bandBottom)), 2400)); /* بالعرض: مفيش حد أدنى أكبر من المتاح */
     /* الموبايل: الحلقة بتاخد المتاح بالظبط — الطول ناقص البانر وناقص شريط السويتش */
     if (S.W <= 500){
       var swEl0 = document.querySelector(".switch");
@@ -926,7 +941,7 @@ function ringGeomFor(bw, H, W){
     /* حلقة واحدة: قطع ناقص واحد، كل الكتب عليه، مفيش أركان ولا إزاحة نصف قطر متبادلة */
     /* الموبايل: هامش جانبي أضيق عشان القطع الناقص ياخد عرض الشاشة */
     /* هامش بيحسب الصندوق بعد الدوران (الكارت على الجنب بيتلف 8 درجات) */
-    var mH2 = bw * 1.327 * .5 + 8, mW2 = phone ? bw * .34 + 8 : bw * .46 + 10;
+    var mH2 = bw * RF() * 1.327 * .5 + 8, mW2 = phone ? bw * RF() * .34 + 8 : bw * RF() * .46 + 10;
     var topC2 = 2, botC2 = phone ? 8 : (100 + Math.max(0, bw - 160) * 0.13);
     var boxT2 = topC2 + mH2, boxB2 = H - botC2 - mH2;
     var cy2 = (boxT2 + boxB2) / 2;
@@ -965,6 +980,10 @@ function ringGeomFor(bw, H, W){
 }
 /* أكبر عرض وش أمامي يخلّي الحلقة نضيفة على أي درجة دوران: مفيش صندوقين متلامسين
    ومفيش غلاف جوه صندوق النص، على المسرح الحالي */
+/* عمق الحلقة: الكتاب الخلفي 0.82 والقدامي 1.18 من المقاس الاسمي، وتداخل طبيعي لحد 16% من أصغر كتاب */
+var OVL = 0.16;
+function RB(){ return window.innerWidth <= 500 ? 0.585 : 0.82; }
+function RF(){ return window.innerWidth <= 500 ? 1.0 : 1.18; }
 function ringFit2(fwTarget, stageH, W, copyBox){
   var front0 = fwTarget, back0 = fwTarget * .585;
   function clean(fw){
@@ -981,14 +1000,14 @@ function ringFit2(fwTarget, stageH, W, copyBox){
       while (lo < hi){ var m = (lo + hi) >> 1; if (tab[m] < L) lo = m + 1; else hi = m; }
       return lo / NT;
     }
-    var backW = fw * .585;
+    var backW = fw * RB(), frontW = fw * RF();
     for (var ph = 0; ph < 9; ph++){
       var boxes = [];
       for (var si = 0; si < k; si++){
         var u = uOf(ph / 9 + si / k), te = u * 2 * Math.PI;
         var X = g.cx + g.a * Math.cos(te), Y = g.cy + g.b * Math.sin(te);
         var sinT = Math.sin(te), q = Math.pow((sinT + 1) / 2, 2.6);
-        var sc = (backW + (fw - backW) * q) / bw;
+        var sc = (backW + (frontW - backW) * q) / bw;
         var w = bw * sc, h = bh * sc, rz = 8 * (X - g.cx) / Math.max(1, g.a) * Math.PI / 180;
         var cc = Math.abs(Math.cos(rz)), ss = Math.abs(Math.sin(rz));
         var aw = w * cc + h * ss + 8, ah = w * ss + h * cc + 8;
@@ -997,8 +1016,8 @@ function ringFit2(fwTarget, stageH, W, copyBox){
       }
       for (var a1 = 0; a1 < k; a1++) for (var b1 = a1 + 1; b1 < k; b1++){
         var A = boxes[a1], B = boxes[b1];
-        if (Math.min(A[2], B[2]) - Math.max(A[0], B[0]) > 0 &&
-            Math.min(A[3], B[3]) - Math.max(A[1], B[1]) > 0) return false;
+        var ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
+        if (ox > 0 && oy > 0 && ox * oy > OVL * Math.min((A[2]-A[0])*(A[3]-A[1]), (B[2]-B[0])*(B[3]-B[1]))) return false;
       }
       if (copyBox) for (var ci = 0; ci < k; ci++){
         var C = boxes[ci];
@@ -1126,7 +1145,7 @@ function computeTargets(){
     if (S.ringNew) rz = 8 * (pos.x - ring.cx) / Math.max(1, ring.a || 1);
     var s = 1, z = 0, open = 0;
     if (S.ringNew){
-      var frontW = S.BW, backW = S.BW * .585;
+      var frontW = S.BW * RF(), backW = S.BW * RB();
       var qq = Math.pow((sinT + 1) / 2, 2.6); /* منحنى ناعم: الجناب أصغر بكتير من النص */
       s = (backW + (frontW - backW) * qq) / Math.max(1, S.BW);
     }

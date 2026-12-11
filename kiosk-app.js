@@ -2638,7 +2638,7 @@ function showSitePage(name) {
   updateNavActive(name);
   window.scrollTo(0, 0);
   /* المناسبات: الأيفريم بياخد ارتفاع محتواه بعد ما الصفحة تظهر وتتقاس */
-  if (name === 'catering') { setTimeout(function(){ try { syncFrameHeight(); } catch(e){} }, 350); setTimeout(function(){ try { syncFrameHeight(); } catch(e){} }, 1200); setTimeout(function(){ try { syncFrameHeight(); } catch(e){} }, 2400); }
+  if (name === 'catering') { var _n = 0, _t = setInterval(function(){ try { syncFrameHeight(); } catch(e){} if (++_n > 16) clearInterval(_t); }, 500); }
 }
 (function initSitePages() {
   document.getElementById('siteNav')?.addEventListener('click', (e) => {
@@ -3095,7 +3095,10 @@ function syncFrameHeight() {
     var last = sw ? sw.getBoundingClientRect().bottom : 0;
     var st = d.getElementById('stage');
     if (st) last = Math.max(last, st.getBoundingClientRect().bottom);
-    if (last > 200) fr.style.setProperty('height', Math.ceil(last + 28) + 'px', 'important');
+    if (last > 200) {
+      var want = Math.ceil(last + 28), cur = parseFloat(fr.dataset.fh || 0);
+      if (want > cur) { fr.dataset.fh = want; fr.style.setProperty('height', want + 'px', 'important'); }
+    }
   } catch (e) {}
 }
 try {

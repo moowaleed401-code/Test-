@@ -2538,7 +2538,7 @@ function pgSection2(eyebrow, title) { return `<div class="pg-sh"><p class="pg-ey
 function renderCateringPage(p) {
   p = pageHeroCopy('catering', p);
   let h = pgHero(p) + '<div class="pg-wrap">';
-  if ((p.occasions || []).length) h += pgSection2(L2('OCCASIONS', 'المناسبات'), L2('We cater to every moment', 'نهتم بكل مناسبة')) + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3>${o.text ? `<p dir="auto">${escapeHtml(o.text)}</p>` : ''}</div></article>`).join('')}</div>`;
+  if ((p.occasions || []).length) h += pgSection2(L2('OCCASIONS', 'المناسبات'), L2('We cater to every moment', 'نهتم بكل مناسبة')) + `<div class="pg-grid">${p.occasions.map(o => `<article class="pg-occ"><div class="pg-body"><h3 dir="auto">${escapeHtml(o.title)}</h3></div></article>`).join('')}</div>`;
   if ((p.packages || []).length) h += pgSection2(L2('PACKAGES', 'الباقات'), L2('Choose your tray', 'اختر الصينية')) + `<div class="pg-grid">${p.packages.map(k2 => `<article class="pg-pk${k2.hot ? ' hot' : ''}">${k2.hot ? `<span class="pg-tag">${L2('MOST POPULAR', 'الأكثر طلباً')}</span>` : ''}<div class="pg-body"><h3 dir="auto">${escapeHtml(k2.title)}</h3>${k2.guests ? `<p class="pg-guests" dir="auto">${escapeHtml(k2.guests)}</p>` : ''}${k2.includes ? `<ul>${String(k2.includes).split('\n').map(x => x.trim()).filter(Boolean).map(x => `<li dir="auto">${escapeHtml(x)}</li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div>`;
   return h + '</div>';
 }

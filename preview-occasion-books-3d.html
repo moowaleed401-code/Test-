@@ -2561,14 +2561,23 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
 </script>
 <script src="./i18n.js?v=20261212splang"></script>
 <style id="preview-books3d">
-/* PREVIEW ONLY - the flat card cover becomes a 3D book. Grid view only; nothing after entering a book changes. */
-body.gridmode:not(.focus) .book .b3d{--d:calc(var(--w) * .3);transform:rotateX(0deg) rotateY(-20deg)}
-body.gridmode:not(.focus) .book .spine{overflow:hidden}
+/* PREVIEW ONLY - the flat card cover becomes a real 3D hardcover. Grid view only; nothing after entering a book changes.
+   The page already builds each card as a cuboid of faces (front, back, spine, fore-edge, head/tail page block).
+   Here the card gets perspective, the box is turned so the spine faces the viewer, the spine is deepened, and the
+   head/tail page block is trimmed to the spine hinge so it cannot overhang the silhouette. */
+body.gridmode:not(.focus) .book{perspective:1800px}
+body.gridmode:not(.focus) .book .b3d{--d:calc(var(--w) * .3);transform:rotateX(-8deg) rotateY(-44deg)}
+body.gridmode:not(.focus) .book .edge-t,
+body.gridmode:not(.focus) .book .edge-b{width:calc(var(--w) - var(--d));
+  margin-left:calc((var(--w) - var(--d)) / -2 - var(--d) / 2)}
+body.gridmode:not(.focus) .book .spine{overflow:hidden;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.12) 46%,rgba(0,0,0,.38))}
 body.gridmode:not(.focus) .book .spine::before,
-body.gridmode:not(.focus) .book .spine::after{content:"";position:absolute;left:0;right:0;height:9%;
-  background:linear-gradient(180deg,rgba(222,190,120,.0),rgba(222,190,120,.55),rgba(222,190,120,0))}
+body.gridmode:not(.focus) .book .spine::after{content:"";position:absolute;left:6%;right:6%;height:2.4%;
+  background:linear-gradient(90deg,rgba(214,178,110,.15),rgba(232,201,140,.95),rgba(214,178,110,.15))}
 body.gridmode:not(.focus) .book .spine::before{top:9%}
 body.gridmode:not(.focus) .book .spine::after{bottom:9%}
+body.gridmode:not(.focus) .book .front{box-shadow:-3px 0 7px -4px rgba(0,0,0,.6) inset}
 </style>
 
 </body>

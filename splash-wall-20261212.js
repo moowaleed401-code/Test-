@@ -56,8 +56,9 @@
       ov.appendChild(wall);
       /* مسافة اللف = طول مجموعة صور واحدة بالبكسل (عرض العمود + المسافة) */
       cols_.forEach(function (o) {
-        var cw = o.strip.clientWidth || o.strip.getBoundingClientRect().width;
-        if (cw) o.strip.style.setProperty('--shift', (-o.list.length * (cw + 12)) + 'px');
+        var first = o.strip.firstElementChild;
+        var ih = first ? first.getBoundingClientRect().height : 0;
+        if (ih) o.strip.style.setProperty('--shift', (-o.list.length * (ih + 12)) + 'px');
       });
       /* لما الصور الأصلية تخلص، بنكرّرها من الكاش (صفر تحميل زيادة) ونظهر الحيطة */
       var pending = 0, done = 0, finished = false;

@@ -797,6 +797,14 @@ body.focus.stackview .p-actions .btn{height:48px;font-size:15px}
 body.focus.stackview .fnav{top:calc(var(--fnavTop,40vh) + 14px);bottom:auto;left:50%;right:auto;
   transform:translateX(-50%);flex-direction:row;gap:12px}
 body.focus.stackview .fnav button{width:48px;height:48px}
+/* ── شاشة طويلة: الصفحة هي اللي بتسكرول، والشيت تحت الكتاب بارتفاعه الطبيعي ── */
+html.tallstack, html.tallstack body{height:auto !important;max-height:none !important;
+  overflow-y:auto !important;overflow-x:hidden !important}
+html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw,34px);right:clamp(12px,3vw,34px);
+  top:auto;bottom:auto;width:auto;max-height:none;height:auto;overflow:visible;
+  border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,3vw,30px) 26px;
+  box-shadow:0 18px 34px -30px rgba(18,58,48,.5);background:var(--paper)}
+html.tallstack body.focus.stackview .fnav{position:absolute}
 </style>
 </head>
 <body>
@@ -1263,7 +1271,11 @@ function measure(){
   /* عمودين بس لما الشاشة أعرض من ارتفاعها فعلاً — التليفون في وضع الديسكتوب
      (عرض ~980 وارتفاع 1553) لازم ياخد نفس ترتيب الموبايل */
   S.stacked = !(S.W >= 1000 && S.W >= S.H);
+  /* شاشة طويلة (تليفون في وضع الديسكتوب): الشيت بينزل تحت الكتاب في تدفق الصفحة
+     والصفحة نفسها هي اللي بتسكرول — مفيش سكرول جوه الشيت */
+  S.tallStack = S.stacked && S.W > 700 && S.H > S.W;
   if (document.body){ document.body.classList.toggle("sideview", !S.stacked); document.body.classList.toggle("stackview", S.stacked); }
+  if (document.documentElement) document.documentElement.classList.toggle("tallstack", S.tallStack);
   var prevBW = S.BW || 0;
   /* عدد الكروت اللي بتظهر في القوس: أقل كروت = كروت أكبر بكتير */
   var arcQ = (location.search.match(/[?&]arc=(\d+)/) || [])[1];
@@ -1792,6 +1804,7 @@ function computeFocus(actives){
     var unit = ((W - 40) + 17.6) / 2.211;
     sc = Math.min(unit / BW, 3.6);
     var pnTop2 = (panel && panel.classList.contains("on")) ? Math.round(panel.getBoundingClientRect().top) : Math.round(H * .52);
+    if (S.tallStack) pnTop2 = Math.min(H - Math.round(H * .48), (S.sheetTop || H));
     if (W > 700){
       /* الكتاب يكبر على قد المساحة الحقيقية فوق الشيت (مقيسة من الشيت نفسه) */
       if (!(pnTop2 > topLim + 160)) pnTop2 = Math.round(H * .52);
@@ -1807,6 +1820,16 @@ function computeFocus(actives){
       var area2 = Math.max(200, pnTop2 - topLim - 10);
       ty = topLim + Math.max(0, (area2 - BH * sc) / 2) + (BH * sc) / 2;
       tx = W / 2 - (BW * sc) * .497;
+      if (S.tallStack && panel){
+        var st = Math.round(topLim + BH * sc + 74);
+        S.sheetTop = st;
+        panel.style.position = "absolute";
+        panel.style.top = st + "px";
+        panel.style.maxHeight = "none";
+        panel.style.height = "auto";
+        panel.style.overflow = "visible";
+        document.body.style.minHeight = Math.round(st + panel.offsetHeight + 24) + "px";
+      }
     }
     /* السهمين والشيت بيقعدوا تحت الكتاب بالظبط: مفيش فراغ ميت */
     var bookBot = ty + (BH * sc) / 2;

@@ -2561,23 +2561,41 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
 </script>
 <script src="./i18n.js?v=20261212splang"></script>
 <style id="preview-books3d">
-/* PREVIEW ONLY - the flat card cover becomes a real 3D hardcover. Grid view only; nothing after entering a book changes.
-   The page already builds each card as a cuboid of faces (front, back, spine, fore-edge, head/tail page block).
-   Here the card gets perspective, the box is turned so the spine faces the viewer, the spine is deepened, and the
-   head/tail page block is trimmed to the spine hinge so it cannot overhang the silhouette. */
-body.gridmode:not(.focus) .book{perspective:1800px}
-body.gridmode:not(.focus) .book .b3d{--d:calc(var(--w) * .3);transform:rotateX(-8deg) rotateY(-44deg)}
-body.gridmode:not(.focus) .book .edge-t,
-body.gridmode:not(.focus) .book .edge-b{width:calc(var(--w) - var(--d));
-  margin-left:calc((var(--w) - var(--d)) / -2 - var(--d) / 2)}
-body.gridmode:not(.focus) .book .spine{overflow:hidden;
+/* PREVIEW ONLY - the card cover becomes the reference 3D book. Grid view only; nothing after entering a book changes.
+   Construction taken from the reference as written: the card is the perspective container; each book is a
+   zero-size preserve-3d box; the spine is the front face of the box and the cover is its right side face;
+   every dimension derives from the book height H. Only the artwork is ours.
+     ws = H * 142/840 (spine width)   d = H * 474/900 (cover width = box depth)   gap = H * 0.03
+   Our cover artwork is 180:239, so d follows that ratio instead of 474:900 to keep the cover undistorted. */
+body.gridmode:not(.focus) .book{perspective:2200px;perspective-origin:50% 50%}
+body.gridmode:not(.focus) .book .b3d{
+  transform:translateX(calc(var(--h) * .05)) translateY(calc(var(--h) * -.005)) scale(.8)
+            rotateZ(-4.5deg) rotateX(-4deg) rotateY(-55deg)}
+body.gridmode:not(.focus) .book .spine{
+  width:calc(var(--h) * 142 / 840);height:var(--h);
+  margin-left:calc(var(--h) * -71 / 840);margin-top:calc(var(--h) * -.5);
+  transform:translateZ(calc(var(--h) * .7536 / 2));
+  border-radius:2px;backface-visibility:hidden;overflow:hidden;
+  background:var(--sc);
   background-image:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.12) 46%,rgba(0,0,0,.38))}
 body.gridmode:not(.focus) .book .spine::before,
 body.gridmode:not(.focus) .book .spine::after{content:"";position:absolute;left:6%;right:6%;height:2.4%;
   background:linear-gradient(90deg,rgba(214,178,110,.15),rgba(232,201,140,.95),rgba(214,178,110,.15))}
 body.gridmode:not(.focus) .book .spine::before{top:9%}
 body.gridmode:not(.focus) .book .spine::after{bottom:9%}
-body.gridmode:not(.focus) .book .front{box-shadow:-3px 0 7px -4px rgba(0,0,0,.6) inset}
+body.gridmode:not(.focus) .book .front{
+  width:calc(var(--h) * .7536);height:var(--h);
+  margin-left:calc(var(--h) * -.3768);margin-top:calc(var(--h) * -.5);
+  transform-origin:50% 50%;
+  transform:rotateY(90deg) translateZ(calc(var(--h) * 71 / 840));
+  border-radius:2px;backface-visibility:hidden;
+  box-shadow:0 calc(var(--h) * .075) calc(var(--h) * .15) calc(var(--h) * -.07) rgba(20,16,10,.55)}
+body.gridmode:not(.focus) .book .cv{border-radius:2px;box-shadow:inset 0 0 0 999px rgba(0,0,0,.25)}
+body.gridmode:not(.focus) .book .spine{box-shadow:inset 0 0 0 999px rgba(0,0,0,.275)}
+body.gridmode:not(.focus) .book .back,
+body.gridmode:not(.focus) .book .fore,
+body.gridmode:not(.focus) .book .edge-t,
+body.gridmode:not(.focus) .book .edge-b{display:none}
 </style>
 
 </body>

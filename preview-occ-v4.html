@@ -145,6 +145,22 @@ a{color:inherit;text-decoration:none}
 .sheet li span{color:var(--muted)}
 .cta{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:13px 26px;font-weight:700}
 
+
+/* ---------- flip open ---------- */
+.flip{position:fixed;z-index:80;perspective:1800px;pointer-events:none}
+.flip .fpg{position:absolute;inset:0;border-radius:4px;
+  background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.08) 42%,transparent 72%);
+  transition:opacity .55s ease}
+.flip .fc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px 7px 7px 4px;
+  transform-origin:left center;transform:rotateY(0deg);
+  transition:transform .6s cubic-bezier(.45,.05,.2,1);
+  backface-visibility:hidden;box-shadow:0 30px 70px -24px rgba(0,0,0,.6)}
+.sheet{transition:opacity .35s ease,transform .35s ease}
+.nav-btns{display:flex;gap:10px;justify-content:center;margin:0 0 18px}
+.nav-btns button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;
+  color:var(--green);font-size:20px;line-height:1;cursor:pointer}
+.nav-btns button:active{transform:scale(.94)}
+
 html[lang=ar] .en-only{display:none}
 html[lang=en] .ar-only{display:none}
 </style>
@@ -261,6 +277,7 @@ html[lang=en] .ar-only{display:none}
 <aside class="panel" id="panel">
   <div class="sheet">
     <button class="x" id="closeP" aria-label="اقفل">✕</button>
+    <div class="nav-btns"><button id="prevB" aria-label="اللي قبله">‹</button><button id="nextB" aria-label="اللي بعده">›</button></div>
     <div class="kick" id="pKick"></div>
     <h2 id="pTitle"></h2>
     <p class="note" id="pNote"></p>
@@ -278,6 +295,7 @@ document.querySelectorAll('.card').forEach(function(c){ c.__data = DATA[+c.datas
 <script>
 (function(){
   var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setLang(l){
     root.lang=l; root.dir=(l==='ar'?'rtl':'ltr');
     try{localStorage.setItem('anwar-lang',l)}catch(e){}
@@ -286,27 +304,13 @@ document.querySelectorAll('.card').forEach(function(c){ c.__data = DATA[+c.datas
       el.textContent = (l==='en') ? el.dataset.en : el.dataset.ar;
     });
     var t=document.getElementById('langToggle');
-    if(t){ t.textContent = (l==='en') ? 'ع' : 'EN'; t.lang = (l==='en')?'ar':'en'; }
+    if(t){ t.textContent = (l==='en') ? 'ع' : 'EN'; t.lang=(l==='en')?'ar':'en'; }
+    if(CUR>-1) fill(CUR);
   }
-  window.__setLang=setLang;
-  document.addEventListener('click',function(e){
-    var t=e.target.closest('#langToggle');
-    if(t){ setLang(root.lang==='en'?'ar':'en'); return; }
-    var chip=e.target.closest('.chip');
-    if(chip){
-      var k=chip.dataset.k;
-      document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed', c===chip?'true':'false')});
-      document.querySelectorAll('.card').forEach(function(c){ c.hidden = !(k==='all'||c.dataset.k===k); });
-      return;
-    }
-    var card=e.target.closest('.card');
-    if(card){ open(card); return; }
-    if(e.target.closest('#closeP')||e.target.classList.contains('panel')){ close(); return; }
-  });
-  function open(card){
-    var p=document.getElementById('panel');
-    var d=card.__data; if(!d) return;
-    var L=root.lang;
+  var CUR=-1;
+  var cards=document.querySelectorAll('.card');
+  function fill(i){
+    var d=cards[i].__data, L=root.lang;
     document.getElementById('pKick').textContent=d.kick[L];
     document.getElementById('pTitle').textContent=d.title[L];
     document.getElementById('pNote').textContent=d.note[L];
@@ -318,16 +322,98 @@ document.querySelectorAll('.card').forEach(function(c){ c.__data = DATA[+c.datas
     else{
       dEl.hidden=true; rEl.hidden=false;
       rEl.innerHTML=d.rows.map(function(r){
-        var det=/^0\d+$/.test(r.b[L]) ? '<a dir="ltr" href="tel:+971'+r.b[L].slice(1)+'">'+r.b[L]+'</a>' : '<span>'+r.b[L]+'</span>';
+        var tel=/^0\d+$/.test(r.b[L]);
+        var det=tel?'<a dir="ltr" href="tel:+971'+r.b[L].slice(1)+'">'+r.b[L]+'</a>':'<span>'+r.b[L]+'</span>';
         return '<li><b>'+r.a[L]+'</b>'+det+'</li>';
       }).join('');
     }
-    p.classList.add('on'); document.body.style.overflow='hidden';
   }
-  function close(){ document.getElementById('panel').classList.remove('on'); document.body.style.overflow=''; }
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  // لغة محفوظة
-  try{ var saved=localStorage.getItem('anwar-lang'); if(saved==='en') setLang('en'); }catch(e){}
+  function coverOf(card){
+    var L=root.lang;
+    var im=card.querySelector(L==='en'?'.cv.en-only':'.cv.ar-only');
+    return im?im.src:card.querySelector('.cv').src;
+  }
+  function flip(card,done){
+    var bk=card.querySelector('.bk');
+    var r=bk.getBoundingClientRect();
+    var el=document.createElement('div');
+    el.className='flip';
+    el.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+    var ttl=card.__data.title[root.lang];
+    el.innerHTML='<div class="fpg"></div><img class="fc" src="'+coverOf(card)+'" alt="">';
+    document.body.appendChild(el);
+    var th=Math.min(window.innerHeight*0.58, 560);
+    var tw=th*800/1062;
+    var tl=(window.innerWidth-tw)/2, tt=Math.max(14,(window.innerHeight-th)/2-40);
+    requestAnimationFrame(function(){
+      el.style.transition='left .4s cubic-bezier(.22,.8,.28,1),top .4s cubic-bezier(.22,.8,.28,1),width .4s cubic-bezier(.22,.8,.28,1),height .4s cubic-bezier(.22,.8,.28,1)';
+      el.style.left=tl+'px'; el.style.top=tt+'px'; el.style.width=tw+'px'; el.style.height=th+'px';
+      setTimeout(function(){
+        done&&done();
+        el.querySelector('.fc').style.transform='rotateY(-168deg)';
+        el.querySelector('.fpg').style.opacity=0;
+      },400);
+      setTimeout(function(){
+        el.style.transition='opacity .3s ease'; el.style.opacity=0;
+        setTimeout(function(){ el.remove(); },340);
+      },980);
+    });
+  }
+  function openPanel(i){
+    CUR=i;
+    fill(i);
+    var p=document.getElementById('panel'), sheet=p.querySelector('.sheet');
+    p.classList.add('on'); document.body.style.overflow='hidden';
+    p.scrollTop=0;
+    if(reduce){ sheet.style.opacity=1; sheet.style.transform='none'; return; }
+    sheet.style.opacity=0; sheet.style.transform='scale(.95) translateY(12px)';
+    flip(cards[i], function(){
+      sheet.style.opacity=1; sheet.style.transform='none';
+    });
+  }
+  function closePanel(){
+    var p=document.getElementById('panel');
+    p.classList.remove('on'); document.body.style.overflow=''; CUR=-1;
+  }
+  function step(dir){
+    if(CUR<0) return;
+    var sheet=document.querySelector('#panel .sheet');
+    var n=(CUR+dir+cards.length)%cards.length;
+    if(reduce){ CUR=n; fill(n); return; }
+    sheet.style.transition='opacity .18s ease,transform .18s ease';
+    sheet.style.opacity=0; sheet.style.transform='translateX('+(dir*-26)+'px)';
+    setTimeout(function(){
+      CUR=n; fill(n);
+      sheet.style.transition='none';
+      sheet.style.transform='translateX('+(dir*26)+'px)';
+      requestAnimationFrame(function(){
+        sheet.style.transition='opacity .26s ease,transform .26s ease';
+        sheet.style.opacity=1; sheet.style.transform='none';
+      });
+    },190);
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#langToggle')){ setLang(root.lang==='en'?'ar':'en'); return; }
+    var chip=e.target.closest('.chip');
+    if(chip){
+      var k=chip.dataset.k;
+      document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed', c===chip?'true':'false')});
+      cards.forEach(function(c){ c.hidden = !(k==='all'||c.dataset.k===k); });
+      return;
+    }
+    if(e.target.closest('#prevB')){ step(-1); return; }
+    if(e.target.closest('#nextB')){ step(1); return; }
+    var card=e.target.closest('.card');
+    if(card){ openPanel([].indexOf.call(cards, card)); return; }
+    if(e.target.closest('#closeP')||e.target.classList.contains('panel')){ closePanel(); return; }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') closePanel();
+    if(e.key==='ArrowRight'&&CUR>-1) step(root.dir==='rtl'?1:-1);
+    if(e.key==='ArrowLeft'&&CUR>-1) step(root.dir==='rtl'?-1:1);
+  });
+  try{ if(localStorage.getItem('anwar-lang')==='en') setLang('en'); }catch(e){}
+  window.__setLang=setLang;
 })();
 </script>
 </body>

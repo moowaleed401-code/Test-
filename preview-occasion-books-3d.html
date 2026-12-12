@@ -1824,7 +1824,9 @@ function computeGrid(actives){
     x += (S.mx - .5) * -10 * b.seed;
     y += (S.my - .5) * -6 * b.seed;
     t.x = x; t.y = y; t.z = 0; t.s = sc; t.o = 1;
-    t.rz = 0; t.rx = (S.my - .5) * -6; t.ry = (S.mx - .5) * 10; t.open = 0;
+    /* PREVIEW ONLY: the resting grid pose is fixed, so all nine books sit at one identical angle and the
+       pointer no longer tilts them. Focus, drag and the open-book code are untouched. */
+    t.rz = 0; t.rx = 0; t.ry = 0; t.open = 0;
     b.capX = x; b.capY = y + bh / 2 + 8; b.capW = capW;
   }
   try{ window.__cg=(window.__cg||[]); window.__cg.push({fitH:Math.round(fitH),SH:Math.round(S.H),sc:+sc.toFixed(3),bh:Math.round(bh),blockH:Math.round(blockH),needH:Math.round(needH),rows:rows,curH:Math.round(thEl?thEl.getBoundingClientRect().height:0)}); if(window.__cg.length>8) window.__cg.shift(); }catch(e){}
@@ -2569,8 +2571,8 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
    Our cover artwork is 180:239, so d follows that ratio instead of 474:900 to keep the cover undistorted. */
 body.gridmode:not(.focus) .book{perspective:2200px;perspective-origin:50% 50%}
 body.gridmode:not(.focus) .book .b3d{
-  transform:translateX(calc(var(--h) * .05)) translateY(calc(var(--h) * -.005)) scale(.8)
-            rotateZ(-4.5deg) rotateX(-4deg) rotateY(-55deg)}
+  transform:translateX(calc(var(--h) * .010)) translateY(calc(var(--h) * -.004)) scale(.86)
+            rotateZ(-1.5deg) rotateX(0deg) rotateY(-75deg)}
 body.gridmode:not(.focus) .book .spine{
   width:calc(var(--h) * 142 / 840);height:var(--h);
   margin-left:calc(var(--h) * -71 / 840);margin-top:calc(var(--h) * -.5);

@@ -774,7 +774,11 @@
     if (!root) return;
     if (root.nodeType === 3) { translateNode(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9) return;
-    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null);
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (n) {
+        return n.nodeType === 1 && (/^(SCRIPT|STYLE|CANVAS|SVG)$/.test(n.tagName) || n.hasAttribute('data-en')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
     var n = tw.currentNode;
     while (n) {
       if (n.nodeType === 3) translateNode(n);
@@ -783,15 +787,19 @@
     }
   }
 
-  function restore() {
-    for (var i = 0; i < texts.length; i++) {
-      try { texts[i].n.nodeValue = texts[i].orig; } catch (e) {}
+  function restore(root) {
+    function restoreEntries(entries, node, write) {
+      return entries.filter(function (item) {
+        var el = item[node];
+        if (!el.isConnected) return false;
+        if (root && !root.contains(el)) return true;
+        write(item);
+        return false;
+      });
     }
-    for (var j = 0; j < attrs.length; j++) {
-      try { attrs[j].el.setAttribute(attrs[j].name, attrs[j].orig); } catch (e) {}
-    }
-    texts = []; attrs = [];
-    document.querySelectorAll('[data-ar]').forEach(function (el) { el.removeAttribute('data-ar'); });
+    texts = restoreEntries(texts, 'n', function (item) { item.n.nodeValue = item.orig; });
+    attrs = restoreEntries(attrs, 'el', function (item) { item.el.setAttribute(item.name, item.orig); });
+    (root || document).querySelectorAll('[data-ar]').forEach(function (el) { el.removeAttribute('data-ar'); });
   }
 
   function apply(root) {
@@ -832,8 +840,7 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  function paintToggle() {
-    var b = document.getElementById('langToggle');
+  function paintToggle(b) {
     if (!b) return;
     var next = lang === 'en' ? 'ar' : 'en';
     b.textContent = next === 'en' ? 'EN' : 'ع';
@@ -843,21 +850,43 @@
     b.setAttribute('title', next === 'en' ? 'English' : 'العربية');
   }
 
+  var pendingLanguage = false;
+  function paintToggles() {
+    paintToggle(document.getElementById('langToggle'));
+    paintToggle(document.getElementById('splashLangToggle'));
+  }
+
+  function flushLanguage() {
+    if (!pendingLanguage) return;
+    pendingLanguage = false;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    if (lang === 'ar') restore();
+    document.dispatchEvent(new CustomEvent('anwar:lang', { detail: { lang: lang } }));
+    if (lang === 'en') apply(document.body);
+    syncOccasions();
+  }
+
+  function syncOccasions() {
+    var frame = document.getElementById('occasionsFrame');
+    if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'anwar:language', lang: lang }, location.origin);
+  }
+
   function setLang(next, opts) {
     next = next === 'en' ? 'en' : 'ar';
     lang = next;
-    var html = document.documentElement;
-    if (next === 'en') {
-      html.setAttribute('lang', 'en');
-      html.setAttribute('dir', 'ltr');
-      apply(document.body);
+    paintToggles();
+    pendingLanguage = true;
+    var splash = document.getElementById('kioskStartOverlay');
+    if (splash && !splash.classList.contains('hidden')) {
+      var copy = splash.querySelector('.ks-content');
+      copy.lang = next;
+      copy.dir = next === 'en' ? 'ltr' : 'rtl';
+      if (next === 'en') apply(copy); else restore(copy);
+      // Start commits the new language before it reveals the covered menu.
     } else {
-      restore();
-      html.setAttribute('lang', 'ar');
-      html.setAttribute('dir', 'rtl');
+      flushLanguage();
     }
-    paintToggle();
-    document.dispatchEvent(new CustomEvent('anwar:lang', { detail: { lang: next } }));
     if (!opts || !opts.silent) {
       var u = new URL(location.href);
       if (next === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
@@ -880,18 +909,46 @@
     b.className = 'lang-toggle';
     var burger = document.getElementById('navMenuBtn');
     if (burger && burger.parentNode) burger.parentNode.insertBefore(b, burger.nextSibling);
-    b.addEventListener('click', function () { setLang(lang === 'en' ? 'ar' : 'en'); });
+    var lastFlip = -Infinity;
+    function flip() {
+      var now = performance.now();
+      if (now - lastFlip < 400) return;
+      lastFlip = now;
+      setLang(lang === 'en' ? 'ar' : 'en');
+    }
+    b.addEventListener('click', flip);
+    var splashToggle = document.getElementById('splashLangToggle');
+    if (splashToggle) {
+      splashToggle.addEventListener('click', flip);
+      splashToggle.hidden = false;
+    }
     if (lang === 'en') {
       document.documentElement.setAttribute('lang', 'en');
       document.documentElement.setAttribute('dir', 'ltr');
       apply(document.body);
     }
-    paintToggle();
+    paintToggles();
     observe();
+    var frame = document.getElementById('occasionsFrame');
+    if (frame) {
+      frame.addEventListener('load', syncOccasions);
+      syncOccasions();
+    }
+    if (window.parent !== window && new URL(location.href).searchParams.get('embed') === '1') {
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== 'anwar:language') return;
+        if ((e.data.lang === 'ar' || e.data.lang === 'en') && e.data.lang !== lang) setLang(e.data.lang, { silent: true });
+      });
+      try {
+        var parentLang = window.parent.document.documentElement.lang;
+        if ((parentLang === 'en' || parentLang === 'ar') && parentLang !== lang) setLang(parentLang, { silent: true });
+      } catch (e) {}
+    }
   }
 
   window.AnwarI18n = {
     setLang: setLang,
+    flushLanguage: flushLanguage,
     get lang() { return lang; },
     t: function (ar) { return lang === 'en' ? (lookup(norm(ar)) || ar) : ar; },
     misses: misses,

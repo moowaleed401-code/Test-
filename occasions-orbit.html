@@ -138,10 +138,10 @@ body, button{font-family: var(--ds-font-body);}
   100% { --trail-a: 360deg; }
 }
 .site-header .burger{box-sizing: content-box; padding: 16px 14px; margin: -16px -14px;}
-.lang-toggle{display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 34px; padding: 0px 10px; border-radius: 999px; border: 1px solid rgba(23, 70, 72, 0.22); background: rgb(255, 255, 255); color: rgb(23, 70, 72); font: 700 12.5px / 1 Cairo, system-ui, sans-serif; letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s; -webkit-tap-highlight-color: transparent;}
+.lang-toggle{display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; touch-action:manipulation; padding: 0px 10px; border-radius: 999px; border: 1px solid rgba(23, 70, 72, 0.22); background: rgb(255, 255, 255); color: rgb(23, 70, 72); font: 700 12.5px / 1 Cairo, system-ui, sans-serif; letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s; -webkit-tap-highlight-color: transparent;}
 .lang-toggle:hover{border-color: rgba(254, 199, 78, 0.85); box-shadow: rgba(254, 199, 78, 0.16) 0px 0px 0px 3px;}
-.lang-toggle:active{transform: scale(0.96);}
-@media (max-width: 600px){.lang-toggle{min-width: 34px; height: 30px; padding: 0px 8px; font-size: 11.5px;}}
+.lang-toggle:active{opacity:.88;}
+@media (max-width: 600px){.lang-toggle{padding: 0px 8px; font-size: 11.5px;}}
 @media (max-width: 600px){.sh-nav{gap: 0px !important;}}
 @media (max-width: 600px){.sh-nav a{font-size: 11px !important; padding: 4px 5px !important;}}
 @media (max-width: 600px){.site-header .sh-left{gap: 6px !important;}}
@@ -1080,14 +1080,14 @@ function applyLang(){
     for (var ci = 0; ci < chipsEl.children.length; ci++){
       var ch = chipsEl.children[ci];
       var lab = en ? (ch.dataset.en || KINDS[ci] || "") : (KINDS[ci] || "");
-      ch.innerHTML = lab + " <b>" + (ch.dataset.cnt || "") + "</b>";
+      if (ch.firstChild && ch.firstChild.nodeValue !== lab + " ") ch.firstChild.nodeValue = lab + " ";
     }
   }
   for (var i = 0; i < books.length; i++){
     var r = books[i], b = BD(i), node = r.node;
     r.data = b;
     r.cv.style.backgroundImage = "url(" + img(b.cover, 900) + ")";
-    var set = function(sel, txt){ var e = node.querySelector(sel); if (e) e.textContent = txt; };
+    var set = function(sel, txt){ var e = node.querySelector(sel); if (e && e.textContent !== txt) e.textContent = txt; };
     set(".page1 .pc", b.kicker);
     set(".page1 .pt", b.title);
     set(".page1 .pn", b.note);
@@ -2229,9 +2229,9 @@ function fillPanel(d){
 /* ── اللغة جوه الكتاب: الزر والـaria labels اللي مش في قاموس i18n.js ── */
 function applyPanelLang(){
   var en = String(document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
-  Array.prototype.forEach.call(document.querySelectorAll("[data-en]"), function(el){
-    if (el.dataset.ar == null) el.dataset.ar = el.textContent;
-    el.textContent = en ? el.dataset.en : el.dataset.ar;
+  Array.prototype.forEach.call(document.querySelectorAll("#pMenu[data-en]"), function(el){
+    if (el.dataset.originalArabic == null) el.dataset.originalArabic = el.textContent;
+    el.textContent = en ? el.dataset.en : el.dataset.originalArabic;
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-en-aria]"), function(el){
     if (el.dataset.arAria == null) el.dataset.arAria = el.getAttribute("aria-label") || "";
@@ -2559,6 +2559,6 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
   });
 })();
 </script>
-<script src="./i18n.js?v=20261210h3"></script>
+<script src="./i18n.js?v=20261212splang"></script>
 </body>
 </html>

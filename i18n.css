@@ -5,7 +5,7 @@
 /* ── the switch, next to the menu button ── */
 .lang-toggle{
   display:inline-flex; align-items:center; justify-content:center;
-  min-width:38px; height:34px; padding:0 10px;
+  min-width:44px; height:44px; touch-action:manipulation; padding:0 10px;
   border-radius:999px;
   border:1px solid rgba(23,70,72,.22);
   background:#fff;
@@ -17,13 +17,13 @@
   -webkit-tap-highlight-color:transparent;
 }
 .lang-toggle:hover{ border-color:rgba(254,199,78,.85); box-shadow:0 0 0 3px rgba(254,199,78,.16); }
-.lang-toggle:active{ transform:scale(.96); }
+.lang-toggle:active{ opacity:.88; }
 .lang-toggle:focus-visible{ outline:none; border-color:#FEC74E; box-shadow:0 0 0 3px rgba(254,199,78,.35); }
 .lang-toggle[lang="ar"]{ font-family:'Aref Ruqaa','Cairo',serif; font-size:15px; padding:0 11px; }
 
 /* keep the header's left cluster tidy on the small screen */
 @media (max-width:600px){
-  .lang-toggle{ min-width:34px; height:30px; padding:0 8px; font-size:11.5px; }
+  .lang-toggle{ padding:0 8px; font-size:11.5px; }
 }
 
 /* ── English ── */

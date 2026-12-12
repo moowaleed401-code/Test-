@@ -2873,6 +2873,7 @@ function tickAttractClock() {
 window.startKiosk = function () {
   const overlay = document.getElementById('kioskStartOverlay');
   if (!overlay || overlay.classList.contains('hidden')) return;
+  window.AnwarI18n?.flushLanguage?.();
   overlay.classList.add('hidden');
   document.getElementById('page-menu')?.removeAttribute('inert');
   /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا */
@@ -3054,7 +3055,7 @@ function syncSearchPlaceholder() {
 document.addEventListener('anwar:lang', function () {
   syncSearchPlaceholder();
   try { renderSitePages(); } catch (e) {}
-  try { renderHomeGrid(); renderHomeChips(); } catch (e) {}
+  try { renderHomeGrid(); } catch (e) {}
   try {
     var prod = document.getElementById('view-product');
     if (currentProductId && prod && prod.classList.contains('active')) { openProduct(currentProductId); return; }

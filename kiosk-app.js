@@ -2813,7 +2813,7 @@ function buildAttractSlides() {
     if (!/^https?:\/\//i.test(raw)) return '';
     return raw.replace(/["'()\\<>\s]/g, ch => encodeURIComponent(ch));
   };
-  box.innerHTML = withImg.map((c, i) => `<div class="ks-slide${i === 0 ? ' on' : ''}"></div>`).join('');
+  box.innerHTML = withImg.map(() => '<div class="ks-slide"></div>').join('');
   /* شاشتين بس في الأول: الظاهرة واللي بعدها. الباقي بيتحمّل وقت الدوران،
      فالصفحة ما بتنزّلش ٥ صور مش ظاهرة مع أول تحميل. */
   const slideEls = Array.from(box.querySelectorAll('.ks-slide'));
@@ -2825,6 +2825,16 @@ function buildAttractSlides() {
     el.dataset.painted = '1';
   };
   paintSlide(0); paintSlide(1);
+  /* أول شريحة مش بتتفتح غير لما صورتها تتفك بالكامل، فالبلورهولدر اللي في خلفية
+     الأوفرلاي بيفضل ظاهر لحد اللحظة دي وبعدها بيحصل كروس فيد ١.٢ ثانية بدل ما الصورة تنط. */
+  const revealFirst = () => { const el = slideEls[0]; if (el) el.classList.add('on'); };
+  if (slideUrls[0]) {
+    const pre = new Image();
+    pre.decoding = 'async';
+    pre.onload = () => { if (pre.decode) pre.decode().then(revealFirst).catch(revealFirst); else revealFirst(); };
+    pre.onerror = revealFirst;
+    pre.src = slideUrls[0];
+  } else revealFirst();
   if (attractTimer) clearInterval(attractTimer);
   let idx = 0;
   attractTimer = setInterval(() => {

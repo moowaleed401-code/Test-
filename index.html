@@ -38,6 +38,7 @@
 <link rel="preload" href="./fonts/rakkas-arabic.woff2?v=20261210h3" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://i.ibb.co">
 <link rel="preconnect" href="https://raw.githubusercontent.com">
+<link rel="preload" as="image" href="https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1400,c_limit/v1796596253/e4p725zazeqyq3gfrfy9.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://api.cloudinary.com">
 <link rel="dns-prefetch" href="https://firestore.googleapis.com">
@@ -571,7 +572,11 @@ img { -webkit-user-drag: none; }
 /* ── Start / fullscreen overlay ── */
 #kioskStartOverlay {
   position: fixed; inset: 0; z-index: 900;
+  /* أول شريحة (الحلويات الشرقية) مصغّرة لـ24px ومضببة ومحطوطة inline، فالخلفية
+     بتترسم من أول فريم من غير أي طلب شبكة. الصورة الحقيقية بتتحط فوقها بـcross-fade. */
   background: var(--green-deep-grad);
+  background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAKABgDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAUDBAb/xAAhEAACAgEDBQEAAAAAAAAAAAABAgADIQQREgUUImFxkf/EABYBAQEBAAAAAAAAAAAAAAAAAAIABP/EABkRAAIDAQAAAAAAAAAAAAAAAAECAAMREv/aAAwDAQACEQMRAD8ASLVfYFVqzxHqWO2AdCEOwOZrupIq14UD4IoqANgxMzWkHBGtAYaZBrUR9Hsq5AhHyInAeK/kIkPIyVi9HZ//2Q=="), var(--green-deep-grad);
+  background-size: cover, cover; background-position: center, center; background-repeat: no-repeat, no-repeat;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
   color: #fff; text-align: center; padding: 24px;
 }
@@ -3604,7 +3609,7 @@ html body #page-menu #view-home .home-promo-band .hpb-stack{transform:translateY
 <script src="./bot-drag.js?v=20261210h3" defer></script>
 <script type="module" src="./admin-bot.js?v=20261210h3"></script>
 <script type="module" src="./firebase-app.js?v=20261210h3"></script>
-<script type="module" src="./kiosk-app.js?v=20261210h7"></script>
+<script type="module" src="./kiosk-app.js?v=20261212splash"></script>
 <script type="module" src="./admin.js?v=20261210h3"></script>
 <script src="./enhancements.js?v=20261210h3" defer></script>
 <script src="./i18n.js?v=20261212lang" defer></script>

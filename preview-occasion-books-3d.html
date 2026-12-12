@@ -2571,6 +2571,13 @@ body.gridmode:not(.focus) .book{perspective:2200px;perspective-origin:50% 50%}
 body.gridmode:not(.focus) .book .b3d{
   transform:translateX(calc(var(--h) * .05)) translateY(calc(var(--h) * -.005)) scale(.8)
             rotateZ(-4.5deg) rotateX(-4deg) rotateY(-55deg)}
+/* Arabic reads right to left, so the book opens from the right: the box is mirrored for Arabic only, and the
+   cover face is flipped back inside itself so the artwork still reads the right way round. English is untouched. */
+html[lang="ar"] body.gridmode:not(.focus) .book .b3d{
+  transform:scaleX(-1) translateX(calc(var(--h) * -.05)) translateY(calc(var(--h) * -.005)) scale(.8)
+            rotateZ(-4.5deg) rotateX(-4deg) rotateY(-55deg)}
+html[lang="ar"] body.gridmode:not(.focus) .book .front{
+  transform:rotateY(90deg) translateZ(calc(var(--h) * 71 / 840)) scaleX(-1)}
 body.gridmode:not(.focus) .book .spine{
   width:calc(var(--h) * 142 / 840);height:var(--h);
   margin-left:calc(var(--h) * -71 / 840);margin-top:calc(var(--h) * -.5);

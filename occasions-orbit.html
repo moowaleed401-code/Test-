@@ -695,9 +695,7 @@ body.gridmode .theater{padding-bottom:0}
 .gcap .gt{display:block;overflow:visible;
   font-family:"El Messiri",serif;font-weight:700;font-size:13.5px;line-height:1.28;color:var(--ink)}
 .gcap .gd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:var(--mute);margin-top:2px}
-body.gridmode .gcap{opacity:1}
-/* الوصف تحت اسم الكتاب اتشال — الاسم لوحده */
-body.gridmode .gcap .gd{display:none} /* JS بيتحكم في الظهور */
+body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
 @media (min-width:761px){
   .gcap .gt{font-size:16px;line-height:1.32}
   .gcap .gd{font-size:13.5px;-webkit-line-clamp:3;line-height:1.45;margin-top:4px}
@@ -1140,6 +1138,7 @@ var DAMP  = {x:17,y:17,z:20,rx:18,ry:18,rz:15,s:21,o:19,open:12};
 /* ----------------------------------------------------------------- state */
 var stage = document.getElementById("stage");
 var SR = { l: 0, t: 0, w: 1, h: 1 };
+var lastOpenAt = 0; /* PREVIEW FIX: منع الفتح مرتين من pointerup + click */
 function stageBox(){ var r = stage.getBoundingClientRect(); SR = { l: r.left, t: r.top, w: r.width, h: r.height }; }
 var S = {
   W: window.innerWidth, H: window.innerHeight,
@@ -1158,7 +1157,7 @@ var books = [];
     try {
       var im = new Image();
       im.decoding = "sync";
-      im.src = img(BOOKS[pi].cover, 900);
+      im.src = img(document.documentElement.lang === "en" ? (BOOKS[pi].coverEn || BOOKS[pi].cover) : BOOKS[pi].cover, 900);
       if (im.decode) im.decode().catch(function(){});
     } catch (e){}
   }
@@ -1194,7 +1193,7 @@ function buildBooks(){
       '<div class="pa">أنوار لبنان · المناسبات</div>');
     var front = el("div","face front");
     var cv = el("div","cv");
-    cv.style.backgroundImage = "url(" + img(b.cover, 900) + ")";
+    cv.style.backgroundImage = "url(" + img(document.documentElement.lang === "en" ? (b.coverEn || b.cover) : b.cover, 900) + ")"; /* PREVIEW: غلاف اللغة الحالية من أول رسم */
     cv.style.backgroundSize = "cover";
     cv.style.backgroundPosition = "center";
     cv.appendChild(el("div","cov",'<span class="ck">' + b.kicker + '</span><span class="ct">' + b.title + '</span>'));
@@ -1755,10 +1754,10 @@ function computeGrid(actives){
   var W = S.W, mobile = W <= 760;
   var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
   var rows = Math.ceil(actives.length / cols) || 1;
-  var top = mobile ? 18 : 26;
-  var botPad = mobile ? 18 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
-  var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
-  var gapMin = mobile ? 20 : 22;
+  var top = mobile ? 12 : 16; /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */ /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */
+  var botPad = mobile ? 18 : 12; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
+  var availW = W - (mobile ? 32 : Math.min(W * .055, 92)); /* PREVIEW: هامش 16px على كل جنب */
+  var gapMin = mobile ? 4 : 16;
   var gapX = availW / cols;
   var effW = gapX * (mobile ? .84 : .96);
   var minSc = mobile ? .5 : .56;
@@ -1767,28 +1766,53 @@ function computeGrid(actives){
   var thEl = stage.parentElement;
   var visH = (S.layout === "grid" && thEl && thEl.clientHeight) ? Math.round(thEl.clientHeight) : S.H;
   var fitH = Math.min(S.H, visH);
-  /* ديسكتوب: عدد الصفوف والأعمدة يتحدد بالحساب — نختار التوزيع اللي بيكبّر الكارت
-     فعلًا جوه المساحة المتاحة بدل ما نثبّت ٥ أعمدة والكارت يفضل صغير */
-  if (!mobile && actives.length > 3){
-    var bestC = cols, bestW = 0;
-    for (var rr = 1; rr <= actives.length; rr++){
-      var cc = Math.ceil(actives.length / rr);
-      var rowH = (fitH - top - botPad - (rr - 1) * gapMin) / rr;
-      var wH = (rowH - 82) / 1.327;
-      var wW = (availW - (cc - 1) * 18) / cc; /* فراغ 18px بين كل كروتين على الأقل */
-      var ww = Math.min(wH, wW);
-      if (ww > bestW + .5){ bestW = ww; bestC = cc; }
-    }
-    cols = bestC;
+  /* PREVIEW ONLY: التقسيمة بقت صفّين في اللاندسكيب (والموبايل عمودين) بدل صف واحد
+     طويل. اللاندسكيب: أكبر كارت يدخل صفّين من غير ما يتقطع صف. الموبايل: المقاس من
+     العرض (الكروت تكبر) والمسرح يطول ويعمل سكرول زي ما كان. */
+  var capEst = 34; /* ارتفاع اسم الكتاب تحت الكارت — الوصف اتشال، والاسم سطر واحد (٢١px) + مسافة */
+  if (mobile){
+    cols = W <= 480 ? 2 : 3;
     rows = Math.ceil(actives.length / cols) || 1;
     gapX = availW / cols;
-    effW = bestW;
+    effW = gapX * .90; /* PREVIEW: الكارت بيملا العمود — هامش 16px بره وجوتر ~18px بين العمودين */
+    sc = clamp(effW / S.BW, .4, 3.4);
+  } else {
+    /* PREVIEW: لو الشاشة طولها أكبر من عرضها (تابلت بالطول) بنملا الارتفاع المتاح كله:
+       بنختار عدد الصفوف اللي بيسيب أقل فراغ، والكارت بياخد أقصى مقاس يسمح بيه العرض والطول.
+       في اللاندسكيب بنفضل صفّين والكارت بيكبر من عرض العمود زي ما هو معتمد. */
+    var vh = window.innerHeight || fitH;
+    if (vh > W){
+      /* الارتفاع المتاح = الشاشة ناقص اللي فوق المسرح وناقص ٧px — نفس اللي measure()
+         بيحدد بيه أقصى ارتفاع للمسرح. الحساب بارتفاع الشاشة كله كان بيسيب صف بره الكادر. */
+      var thTop2 = thEl ? thEl.getBoundingClientRect().top : 0;
+      var availH2 = Math.max(240, vh - thTop2 - 7) - top - botPad;
+      var best = null;
+      for (var rr = 1; rr <= actives.length; rr++){
+        var cc1 = Math.ceil(actives.length / rr);
+        var gx1 = availW / cc1;
+        var wW1 = gx1 * .96;
+        var perRow = (availH2 - (rr - 1) * gapMin) / rr;
+        var wH1 = (perRow - capEst) / 1.327;
+        var w1 = Math.min(wW1, Math.max(wH1, 1));
+        var block1 = rr * (w1 * 1.327 + capEst) + (rr - 1) * gapMin;
+        var waste1 = Math.max(0, availH2 - block1);
+        if (!best || waste1 < best.waste - 2 || (Math.abs(waste1 - best.waste) <= 2 && w1 > best.w + .5))
+          best = { w: w1, rows: rr, cols: cc1, waste: waste1 };
+      }
+      cols = best.cols; rows = Math.ceil(actives.length / cols) || 1;
+      gapX = availW / cols; effW = best.w;
+    } else {
+      var wantRows = actives.length > 5 ? 2 : 1;
+      var cc0 = Math.ceil(actives.length / wantRows);
+      cols = cc0; rows = Math.ceil(actives.length / cols) || 1;
+      gapX = availW / cols; effW = gapX * .96;
+    }
     sc = clamp(effW / S.BW, .4, 2.6);
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
   function gridLayout(){
     bw = S.BW * sc; bh = S.BH * sc;
-    capW = Math.max(84, Math.min(gapX - 16, bw * 1.18));
+    capW = Math.max(84, Math.min(gapX - 16, bw * 2.1)); /* PREVIEW: الاسم لوحده — بياخد عرض أوسع من الكارت عشان يفضل سطر واحد والكارت يكبر */
     rowCap = []; rowTop = [];
     for (r = 0; r < rows; r++) rowCap[r] = 0;
     for (i = 0; i < actives.length; i++){
@@ -1796,6 +1820,7 @@ function computeGrid(actives){
       var ch = capHeightOf(actives[i], capW);
       if (ch > rowCap[r]) rowCap[r] = ch;
     }
+    if (mobile) { for (r = 0; r < rows; r++) rowCap[r] = 34; } /* PREVIEW: ارتفاع اسم ثابت على الموبايل — إيقاع متساوي ومفيش فراغ ميت */
     blockH = 0;
     for (r = 0; r < rows; r++){
       rowTop[r] = top + blockH;
@@ -1805,8 +1830,9 @@ function computeGrid(actives){
   gridLayout();
   /* الكروت بتصغّر لحد ما كل الصفوف تدخل المساحة اللي فوق شريط السويتش،
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
-  var fitFloor = mobile ? .85 : .52; /* على الموبايل نكبّر الكروت ونسيبلها سكرول */
+  var fitFloor = 1; /* PREVIEW: مفيش تصغير للكارت — المسرح بيطول والصفحة بتعمل سكرول */
   for (var pass = 0; pass < 8; pass++){
+    break; /* PREVIEW: مفيش تصغير للكارت خالص — المسرح بيطول والصفحة بتسكرول */
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;
     for (r = 0; r < rows; r++) capSum += rowCap[r];
@@ -1849,8 +1875,12 @@ function computeGrid(actives){
     x += (S.mx - .5) * -10 * b.seed;
     y += (S.my - .5) * -6 * b.seed;
     t.x = x; t.y = y; t.z = 0; t.s = sc; t.o = 1;
-    t.rz = 0; t.rx = (S.my - .5) * -6; t.ry = (S.mx - .5) * 10; t.open = 0;
-    b.capX = x; b.capY = y + bh / 2 + 8; b.capW = capW;
+    /* PREVIEW ONLY: the resting grid pose is fixed, so all nine books sit at one identical angle and the
+       pointer no longer tilts them. Focus, drag and the open-book code are untouched. */
+    t.rz = 0; t.rx = 0; t.ry = 0; t.open = 0;
+    var chI = capHeightOf(b, capW);
+    /* PREVIEW: الاسم بيتوسّط في ارتفاع صفّه عشان المسافة تبقى متساوية ومفيش فراغ ميت */
+    b.capX = x; b.capY = y + bh / 2 + 4 + Math.max(0, (rowCap[r] - chI) / 2); b.capW = capW;
   }
   try{ window.__cg=(window.__cg||[]); window.__cg.push({fitH:Math.round(fitH),SH:Math.round(S.H),sc:+sc.toFixed(3),bh:Math.round(bh),blockH:Math.round(blockH),needH:Math.round(needH),rows:rows,curH:Math.round(thEl?thEl.getBoundingClientRect().height:0)}); if(window.__cg.length>8) window.__cg.shift(); }catch(e){}
 }
@@ -2116,6 +2146,7 @@ var stageEl = document.getElementById("stage");
 var spin = null;
 
 stageEl.addEventListener("pointermove", function(e){
+  stageBox(); /* PREVIEW FIX: نفس السبب — إحداثيات حديثة */
   S.mx = (e.clientX - SR.l) / S.W;
   S.my = (e.clientY - SR.t) / S.H;
   if (S.drag){
@@ -2159,6 +2190,7 @@ stageEl.addEventListener("pointermove", function(e){
 });
 
 stageEl.addEventListener("pointerdown", function(e){
+  stageBox(); /* PREVIEW FIX: المسرح بيتحرك مع السكرول — لازم نقرأ مكانه قبل الحساب */
   try { if (stageEl.setPointerCapture) stageEl.setPointerCapture(e.pointerId); } catch (err) {}
   var idx = pick(e.clientX - SR.l, e.clientY - SR.t);
   if (idx > -1 && S.focus < 0){
@@ -2178,6 +2210,7 @@ window.addEventListener("pointerup", function(){
     var b = S.drag.b, d = S.drag;
     b.dragging = false;
     if (!d.moved){
+      lastOpenAt = performance.now();
       openBook(b.i);
     } else {
       b.v.x = d.vx * 60; b.v.y = d.vy * 60;
@@ -2192,6 +2225,15 @@ window.addEventListener("pointerup", function(){
 window.addEventListener("pointercancel", function(){
   if (S.drag) S.drag.b.dragging = false;
   S.drag = null; spin = null;
+});
+/* PREVIEW FIX: على الموبايل اللمسة اللي المتصفح بيحوّلها لسكرول بتوصل click من غير pointerup،
+   فكانت الكتب مش بتفتح باللمس. ده بيفتح الكتاب لو اللمسة كانت على كتاب ومفيش سحب. */
+stageEl.addEventListener("click", function(e){
+  if (S.focus >= 0 || S.drag) return;
+  if (performance.now() - lastOpenAt < 600) return;
+  stageBox();
+  var idx = pick(e.clientX - SR.l, e.clientY - SR.t);
+  if (idx > -1){ lastOpenAt = performance.now(); openBook(idx); }
 });
 
 stageEl.addEventListener("pointerleave", function(){
@@ -2436,7 +2478,7 @@ KINDS.forEach(function(c){
 (function(){
   var pre = function(){
     for (var i = 0; i < BOOKS.length; i++){
-      [BOOKS[i].cover, BOOKS[i].coverEn].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); });
+      [(document.documentElement.lang === "en" ? (BOOKS[i].coverEn || BOOKS[i].cover) : BOOKS[i].cover)].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); }); /* PREVIEW: بنحمّل أغلفة اللغة الحالية بس بدل الاتنين */
     }
   };
   if (window.requestIdleCallback) requestIdleCallback(pre, {timeout: 2500}); else setTimeout(pre, 1200);
@@ -2585,5 +2627,72 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
 })();
 </script>
 <script src="./i18n.js?v=20261212splang"></script>
+<style id="preview-books3d">
+/* PREVIEW ONLY - the card cover becomes the reference 3D book. Grid view only; nothing after entering a book changes.
+   Construction taken from the reference as written: the card is the perspective container; each book is a
+   zero-size preserve-3d box; the spine is the front face of the box and the cover is its right side face;
+   every dimension derives from the book height H. Only the artwork is ours.
+     ws = H * 142/840 (spine width)   d = H * 474/900 (cover width = box depth)   gap = H * 0.03
+   Our cover artwork is 180:239, so d follows that ratio instead of 474:900 to keep the cover undistorted. */
+body.gridmode:not(.focus) .book{perspective:2200px;perspective-origin:50% 50%}
+/* PREVIEW ONLY: the stage's shared perspective is what tilted and enlarged the lower rows
+   (every book was seen from above the further it sat below the stage centre, which showed the
+   box top and changed its size). In the grid each book carries its own centred perspective, so
+   the stage's is switched off and all nine project identically wherever they sit. */
+body.gridmode:not(.focus) #stage{perspective:none}
+/* PREVIEW ONLY: the descriptive line under the book name is gone; the name stays. */
+body.gridmode .gcap .gd{display:none}
+/* PREVIEW: شريط الشرائح (حلويات 2، ضيافة 1، ...) اتشال خلاص — المساحة للكتب */
+body.gridmode .switch,
+body.gridmode .hero-tools,
+body.gridmode #chips{display:none!important} /* PREVIEW: شريط الشرائح كله اتشال */
+/* PREVIEW: مساحة اللمس 44px على الأقل من غير ما الشكل يتغير (الزائد شفاف) */
+.site-header .sh-nav a{position:relative}
+.site-header .sh-nav a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;transform:translateY(-50%);height:44px;background:rgba(0,0,0,.001)}
+.site-header .kt-logo{position:relative}
+.site-header .kt-logo::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(0,0,0,.001)}
+.pg-hero .inner-back-btn::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(0,0,0,.001)}
+/* PREVIEW: على الشاشات الطويلة شريط الهيرو بيبقى أطول من نسبة الصورة (10:1)، فالـcover كان
+   بيقصّ الكيكة والشوكة من الجناب. هناك بنخلي الصورة تظهر كاملة (contain) على نفس الأخضر. */
+@media (min-height:1100px){
+  .pg-hero .hero-media img{object-fit:contain}
+}
+/* PREVIEW: اسم الكتاب على الموبايل سطرين بالكتير عشان الصفوف تفضل بنفس الارتفاع */
+@media (max-width:760px){
+  body.gridmode .gcap .gt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+body.gridmode:not(.focus) .book .b3d{
+  transform:translateX(calc(var(--h) * .010)) translateY(calc(var(--h) * -.004)) scale(.86)
+            rotateZ(-1.5deg) rotateX(0deg) rotateY(-75deg)}
+body.gridmode:not(.focus) .book .spine{
+  width:calc(var(--h) * 142 / 840);height:var(--h);
+  margin-left:calc(var(--h) * -71 / 840);margin-top:calc(var(--h) * -.5);
+  transform:translateZ(calc(var(--h) * .7536 / 2));
+  border-radius:2px;backface-visibility:hidden;overflow:hidden;
+  background:var(--sc);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.12) 46%,rgba(0,0,0,.38))}
+body.gridmode:not(.focus) .book .spine::before,
+body.gridmode:not(.focus) .book .spine::after{content:"";position:absolute;left:6%;right:6%;height:2.4%;
+  background:linear-gradient(90deg,rgba(214,178,110,.15),rgba(232,201,140,.95),rgba(214,178,110,.15))}
+body.gridmode:not(.focus) .book .spine::before{top:9%}
+body.gridmode:not(.focus) .book .spine::after{bottom:9%}
+body.gridmode:not(.focus) .book .front{
+  width:calc(var(--h) * .7536);height:var(--h);
+  margin-left:calc(var(--h) * -.3768);margin-top:calc(var(--h) * -.5);
+  transform-origin:50% 50%;
+  transform:rotateY(90deg) translateZ(calc(var(--h) * 71 / 840));
+  border-radius:2px;backface-visibility:hidden;
+  box-shadow:0 calc(var(--h) * .075) calc(var(--h) * .15) calc(var(--h) * -.07) rgba(20,16,10,.55)}
+/* the page animates .front for the cover-open move; in the grid the cover must already be in its book pose,
+   so the geometry lands as one piece instead of the cover swinging into place on entry. Focus mode untouched. */
+body.gridmode:not(.focus) .book .front{transition:none}
+body.gridmode:not(.focus) .book .cv{border-radius:2px;box-shadow:inset 0 0 0 999px rgba(0,0,0,.25)}
+body.gridmode:not(.focus) .book .spine{box-shadow:inset 0 0 0 999px rgba(0,0,0,.275)}
+body.gridmode:not(.focus) .book .back,
+body.gridmode:not(.focus) .book .fore,
+body.gridmode:not(.focus) .book .edge-t,
+body.gridmode:not(.focus) .book .edge-b{display:none}
+</style>
+
 </body>
 </html>

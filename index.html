@@ -3252,16 +3252,33 @@ html body #kioskStartOverlay {
 </style>
 
 <style id="install-button-css">
+:root{
+  --app-install-height:40px;
+  --app-install-bottom:calc(20px + env(safe-area-inset-bottom,0px));
+}
+/* Center the bottom banner headline in the open area beside the plate. */
+#view-home #homePromo .pr-rot > .pr-copy{
+  left:52%;right:4%;top:0;bottom:0;height:auto;padding:0;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+body:has(#appInstallWrap.is-on) #view-home #homePromo .pr-rot > .pr-copy{
+  bottom:calc(var(--app-install-height) + var(--app-install-bottom) + 8px);
+}
+@media(max-width:520px){
+  html[lang="ar"] body:has(#appInstallWrap.is-on) #view-home #homePromo .pr-rot .pr-tag{
+    font-size:min(29px,7.4vw);
+  }
+}
 /* ── زر تثبيت التطبيق (PWA) — بيظهر بس لما المتصفح يقول إن الموقع قابل للتثبيت ── */
 #appInstallWrap{
-  position:fixed; left:50%; right:auto; bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  position:fixed; left:50%; right:auto; bottom:var(--app-install-bottom);
   transform:translateX(-50%); z-index:2147481900; display:none; align-items:center; gap:6px;
 }
 #appInstallWrap.is-on{display:flex}
 /* صفحة المناسبات: شريط تثبيت التطبيق بيقعد فوق زرار (حلقة/شبكة) فبيخفيه هنا بس */
 body:has(#view-catering.active) #appInstallWrap{display:none!important}
 #appInstallBtn{
-  display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 15px;
+  display:inline-flex; align-items:center; gap:7px; height:var(--app-install-height); padding:0 15px;
   border:0; border-radius:999px; background:#0A3626; color:#fff;
   font-family:'Cairo',system-ui,-apple-system,sans-serif; font-size:13px; font-weight:700;
   box-shadow:0 10px 24px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.14);

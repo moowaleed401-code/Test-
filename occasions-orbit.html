@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* ?lang=en لازم تعمل نفس اللي بيعمله زرار EN: نفس اللغة ونفس الاتجاه */
+<script>/* ?lang=en لازم تعمل نفس اللي بيعمله زرار EN: نفس اللغة ونفس الاتجاه.
+   ولو مفيش ?lang في اللينك، الصفحة بتفتح عربي دايماً: بنمسح الاختيار المحفوظ
+   قبل ما i18n.js يقراه، فمفيش لغة متخزنة ولا لغة متصفح بتغلب العربي. */
 (function(){var m=(location.search.match(/[?&]lang=(ar|en)/i)||[])[1];
-if(m){m=m.toLowerCase();document.documentElement.lang=m;document.documentElement.dir=(m==="en"?"ltr":"rtl");}})();
+if(m){m=m.toLowerCase();document.documentElement.lang=m;document.documentElement.dir=(m==="en"?"ltr":"rtl");}
+else{try{localStorage.removeItem("anwar.lang");}catch(e){}
+  document.documentElement.lang="ar";document.documentElement.dir="rtl";}})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a30'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23d9bf87'%3EA%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
@@ -675,6 +679,8 @@ body.gridmode .switch::before{content:"";position:absolute;left:0;right:0;bottom
 body.gridmode .hints{display:none}
 /* البانر بيفضل ظاهر في الشبكة زي الحلقة */
 body.gridmode .theater{padding-bottom:0}
+/* فقاعة الشات في الموبايل بتقعد فوق آخر كابتن: بنسيب مساحة تحتها */
+@media (max-width:760px){body.gridmode .theater{padding-bottom:88px}}
 
 /* وضع الشبكة: النص تحت الكارت في مساحة ثابتة، مش فوق الغلاف */
 .gcap{position:absolute;left:0;top:0;width:120px;text-align:center;opacity:0;pointer-events:none;z-index:900;
@@ -1096,7 +1102,7 @@ function applyLang(){
   }
   if (S.focus >= 0 && panel && panel.classList.contains("on")) fillPanel(BD(S.focus));
 }
-document.addEventListener("anwar:lang", function(){ setTimeout(applyLang, 40); });
+document.addEventListener("anwar:lang", function(){ applyLang(); });
 /* i18n.js بيشتغل على DOMContentLoaded، فبنعيد التطبيق بعده عشان الدخول بـ ?lang=en أو باختيار محفوظ */
 document.addEventListener("DOMContentLoaded", function(){ applyLang(); });
 window.addEventListener("load", function(){ applyLang(); setTimeout(applyLang, 300); });
@@ -2399,6 +2405,17 @@ KINDS.forEach(function(c){
   });
   chipsEl.appendChild(n);
 });
+
+/* صور الأغلفة بالعربي والإنجليزي بتتحمّل في وقت الفراغ: التحويل بين اللغتين
+   بيبدّل خلفية 9 أغلفة، ولو الصورة مش متخزنة بيبان تأخير */
+(function(){
+  var pre = function(){
+    for (var i = 0; i < BOOKS.length; i++){
+      [BOOKS[i].cover, BOOKS[i].coverEn].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); });
+    }
+  };
+  if (window.requestIdleCallback) requestIdleCallback(pre, {timeout: 2500}); else setTimeout(pre, 1200);
+})();
 
 /* ---------------------------------------------------------------- layouts */
 var switchBtns = document.querySelectorAll(".switch button");

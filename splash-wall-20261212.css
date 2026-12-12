@@ -14,7 +14,7 @@
 .ks-wall-col.alt .ks-wall-strip{ animation-name:ksWallDown }
 .ks-wall-strip img{
   width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
-  border-radius:12px; background:#0d2a20; margin-bottom:12px;
+  border-radius:12px; background:#0d2a20; margin-top:12px;
 }
 @keyframes ksWallUp{ from{ transform:translate3d(0,0,0) } to{ transform:translate3d(0,-50%,0) } }
 @keyframes ksWallDown{ from{ transform:translate3d(0,-50%,0) } to{ transform:translate3d(0,0,0) } }

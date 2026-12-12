@@ -1891,7 +1891,9 @@ function computeFocus(actives){
     sc = Math.min((availH / 1.26) / BH, maxBookW / BW, 3.6);
     if (sc < .16) sc = .16;
     tx = 24 + (BW * sc) * .721;
-    ty = topPad + availH / 2;
+    /* الفتحة المرسومة بتنزل تحت مركز الصندوق شوية (ميل الـ3D) — بنعدّلها عشان
+       المسافة فوق الكتاب واللي تحته تبقى متساوية */
+    ty = topPad + availH / 2 - (H > 520 ? (BH * sc) * .06 : 0);
     /* السهمين بيتحسبوا من الصندوق المرسوم فعلاً في navTrack (مش من تقدير) */
     document.documentElement.style.setProperty("--sidePadTop", (hdrB2 + 14) + "px");
     if (panel) panel.style.top = "";

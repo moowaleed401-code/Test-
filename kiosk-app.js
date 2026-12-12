@@ -1097,8 +1097,10 @@ function navConsumeEntry() {
   if (st && typeof st === 'object' && st[NAV_STATE_KEY]) return;
   try {
     const h = (location.hash || '').replace('#', '');
-    /* #بتاع صفحة موقع بنسيبه، وأي #تاني (قسم/منتج من جلسة قديمة) بيتشال */
-    const keepHash = h && SITE_PAGE_DEFAULTS[h];
+    /* صفحات الموقع بالاسم — قايمة ثابتة هنا عن قصد: SITE_PAGE_DEFAULTS بتتعرف تحت
+       في الملف، والوصول ليها من هنا بيوقع في TDZ والاستثناء بيتاكل في السكاتة،
+       فالهاش كان بيتشال والرئيسية هي اللي تفضل. */
+    const keepHash = h === 'branches' || h === 'catering' || h === 'social';
     const url = keepHash ? undefined : (location.pathname + location.search);
     history.replaceState(Object.assign({}, (st && typeof st === 'object') ? st : {}, { [NAV_STATE_KEY]: 'home', [NAV_DEPTH_KEY]: 0 }), '', url);
   } catch (e) {}

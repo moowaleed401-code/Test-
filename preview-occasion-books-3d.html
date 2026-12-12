@@ -1074,6 +1074,14 @@ function BD(i){
 /* تبديل اللغة: يغيّر الأغلفة والنصوص والهيرو، من غير إعادة بناء الصفحة */
 function applyLang(){
   var en = LANG() === "en";
+  /* العنوان الرئيسي والوصف: الجملة العربية بقت فصحى، وi18n.js عنده المفتاح القديم بس،
+     فبنبدّلها هنا بالعربي والإنجليزي بدل ما نلمس القاموس */
+  var h1s = document.querySelector("h1.head .ln > span");
+  if (h1s && h1s.firstChild) h1s.firstChild.nodeValue = en ? "Every occasion has its own book" : "كل مناسبة لها كتابها";
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", en
+    ? "Occasions at Anwar Lebanon: every occasion has its own book - open it to see what we prepare."
+    : "صفحة المناسبات في منيو أنوار لبنان: كل مناسبة كتاب، افتحه لتعرف ما نقدّمه.");
   var pic = document.querySelector("#pgHero picture");
   if (pic){
     var so = pic.querySelector("source"), im = pic.querySelector("img");

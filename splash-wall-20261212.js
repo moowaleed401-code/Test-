@@ -7,7 +7,8 @@
   'use strict';
   var MAX = 40, W = 320, FLOOR = 2, SEED = 20261212;
 
-  function cols() { var w = window.innerWidth; return w < 600 ? 3 : (w < 1024 ? 4 : 5); }
+  /* عدد الأعمدة متظبط على الحيطة الكبيرة (١.٥×) عشان حجم الصورة يفضل زي الأول */
+  function cols() { var w = window.innerWidth; return w < 600 ? 5 : (w < 1024 ? 6 : 8); }
   function tx(u) {
     var m = '/image/upload/'; var i = u.indexOf(m);
     if (i < 0 || u.indexOf('res.cloudinary.com') < 0) return null;   // مش Cloudinary → مش بنستخدمه
@@ -128,18 +129,26 @@
       }
       ov.appendChild(wall);
       /* مسافة اللف = طول مجموعة صور واحدة بالبكسل (ارتفاع الصورة + الفاصل) */
+      /* مسافة اللف = مجموعة صور واحدة بالبكسل. ولو الحيطة أطول من المجموعة،
+         بنكرّر المجموعة كذا مرة عشان العمود يفضل مليان من فوق لتحت */
+      var contH = wall.clientHeight || 0;
       cols_.forEach(function (o) {
         var first = o.strip.firstElementChild;
-        var ih = first ? first.getBoundingClientRect().height : 0;
+        var ih = first ? first.clientHeight : 0;
         var gap = parseFloat(getComputedStyle(o.strip).rowGap) || 12;
-        if (ih) o.strip.style.setProperty('--shift', (-o.list.length * (ih + gap)) + 'px');
+        var setH = o.list.length * (ih + gap);
+        if (!setH) { o.K = 2; return; }
+        o.K = Math.max(2, Math.ceil(contH / setH) + 1);
+        o.strip.style.setProperty('--shift', (-setH) + 'px');
       });
       /* لما الصور الأصلية تخلص، بنكرّرها من الكاش (صفر تحميل زيادة) ونظهر الحيطة */
       var pending = 0, done = 0, finished = false;
       function dupAll() {
         if (finished) return; finished = true;
         cols_.forEach(function (o) {
-          o.list.forEach(function (u) { o.strip.appendChild(makeImg(u)); });
+          for (var r = 1; r < (o.K || 2); r++) {
+            o.list.forEach(function (u) { o.strip.appendChild(makeImg(u)); });
+          }
         });
         wall.classList.add('is-ready');
       }

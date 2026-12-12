@@ -8,7 +8,11 @@
 @media (min-width:1024px){ :root{ --ks-gap:10px } }
 
 .ks-wall{
-  position:absolute; inset:0; z-index:0; display:flex; gap:var(--ks-gap); overflow:hidden;
+  /* الحيطة كلها متلفلفة كسطح واحد: الحيطة أكبر ١.٥× ومتمركزة، فمفيش أي ركن فاضي
+     بعد اللف. الميل موجب (مع عقارب الساعة) عشان الأعمدة تطلع مايلة زي "/" */
+  position:absolute; top:50%; left:50%; width:150%; height:150%;
+  transform:translate(-50%,-50%) rotate(var(--ks-tilt,12deg));
+  z-index:0; display:flex; gap:var(--ks-gap); overflow:hidden;
   background:#123a30;            /* الفواصل تبان أخضر غامق، مش أبيض */
   opacity:0; transition:opacity .9s ease; pointer-events:none;
 }

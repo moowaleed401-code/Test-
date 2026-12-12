@@ -1753,12 +1753,34 @@ function computeGrid(actives){
     effW = gapX * .90; /* PREVIEW: الكارت بيملا العمود — هامش 16px بره وجوتر ~18px بين العمودين */
     sc = clamp(effW / S.BW, .4, 3.4);
   } else {
-    /* PREVIEW: الكروت بتكبر من عرض العمود، والمسرح بيطول على قدها والصفحة بتعمل سكرول
-       بدل ما نضغط الكروت عشان تدخل الشاشة */
-    var wantRows = actives.length > 5 ? 2 : 1;
-    var cc0 = Math.ceil(actives.length / wantRows);
-    cols = cc0; rows = Math.ceil(actives.length / cols) || 1;
-    gapX = availW / cols; effW = gapX * .96;
+    /* PREVIEW: لو الشاشة طولها أكبر من عرضها (تابلت بالطول) بنملا الارتفاع المتاح كله:
+       بنختار عدد الصفوف اللي بيسيب أقل فراغ، والكارت بياخد أقصى مقاس يسمح بيه العرض والطول.
+       في اللاندسكيب بنفضل صفّين والكارت بيكبر من عرض العمود زي ما هو معتمد. */
+    var vh = window.innerHeight || fitH;
+    if (vh > W){
+      var stageTop = stage.getBoundingClientRect().top;
+      var availH2 = vh - stageTop - top - botPad;
+      var best = null;
+      for (var rr = 1; rr <= actives.length; rr++){
+        var cc1 = Math.ceil(actives.length / rr);
+        var gx1 = availW / cc1;
+        var wW1 = gx1 * .96;
+        var perRow = (availH2 - (rr - 1) * gapMin) / rr;
+        var wH1 = (perRow - capEst) / 1.327;
+        var w1 = Math.min(wW1, Math.max(wH1, 1));
+        var block1 = rr * (w1 * 1.327 + capEst) + (rr - 1) * gapMin;
+        var waste1 = Math.max(0, availH2 - block1);
+        if (!best || waste1 < best.waste - 2 || (Math.abs(waste1 - best.waste) <= 2 && w1 > best.w + .5))
+          best = { w: w1, rows: rr, cols: cc1, waste: waste1 };
+      }
+      cols = best.cols; rows = Math.ceil(actives.length / cols) || 1;
+      gapX = availW / cols; effW = best.w;
+    } else {
+      var wantRows = actives.length > 5 ? 2 : 1;
+      var cc0 = Math.ceil(actives.length / wantRows);
+      cols = cc0; rows = Math.ceil(actives.length / cols) || 1;
+      gapX = availW / cols; effW = gapX * .96;
+    }
     sc = clamp(effW / S.BW, .4, 2.6);
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
@@ -1784,7 +1806,7 @@ function computeGrid(actives){
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
   var fitFloor = 1; /* PREVIEW: مفيش تصغير للكارت — المسرح بيطول والصفحة بتعمل سكرول */
   for (var pass = 0; pass < 8; pass++){
-    if (mobile) break; /* PREVIEW: الموبايل مفيش تصغير — الكارت بمقاسه والمسرح بيطول */
+    break; /* PREVIEW: مفيش تصغير للكارت خالص — المسرح بيطول والصفحة بتسكرول */
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;
     for (r = 0; r < rows; r++) capSum += rowCap[r];

@@ -1730,10 +1730,10 @@ function computeGrid(actives){
   var W = S.W, mobile = W <= 760;
   var cols = W <= 760 ? 3 : (W <= 1100 ? 4 : 5);
   var rows = Math.ceil(actives.length / cols) || 1;
-  var top = mobile ? 18 : 26;
-  var botPad = mobile ? 18 : 16; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
+  var top = mobile ? 18 : 16; /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */
+  var botPad = mobile ? 18 : 12; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
   var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
-  var gapMin = mobile ? 20 : 22;
+  var gapMin = mobile ? 20 : 16;
   var gapX = availW / cols;
   var effW = gapX * (mobile ? .84 : .96);
   var minSc = mobile ? .5 : .56;
@@ -1742,28 +1742,33 @@ function computeGrid(actives){
   var thEl = stage.parentElement;
   var visH = (S.layout === "grid" && thEl && thEl.clientHeight) ? Math.round(thEl.clientHeight) : S.H;
   var fitH = Math.min(S.H, visH);
-  /* ديسكتوب: عدد الصفوف والأعمدة يتحدد بالحساب — نختار التوزيع اللي بيكبّر الكارت
-     فعلًا جوه المساحة المتاحة بدل ما نثبّت ٥ أعمدة والكارت يفضل صغير */
-  if (!mobile && actives.length > 3){
-    var bestC = cols, bestW = 0;
-    for (var rr = 1; rr <= actives.length; rr++){
-      var cc = Math.ceil(actives.length / rr);
-      var rowH = (fitH - top - botPad - (rr - 1) * gapMin) / rr;
-      var wH = (rowH - 82) / 1.327;
-      var wW = (availW - (cc - 1) * 18) / cc; /* فراغ 18px بين كل كروتين على الأقل */
-      var ww = Math.min(wH, wW);
-      if (ww > bestW + .5){ bestW = ww; bestC = cc; }
-    }
-    cols = bestC;
+  /* PREVIEW ONLY: التقسيمة بقت صفّين في اللاندسكيب (والموبايل عمودين) بدل صف واحد
+     طويل. اللاندسكيب: أكبر كارت يدخل صفّين من غير ما يتقطع صف. الموبايل: المقاس من
+     العرض (الكروت تكبر) والمسرح يطول ويعمل سكرول زي ما كان. */
+  var capEst = 24; /* ارتفاع اسم الكتاب تحت الكارت (الوصف اتشال) */
+  if (mobile){
+    cols = W <= 480 ? 2 : 3;
     rows = Math.ceil(actives.length / cols) || 1;
     gapX = availW / cols;
-    effW = bestW;
+    effW = gapX * .86;
+    sc = clamp(effW / S.BW, .4, 3.4);
+  } else {
+    var availH = fitH - top - botPad;
+    var wantRows = actives.length > 5 ? 2 : 1;
+    var cc0 = Math.ceil(actives.length / wantRows);
+    var rowH0 = (availH - (wantRows - 1) * gapMin) / wantRows;
+    var wH0 = (rowH0 - capEst) / 1.327;
+    var wW0 = (availW - (cc0 - 1) * 18) / cc0;
+    var ww0 = Math.min(wH0, wW0);
+    if (ww0 < 70){ wantRows = 1; cc0 = actives.length; wW0 = availW / cc0; ww0 = Math.min((availH - capEst) / 1.327, wW0); }
+    cols = cc0; rows = Math.ceil(actives.length / cols) || 1;
+    gapX = availW / cols; effW = ww0;
     sc = clamp(effW / S.BW, .4, 2.6);
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
   function gridLayout(){
     bw = S.BW * sc; bh = S.BH * sc;
-    capW = Math.max(84, Math.min(gapX - 16, bw * 1.18));
+    capW = Math.max(84, Math.min(gapX - 16, bw * 2.1)); /* PREVIEW: الاسم لوحده — بياخد عرض أوسع من الكارت عشان يفضل سطر واحد والكارت يكبر */
     rowCap = []; rowTop = [];
     for (r = 0; r < rows; r++) rowCap[r] = 0;
     for (i = 0; i < actives.length; i++){
@@ -1780,7 +1785,7 @@ function computeGrid(actives){
   gridLayout();
   /* الكروت بتصغّر لحد ما كل الصفوف تدخل المساحة اللي فوق شريط السويتش،
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
-  var fitFloor = mobile ? .85 : .52; /* على الموبايل نكبّر الكروت ونسيبلها سكرول */
+  var fitFloor = mobile ? 1 : .52; /* PREVIEW: الموبايل مبيصغّرش الكارت — المسرح بيطول ويعمل سكرول */
   for (var pass = 0; pass < 8; pass++){
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;
@@ -2570,6 +2575,13 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
      ws = H * 142/840 (spine width)   d = H * 474/900 (cover width = box depth)   gap = H * 0.03
    Our cover artwork is 180:239, so d follows that ratio instead of 474:900 to keep the cover undistorted. */
 body.gridmode:not(.focus) .book{perspective:2200px;perspective-origin:50% 50%}
+/* PREVIEW ONLY: the stage's shared perspective is what tilted and enlarged the lower rows
+   (every book was seen from above the further it sat below the stage centre, which showed the
+   box top and changed its size). In the grid each book carries its own centred perspective, so
+   the stage's is switched off and all nine project identically wherever they sit. */
+body.gridmode:not(.focus) #stage{perspective:none}
+/* PREVIEW ONLY: the descriptive line under the book name is gone; the name stays. */
+body.gridmode .gcap .gd{display:none}
 body.gridmode:not(.focus) .book .b3d{
   transform:translateX(calc(var(--h) * .010)) translateY(calc(var(--h) * -.004)) scale(.86)
             rotateZ(-1.5deg) rotateX(0deg) rotateY(-75deg)}

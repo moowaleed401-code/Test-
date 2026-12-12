@@ -1070,6 +1070,13 @@ function applyLang(){
       im.alt = en ? "Occasions" : "المناسبات";
     }
   }
+  if (chipsEl){
+    for (var ci = 0; ci < chipsEl.children.length; ci++){
+      var ch = chipsEl.children[ci];
+      var lab = en ? (ch.dataset.en || KINDS[ci] || "") : (KINDS[ci] || "");
+      ch.innerHTML = lab + " <b>" + (ch.dataset.cnt || "") + "</b>";
+    }
+  }
   for (var i = 0; i < books.length; i++){
     var r = books[i], b = BD(i), node = r.node;
     r.data = b;
@@ -2378,6 +2385,12 @@ KINDS.forEach(function(c){
   var n = document.createElement("button");
   n.className = "chip";
   var count = BOOKS.filter(function(d){ return d.kind === c; }).length;
+  var enKind = c;
+  for (var q = 0; q < BOOKS.length; q++){
+    if (BOOKS[q].kind === c && BOOKS_EN[q] && BOOKS_EN[q].kind){ enKind = BOOKS_EN[q].kind; break; }
+  }
+  n.dataset.en = enKind;
+  n.dataset.cnt = count;
   n.innerHTML = c + " <b>" + count + "</b>";
   n.addEventListener("click", function(){
     var k = S.cats.indexOf(c);

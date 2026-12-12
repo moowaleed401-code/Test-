@@ -797,7 +797,7 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="tip" id="tip"></div>
 
-<button class="close" id="close" aria-label="اقفل الكتاب">
+<button class="close" id="close" aria-label="اقفل الكتاب" data-en-aria="Close the book">
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg>
 </button>
 
@@ -809,13 +809,13 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
   <p class="p-desc" id="pDesc" hidden></p>
   <ul class="p-rows" id="pRows"></ul>
   <div class="p-actions">
-    <a class="btn btn-dark" id="pMenu" href="./">شوف المنيو كامل</a>
+    <a class="btn btn-dark" id="pMenu" href="./" data-en="See the full menu">شوف المنيو كامل</a>
   </div>
 </aside>
 
 <div class="fnav" id="fnav">
-  <button id="prev" aria-label="اللي قبله"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button id="next" aria-label="اللي بعده"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="prev" aria-label="اللي قبله" data-en-aria="Previous occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="next" aria-label="اللي بعده" data-en-aria="Next occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 
 
@@ -1999,6 +1999,26 @@ function fillPanel(d){
 /* ── خلو محتوى الشيت تحت سهمي التنقل على المقاسات الضيقة ──
    السهمين بيقعدوا تحت الكتاب بـ12px وارتفاعهم 44px؛ الشيت بيتحرك من تحت
    فمحتواه (الكيكر والعنوان) كان بيتغطى. بنحسب المساحة المطلوبة بالقياس. */
+
+/* ── اللغة جوه الكتاب: الزر والـaria labels اللي مش في قاموس i18n.js ── */
+function applyPanelLang(){
+  var en = String(document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-en]"), function(el){
+    if (el.dataset.ar == null) el.dataset.ar = el.textContent;
+    el.textContent = en ? el.dataset.en : el.dataset.ar;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-en-aria]"), function(el){
+    if (el.dataset.arAria == null) el.dataset.arAria = el.getAttribute("aria-label") || "";
+    el.setAttribute("aria-label", en ? el.dataset.enAria : el.dataset.arAria);
+  });
+}
+document.addEventListener("anwar:lang", applyPanelLang);
+window.addEventListener("load", applyPanelLang);
+document.addEventListener("DOMContentLoaded", applyPanelLang);
+try{
+  new MutationObserver(applyPanelLang).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+}catch(e){}
+
 function clearFnav(){
   if (!panel) return;
   if (!panel.classList.contains("on")){ panel.style.paddingTop = ""; return; }

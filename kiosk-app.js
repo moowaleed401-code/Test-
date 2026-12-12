@@ -2794,6 +2794,14 @@ let attractClockTimer = null;
 function buildAttractSlides() {
   const box = document.getElementById('ksSlides');
   if (!box) return;
+  /* ١٢ ديسمبر: خلفية شاشة البداية بقت حيطة العواميد (splash-wall-20261212.js).
+     السلايدر القديم بيتقفل خالص عشان صوره الكبيرة ما تتحمّلش من غير داعي. */
+  if (window.__ksWallMode) {
+    box.style.display = 'none';
+    const ov0 = document.getElementById('kioskStartOverlay');
+    if (ov0) ov0.style.background = '';
+    return;
+  }
   /* ١٢ ديسمبر — رجعنا صورة الخلفية الخضراء زي ما المالك طلب. السطرين اللي كانوا
      بيقفلوا السلايدر ويفرضوا لون أخضر سادة اتشالوا. */
   box.style.display = '';

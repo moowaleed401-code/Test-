@@ -2423,6 +2423,19 @@ function branchPhoneLink(p) {
 }
 /* كارت الفرع: الصورة على جنب، وعمود النص فيه الحالة والاسم (مع المنطقة) وساعات
    العمل في شريحة وخريطة صغيرة، والرقم بقى زرار أحمر. أي حقل فاضي مش بيظهر. */
+function applyBwide(root){
+  (root || document).querySelectorAll('img[data-bwide]').forEach(function(im){
+    var art = im.closest('article');
+    if (art && im.complete && im.naturalWidth) art.classList.toggle('pg-bwide', im.naturalWidth > im.naturalHeight * 1.08);
+  });
+}
+document.addEventListener('load', function(e){
+  var im = e.target;
+  if (!im || im.tagName !== 'IMG' || !im.hasAttribute('data-bwide')) return;
+  var art = im.closest('article');
+  if (art) art.classList.toggle('pg-bwide', im.naturalWidth > im.naturalHeight * 1.08);
+}, true);
+
 function branchCardHtml(b, feat, multi) {
   const cid = branchCidDec(branchMapCid(b));
   const hours = branchHours(b);
@@ -2439,7 +2452,9 @@ function branchCardHtml(b, feat, multi) {
   const tag = feat && multi && String(b.name || '').trim() !== tagLabel ? `<span class="pg-tag">${tagLabel}</span>` : '';
   const img = branchPhoto(b);
   /* onload بيحط كلاس pg-bwide لو الصورة بالعرض، فالترتيب يتظبط أول ما الصورة توصل */
-  const photo = img ? `<img src="${escapeHtml(cldOptimize(img, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" onload="this.closest('article')&&this.closest('article').classList.toggle('pg-bwide',this.naturalWidth>this.naturalHeight*1.08)"/>` : PG_MAP_ART;
+  /* PREVIEW: الـonload كان بيتلغي بالـCSP (script-src من غير unsafe-inline)، فالصورة العريضة
+     ما كانتش بتاخد pg-bwide. بقى data-bwide + مستمع load واحد في الكابتشر. */
+  const photo = img ? `<img src="${escapeHtml(cldOptimize(img, 900))}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" data-bwide="1"/>` : PG_MAP_ART;
   /* الخريطة الصغيرة للفرجة بس: الإطار نفسه مالوش لمس (pointer-events:none)، والكارت
      كله لينك على صفحة المكان الحقيقية في جوجل. كده لو حد داس على «خرائط Google»
      جوه الإطار مش هيطلع لصفحة الإيمبد اللي جوجل بترفضها. */
@@ -2596,7 +2611,7 @@ function renderSitePages() {
     const ok = sitePageAvailable(name);
     const p = sitePageCfg(name);
     if (el) {
-      if (ok && pageHasContent(name, p)) el.innerHTML = map[name][1](p);
+      if (ok && pageHasContent(name, p)) { el.innerHTML = map[name][1](p); safeInvoke(applyBwide, el); } /* PREVIEW: صور عريضة اتلقت قبل المستمع */
       else if (!known) showGridSkeleton(el, 3, { children: true }); // حالة تحميل بدل صفحة فاضية
       else el.innerHTML = '';
     }

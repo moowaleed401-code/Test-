@@ -1753,16 +1753,12 @@ function computeGrid(actives){
     effW = gapX * 1.10; /* PREVIEW: عمودين بعرض أكبر بدل ما نسيبه فاضي */
     sc = clamp(effW / S.BW, .4, 3.4);
   } else {
-    var availH = fitH - top - botPad;
+    /* PREVIEW: الكروت بتكبر من عرض العمود، والمسرح بيطول على قدها والصفحة بتعمل سكرول
+       بدل ما نضغط الكروت عشان تدخل الشاشة */
     var wantRows = actives.length > 5 ? 2 : 1;
     var cc0 = Math.ceil(actives.length / wantRows);
-    var rowH0 = (availH - (wantRows - 1) * gapMin) / wantRows;
-    var wH0 = (rowH0 - capEst) / 1.327;
-    var wW0 = (availW - (cc0 - 1) * 18) / cc0;
-    var ww0 = Math.min(wH0, wW0);
-    if (ww0 < 70){ wantRows = 1; cc0 = actives.length; wW0 = availW / cc0; ww0 = Math.min((availH - capEst) / 1.327, wW0); }
     cols = cc0; rows = Math.ceil(actives.length / cols) || 1;
-    gapX = availW / cols; effW = ww0;
+    gapX = availW / cols; effW = gapX * .96;
     sc = clamp(effW / S.BW, .4, 2.6);
   }
   var bw, bh, capW, rowCap, rowTop, i, r, blockH;
@@ -1786,7 +1782,7 @@ function computeGrid(actives){
   gridLayout();
   /* الكروت بتصغّر لحد ما كل الصفوف تدخل المساحة اللي فوق شريط السويتش،
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
-  var fitFloor = mobile ? 1 : .52; /* PREVIEW: الموبايل مبيصغّرش الكارت — المسرح بيطول ويعمل سكرول */
+  var fitFloor = 1; /* PREVIEW: مفيش تصغير للكارت — المسرح بيطول والصفحة بتعمل سكرول */
   for (var pass = 0; pass < 8; pass++){
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;
@@ -2585,6 +2581,10 @@ body.gridmode:not(.focus) .book{perspective:2200px;perspective-origin:50% 50%}
 body.gridmode:not(.focus) #stage{perspective:none}
 /* PREVIEW ONLY: the descriptive line under the book name is gone; the name stays. */
 body.gridmode .gcap .gd{display:none}
+/* PREVIEW: شريط الشرائح (حلويات 2، ضيافة 1، ...) اتشال خلاص — المساحة للكتب */
+body.gridmode .switch,
+body.gridmode .hero-tools,
+body.gridmode #chips{display:none!important} /* PREVIEW: شريط الشرائح كله اتشال */
 /* PREVIEW: اسم الكتاب على الموبايل سطرين بالكتير عشان الصفوف تفضل بنفس الارتفاع */
 @media (max-width:760px){
   body.gridmode .gcap .gt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

@@ -5,7 +5,6 @@
 (function () {
   'use strict';
 
-  var KEY = 'anwar.lang';
   var AR = /[\u0600-\u06FF]/;
 
   /* ── English copy ─────────────────────────────────────────────────────
@@ -857,7 +856,6 @@
       html.setAttribute('dir', 'rtl');
     }
     paintToggle();
-    try { localStorage.setItem(KEY, next); } catch (e) {}
     document.dispatchEvent(new CustomEvent('anwar:lang', { detail: { lang: next } }));
     if (!opts || !opts.silent) {
       var u = new URL(location.href);
@@ -866,11 +864,11 @@
     }
   }
 
+  /* A fresh load is always Arabic. The only thing that can open the site in
+     English is an explicit ?lang=en in the URL: nothing is remembered between visits. */
   function initial() {
     var fromUrl = new URL(location.href).searchParams.get('lang');
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    return fromUrl === 'en' || fromUrl === 'ar' ? fromUrl : (saved === 'en' ? 'en' : 'ar');
+    return fromUrl === 'en' || fromUrl === 'ar' ? fromUrl : 'ar';
   }
 
   function boot() {

@@ -2562,7 +2562,7 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
 <script src="./i18n.js?v=20261212splang"></script>
 <style id="preview-books3d">
 /* PREVIEW ONLY - the flat card cover becomes a 3D book. Grid view only; nothing after entering a book changes. */
-body.gridmode:not(.focus) .book .b3d{--d:calc(var(--w) * .3);transform:rotateX(-10deg) rotateY(-20deg)}
+body.gridmode:not(.focus) .book .b3d{--d:calc(var(--w) * .3);transform:rotateX(0deg) rotateY(-20deg)}
 body.gridmode:not(.focus) .book .spine{overflow:hidden}
 body.gridmode:not(.focus) .book .spine::before,
 body.gridmode:not(.focus) .book .spine::after{content:"";position:absolute;left:0;right:0;height:9%;

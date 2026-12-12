@@ -2590,6 +2590,9 @@ body.gridmode:not(.focus) .book .front{
   transform:rotateY(90deg) translateZ(calc(var(--h) * 71 / 840));
   border-radius:2px;backface-visibility:hidden;
   box-shadow:0 calc(var(--h) * .075) calc(var(--h) * .15) calc(var(--h) * -.07) rgba(20,16,10,.55)}
+/* the page animates .front for the cover-open move; in the grid the cover must already be in its book pose,
+   so the geometry lands as one piece instead of the cover swinging into place on entry. Focus mode untouched. */
+body.gridmode:not(.focus) .book .front{transition:none}
 body.gridmode:not(.focus) .book .cv{border-radius:2px;box-shadow:inset 0 0 0 999px rgba(0,0,0,.25)}
 body.gridmode:not(.focus) .book .spine{box-shadow:inset 0 0 0 999px rgba(0,0,0,.275)}
 body.gridmode:not(.focus) .book .back,

@@ -772,6 +772,22 @@ body.focus.sideview .fnav{left:calc((100vw - min(44vw,660px) - 28px) / 2);right:
   top:var(--fnavTopD,72vh);bottom:auto;transform:translateX(-50%);flex-direction:row;gap:14px}
 body.focus.sideview .fnav button{width:50px;height:50px}
 body.focus.sideview .fnav svg{width:18px;height:18px}
+
+/* ── تابلت (أقل من 1000px): نفس ترتيب الموبايل — كتاب فوق وشيت تحت، بمقاس أكبر ── */
+body.focus.stackview .panel{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;
+  max-height:48vh;padding:18px clamp(16px,3vw,34px) 22px;background:var(--paper);
+  border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+  box-shadow:0 -20px 34px -30px rgba(18,58,48,.55);overflow-y:auto;display:block}
+body.focus.stackview .p-title{font-size:clamp(24px,3.2vw,34px)}
+body.focus.stackview .p-note{font-size:clamp(13.5px,1.5vw,16px)}
+body.focus.stackview .p-desc{font-size:clamp(13.5px,1.5vw,16px);line-height:1.7}
+body.focus.stackview .p-shots{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+body.focus.stackview .p-note{margin-bottom:8px}
+body.focus.stackview .p-desc{margin-bottom:10px}
+body.focus.stackview .p-actions .btn{height:48px;font-size:15px}
+body.focus.stackview .fnav{top:calc(var(--fnavTop,40vh) + 14px);bottom:auto;left:50%;right:auto;
+  transform:translateX(-50%);flex-direction:row;gap:12px}
+body.focus.stackview .fnav button{width:48px;height:48px}
 </style>
 </head>
 <body>
@@ -1235,8 +1251,8 @@ function measure(){
   stageBox();
   S.W = Math.round(SR.w); S.H = Math.round(SR.h);
   var mobile = S.W <= 760;
-  S.stacked = S.W < 700;
-  if (document.body) document.body.classList.toggle("sideview", !S.stacked);
+  S.stacked = S.W < 1000;
+  if (document.body){ document.body.classList.toggle("sideview", !S.stacked); document.body.classList.toggle("stackview", S.stacked); }
   var prevBW = S.BW || 0;
   /* عدد الكروت اللي بتظهر في القوس: أقل كروت = كروت أكبر بكتير */
   var arcQ = (location.search.match(/[?&]arc=(\d+)/) || [])[1];
@@ -1757,13 +1773,18 @@ function computeFocus(actives){
     if (!(ph > 80)) ph = H * (S.W <= 760 ? .58 : .46);
     var hdrEl = document.querySelector(".site-header");
     var hdrB = hdrEl ? Math.round(hdrEl.getBoundingClientRect().bottom) : 62;
-    var topLim = Math.max(62, hdrB + 10);
+    var topLim = Math.max(62, hdrB + (W > 700 ? 48 : 10));
     /* الفتحة المفتوحة بتاخد عرض المسرح كله: المقاس من العرض مش من ارتفاع الشيت،
        والشيت بينزل تحتها لو احتاج (الصفحة بتسكرول) */
     /* الفتحة بتاخد عرض المسرح كله (20 من كل ناحية)، والقصة بتتقاس من العرض
        الحقيقي للصفحتين مش من رقم مفترض */
     var unit = ((W - 40) + 17.6) / 2.211;
     sc = Math.min(unit / BW, 3.6);
+    if (W > 700){
+      /* تابلت: الكتاب يكبر على قد المساحة فوق الشيت (الشيت 48% من الشاشة) */
+      var availH2 = H - topLim - Math.round(H * .48) - 74;
+      sc = Math.min(sc, Math.max(.26, availH2 / BH));
+    }
     if (sc < .8) sc = .8;
     ty = topLim + (BH * sc) / 2;
     tx = 17 + (BW * sc) * .504 + 24;
@@ -1786,13 +1807,12 @@ function computeFocus(actives){
     var hdrB2 = hdrEl2 ? Math.round(hdrEl2.getBoundingClientRect().bottom) : 72;
     var topPad = hdrB2 + 18;
     var availH = Math.max(260, H - topPad - 26);
-    var panelW = Math.min(W * .44, 660);
+    var panelW = Math.min(W * .38, 620);
     var availW = W - panelW - 24;
-    var dUnit = (availW + 17.6) / 2.211;
-    sc = Math.min(availH / BH, dUnit / BW, 3.6);
+    /* الكتاب يكبر على قد الارتفاع المتاح، وبس العرض يمنعه لو ضاق */
+    sc = Math.min((availH * .84) / BH, availW / BW, 3.6);
     if (sc < .8) sc = .8;
-    /* الفتحة بتبدأ من 16px من الشمال، ومركزها عند نص الصفحتين */
-    tx = 20 + (BW * sc) * .678;
+    tx = 20 + (BW * sc) / 2;
     ty = topPad + availH / 2;
     document.documentElement.style.setProperty("--fnavTopD", Math.round(ty + (BH * sc) / 2 + 18) + "px");
     document.documentElement.style.setProperty("--sidePadTop", (hdrB2 + 14) + "px");

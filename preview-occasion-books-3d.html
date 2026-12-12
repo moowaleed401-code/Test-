@@ -1118,6 +1118,14 @@ function applyLang(){
   if (S.focus >= 0 && panel && panel.classList.contains("on")) fillPanel(BD(S.focus));
 }
 document.addEventListener("anwar:lang", function(){ applyLang(); });
+/* سهم الرجوع: كان مفيش له أي هاندلر — دلوقتي بيرجّع للصفحة الرئيسية (ولو جوه الإطار بيرجّع التاب كله) */
+(function(){
+  var backEl = document.querySelector('.pg-hero .inner-back-btn');
+  if (!backEl) return;
+  function goHome(){ try { if (window.self !== window.top) { window.top.location.href = './'; return; } } catch(e){} location.href = './'; }
+  backEl.addEventListener('click', goHome);
+  backEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } });
+})();
 /* i18n.js بيشتغل على DOMContentLoaded، فبنعيد التطبيق بعده عشان الدخول بـ ?lang=en أو باختيار محفوظ */
 document.addEventListener("DOMContentLoaded", function(){ applyLang(); });
 window.addEventListener("load", function(){ applyLang(); setTimeout(applyLang, 300); });
@@ -2549,7 +2557,7 @@ function doRelease(){ if (released) return; released = true; releaseBooks(); }
   BOOKS.forEach(function(d){
     var p = new Image();
     p.onload = p.onerror = function(){ done++; if (done >= total) doRelease(); };
-    p.src = img(d.cover, 900);
+    p.src = img(document.documentElement.lang === "en" ? (d.coverEn || d.cover) : d.cover, 900); /* PREVIEW: غلاف اللغة الحالية بس */
   });
   setTimeout(doRelease, 3200);
 })();

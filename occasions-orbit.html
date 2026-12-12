@@ -1791,21 +1791,22 @@ function computeFocus(actives){
        الحقيقي للصفحتين مش من رقم مفترض */
     var unit = ((W - 40) + 17.6) / 2.211;
     sc = Math.min(unit / BW, 3.6);
+    var pnTop2 = (panel && panel.classList.contains("on")) ? Math.round(panel.getBoundingClientRect().top) : Math.round(H * .52);
     if (W > 700){
-      /* تابلت: الكتاب يكبر على قد المساحة فوق الشيت (الشيت 48% من الشاشة) */
-      var availH2 = H - topLim - Math.round(H * .48) - 74;
+      /* الكتاب يكبر على قد المساحة الحقيقية فوق الشيت (مقيسة من الشيت نفسه) */
+      if (!(pnTop2 > topLim + 160)) pnTop2 = Math.round(H * .52);
+      var availH2 = Math.min(pnTop2, H - Math.round(H * .48)) - topLim - 12;
       sc = Math.min(sc, Math.max(.26, availH2 / BH));
     }
     if (sc < .8) sc = .8;
     ty = topLim + (BH * sc) / 2;
     tx = 17 + (BW * sc) * .504 + 24;
     if (W > 700){
-      /* تابلت/تليفون في وضع الديسكتوب: الشيت على قد محتواه، والكتاب في نص المساحة فوقه
-         والاتنين في نص العرض — مفيش فراغ ميت تحت الزرار */
-      var pnTop2 = (panel && panel.classList.contains("on")) ? Math.round(panel.getBoundingClientRect().top) : Math.round(H * .52);
-      if (!(pnTop2 > topLim + 160)) pnTop2 = Math.round(H * .52);
+      /* تابلت/تليفون في وضع الديسكتوب: الكتاب في نص المساحة فوق الشيت،
+         وفي نص العرض على الصندوق المرسوم (الفتحة بتمتد 0.59× لعرض الغلاف لشمال نقطة الأصل) */
       var area2 = Math.max(200, pnTop2 - topLim - 10);
       ty = topLim + Math.max(0, (area2 - BH * sc) / 2) + (BH * sc) / 2;
+      tx = W / 2 - (BW * sc) * .497;
     }
     /* السهمين والشيت بيقعدوا تحت الكتاب بالظبط: مفيش فراغ ميت */
     var bookBot = ty + (BH * sc) / 2;

@@ -3285,6 +3285,11 @@ body:has(#appInstallWrap.is-on) #view-home #homePromo .pr-rot > .pr-copy{
 #appInstallWrap.is-on{display:flex}
 /* صفحة المناسبات: شريط تثبيت التطبيق بيقعد فوق زرار (حلقة/شبكة) فبيخفيه هنا بس */
 body:has(#view-catering.active) #appInstallWrap{display:none!important}
+/* شيت الصنف: زرار «التفاصيل الكاملة» تحت الأزرار العائمة (تثبيت التطبيق وبوت المنيو)
+   فالتشطيب كان بيغطي عليه والضغط عليه يفتح حاجة تانية. بنخفي الاتنين وقت ما الشيت مفتوح،
+   وبيرجعوا لوحدهم أول ما يتقفل (body.sheet-open بتتشال في closeItemSheet). */
+body.sheet-open #appInstallWrap,
+body.sheet-open #anwarBotBtn{display:none!important}
 #appInstallBtn{
   display:inline-flex; align-items:center; gap:7px; height:var(--app-install-height); padding:0 15px;
   border:0; border-radius:999px; background:#0A3626; color:#fff;

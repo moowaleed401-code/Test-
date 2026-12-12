@@ -738,6 +738,39 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
   .pg-hero{max-height:64px;overflow:hidden}
   .hints{display:none}
 }
+
+/* ── ديسكتوب/تابلت: عمودين كاملين الارتفاع، والكتاب فوق الهيدر ما بيتقطعش ── */
+#stage{perspective:1400px;perspective-origin:50% 44%}
+body.focus.sideview .panel{left:auto;right:clamp(16px,3vw,54px);top:0;bottom:0;width:min(44vw,660px);
+  display:flex;flex-direction:column;justify-content:flex-start;
+  max-height:none;height:auto;transform:none;padding:calc(var(--sidePadTop,110px)) 0 26px;
+  background:transparent;border:0;box-shadow:none;border-radius:0;overflow-y:auto;scrollbar-width:none}
+body.focus.sideview .panel::-webkit-scrollbar{display:none}
+body.focus.sideview .panel>*:first-child{margin-top:auto}
+body.focus.sideview .panel>*:last-child{margin-bottom:auto}
+body.focus.sideview .p-kicker{font-size:13.5px;letter-spacing:.18em}
+body.focus.sideview .p-title{font-size:clamp(30px,3vw,54px);line-height:1.06;margin:10px 0 14px}
+body.focus.sideview .p-note{font-size:clamp(15px,1.15vw,19px);line-height:1.6;margin-bottom:18px}
+body.focus.sideview .p-desc{font-size:clamp(15px,1.05vw,18px);line-height:1.8;margin-bottom:18px}
+body.focus.sideview .p-shots{grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+body.focus.sideview .p-shot{max-height:26vh}
+body.focus.sideview .p-shot img{height:100%;object-fit:cover}
+@media (max-height:820px){
+  body.focus.sideview .p-title{font-size:clamp(26px,2.4vw,40px);margin:8px 0 10px}
+  body.focus.sideview .p-note{font-size:clamp(14px,1vw,16px);margin-bottom:12px}
+  body.focus.sideview .p-desc{font-size:clamp(14px,.95vw,16px);line-height:1.7;margin-bottom:12px}
+  body.focus.sideview .p-shot{max-height:20vh}
+  body.focus.sideview .p-shots{margin-bottom:14px}
+  body.focus.sideview .p-actions .btn{height:46px;font-size:15px}
+}
+body.focus.sideview .p-shot figcaption{font-size:11.5px;padding:16px 8px 8px}
+body.focus.sideview .p-rows li{font-size:clamp(14px,1vw,17px);padding:12px 0}
+body.focus.sideview .p-actions .btn{height:52px;padding:0 30px;font-size:16px}
+body.focus.sideview .close{right:clamp(16px,3vw,54px);top:14px}
+body.focus.sideview .fnav{left:calc((100vw - min(44vw,660px) - 28px) / 2);right:auto;
+  top:var(--fnavTopD,72vh);bottom:auto;transform:translateX(-50%);flex-direction:row;gap:14px}
+body.focus.sideview .fnav button{width:50px;height:50px}
+body.focus.sideview .fnav svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -1201,7 +1234,8 @@ function measure(){
   stageBox();
   S.W = Math.round(SR.w); S.H = Math.round(SR.h);
   var mobile = S.W <= 760;
-  S.stacked = window.matchMedia("(max-width:760px), (max-width:1024px) and (orientation:portrait)").matches;
+  S.stacked = S.W < 700;
+  if (document.body) document.body.classList.toggle("sideview", !S.stacked);
   var prevBW = S.BW || 0;
   /* عدد الكروت اللي بتظهر في القوس: أقل كروت = كروت أكبر بكتير */
   var arcQ = (location.search.match(/[?&]arc=(\d+)/) || [])[1];
@@ -1720,7 +1754,9 @@ function computeFocus(actives){
     var ph = S.panelContentH || 0;
     if (!(ph > 80) && panel && panel.classList.contains("on")) ph = Math.round(panel.getBoundingClientRect().height);
     if (!(ph > 80)) ph = H * (S.W <= 760 ? .58 : .46);
-    var topLim = 62;
+    var hdrEl = document.querySelector(".site-header");
+    var hdrB = hdrEl ? Math.round(hdrEl.getBoundingClientRect().bottom) : 62;
+    var topLim = Math.max(62, hdrB + 10);
     /* الفتحة المفتوحة بتاخد عرض المسرح كله: المقاس من العرض مش من ارتفاع الشيت،
        والشيت بينزل تحتها لو احتاج (الصفحة بتسكرول) */
     /* الفتحة بتاخد عرض المسرح كله (20 من كل ناحية)، والقصة بتتقاس من العرض
@@ -1743,21 +1779,29 @@ function computeFocus(actives){
       panel.style.top = Math.max(0, pt) + "px";
     }
   } else {
-    var panelW = Math.min(W * .44, 640);
-    var avail = W - panelW - W * .035 - 24;
-    /* نفس المنطق: الفتحة بتاخد عرض العمود كله من غير ما تتقطع من الشمال */
-    var dUnit = (avail - 20 + 17.6) / 2.211;
-    sc = Math.min((H * .86) / BH, dUnit / BW, 3.4);
-    if (sc < .9) sc = .9;
-    tx = 36 + (BW * sc) * .504 + 24;
-    ty = H * .5;
-    document.documentElement.style.setProperty("--fnavTopD", Math.round(ty + (BH * sc) / 2 + 22) + "px");
+    /* ديسكتوب/تابلت: عمودين — الكتاب على الشمال ومحتواه على اليمين،
+       الاتنين بيملوا الارتفاع المتاح تحت الهيدر */
+    var hdrEl2 = document.querySelector(".site-header");
+    var hdrB2 = hdrEl2 ? Math.round(hdrEl2.getBoundingClientRect().bottom) : 72;
+    var topPad = hdrB2 + 18;
+    var availH = Math.max(260, H - topPad - 26);
+    var panelW = Math.min(W * .44, 660);
+    var availW = W - panelW - 24;
+    var dUnit = (availW + 17.6) / 2.211;
+    sc = Math.min(availH / BH, dUnit / BW, 3.6);
+    if (sc < .8) sc = .8;
+    /* الفتحة بتبدأ من 16px من الشمال، ومركزها عند نص الصفحتين */
+    tx = 20 + (BW * sc) * .678;
+    ty = topPad + availH / 2;
+    document.documentElement.style.setProperty("--fnavTopD", Math.round(ty + (BH * sc) / 2 + 18) + "px");
+    document.documentElement.style.setProperty("--sidePadTop", (hdrB2 + 26) + "px");
     if (panel) panel.style.top = "";
   }
   t.x = tx + (S.mx - .5) * -3;
   t.y = ty + (S.my - .5) * -2;
-  t.z = 120; t.s = sc; t.o = 1; t.rz = 0; t.rx = 0;
-  t.ry = 1.5 + (S.mx - .5) * 2; /* ميل بسيط جدًا: الميل الواسع كان بيزحّ الشيت عن النص */
+  t.z = 120; t.s = sc; t.o = 1; t.rz = 0;
+  t.rx = S.stacked ? 0 : 6;
+  t.ry = (S.stacked ? 1.5 : -4) + (S.mx - .5) * 2; /* ميل بسيط جدًا: الميل الواسع كان بيزحّ الشيت عن النص */
   t.open = (b.openWanted === false) ? .06 : .92;
   for (var i = 0; i < books.length; i++){
     if (i === S.focus) continue;

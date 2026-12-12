@@ -2719,6 +2719,19 @@ function renderSitePages() {
   });
 }
 let sitePageHashDone = false;
+/* لينك جاي على صفحة بياناتها لسه ما وصلتش: شاشة البداية بتفضل ظاهرة لحد ما الصفحة
+   تبقى جاهزة، بدل ما الرئيسية تبان ثانية وتتقلا بعدين. */
+let pendingHashView = null;
+let pendingHashTimer = 0;
+function revealAfterPendingView(name) {
+  if (pendingHashView !== name) return;
+  pendingHashView = null;
+  if (pendingHashTimer) { clearTimeout(pendingHashTimer); pendingHashTimer = 0; }
+  const ov = document.getElementById('kioskStartOverlay');
+  if (ov) ov.classList.add('hidden');
+  const menu = document.getElementById('page-menu');
+  if (menu) menu.removeAttribute('inert');
+}
 /* الصفحة اللي اللينك بيطلبها في الهاش (#branches / #social) وموجودة فعلًا — أو null */
 function sitePageFromHash() {
   const n = (location.hash || '').replace('#', '');
@@ -2729,7 +2742,7 @@ function openSitePageFromHashOnce() {
   if (sitePageHashDone) return;
   const n = (location.hash || '').replace('#', '');
   if (!SITE_PAGE_DEFAULTS[n]) { sitePageHashDone = true; return; }
-  if (sitePageAvailable(n)) { sitePageHashDone = true; showSitePage(n); }
+  if (sitePageAvailable(n)) { sitePageHashDone = true; showSitePage(n); revealAfterPendingView(n); }
 }
 function updateNavActive(name) {
   document.querySelectorAll('#siteNav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === name));
@@ -2996,6 +3009,26 @@ window.startKiosk = function () {
   const overlay = document.getElementById('kioskStartOverlay');
   if (!overlay || overlay.classList.contains('hidden')) return;
   window.AnwarI18n?.flushLanguage?.();
+  const hashName = (location.hash || '').replace('#', '');
+  const wantPage = (hashName === 'branches' || hashName === 'catering' || hashName === 'social') ? hashName : null;
+  /* لينك جاي على صفحة مش جاهزة بعد: شاشة البداية تفضل مكانها، والصفحة تفتح تحتها
+     أول ما بياناتها توصل، وبعدها تتشال الشاشة على الصفحة مباشرة — الرئيسية مش بتظهر خالص. */
+  if (wantPage && !sitePageAvailable(wantPage)) {
+    pendingHashView = wantPage;
+    safeInvoke(resetHomeView);
+    if (pendingHashTimer) clearTimeout(pendingHashTimer);
+    pendingHashTimer = setTimeout(function () {
+      /* الصفحة ما جاتش في الوقت المعقول (مفيش نت أو الصفحة مقفولة): نفتح الرئيسية */
+      if (!pendingHashView) return;
+      pendingHashView = null; pendingHashTimer = 0;
+      overlay.classList.add('hidden');
+      document.getElementById('page-menu')?.removeAttribute('inert');
+    }, 6000);
+    const elp = document.documentElement;
+    const reqFS = elp.requestFullscreen || elp.webkitRequestFullscreen || elp.msRequestFullscreen;
+    if (reqFS) { try { const _p = reqFS.call(elp); if (_p && typeof _p.catch === 'function') _p.catch(() => {}); } catch (e) {} }
+    return;
+  }
   overlay.classList.add('hidden');
   document.getElementById('page-menu')?.removeAttribute('inert');
   /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا — إلا لو اللينك نفسه جاي على صفحة معينة

@@ -972,8 +972,13 @@ function openCategory(catId) {
 
   hideSitePages();
   document.getElementById('view-home').classList.remove('active');
+  /* الرجوع من المنتج للقسم بيمر من هنا: لازم شاشة المنتج تتشال وإلا هتفضل مرسومة فوق القسم */
+  document.getElementById('view-product').classList.remove('active');
+  document.getElementById('view-image').classList.remove('active');
   document.getElementById('view-inner').classList.add('active');
   window.scrollTo(0, 0);
+  /* خطوة تاريخ للقسم، عشان زرار الرجوع يرجع للرئيسية مش يطلع من الموقع */
+  if (navViewNow() !== 'cat:' + catId) markNavView('cat:' + catId, 'push');
 }
 window.openCategory = openCategory;
 
@@ -1052,33 +1057,57 @@ window.closeImageMenu = closeImageMenu;
    للرئيسية بدل ما يطلع من الموقع. الفتحة الأولى و«ابدأ» بيستبدلوا الخطوة الحالية
    بدل ما يضيفوا واحدة، فالرجوع من الرئيسية مش بيرجع للسبلاش. */
 const NAV_STATE_KEY = 'anwarView';
+const NAV_DEPTH_KEY = 'anwarDepth';
 let navFromHistory = false;
 let navBackPending = false;
+let navSkipNextPop = false;
 function navViewNow() {
   const st = history.state;
   return (st && typeof st === 'object' && st[NAV_STATE_KEY]) || null;
+}
+function navDepthNow() {
+  const st = history.state;
+  return (st && typeof st === 'object' && typeof st[NAV_DEPTH_KEY] === 'number') ? st[NAV_DEPTH_KEY] : 0;
 }
 function markNavView(name, mode) {
   if (navFromHistory) return;
   try {
     const prev = (history.state && typeof history.state === 'object') ? history.state : {};
-    const st = Object.assign({}, prev, { [NAV_STATE_KEY]: name });
-    const url = name === 'home' ? (location.pathname + location.search) : ('#' + name);
-    if (mode === 'push') history.pushState(st, '', url);
-    else history.replaceState(st, '', url);
+    const depth = name === 'home' ? 0 : navDepthNow() + 1;
+    const st = Object.assign({}, prev, { [NAV_STATE_KEY]: name, [NAV_DEPTH_KEY]: depth });
+    /* الصفحات بتحط اسمها في العنوان، والأقسام/المنتجات بتسيب العنوان زي ما هو */
+    const url = name === 'home' ? (location.pathname + location.search)
+      : (SITE_PAGE_DEFAULTS[name] ? ('#' + name) : null);
+    if (mode === 'push') { if (url) history.pushState(st, '', url); else history.pushState(st, ''); }
+    else { if (url) history.replaceState(st, '', url); else history.replaceState(st, ''); }
   } catch (e) { /* تاريخ المتصفح مش متاح — الصفحة بتشتغل عادي */ }
+}
+/* استهلاك الخطوة الحالية من غير إعادة رسم (شاشة المنتج بترسم بنفسها مع السكرول) */
+function navConsumeEntry() {
+  if (navFromHistory) return false;
+  const v = navViewNow();
+  if (!v || v === 'home') return false;
+  navSkipNextPop = true; navBackPending = true;
+  try { history.back(); return true; }
+  catch (e) { navSkipNextPop = false; navBackPending = false; return false; }
 }
 /* الفتحة الأولى بتتعلّم كـ«رئيسية» عشان الرجوع من أي صفحة يلاقي خطوة قبلها */
 (function markBaseEntry() {
   const st = history.state;
   if (st && typeof st === 'object' && st[NAV_STATE_KEY]) return;
   try {
-    history.replaceState(Object.assign({}, (st && typeof st === 'object') ? st : {}, { [NAV_STATE_KEY]: 'home' }), '');
+    const h = (location.hash || '').replace('#', '');
+    /* #بتاع صفحة موقع بنسيبه، وأي #تاني (قسم/منتج من جلسة قديمة) بيتشال */
+    const keepHash = h && SITE_PAGE_DEFAULTS[h];
+    const url = keepHash ? undefined : (location.pathname + location.search);
+    history.replaceState(Object.assign({}, (st && typeof st === 'object') ? st : {}, { [NAV_STATE_KEY]: 'home', [NAV_DEPTH_KEY]: 0 }), '', url);
   } catch (e) {}
 })();
 
 function resetHomeView() {
   productReturnHome = false;
+  /* شيت الصنف طبقة فوق الشاشة مش خطوة في التاريخ: لو مفتوح بيقفل مع الرجوع */
+  try { const sh = document.getElementById('itemSheet'); if (sh && sh.classList.contains('open')) closeItemSheet(); } catch (e) {}
   if (sectionObserver) { sectionObserver.disconnect(); sectionObserver = null; }
   teardownOffersShowcase();
   document.getElementById('view-inner').classList.remove('active');
@@ -1091,18 +1120,18 @@ function resetHomeView() {
   setTimeout(checkScrollIndicator, 200);
 }
 function goHome() {
-  /* الرجوع للرئيسية من صفحة جوه الموقع: خطوة واحدة لورا في التاريخ بدل خطوة
-     جديدة، فالرجوع بعدها مش بيطلع من الموقع. */
+  /* الرجوع للرئيسية: نرجع كل خطوات الموقع اللي اتفتحت فوق الرئيسية مرة واحدة،
+     فمش بنطلع من الموقع ولا بنقعد نضيف خطوات جديدة. */
   if (navFromHistory) { resetHomeView(); return; }
-  const cur = navViewNow();
-  if (cur && cur !== 'home') {
+  const d = navDepthNow();
+  if (d > 0) {
     if (navBackPending) return;
     navBackPending = true;
-    try { history.back(); return; }
+    try { history.go(-d); return; }
     catch (e) { navBackPending = false; }
   }
   resetHomeView();
-  if (cur !== 'home') markNavView('home', 'replace');
+  if (navViewNow() !== 'home') markNavView('home', 'replace');
 }
 window.goHome = goHome;
 
@@ -1119,17 +1148,20 @@ window.goHome = goHome;
   window.addEventListener('pageshow', () => backHome());
   window.addEventListener('popstate', () => {
     navBackPending = false;
+    /* رجوع برمجي من زرار جوه الموقع: الشاشة رسمت نفسها بالفعل، فمفيش رسم تاني */
+    if (navSkipNextPop) { navSkipNextPop = false; return; }
     const v = navViewNow();
     navFromHistory = true;
     try {
-      if (v && v !== 'home' && SITE_PAGE_DEFAULTS[v] && sitePageAvailable(v)) safeInvoke(showSitePage, v);
+      if (v && v.indexOf('cat:') === 0) safeInvoke(openCategory, v.slice(4));
+      else if (v && v.indexOf('product:') === 0) safeInvoke(openProduct, v.slice(5));
+      else if (v && v !== 'home' && SITE_PAGE_DEFAULTS[v] && sitePageAvailable(v)) safeInvoke(showSitePage, v);
       else {
         safeInvoke(resetHomeView);
         /* الرئيسية من غير #الصفحة في العنوان، عشان إعادة التحميل تبقى على الرئيسية */
-        try { history.replaceState(Object.assign({}, (history.state && typeof history.state === 'object') ? history.state : {}, { [NAV_STATE_KEY]: 'home' }), '', location.pathname + location.search); } catch (e) {}
+        try { history.replaceState(Object.assign({}, (history.state && typeof history.state === 'object') ? history.state : {}, { [NAV_STATE_KEY]: 'home', [NAV_DEPTH_KEY]: 0 }), '', location.pathname + location.search); } catch (e) {}
       }
     } finally { navFromHistory = false; }
-    backHome();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
@@ -1398,6 +1430,7 @@ window.closeItemSheet = closeItemSheet;
 function openProduct(id) {
   const item = findProductById(id);
   if (!item) return;
+  try { const sh = document.getElementById('itemSheet'); if (sh && sh.classList.contains('open')) closeItemSheet(); } catch (e) {}
   currentProductId = id;
   currentProductFav = false;
 
@@ -1478,10 +1511,15 @@ function openProduct(id) {
   document.querySelectorAll('.menu-view.active').forEach(v => v.classList.remove('active'));
   document.getElementById('view-product').classList.add('active');
   window.scrollTo(0, 0);
+  /* خطوة تاريخ للمنتج فوق القسم أو فوق الرئيسية */
+  if (navViewNow() !== 'product:' + id) markNavView('product:' + id, 'push');
 }
 window.openProduct = openProduct;
 
 function closeProduct() {
+  /* الزرار جوه شاشة المنتج: بنستهلك خطوة التاريخ (من غير رسم) والشاشة بترسم
+     بنفسها عشان ترجع لنفس مكان السكرول اللي كانت فيه. */
+  navConsumeEntry();
   document.getElementById('view-product').classList.remove('active');
   if (productReturnHome) {
     productReturnHome = false;

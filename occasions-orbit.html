@@ -747,26 +747,26 @@ body.focus.sideview .panel{left:auto;right:clamp(16px,3vw,54px);top:0;bottom:0;w
   box-sizing:border-box;align-items:stretch;gap:0;
   background:transparent;border:0;box-shadow:none;border-radius:0;overflow-y:auto;scrollbar-width:none}
 body.focus.sideview .panel::-webkit-scrollbar{display:none}
-body.focus.sideview .p-kicker{font-size:clamp(11px,min(1vw,1.5vh),13.5px);letter-spacing:.18em;margin:0}
-body.focus.sideview .p-title{font-size:clamp(20px,min(3vw,4.4vh),52px);line-height:1.06;margin:8px 0 10px}
-body.focus.sideview .p-note{font-size:clamp(12.5px,min(1.15vw,1.9vh),19px);line-height:1.5;margin:0 0 12px}
-body.focus.sideview .p-desc{font-size:clamp(12.5px,min(1.05vw,1.75vh),18px);line-height:1.65;margin:0 0 12px}
-body.focus.sideview .p-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
-body.focus.sideview .p-shot{min-width:0;max-height:min(24vh,230px);aspect-ratio:4/3}
+body.focus.sideview .p-kicker{font-size:clamp(12px,min(1.1vw,1.6vh),15px);letter-spacing:.18em;margin:0}
+body.focus.sideview .p-title{font-size:clamp(26px,min(3.8vw,6vh),64px);line-height:1.06;margin:8px 0 12px}
+body.focus.sideview .p-note{font-size:clamp(14px,min(1.3vw,2.1vh),21px);line-height:1.5;margin:0 0 12px}
+body.focus.sideview .p-desc{font-size:clamp(14px,min(1.2vw,1.95vh),20px);line-height:1.65;margin:0 0 14px}
+body.focus.sideview .p-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+body.focus.sideview .p-shot{min-width:0;max-height:min(30vh,300px);aspect-ratio:1/1}
 body.focus.sideview .p-shot img{height:100%;width:100%;max-width:100%;object-fit:cover}
 @media (max-height:820px){
-  body.focus.sideview .p-title{font-size:clamp(26px,2.4vw,40px);margin:8px 0 10px}
-  body.focus.sideview .p-note{font-size:clamp(14px,1vw,16px);margin-bottom:12px}
-  body.focus.sideview .p-desc{font-size:clamp(14px,.95vw,16px);line-height:1.7;margin-bottom:12px}
-  body.focus.sideview .p-shot{max-height:20vh}
+  body.focus.sideview .p-title{font-size:clamp(24px,3vw,44px);margin:8px 0 10px}
+  body.focus.sideview .p-note{font-size:clamp(13.5px,1.15vw,18px);margin-bottom:12px}
+  body.focus.sideview .p-desc{font-size:clamp(13.5px,1.1vw,17px);line-height:1.7;margin-bottom:12px}
+  body.focus.sideview .p-shot{max-height:24vh}
   body.focus.sideview .p-shots{margin-bottom:14px}
-  body.focus.sideview .p-actions .btn{height:46px;font-size:15px}
+  body.focus.sideview .p-actions .btn{height:48px;font-size:16px}
 }
-body.focus.sideview .p-shot figcaption{font-size:11px;padding:14px 8px 6px}
-body.focus.sideview .p-rows li{font-size:clamp(12.5px,min(1vw,1.7vh),17px);padding:9px 0}
+body.focus.sideview .p-shot figcaption{font-size:12px;padding:16px 8px 7px}
+body.focus.sideview .p-rows li{font-size:clamp(13.5px,min(1.1vw,1.9vh),18px);padding:10px 0}
 body.focus.sideview .p-actions{margin:0}
-body.focus.sideview .p-actions .btn{height:clamp(40px,5.4vh,54px);padding:0 clamp(18px,2vw,32px);
-  font-size:clamp(13px,min(1.1vw,1.8vh),17px)}
+body.focus.sideview .p-actions .btn{height:clamp(44px,6vh,58px);padding:0 clamp(20px,2.2vw,36px);
+  font-size:clamp(14px,min(1.2vw,2vh),18px)}
 body.focus.sideview .close{right:clamp(16px,3vw,54px);top:14px}
 body.focus.sideview .fnav{left:var(--fnavCx, calc((100vw - min(44vw,660px) - 28px) / 2));right:auto;
   top:var(--fnavTopD,72vh);bottom:auto;transform:translateX(-50%);flex-direction:row;gap:14px}
@@ -782,6 +782,15 @@ body.focus.stackview .p-title{font-size:clamp(24px,3.2vw,34px)}
 body.focus.stackview .p-note{font-size:clamp(13.5px,1.5vw,16px)}
 body.focus.stackview .p-desc{font-size:clamp(13.5px,1.5vw,16px);line-height:1.7}
 body.focus.stackview .p-shots{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+@media (min-width:701px){
+  body.focus.stackview .panel{display:flex;flex-direction:column;justify-content:center}
+  body.focus.stackview .p-shot{aspect-ratio:1/1;max-height:30vh}
+  body.focus.stackview .p-shots{gap:12px}
+  body.focus.stackview .p-title{font-size:clamp(26px,min(3.6vw,4.6vh),46px)}
+  body.focus.stackview .p-note{font-size:clamp(14px,min(1.5vw,2.2vh),19px)}
+  body.focus.stackview .p-desc{font-size:clamp(14px,min(1.5vw,2.2vh),19px);line-height:1.7}
+  body.focus.stackview .p-actions .btn{height:clamp(48px,6.4vh,60px);font-size:17px}
+}
 body.focus.stackview .p-note{margin-bottom:8px}
 body.focus.stackview .p-desc{margin-bottom:10px}
 body.focus.stackview .p-actions .btn{height:48px;font-size:15px}
@@ -1251,7 +1260,9 @@ function measure(){
   stageBox();
   S.W = Math.round(SR.w); S.H = Math.round(SR.h);
   var mobile = S.W <= 760;
-  S.stacked = S.W < 1000;
+  /* عمودين بس لما الشاشة أعرض من ارتفاعها فعلاً — التليفون في وضع الديسكتوب
+     (عرض ~980 وارتفاع 1553) لازم ياخد نفس ترتيب الموبايل */
+  S.stacked = !(S.W >= 1000 && S.W >= S.H);
   if (document.body){ document.body.classList.toggle("sideview", !S.stacked); document.body.classList.toggle("stackview", S.stacked); }
   var prevBW = S.BW || 0;
   /* عدد الكروت اللي بتظهر في القوس: أقل كروت = كروت أكبر بكتير */
@@ -1788,6 +1799,14 @@ function computeFocus(actives){
     if (sc < .8) sc = .8;
     ty = topLim + (BH * sc) / 2;
     tx = 17 + (BW * sc) * .504 + 24;
+    if (W > 700){
+      /* تابلت/تليفون في وضع الديسكتوب: الشيت على قد محتواه، والكتاب في نص المساحة فوقه
+         والاتنين في نص العرض — مفيش فراغ ميت تحت الزرار */
+      var pnTop2 = (panel && panel.classList.contains("on")) ? Math.round(panel.getBoundingClientRect().top) : Math.round(H * .52);
+      if (!(pnTop2 > topLim + 160)) pnTop2 = Math.round(H * .52);
+      var area2 = Math.max(200, pnTop2 - topLim - 10);
+      ty = topLim + Math.max(0, (area2 - BH * sc) / 2) + (BH * sc) / 2;
+    }
     /* السهمين والشيت بيقعدوا تحت الكتاب بالظبط: مفيش فراغ ميت */
     var bookBot = ty + (BH * sc) / 2;
     document.documentElement.style.setProperty("--fnavTop", Math.round(bookBot + 12) + "px");

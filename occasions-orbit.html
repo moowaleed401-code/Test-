@@ -639,7 +639,8 @@ html[lang="en"] #prev svg,html[lang="en"] #next svg{transform:scaleX(-1)}
   .switch{bottom:14px;padding:3px;gap:3px}
   .switch button{height:34px;padding:0 18px;font-size:13px}
   .panel{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;padding:16px 16px 76px;max-height:58vh;
-    background:linear-gradient(0deg,var(--paper) 84%,rgba(255,255,255,.96) 96%,rgba(255,255,255,0))}
+    background:var(--paper);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+    box-shadow:0 -20px 34px -30px rgba(18,58,48,.55)}
   .p-title{font-size:28px;margin:8px 0 8px}
   .p-note{font-size:14px;line-height:1.7;margin-bottom:14px}
   .p-desc{font-size:14px;line-height:1.85;margin-bottom:16px}
@@ -689,14 +690,15 @@ body.gridmode .theater::-webkit-scrollbar{display:none}
 /* تابلت بالطول (وأي شاشة ضيقة بالطول): البانل شيت من تحت والكتاب فوق */
 @media (min-width:761px) and (max-width:1024px) and (orientation:portrait){
   .panel{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;padding:20px 24px 80px;max-height:46vh;
-    background:linear-gradient(0deg,var(--paper) 86%,rgba(255,255,255,.96) 97%,rgba(255,255,255,0))}
+    background:var(--paper);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+    box-shadow:0 -20px 34px -30px rgba(18,58,48,.55)}
   .panel .p-shots{grid-template-columns:repeat(3,1fr);max-width:640px}
   .p-title{font-size:clamp(26px,3.2vw,38px)}
   .fnav{bottom:14px}
 }
 @media (max-width:760px){
   /* سهمي التنقل جنب بعض أفقيًا فوق شيت المحتوى، مش فوق بعض ومش فوق الكتاب */
-  body.focus .fnav{left:50%;right:auto;top:var(--fnavTop,calc(42dvh - 62px));bottom:auto;transform:translateX(-50%);
+  body.focus .fnav{left:50%;right:auto;top:calc(var(--fnavTop,calc(42dvh - 62px)) + 14px);bottom:auto;transform:translateX(-50%);
     flex-direction:row;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){h1.head .ln>span{animation-duration:.01s}}
@@ -1175,9 +1177,10 @@ function measure(){
   theaterEl.style.height = stageH + "px";
   stage.style.height = stageH + "px";
   if (S.layout === "grid"){
-    /* شريط السويتش له مساحة محفوظة: الشبكة بتتسكرول جوه مساحة بتنتهي فوقه */
+    /* مفيش شريط سويتش خلاص: الشبكة تاخد المساحة كلها وتوصل لآخر الشاشة
+       (فرق 7px بس عشان ما يبقاش فيه حرف زيادة تحت آخر صف) */
     var tTop = theaterEl.getBoundingClientRect().top;
-    theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTop - 73)) + "px";
+    theaterEl.style.maxHeight = Math.max(240, Math.round(vh - tTop - 7)) + "px";
     theaterEl.style.overflowY = "auto";
   } else {
     theaterEl.style.maxHeight = "";
@@ -1736,7 +1739,7 @@ function computeFocus(actives){
       var pt = Math.round(bookBot + 58);
       pt = Math.min(pt, H - Math.max(150, S.panelContentH) - 6);
       /* ممنوع الشيت يطلع فوق سهمي التنقل: دايماً تحتهم */
-      pt = Math.max(Math.round(bookBot + 58), pt);
+      pt = Math.max(Math.round(bookBot + 84), pt);
       panel.style.top = Math.max(0, pt) + "px";
     }
   } else {

@@ -1141,7 +1141,7 @@ var books = [];
     try {
       var im = new Image();
       im.decoding = "sync";
-      im.src = img(BOOKS[pi].cover, 900);
+      im.src = img(document.documentElement.lang === "en" ? (BOOKS[pi].coverEn || BOOKS[pi].cover) : BOOKS[pi].cover, 900);
       if (im.decode) im.decode().catch(function(){});
     } catch (e){}
   }
@@ -1177,7 +1177,7 @@ function buildBooks(){
       '<div class="pa">أنوار لبنان · المناسبات</div>');
     var front = el("div","face front");
     var cv = el("div","cv");
-    cv.style.backgroundImage = "url(" + img(b.cover, 900) + ")";
+    cv.style.backgroundImage = "url(" + img(document.documentElement.lang === "en" ? (b.coverEn || b.cover) : b.cover, 900) + ")"; /* PREVIEW: غلاف اللغة الحالية من أول رسم */
     cv.style.backgroundSize = "cover";
     cv.style.backgroundPosition = "center";
     cv.appendChild(el("div","cov",'<span class="ck">' + b.kicker + '</span><span class="ct">' + b.title + '</span>'));
@@ -2460,7 +2460,7 @@ KINDS.forEach(function(c){
 (function(){
   var pre = function(){
     for (var i = 0; i < BOOKS.length; i++){
-      [(_isEn() ? BOOKS[i].coverEn : BOOKS[i].cover)].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); }); /* PREVIEW: بنحمّل أغلفة اللغة الحالية بس بدل الاتنين */
+      [(document.documentElement.lang === "en" ? (BOOKS[i].coverEn || BOOKS[i].cover) : BOOKS[i].cover)].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); }); /* PREVIEW: بنحمّل أغلفة اللغة الحالية بس بدل الاتنين */
     }
   };
   if (window.requestIdleCallback) requestIdleCallback(pre, {timeout: 2500}); else setTimeout(pre, 1200);

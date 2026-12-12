@@ -12,7 +12,7 @@
 <style id="inl">
 :root{--ds-red: #8c0f14; --ds-red-700: #730c10; --ds-red-500: #a11a20; --ds-red-50: #fbeeee; --ds-red-light: #d0343c; --ds-green: #123a30; --ds-green-600: #1d5545; --ds-success: #12603f; --ds-success-50: #e4f3ea; --ds-ink: #1c2b27; --ds-muted: #5b6b66; --ds-muted-2: #8a9a94; --ds-accent: #a8703f; --ds-bg: #ffffff; --ds-surface: #ffffff; --ds-surface-2: #f2f2f0; --ds-chip: #eeeeed; --ds-page: #f5f5f3; --ds-line: #e6e6e3; --ds-line-soft: #eeeeee; --ds-input-line: #d9d9d6; --ds-grad-soft: linear-gradient(135deg,#e8e8e6,#f3f3f2); --ds-font-body: 'Cairo','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif; --ds-font-display: 'Playfair Display','Cairo',Georgia,serif; --ds-fs-xs: 12px; --ds-fs-sm: 14px; --ds-fs-md: 16px; --ds-fs-lg: 20px; --ds-fs-xl: 28px; --ds-fs-2xl: 40px; --ds-sp-1: 4px; --ds-sp-2: 8px; --ds-sp-3: 12px; --ds-sp-4: 16px; --ds-sp-5: 24px; --ds-sp-6: 32px; --ds-sp-7: 48px; --ds-r-sm: 10px; --ds-r-md: 12px; --ds-r-lg: 14px; --ds-r-pill: 20px; --ds-shadow-card: 0 6px 16px rgba(0,0,0,.2),0 0 0 1px #eee; --ds-shadow-soft: 0 4px 14px rgba(0,0,0,.08),0 0 0 1px #ececea; --ds-shadow-btn: 0 5px 12px rgba(0,0,0,.25); --ds-shadow-chip: 0 4px 12px rgba(0,0,0,.12); --ds-shadow-pop: 0 18px 48px rgba(0,0,0,.28); --ds-dur-fast: .2s; --ds-dur: .25s; --ds-dur-slow: .35s; --ds-ease: cubic-bezier(.22,.61,.36,1); --ds-focus: 0 0 0 3px rgba(140,15,20,.25);}
 :root{--cream: var(--ds-bg); --cream-d: var(--ds-surface-2); --white: #fff; --espresso: var(--ds-ink); --brown: var(--ds-ink); --brown-mid: var(--ds-muted); --brown-l: var(--ds-accent); --m-brown: var(--ds-ink); --m-brown-m: var(--ds-muted); --m-brown-l: var(--ds-accent); --gold: var(--ds-red); --gold-light: var(--ds-red-500); --border: var(--ds-line); --orange: var(--ds-red); --orange-l: var(--ds-red-500); --orange-d: var(--ds-red-700); --green: var(--ds-success); --green-d: #0d4a31; --green-deep: var(--ds-green); --green-deep-grad: var(--ds-green);}
-html{scroll-behavior: smooth; scroll-padding-top: 70px;}
+html{scroll-behavior: smooth; scroll-padding-top: 70px;background:#fff;min-height:100%;}
 body, button{font-family: var(--ds-font-body);}
 ::selection{background: rgba(140, 15, 20, 0.18);}
 .toast{font-weight: 600; background: var(--ds-green) !important; color: rgb(255, 255, 255) !important; border-radius: var(--ds-r-md) !important; box-shadow: var(--ds-shadow-btn) !important;}
@@ -171,7 +171,7 @@ html[lang="en"] .sh-nav a{letter-spacing: 0.005em;}
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
-html{background: var(--cream,#fbf7ee);}
+html{background:#fff;}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]){--hero-surface: #14100F;}}
 @keyframes hsPeek { 
   0% { opacity: 0; transform: translateX(14px) scale(0.94); }
@@ -607,6 +607,8 @@ body.focus .theater{z-index:45}
   transition:transform .3s var(--spring)}
 .fnav button:hover{transform:translateY(-2px) scale(1.05)}
 .fnav svg{width:15px;height:15px}
+/* في الإنجليزي (LTR) الأسهم تتقلب: prev شمال وnext يمين */
+html[lang="en"] #prev svg,html[lang="en"] #next svg{transform:scaleX(-1)}
 /* ديسكتوب: السهمين تحت الشيت وبحجم أكبر زي الموبايل */
 @media (min-width:761px){
   body.focus .fnav{left:50%;right:auto;top:var(--fnavTopD,72vh);bottom:auto;transform:translateX(-50%);
@@ -654,7 +656,8 @@ body.focus .theater{z-index:45}
 /* وضع الشبكة: العنوان فوق والكروت بتاخد باقي الشاشة */
 body.gridmode .cta{display:none}
 /* في وضع الشبكة المحتوى بيتسكرول جوه مساحة تنتهي فوق شريط السويتش، فمفيش نص بيعدي تحته */
-body.gridmode{overflow:hidden;height:100dvh}
+body.gridmode{overflow:hidden;height:100dvh;min-height:100dvh;background:#fff}
+html.gridmode{background:#fff;min-height:100dvh}
 body.gridmode .theater{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 /* سويتش «حلقة/شبكة» في وضع الشبكة بيقعد في شريط لوحده تحت، مش عايم فوق الكروت */
 body.gridmode .switch{left:0;right:0;transform:none;bottom:0;justify-content:center;
@@ -1732,6 +1735,8 @@ function computeFocus(actives){
     if (panel && panel.classList.contains("on") && S.panelContentH){
       var pt = Math.round(bookBot + 58);
       pt = Math.min(pt, H - Math.max(150, S.panelContentH) - 6);
+      /* ممنوع الشيت يطلع فوق سهمي التنقل: دايماً تحتهم */
+      pt = Math.max(Math.round(bookBot + 58), pt);
       panel.style.top = Math.max(0, pt) + "px";
     }
   } else {
@@ -1742,9 +1747,9 @@ function computeFocus(actives){
     sc = Math.min((H * .86) / BH, dUnit / BW, 3.4);
     if (sc < .9) sc = .9;
     tx = 36 + (BW * sc) * .504 + 24;
+    ty = H * .5;
     document.documentElement.style.setProperty("--fnavTopD", Math.round(ty + (BH * sc) / 2 + 22) + "px");
     if (panel) panel.style.top = "";
-    ty = H * .5;
   }
   t.x = tx + (S.mx - .5) * -3;
   t.y = ty + (S.my - .5) * -2;
@@ -1990,6 +1995,27 @@ function fillPanel(d){
   }).join("");
 }
 
+
+/* ── خلو محتوى الشيت تحت سهمي التنقل على المقاسات الضيقة ──
+   السهمين بيقعدوا تحت الكتاب بـ12px وارتفاعهم 44px؛ الشيت بيتحرك من تحت
+   فمحتواه (الكيكر والعنوان) كان بيتغطى. بنحسب المساحة المطلوبة بالقياس. */
+function clearFnav(){
+  if (!panel) return;
+  if (!panel.classList.contains("on")){ panel.style.paddingTop = ""; return; }
+  if (window.innerWidth > 1024){ panel.style.paddingTop = ""; return; }
+  if (!panel.dataset.basePad) panel.dataset.basePad = getComputedStyle(panel).paddingTop;
+  var base = parseFloat(panel.dataset.basePad) || 16;
+  var pr = panel.getBoundingClientRect();
+  var fr = fnav ? fnav.getBoundingClientRect() : null;
+  var need = base;
+  if (fr && fr.height > 0 && fr.top < pr.top + pr.height){
+    var overlap = fr.bottom + 14 - pr.top;
+    if (overlap > base) need = Math.ceil(overlap);
+  }
+  panel.style.paddingTop = Math.round(need) + "px";
+}
+window.clearFnav = clearFnav;
+
 function openBook(i){
   if (i < 0 || i > books.length - 1) return;
   var b = books[i];
@@ -2003,6 +2029,7 @@ function openBook(i){
   fnav.classList.add("on");
   tipEl.classList.remove("on");
   S.hover = -1;
+  requestAnimationFrame(clearFnav); setTimeout(clearFnav, 120); setTimeout(clearFnav, 520);
   clearTimeout(closeTimer);
   clearTimeout(openTimer);
   /* الغلاف يبدأ يتحرك بعد ما الكتاب يستقر في مكانه، والصفحة الداخلية
@@ -2069,6 +2096,7 @@ function step(dir){
   fillPanel(b.data);
   panel.classList.add("on");
   S.hover = -1;
+  requestAnimationFrame(clearFnav); setTimeout(clearFnav, 120); setTimeout(clearFnav, 520);
   openTimer = setTimeout(function(){ if (S.focus === nxt) b.node.classList.add("isopen"); }, 760);
 }
 
@@ -2163,6 +2191,7 @@ function relayout(delay){
     requestAnimationFrame(function(){ measure(); });
   }, delay || 120);
 }
+window.addEventListener("resize", function(){ setTimeout(clearFnav,60); });
 window.addEventListener("resize", function(){ relayout(120); });
 window.addEventListener("orientationchange", function(){ relayout(180); });
 window.addEventListener("pageshow", function(){ relayout(60); });

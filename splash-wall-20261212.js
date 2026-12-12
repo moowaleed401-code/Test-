@@ -54,6 +54,11 @@
         cols_.push({ strip: strip, list: list });
       }
       ov.appendChild(wall);
+      /* مسافة اللف = طول مجموعة صور واحدة بالبكسل (عرض العمود + المسافة) */
+      cols_.forEach(function (o) {
+        var cw = o.strip.clientWidth || o.strip.getBoundingClientRect().width;
+        if (cw) o.strip.style.setProperty('--shift', (-o.list.length * (cw + 12)) + 'px');
+      });
       /* لما الصور الأصلية تخلص، بنكرّرها من الكاش (صفر تحميل زيادة) ونظهر الحيطة */
       var pending = 0, done = 0, finished = false;
       function dupAll() {

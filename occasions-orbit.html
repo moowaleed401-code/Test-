@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* ?lang=en لازم تعمل نفس اللي بيعمله زرار EN: نفس اللغة ونفس الاتجاه */
+(function(){var m=(location.search.match(/[?&]lang=(ar|en)/i)||[])[1];
+if(m){m=m.toLowerCase();document.documentElement.lang=m;document.documentElement.dir=(m==="en"?"ltr":"rtl");}})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a30'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23d9bf87'%3EA%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <title>أنوار لبنان — المناسبات</title>
 <meta name="description" content="صفحة المناسبات في منيو أنوار لبنان: كل مناسبة كتاب، افتحه وتشوف إيه اللي بنعمله.">
@@ -145,7 +150,7 @@ body, button{font-family: var(--ds-font-body);}
 @font-face { font-family: Amiri; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/amiri-arabic-700.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
 html[lang="ar"] .site-header .sh-nav{font-family: "El Messiri", Cairo, sans-serif !important; letter-spacing: normal !important;}
 html[lang="ar"] .site-header .sh-nav a{font-weight: 600;}
-.lang-toggle[lang="ar"]{font-family: "Aref Ruqaa", Cairo, serif; font-size: 15px; padding: 0px 11px;}
+.lang-toggle[lang="ar"]{font-family: inherit; font-size: 15px; padding: 0px 11px;}
 html[lang="en"] body{direction: ltr;}
 html[lang="en"] [dir="rtl"], html[lang="en"] [data-ar]{direction: rtl; unicode-bidi: isolate;}
 html[lang="en"] h1, html[lang="en"] h2{letter-spacing: -0.012em; line-height: 1.22; font-family: Cairo, system-ui, -apple-system, "Segoe UI", sans-serif !important; font-weight: 700 !important;}
@@ -367,6 +372,7 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity: 1; transform
 /* الإنجليزية: هيرو إنجليزي + أعمدة لاتينية */
 html[lang="en"] .pg-hero::before{background-image:url("hero-en-wide.webp")}
 html[lang="en"] .gcap .gd{-webkit-line-clamp:4;line-clamp:4}
+html[lang="en"] .pl{display:none !important}
 
 </style>
 <style>
@@ -673,12 +679,12 @@ body.gridmode .theater{padding-bottom:0}
 /* وضع الشبكة: النص تحت الكارت في مساحة ثابتة، مش فوق الغلاف */
 .gcap{position:absolute;left:0;top:0;width:120px;text-align:center;opacity:0;pointer-events:none;z-index:900;
   transition:opacity .35s var(--out)}
-.gcap .gt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+.gcap .gt{display:block;overflow:visible;
   font-family:"El Messiri",serif;font-weight:700;font-size:13.5px;line-height:1.28;color:var(--ink)}
 .gcap .gd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:var(--mute);margin-top:2px}
 body.gridmode .gcap{opacity:1} /* JS بيتحكم في الظهور */
 @media (min-width:761px){
-  .gcap .gt{font-size:16px;-webkit-line-clamp:1;line-height:1.32}
+  .gcap .gt{font-size:16px;line-height:1.32}
   .gcap .gd{font-size:13.5px;-webkit-line-clamp:3;line-height:1.45;margin-top:4px}
 }
 body.gridmode .theater{scrollbar-width:none}
@@ -800,6 +806,10 @@ body.focus.stackview .p-actions .btn{height:48px;font-size:15px}
 body.focus.stackview .fnav{top:calc(var(--fnavTop,40vh) + 14px);bottom:auto;left:50%;right:auto;
   transform:translateX(-50%);flex-direction:row;gap:12px}
 body.focus.stackview .fnav button{width:48px;height:48px}
+.fcount{display:none;align-items:center;justify-content:center;min-width:54px;height:34px;padding:0 10px;
+  border-radius:999px;background:rgba(18,58,48,.08);color:var(--ink);font:700 13px/1 var(--ds-font-body);
+  letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;user-select:none}
+body.focus .fcount.on{display:inline-flex}
 /* ── لاندسكيب قصير (تليفون بالعرض): كارت مختصر يدخل في الارتفاع كله ── */
 @media (max-height:520px){
   body.focus.sideview .panel{padding-top:calc(var(--sidePadTop,60px)) !important;padding-bottom:14px !important}
@@ -906,6 +916,7 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
 </aside>
 
 <div class="fnav" id="fnav">
+  <span class="fcount" id="fcount" aria-live="polite"></span>
   <button id="prev" aria-label="اللي قبله" data-en-aria="Previous occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button id="next" aria-label="اللي بعده" data-en-aria="Next occasion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
@@ -2161,7 +2172,18 @@ var closeBtn = document.getElementById("close");
 var fnav = document.getElementById("fnav");
 var openTimer = 0, closeTimer = 0;
 
+function setCount(){
+  var el = document.getElementById("fcount");
+  if (!el) return;
+  var act = [], i;
+  for (i = 0; i < books.length; i++) if (books[i].active) act.push(i);
+  var at = act.indexOf(S.focus);
+  if (S.focus < 0 || at < 0){ el.classList.remove("on"); el.textContent = ""; return; }
+  el.textContent = (at + 1) + " / " + act.length;
+  el.classList.add("on");
+}
 function fillPanel(d){
+  setCount();
   document.getElementById("pKicker").textContent = d.kicker;
   document.getElementById("pTitle").textContent = d.title;
   document.getElementById("pNote").textContent = d.note;
@@ -2233,6 +2255,7 @@ function openBook(i){
   S.focus = i;
   b.openWanted = true;
   document.body.classList.add("focus", "noanim");
+  if (!S.pushed){ try{ history.pushState({occ:1}, "", location.href); S.pushed = true; }catch(e){} }
   measure();
   fillPanel(BD(b.i));
   panel.classList.add("on");
@@ -2259,8 +2282,11 @@ function openBook(i){
   });
   openTimer = setTimeout(function(){ if (S.focus === i) b.node.classList.add("isopen"); }, 520);
 }
-function closeBook(){
+function closeBook(fromPop){
   if (S.focus < 0) return;
+  if (S.pushed && !fromPop){ S.pushed = false; S.suppressPop = true; try{ history.back(); }catch(e){} }
+  else { S.pushed = false; }
+  var _c = document.getElementById("fcount"); if (_c) _c.classList.remove("on");
   var i = S.focus, b = books[i];
   clearTimeout(openTimer);
   /* الغلاف بيتقفل على الكعب الأول والكتاب لسه في مكانه،
@@ -2280,6 +2306,11 @@ function closeBook(){
     measure();
   }, 780);
 }
+window.addEventListener("popstate", function(){
+  if (S.suppressPop){ S.suppressPop = false; return; }
+  if (S.focus > -1){ S.pushed = false; closeBook(true); }
+  else { S.pushed = false; }
+});
 function step(dir){
   var act = [];
   for (var i = 0; i < books.length; i++) if (books[i].active) act.push(i);

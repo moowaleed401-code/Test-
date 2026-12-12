@@ -741,9 +741,9 @@ body.gridmode .gcap .gd{-webkit-line-clamp:3}
 
 /* ── ديسكتوب/تابلت: عمودين كاملين الارتفاع، والكتاب فوق الهيدر ما بيتقطعش ── */
 #stage{perspective:1400px;perspective-origin:50% 44%}
-body.focus.sideview .panel{left:auto;right:clamp(16px,3vw,54px);top:0;bottom:0;width:min(44vw,660px);
+body.focus.sideview .panel{left:auto;right:clamp(14px,2.5vw,44px);top:0;bottom:0;width:min(34vw,520px);
   display:flex;flex-direction:column;justify-content:center;
-  max-height:none;height:auto;transform:none;padding:calc(var(--sidePadTop,96px)) 0 18px;
+  max-height:none;height:auto;transform:none;padding:calc(var(--sidePadTop,96px)) 0 26px;
   box-sizing:border-box;align-items:stretch;gap:0;
   background:transparent;border:0;box-shadow:none;border-radius:0;overflow-y:auto;scrollbar-width:none}
 body.focus.sideview .panel::-webkit-scrollbar{display:none}
@@ -768,7 +768,10 @@ body.focus.sideview .p-actions{margin:0}
 body.focus.sideview .p-actions .btn{height:clamp(44px,6vh,58px);padding:0 clamp(20px,2.2vw,36px);
   font-size:clamp(14px,min(1.2vw,2vh),18px)}
 body.focus.sideview .close{right:clamp(16px,3vw,54px);top:14px}
-body.focus.sideview .fnav{left:var(--fnavCx, calc((100vw - min(44vw,660px) - 28px) / 2));right:auto;
+/* العلامة الصغيرة بتتشال وقت فتح الكتاب: مكانها بالظبط تحت زرار القفل،
+   والاسم مكتوب جنبها أصلاً */
+body.focus .site-header .kt-logo{visibility:hidden !important}
+body.focus.sideview .fnav{left:var(--fnavCx, calc((100vw - min(34vw,520px) - 28px) / 2));right:auto;
   top:var(--fnavTopD,72vh);bottom:auto;transform:translateX(-50%);flex-direction:row;gap:14px}
 body.focus.sideview .fnav button{width:50px;height:50px}
 body.focus.sideview .fnav svg{width:18px;height:18px}
@@ -797,7 +800,25 @@ body.focus.stackview .p-actions .btn{height:48px;font-size:15px}
 body.focus.stackview .fnav{top:calc(var(--fnavTop,40vh) + 14px);bottom:auto;left:50%;right:auto;
   transform:translateX(-50%);flex-direction:row;gap:12px}
 body.focus.stackview .fnav button{width:48px;height:48px}
-/* ── شاشة طويلة: الصفحة هي اللي بتسكرول، والشيت تحت الكتاب بارتفاعه الطبيعي ── */
+/* ── لاندسكيب قصير (تليفون بالعرض): كارت مختصر يدخل في الارتفاع كله ── */
+@media (max-height:520px){
+  body.focus.sideview .panel{padding-top:calc(var(--sidePadTop,60px)) !important;padding-bottom:14px !important}
+  body.focus.sideview .p-kicker{font-size:10.5px;letter-spacing:.12em}
+  body.focus.sideview .p-title{font-size:clamp(15px,3.4vh,22px);margin:3px 0 5px;line-height:1.1}
+  body.focus.sideview .p-note{font-size:clamp(10.5px,2.2vh,13px);margin:0 0 6px;line-height:1.35}
+  body.focus.sideview .p-desc{display:none}
+  body.focus.sideview .p-rows{display:none}
+  body.focus.sideview .p-shots{gap:7px;margin:0 0 8px}
+  body.focus.sideview .p-shot{aspect-ratio:4/3;max-height:16vh}
+  body.focus.sideview .p-shot figcaption{font-size:9.5px;padding:9px 4px 3px}
+  body.focus.sideview .p-actions{margin-top:auto}
+  /* السهمين في الفراغ بين الكتاب والكارت، مش فوق صفحات الكتاب */
+  body.focus.sideview .fnav{left:auto;right:calc(min(34vw,520px) + 30px);top:50%;bottom:auto;
+    transform:translateY(-50%);flex-direction:column;gap:10px}
+  body.focus.sideview .fnav button{width:44px;height:44px}
+  body.focus.sideview .p-actions .btn{height:clamp(44px,11vh,52px);font-size:14px;padding:0 18px}
+}
+/* ── شاشة طويلة: الصفحة هي اللي بتسوول، والشيت تحت الكتاب بارتفاعه الطبيعي ── */
 html.tallstack, html.tallstack body{height:auto !important;max-height:none !important;
   overflow-y:auto !important;overflow-x:hidden !important}
 html.tallstack body.focus.stackview #panel{position:absolute;left:clamp(12px,3vw,34px);right:clamp(12px,3vw,34px);
@@ -1272,7 +1293,7 @@ function measure(){
   var mobile = S.W <= 760;
   /* عمودين بس لما الشاشة أعرض من ارتفاعها فعلاً — التليفون في وضع الديسكتوب
      (عرض ~980 وارتفاع 1553) لازم ياخد نفس ترتيب الموبايل */
-  S.stacked = !(S.W >= 1000 && S.W >= S.H);
+  S.stacked = !((S.W >= 1000 && S.W >= S.H) || (S.W >= 700 && S.W >= S.H * 1.5));
   /* شاشة طويلة (تليفون في وضع الديسكتوب): الشيت بينزل تحت الكتاب في تدفق الصفحة
      والصفحة نفسها هي اللي بتسكرول — مفيش سكرول جوه الشيت */
   S.tallStack = S.stacked && S.W > 700 && S.H > S.W;
@@ -1858,16 +1879,18 @@ function computeFocus(actives){
     var hdrEl2 = document.querySelector(".site-header");
     var hdrB2 = hdrEl2 ? Math.round(hdrEl2.getBoundingClientRect().bottom) : 72;
     var topPad = hdrB2 + 18;
-    var availH = Math.max(260, H - topPad - 26);
-    var rightInset = Math.min(Math.max(16, W * .03), 54);
-    var panelW = Math.min(W * .38, 620);
+    var availH = Math.max(200, H - topPad - 26);
+    var rightInset = Math.min(Math.max(14, W * .025), 44);
+    var panelW = Math.min(W * .34, 520);
     var panelLeft = W - rightInset - panelW;
     /* الفتحة المرئية بعد الـ3D عرضها ≈ 2.25× عرض الغلاف، وبتتمد 0.70× لشمال نقطة الأصل.
        فبنحسب أقصى عرض مسموح من حدود العمود نفسه. */
-    var maxBookW = Math.max(160, (panelLeft - 56) / 2.55);
-    sc = Math.min((availH * .84) / BH, maxBookW / BW, 3.6);
-    if (sc < .8) sc = .8;
-    tx = 26 + (BW * sc) * .721;
+    /* الفتحة المرسومة ≈ 2.5× عرض الغلاف و1.26× ارتفاعه، فبناخد أكبر مقاس
+       يدخل في العمود وفي الارتفاع مع بعض */
+    var maxBookW = Math.max(160, (panelLeft - 40) / 2.5);
+    sc = Math.min((availH / 1.26) / BH, maxBookW / BW, 3.6);
+    if (sc < .16) sc = .16;
+    tx = 24 + (BW * sc) * .721;
     ty = topPad + availH / 2;
     /* السهمين بيتحسبوا من الصندوق المرسوم فعلاً في navTrack (مش من تقدير) */
     document.documentElement.style.setProperty("--sidePadTop", (hdrB2 + 14) + "px");
@@ -1889,6 +1912,22 @@ function computeFocus(actives){
     ot.z = -80; ot.s = .7; ot.o = 0; ot.rz = o.tilt * 1.4;
     ot.rx = 0; ot.ry = 0; ot.open = 0;
   }
+}
+
+/* --------------------------------------------------------------- header fit */
+/* اسم البراند مايقربش من زرار القفل: مسافة 16px على الأقل، والاسم بيتقصّر
+   من مكانه بس — مفيش أي عنصر تاني في الهيدر بيتحرك */
+function headerFit(){
+  var bt = document.querySelector(".site-header .bt");
+  var cl = document.getElementById("close");
+  if (!bt || !cl) return;
+  bt.style.marginRight = "";
+  if (!document.body || !document.body.classList.contains("focus")) return;
+  var cr = cl.getBoundingClientRect();
+  if (cr.width < 2) return;
+  var br = bt.getBoundingClientRect();
+  var need = Math.round(br.right + 16 - cr.left);
+  if (need > 0) bt.style.marginRight = need + "px";
 }
 
 /* --------------------------------------------------------------- nav track */
@@ -1946,6 +1985,8 @@ function frame(now){
   }
   render();
   if (S.focus > -1 && !S.stacked){ S.fc = (S.fc || 0) + 1; if (S.fc % 2 === 0) navTrack(); }
+  S.hf = (S.hf || 0) + 1;
+  if (S.hf % 4 === 0) headerFit();
   requestAnimationFrame(frame);
 }
 function render(){

@@ -2,17 +2,23 @@
 /* الحيطة بقت خلفية شاشة البداية، فسلايدر صور الأقسام بيتشال هنا */
 #kioskStartOverlay #ksSlides{ display:none !important }
 
+/* مقاس الفاصل بين الصور: ٦ بكسل على الموبايل، ويكبر بالتناسب مع حجم الصورة */
+:root{ --ks-gap:6px }
+@media (min-width:600px){ :root{ --ks-gap:8px } }
+@media (min-width:1024px){ :root{ --ks-gap:10px } }
+
 .ks-wall{
-  position:absolute; inset:0; z-index:0; display:flex; gap:12px; overflow:hidden;
+  position:absolute; inset:0; z-index:0; display:flex; gap:var(--ks-gap); overflow:hidden;
+  background:#123a30;            /* الفواصل تبان أخضر غامق، مش أبيض */
   opacity:0; transition:opacity .9s ease; pointer-events:none;
 }
 .ks-wall.is-ready{ opacity:1 }
 .ks-wall-col{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; overflow:hidden }
-.ks-wall-strip{ display:flex; flex-direction:column; gap:12px; will-change:transform; animation:ksWallUp linear infinite }
+.ks-wall-strip{ display:flex; flex-direction:column; gap:var(--ks-gap); will-change:transform; animation:ksWallUp linear infinite }
 .ks-wall-col.alt .ks-wall-strip{ animation-name:ksWallDown }
 .ks-wall-strip img{
   width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
-  border-radius:12px; background:#0d2a20;
+  border:0; outline:0; border-radius:8px; background:#123a30;
 }
 /* المسافة اللي الشريط بيلف عليها بتيجي من JS بالبكسل (--shift) = طول مجموعة
    صور كاملة بالظبط، عشان اللوب ميلفّش ناقص أو زيادة بكسل واحد */

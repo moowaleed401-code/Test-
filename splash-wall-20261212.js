@@ -58,7 +58,8 @@
       cols_.forEach(function (o) {
         var first = o.strip.firstElementChild;
         var ih = first ? first.getBoundingClientRect().height : 0;
-        if (ih) o.strip.style.setProperty('--shift', (-o.list.length * (ih + 12)) + 'px');
+        var gap = parseFloat(getComputedStyle(o.strip).rowGap) || 12;
+        if (ih) o.strip.style.setProperty('--shift', (-o.list.length * (ih + gap)) + 'px');
       });
       /* لما الصور الأصلية تخلص، بنكرّرها من الكاش (صفر تحميل زيادة) ونظهر الحيطة */
       var pending = 0, done = 0, finished = false;

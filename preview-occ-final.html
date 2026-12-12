@@ -984,6 +984,9 @@ function applyLang(){
   if (S.focus >= 0 && panel && panel.classList.contains("on")) fillPanel(BD(S.focus));
 }
 document.addEventListener("anwar:lang", function(){ setTimeout(applyLang, 40); });
+/* i18n.js بيشتغل على DOMContentLoaded، فبنعيد التطبيق بعده عشان الدخول بـ ?lang=en أو باختيار محفوظ */
+document.addEventListener("DOMContentLoaded", function(){ applyLang(); });
+window.addEventListener("load", function(){ applyLang(); setTimeout(applyLang, 300); });
 
 var TILTS = [-16,12,-8,15,-13,9,-18,11,-6];
 var KEYS = ["x","y","z","rx","ry","rz","s","o","open"];

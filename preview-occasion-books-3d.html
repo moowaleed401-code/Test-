@@ -1732,7 +1732,7 @@ function computeGrid(actives){
   var rows = Math.ceil(actives.length / cols) || 1;
   var top = mobile ? 12 : 16; /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */ /* PREVIEW: هوامش أضيق عشان صفّين ياخدوا أكبر كارت */
   var botPad = mobile ? 18 : 12; /* الشريط بقى بره المسرح، فمحتاجين بس هامش صغير */
-  var availW = W - (mobile ? 26 : Math.min(W * .055, 92));
+  var availW = W - (mobile ? 32 : Math.min(W * .055, 92)); /* PREVIEW: هامش 16px على كل جنب */
   var gapMin = mobile ? 4 : 16;
   var gapX = availW / cols;
   var effW = gapX * (mobile ? .84 : .96);
@@ -1750,7 +1750,7 @@ function computeGrid(actives){
     cols = W <= 480 ? 2 : 3;
     rows = Math.ceil(actives.length / cols) || 1;
     gapX = availW / cols;
-    effW = gapX * 1.10; /* PREVIEW: عمودين بعرض أكبر بدل ما نسيبه فاضي */
+    effW = gapX * .90; /* PREVIEW: الكارت بيملا العمود — هامش 16px بره وجوتر ~18px بين العمودين */
     sc = clamp(effW / S.BW, .4, 3.4);
   } else {
     /* PREVIEW: الكروت بتكبر من عرض العمود، والمسرح بيطول على قدها والصفحة بتعمل سكرول
@@ -1784,6 +1784,7 @@ function computeGrid(actives){
      فمفيش صف بيتقطع ومفيش كارت بيتغطى بالشريط في أي ارتفاع */
   var fitFloor = 1; /* PREVIEW: مفيش تصغير للكارت — المسرح بيطول والصفحة بتعمل سكرول */
   for (var pass = 0; pass < 8; pass++){
+    if (mobile) break; /* PREVIEW: الموبايل مفيش تصغير — الكارت بمقاسه والمسرح بيطول */
     if (top + blockH + botPad <= fitH + 2) break;
     var capSum = 0;
     for (r = 0; r < rows; r++) capSum += rowCap[r];

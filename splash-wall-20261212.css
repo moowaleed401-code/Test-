@@ -8,11 +8,13 @@
 }
 .ks-wall.is-ready{ opacity:1 }
 .ks-wall-col{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; overflow:hidden }
-.ks-wall-strip{ display:flex; flex-direction:column; gap:12px; will-change:transform; animation:ksWallUp linear infinite }
+/* مفيش gap هنا: المسافة بين الصور margin على الصورة نفسها، عشان نصف الطول
+   (اللي اللوب بيلف عليه) يبقى بالظبط مجموعة صور كاملة — من غير أي وصلة بتقفز */
+.ks-wall-strip{ display:flex; flex-direction:column; will-change:transform; animation:ksWallUp linear infinite }
 .ks-wall-col.alt .ks-wall-strip{ animation-name:ksWallDown }
 .ks-wall-strip img{
   width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
-  border-radius:12px; background:#0d2a20;
+  border-radius:12px; background:#0d2a20; margin-bottom:12px;
 }
 @keyframes ksWallUp{ from{ transform:translate3d(0,0,0) } to{ transform:translate3d(0,-50%,0) } }
 @keyframes ksWallDown{ from{ transform:translate3d(0,-50%,0) } to{ transform:translate3d(0,0,0) } }

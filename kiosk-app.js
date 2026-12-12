@@ -1047,7 +1047,37 @@ window.closeImageMenu = closeImageMenu;
   }, { passive: true });
 })();
 
-function goHome() {
+/* ── تاريخ التنقل بين صفحات الموقع (الفروع/تابعنا) ──────────────────────
+   كل انتقال لصفحة جوه الموقع بيضيف خطوة في تاريخ المتصفح، فزرار الرجوع بيرجع
+   للرئيسية بدل ما يطلع من الموقع. الفتحة الأولى و«ابدأ» بيستبدلوا الخطوة الحالية
+   بدل ما يضيفوا واحدة، فالرجوع من الرئيسية مش بيرجع للسبلاش. */
+const NAV_STATE_KEY = 'anwarView';
+let navFromHistory = false;
+let navBackPending = false;
+function navViewNow() {
+  const st = history.state;
+  return (st && typeof st === 'object' && st[NAV_STATE_KEY]) || null;
+}
+function markNavView(name, mode) {
+  if (navFromHistory) return;
+  try {
+    const prev = (history.state && typeof history.state === 'object') ? history.state : {};
+    const st = Object.assign({}, prev, { [NAV_STATE_KEY]: name });
+    const url = name === 'home' ? (location.pathname + location.search) : ('#' + name);
+    if (mode === 'push') history.pushState(st, '', url);
+    else history.replaceState(st, '', url);
+  } catch (e) { /* تاريخ المتصفح مش متاح — الصفحة بتشتغل عادي */ }
+}
+/* الفتحة الأولى بتتعلّم كـ«رئيسية» عشان الرجوع من أي صفحة يلاقي خطوة قبلها */
+(function markBaseEntry() {
+  const st = history.state;
+  if (st && typeof st === 'object' && st[NAV_STATE_KEY]) return;
+  try {
+    history.replaceState(Object.assign({}, (st && typeof st === 'object') ? st : {}, { [NAV_STATE_KEY]: 'home' }), '');
+  } catch (e) {}
+})();
+
+function resetHomeView() {
   productReturnHome = false;
   if (sectionObserver) { sectionObserver.disconnect(); sectionObserver = null; }
   teardownOffersShowcase();
@@ -1059,6 +1089,20 @@ function goHome() {
   updateNavActive('home');
   window.scrollTo(0, 0);
   setTimeout(checkScrollIndicator, 200);
+}
+function goHome() {
+  /* الرجوع للرئيسية من صفحة جوه الموقع: خطوة واحدة لورا في التاريخ بدل خطوة
+     جديدة، فالرجوع بعدها مش بيطلع من الموقع. */
+  if (navFromHistory) { resetHomeView(); return; }
+  const cur = navViewNow();
+  if (cur && cur !== 'home') {
+    if (navBackPending) return;
+    navBackPending = true;
+    try { history.back(); return; }
+    catch (e) { navBackPending = false; }
+  }
+  resetHomeView();
+  if (cur !== 'home') markNavView('home', 'replace');
 }
 window.goHome = goHome;
 
@@ -1073,7 +1117,20 @@ window.goHome = goHome;
   const backHome = () => { if (onSubPage()) safeInvoke(goHome); };
   // أي رجوع للصفحة (bfcache أو استرجاع التاب بعد ما كان مفتوح على قسم) يبدأ من الرئيسية
   window.addEventListener('pageshow', () => backHome());
-  window.addEventListener('popstate', () => backHome());
+  window.addEventListener('popstate', () => {
+    navBackPending = false;
+    const v = navViewNow();
+    navFromHistory = true;
+    try {
+      if (v && v !== 'home' && SITE_PAGE_DEFAULTS[v] && sitePageAvailable(v)) safeInvoke(showSitePage, v);
+      else {
+        safeInvoke(resetHomeView);
+        /* الرئيسية من غير #الصفحة في العنوان، عشان إعادة التحميل تبقى على الرئيسية */
+        try { history.replaceState(Object.assign({}, (history.state && typeof history.state === 'object') ? history.state : {}, { [NAV_STATE_KEY]: 'home' }), '', location.pathname + location.search); } catch (e) {}
+      }
+    } finally { navFromHistory = false; }
+    backHome();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
     if (hiddenAt && Date.now() - hiddenAt > 60 * 1000) backHome();
@@ -2641,11 +2698,13 @@ function updateNavActive(name) {
 function hideSitePages() { SITE_PAGE_IDS.forEach(id => document.getElementById(id)?.classList.remove('active')); }
 function showSitePage(name) {
   if (!sitePageAvailable(name)) return;
-  goHome();
+  resetHomeView();
   document.getElementById('view-home').classList.remove('active');
   document.getElementById('view-' + name).classList.add('active');
   updateNavActive(name);
   window.scrollTo(0, 0);
+  /* خطوة تاريخ للصفحة، إلا لو إحنا أصلًا واقفين عليها (فتح من الهاش أو رجوع) */
+  if (navViewNow() !== name) markNavView(name, 'push');
 }
 (function initSitePages() {
   document.getElementById('siteNav')?.addEventListener('click', (e) => {
@@ -2901,8 +2960,8 @@ window.startKiosk = function () {
   document.getElementById('page-menu')?.removeAttribute('inert');
   /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا — إلا لو اللينك نفسه جاي على صفحة معينة
      (#branches / #social): بنفتح الصفحة اللي في الهاش بدل ما نرجّعه للرئيسية. */
-  safeInvoke(goHome);
   const hashPage = sitePageFromHash();
+  safeInvoke(resetHomeView);
   if (hashPage) safeInvoke(showSitePage, hashPage);
   const el = document.documentElement;
   const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;

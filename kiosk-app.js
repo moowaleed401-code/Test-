@@ -2622,6 +2622,12 @@ function renderSitePages() {
   });
 }
 let sitePageHashDone = false;
+/* الصفحة اللي اللينك بيطلبها في الهاش (#branches / #social) وموجودة فعلًا — أو null */
+function sitePageFromHash() {
+  const n = (location.hash || '').replace('#', '');
+  if (!n || !SITE_PAGE_DEFAULTS[n]) return null;
+  return sitePageAvailable(n) ? n : null;
+}
 function openSitePageFromHashOnce() {
   if (sitePageHashDone) return;
   const n = (location.hash || '').replace('#', '');
@@ -2893,8 +2899,11 @@ window.startKiosk = function () {
   window.AnwarI18n?.flushLanguage?.();
   overlay.classList.add('hidden');
   document.getElementById('page-menu')?.removeAttribute('inert');
-  /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا */
+  /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا — إلا لو اللينك نفسه جاي على صفحة معينة
+     (#branches / #social): بنفتح الصفحة اللي في الهاش بدل ما نرجّعه للرئيسية. */
   safeInvoke(goHome);
+  const hashPage = sitePageFromHash();
+  if (hashPage) safeInvoke(showSitePage, hashPage);
   const el = document.documentElement;
   const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
   if (reqFS) { try { const _p = reqFS.call(el); if (_p && typeof _p.catch === 'function') _p.catch(() => {}); } catch (e) {} }

@@ -2868,25 +2868,13 @@ function tickAttractClock() {
   tickAttractClock();
   if (attractClockTimer) clearInterval(attractClockTimer);
   attractClockTimer = setInterval(tickAttractClock, 20000);
-  let starting = false;
-  const start = () => {
-    if (starting || overlay.classList.contains('hidden')) return;
-    starting = true;
-    safeInvoke(window.startKiosk);
-    setTimeout(() => { starting = false; }, 800);
-  };
-  overlay.addEventListener('pointerdown', start, { passive: true });
-  overlay.addEventListener('touchstart', start, { passive: true });
 })();
 
 window.startKiosk = function () {
-  document.getElementById('kioskStartOverlay').classList.add('hidden');
-  /* اللمسة اللي قفلت شاشة البداية ميوصلش للي تحتها — كانت بتفتح قسم */
-  const swallow = (e) => { e.stopPropagation(); e.preventDefault(); };
-  ['pointerup', 'click', 'touchend'].forEach(ev => document.addEventListener(ev, swallow, { capture: true, once: true }));
-  setTimeout(() => {
-    ['pointerup', 'click', 'touchend'].forEach(ev => document.removeEventListener(ev, swallow, true));
-  }, 700);
+  const overlay = document.getElementById('kioskStartOverlay');
+  if (!overlay || overlay.classList.contains('hidden')) return;
+  overlay.classList.add('hidden');
+  document.getElementById('page-menu')?.removeAttribute('inert');
   /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا */
   safeInvoke(goHome);
   const el = document.documentElement;

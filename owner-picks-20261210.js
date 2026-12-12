@@ -1,34 +1,9 @@
 /* ══════════════════════════════════════════════════════════════
    owner-picks-20261210.js
-   سلوك الحاجتين المعتمدين من معاينة V2: شريط تقدّم شاشة البداية،
-   وعدّاد نتايج البحث. بيضيف عناصر على الموقع زي ما هو، من غير
-   ما يعدّل أي ملف تاني.
+   عدّاد نتايج البحث وحركة كروت الأصناف.
    ══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  /* ─── ١) شاشة البداية: شريط تقدّم متزامن مع تبديل الشرائح ─── */
-  (function attractProgress() {
-    var overlay = document.getElementById('kioskStartOverlay');
-    var slides = document.getElementById('ksSlides');
-    if (!overlay || !slides) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'ks-progress';
-    var bar = document.createElement('i');
-    wrap.appendChild(bar);
-    overlay.appendChild(wrap);
-    function restart() {
-      if (reduce && reduce.matches) return;
-      bar.style.animation = 'none';
-      void bar.offsetWidth;
-      bar.style.animation = '';
-    }
-    restart();
-    new MutationObserver(restart).observe(slides, { subtree: true, attributes: true, attributeFilter: ['class'] });
-  })();
-
-  /* ─── ٢) عدّاد نتايج البحث ─── */
   (function searchCount() {
     var res = document.getElementById('homeSearchResults');
     var input = document.getElementById('homeSearchInput');

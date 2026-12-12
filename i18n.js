@@ -45,6 +45,7 @@
     /* splash + hero */
     'ابدأ': 'Start',
     'المس الشاشة وابدأ تصفح المنيو': 'Tap the screen to start browsing the menu',
+    'اضغط على زر «ابدأ» لتصفّح القائمة': 'Press Start to browse the menu',
     'الطعم الأصيل بنكهة لبنانية': 'The authentic taste, Lebanese style',
     'الطعم الأصيل بنكهة لبنانية لا تُقاوم': 'The authentic Lebanese taste you cannot resist',
     'مخبز لبناني يقدم الخبز الطازج والكيك والحلويات': 'A Lebanese bakery serving fresh bread, cakes and sweets',

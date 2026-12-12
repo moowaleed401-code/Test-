@@ -155,6 +155,11 @@ body, button{font-family: var(--ds-font-body);}
 html[lang="ar"] .site-header .sh-nav{font-family: "El Messiri", Cairo, sans-serif !important; letter-spacing: normal !important;}
 html[lang="ar"] .site-header .sh-nav,html[lang="ar"] .sh-nav{direction:rtl} /* PREVIEW: ترتيب الناف بار من اليمين للشمال في العربي — أول لينك يبقى جنب اللوجو */
 
+/* PREVIEW: احترام تقليل الحركة — أي حركة/انتقال بيتوقف لما المستخدم يطلب reduce */
+@media (prefers-reduced-motion: reduce){
+  .book,.book *,.panel,.panel *,.shadow,.gcap,.site-header *{transition-duration:0s!important;animation-duration:0s!important}
+}
+
 html[lang="ar"] .site-header .sh-nav a{font-weight: 600;}
 .lang-toggle[lang="ar"]{font-family: inherit; font-size: 15px; padding: 0px 11px;}
 html[lang="en"] body{direction: ltr;}
@@ -2455,7 +2460,7 @@ KINDS.forEach(function(c){
 (function(){
   var pre = function(){
     for (var i = 0; i < BOOKS.length; i++){
-      [BOOKS[i].cover, BOOKS[i].coverEn].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); });
+      [(_isEn() ? BOOKS[i].coverEn : BOOKS[i].cover)].forEach(function(u){ if (!u) return; var im = new Image(); im.decoding = "async"; im.src = img(u, 900); }); /* PREVIEW: بنحمّل أغلفة اللغة الحالية بس بدل الاتنين */
     }
   };
   if (window.requestIdleCallback) requestIdleCallback(pre, {timeout: 2500}); else setTimeout(pre, 1200);

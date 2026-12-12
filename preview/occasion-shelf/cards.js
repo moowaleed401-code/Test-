@@ -8,7 +8,7 @@ const root=document.documentElement, N=BOOKS.length, thumb=p=>'../../'+p;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let lang=new URL(location.href).searchParams.get('lang')==='en'?'en':'ar';
-let opening=false, focusBefore=null, sheetState=null, pageState=null, raf=0;
+let opening=false, openedAt=0, focusBefore=null, sheetState=null, pageState=null, raf=0;
 const stats=window.bookTimings={open:[]};
 function elem(tag,c,text){const n=document.createElement(tag);if(c)n.className=c;if(text!=null)n.textContent=text;return n;}
 function face(cls,tag){return elem(tag||'span','face '+cls);}
@@ -22,6 +22,7 @@ const cards=BOOKS.map((b,i)=>{
  card.append(stage,title,kicker,cta); grid.append(card);
  const r={card,stage,book,cover,label,shadow,title,kicker,cta,i};
  stage.addEventListener('click',()=>openBook(r.i));
+ stage.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openBook(r.i);}});
  return r;
 });
 function measure(){
@@ -69,7 +70,7 @@ function openBook(i){if(opening)return;opening=true;focusBefore=document.activeE
  buildPage(BOOKS[i][lang]);
  story.style.clipPath='inset(50% 50% 50% 50%)';
  sheet.classList.add('ready'); sheet.querySelector('.sheetContent').scrollTop=0;
- dialog.showModal(); document.body.style.overflow='hidden';
+ dialog.showModal(); openedAt=performance.now(); sheet.tabIndex=-1; sheet.focus({preventScroll:true}); document.body.style.overflow='hidden';
  const rec={start:performance.now(),frames:[]}; stats.open.push(rec);
  if(reduced.matches){sheet.style.clipPath='none';sheet.style.transform='none';story.style.clipPath='none';$('close').focus({preventScroll:true});rec.end=performance.now();opening=false;return;}
  const from={t:rect.y,r:innerWidth-rect.right,b:innerHeight-rect.bottom,l:rect.x};
@@ -88,7 +89,7 @@ function tick(now){raf=0;const rec=stats.open.at(-1);if(rec&&!rec.end&&lastFrame
  const more=animateSheet(now);if(more)kick();else lastFrame=0;}
 let lastFrame=0;
 function closeBook(){if(dialog.open)dialog.close();}
-$('close').addEventListener('click',closeBook);
+$('close').addEventListener('click',()=>{if(performance.now()-openedAt<320)return;closeBook();});
 dialog.addEventListener('close',()=>{document.body.style.overflow='';sheetState=null;pageState=null;opening=false;sheet.style.cssText='';story.style.clipPath='none';sheet.classList.remove('ready');if(focusBefore&&focusBefore.isConnected)focusBefore.focus({preventScroll:true});});
 let lastLang=-Infinity;
 $('lang').addEventListener('click',()=>{const t=performance.now();if(t-lastLang<400)return;lastLang=t;lang=lang==='en'?'ar':'en';locale();

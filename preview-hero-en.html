@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero artwork — English variant (preview)</title>
+<style>
+  :root{--green:#0d3b2b;--ink:#12241d;--gold:#e9c463;--cream:#f5ebd6}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f2ec;color:var(--ink);font:16px/1.6 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{padding:28px 22px 6px;max-width:1500px;margin:0 auto}
+  h1{font:600 24px/1.25 Georgia,"Times New Roman",serif;margin:0 0 6px}
+  p.note{margin:0;color:#5b6b62;max-width:90ch}
+  section{max-width:1500px;margin:26px auto 0;padding:0 22px}
+  h2{font:600 15px/1.4 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b6b62;margin:0 0 10px}
+  figure{margin:0 0 22px}
+  figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 26px rgba(13,59,43,.13)}
+  figcaption{font-size:13.5px;color:#6b7a72;margin-top:7px}
+  .pair{display:grid;gap:18px}
+  @media(min-width:900px){.pair{grid-template-columns:1fr 1fr}}
+  .tag{display:inline-block;font:600 11.5px/1 Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-bottom:8px}
+  .tag.now{background:#e6e2d8;color:#4b5a52}
+  .tag.new{background:var(--green);color:var(--cream)}
+  footer{max-width:1500px;margin:8px auto 40px;padding:0 22px;color:#6b7a72;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Home hero — English variant, side by side</h1>
+  <p class="note">Preview only. The live page still uses the Arabic artwork. Same composition, same photography, same green panel and gold arc; the Arabic lockup is replaced with an English one so English mode stops mixing Arabic art with English copy.</p>
+</header>
+
+<section>
+  <h2>Wide (1450 px, the desktop hero)</h2>
+  <div class="pair">
+    <figure>
+      <span class="tag now">Current — live</span>
+      <img src="img/hero/state-1-owner.webp" alt="Current hero, Arabic lockup">
+      <figcaption>The Arabic lockup as it ships today.</figcaption>
+    </figure>
+    <figure>
+      <span class="tag new">Proposed — English</span>
+      <img src="img/hero/preview-hero-en-1450.webp" alt="Proposed English hero">
+      <figcaption>Badge, arc and “Bakery &amp; Sweets” kept; the two Arabic lines become “Lebanese Bakery” and the name in the same serif.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Phone (780 px)</h2>
+  <div class="pair">
+    <figure>
+      <span class="tag now">Current — live</span>
+      <img src="img/hero/state-1-owner-780.webp" alt="Current phone hero">
+    </figure>
+    <figure>
+      <span class="tag new">Proposed — English</span>
+      <img src="img/hero/preview-hero-en-780.webp" alt="Proposed English phone hero">
+    </figure>
+  </div>
+</section>
+
+<footer>Nothing here is wired into the site. Tell me if the wording or the type weight should change and I will rebuild it.</footer>
+</body>
+</html>

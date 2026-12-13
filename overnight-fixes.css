@@ -848,3 +848,19 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @media (min-width:1280px){
   #pgSocial .pg-wrap{max-width:calc(min(86vw, 1600px) + 56px)}
 }
+
+/* ── تابعنا على الديسكت الواسع: الكارت نفسه يكبر، طول وعرض والمحتوى اللي جواه ──
+   الأساس ١٦px بالظبط عند ١١٨٠ (كارت ٣٢٢×٢٧٥ زي ما هو)، وبعد كده كل قياس جوه
+   الكارت مكتوب بـ em على سطر واحد، فالأيقونة والاسم والمعرّف والزر بيكبروا مع
+   الكارت بنفس نسبته بدل ما يبقى عريض ومفلطح. السقف ١٦٠٠ زي الصف. (١٣ ديسمبر) ── */
+@media (min-width:1280px){
+  #pgSocial .pg-sc{font-size:calc((min(86vw, 1600px) - 52px)/60.375)}
+  #pgSocial .pg-sc{padding:2.25em 1.3275em 1.625em;border-radius:1.25em}
+  #pgSocial .pg-sc::after{inset:.5625em;border-radius:.75em}
+  #pgSocial .pg-si{width:4em;height:4em}
+  #pgSocial .pg-si svg{width:1.875em;height:1.875em}
+  #pgSocial .pg-sc h3{font:700 1.6875em/1.5 'Aref Ruqaa','Cairo',serif;margin:.7407em 0 .1852em}
+  #pgSocial .pg-sc .pg-hd{font:600 .8125em/1.5 var(--ds-font-body);margin:0 0 1.5385em!important}
+  #pgSocial .pg-sc a.ds-btn,#pgSocial .pg-sc .ds-btn.is-pending{
+    height:3em;padding:0 1.8571em!important;font:700 .875em/1 var(--ds-font-body)!important}
+}

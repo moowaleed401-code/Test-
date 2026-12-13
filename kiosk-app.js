@@ -2757,14 +2757,36 @@ let sitePageHashDone = false;
    تبقى جاهزة، بدل ما الرئيسية تبان ثانية وتتقلا بعدين. */
 let pendingHashView = null;
 let pendingHashTimer = 0;
+/* الستارة ما تتشالش غير لما الصفحة اللي في اللينك تكون مرسومة فعلًا: بانر + كروت.
+   قبل كده كانت بتتشال والview لسه فاضي، فتطلع شاشة بيضا لحظة على الموبايل. (١٣ ديسمبر) */
+function revealWhenPainted(overlay, name) {
+  if (!overlay) return;
+  let n = 0;
+  const done = () => {
+    overlay.classList.add('hidden');
+    document.getElementById('page-menu')?.removeAttribute('inert');
+  };
+  const view = name ? document.getElementById('view-' + name) : null;
+  const painted = () => {
+    if (!view) return true;
+    const hero = view.querySelector('.pg-hero');
+    const heroH = hero ? hero.getBoundingClientRect().height : 0;
+    const kids = view.querySelectorAll('.pg-sc, .pg-gal, .pg-brow, .pg-grid').length;
+    return heroH > 20 && kids > 0;
+  };
+  const tick = () => {
+    if (painted() || n++ > 60) { done(); return; }   // 60 * 50ms = 3s كحد أقصى
+    setTimeout(tick, 50);
+  };
+  tick();
+}
 function revealAfterPendingView(name) {
   if (pendingHashView !== name) return;
   pendingHashView = null;
   if (pendingHashTimer) { clearTimeout(pendingHashTimer); pendingHashTimer = 0; }
   const ov = document.getElementById('kioskStartOverlay');
-  if (ov) ov.classList.add('hidden');
-  const menu = document.getElementById('page-menu');
-  if (menu) menu.removeAttribute('inert');
+  if (ov) revealWhenPainted(ov, name);
+  else document.getElementById('page-menu')?.removeAttribute('inert');
 }
 /* الصفحة اللي اللينك بيطلبها في الهاش (#branches / #social) وموجودة فعلًا — أو null */
 function sitePageFromHash() {
@@ -3128,8 +3150,8 @@ window.startKiosk = function () {
     if (reqFS) { try { const _p = reqFS.call(elp); if (_p && typeof _p.catch === 'function') _p.catch(() => {}); } catch (e) {} }
     return;
   }
-  overlay.classList.add('hidden');
-  document.getElementById('page-menu')?.removeAttribute('inert');
+  if (hashViewOpen) revealWhenPainted(overlay, wantPage);
+  else { overlay.classList.add('hidden'); document.getElementById('page-menu')?.removeAttribute('inert'); }
   /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا — إلا لو اللينك نفسه جاي على صفحة معينة
      (#branches / #social): بنفتح الصفحة اللي في الهاش بدل ما نرجّعه للرئيسية. */
   const hashPage = sitePageFromHash();

@@ -2952,6 +2952,31 @@ if (!liveState.lastGoodAt) {
   /* وشرائح الأصناف كمان بتاخد مكانها فاضي من الأول، مش لما الداتا توصل (١٣ ديسمبر) */
   try { renderHomeChips(); } catch (e) {}
 }
+/* ── لو المنيو ما وصلش والتطبيق شغال: محاولات إعادة بفواصل، وبعدها حالة «اضغط للمحاولة» ──
+   الهيكل العظمي اللي في HTML بيفضل مكانه، فالشاشة عمرها ما تبقى فاضية. (١٣ ديسمبر) */
+(function menuRescue() {
+  const gridEl = () => document.getElementById('homeGrid');
+  const paintRetry = () => {
+    const g = gridEl(); if (!g || g.querySelector('.hg-retry')) return;
+    g.innerHTML = '<div class="hg-retry"><p>' + L2('The menu could not load.', 'تعذر تحميل المنيو.') + '</p>'
+      + '<button type="button" class="hg-retry-btn">' + L2('Tap to retry', 'اضغط للمحاولة') + '</button></div>';
+    const b = g.querySelector('.hg-retry-btn');
+    if (b) b.addEventListener('click', () => { tries = 0; setTimeout(attempt, 200); });
+  };
+  let tries = 0;
+  const delays = [2000, 5000, 10000];
+  async function attempt() {
+    if (liveState.lastGoodAt) return;
+    if (tries >= delays.length) { paintRetry(); return; }
+    const wait = delays[tries++];
+    setTimeout(async () => {
+      if (liveState.lastGoodAt) return;
+      try { await fetchMenuData(); } catch (e) {}
+      attempt();
+    }, wait);
+  }
+  setTimeout(attempt, 1500);
+})();
 // If the first Firestore fetch already finished before this module registered its callback (fast cache / fast network),
 // nothing would be drawn until the next 2-minute poll — draw now.
 if (liveState.lastGoodAt) renderAll();

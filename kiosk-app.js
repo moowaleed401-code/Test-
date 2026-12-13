@@ -2319,8 +2319,16 @@ function loadPagesSnapshot() {
     fetch('./pages.json', { cache: 'no-cache' })
       .then(function (r) { return (r && r.ok) ? r.json() : null; })
       .then(function (d) {
-        if (!d || !pagesHaveContent(d) || loadPagesSnapshot()) return;
-        savePagesSnapshot(d);
+        /* الملف بقى { asOf, pages }: النسخة الثابتة بتُستخدم وهي طازة بس،
+           ولو عدّت المدة (زي كاش المنيو) بنسيبها ونستنى البيانات الحيّة —
+           عشان نسخة قديمة ما تفضلش هي اللي بتظهر لو فايرستور ما وصلش. */
+        const seed = (d && d.pages) ? d.pages : d;
+        if (d && d.pages) {
+          const asOf = Date.parse(d.asOf || '');
+          if (!asOf || (Date.now() - asOf) > __PAGES_CACHE_MAX_AGE) return;
+        }
+        if (!seed || !pagesHaveContent(seed) || loadPagesSnapshot()) return;
+        savePagesSnapshot(seed);
         safeInvoke(renderSitePages);
         safeInvoke(openSitePageFromHashOnce);
       })

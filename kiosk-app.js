@@ -2311,6 +2311,22 @@ function loadPagesSnapshot() {
   } catch (e) { __pagesCacheParsed = null; }
   return __pagesCacheParsed;
 }
+/* نسخة ثابتة من محتوى الصفحات (زي menu.json للمنيو): بتتقرا في أول ثانية عشان
+   لينك #social / #branches يفتح فورًا، وفايرستور بيستبدلها أول ما يوصل. */
+(function seedPagesFromStatic(){
+  if (loadPagesSnapshot()) return;
+  try {
+    fetch('./pages.json', { cache: 'no-cache' })
+      .then(function (r) { return (r && r.ok) ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !pagesHaveContent(d) || loadPagesSnapshot()) return;
+        savePagesSnapshot(d);
+        safeInvoke(renderSitePages);
+        safeInvoke(openSitePageFromHashOnce);
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
 /* بيانات صفحات الموقع: الحيّة لو وصلت، وإلا آخر نسخة محفوظة */
 function sitePagesCfg() {
   const live = (liveState.heroSettings && liveState.heroSettings.pages) || {};
@@ -3276,6 +3292,7 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
   const h = (location.hash || '').replace('#', '');
   if (h !== 'branches' && h !== 'catering' && h !== 'social') return;
   const go = () => { try { if (typeof window.startKiosk === 'function') window.startKiosk(); } catch (e) {} };
-  if (document.readyState === 'complete') setTimeout(go, 0);
-  else window.addEventListener('load', () => setTimeout(go, 0));
+  /* مش بنستنى load: ده بيستنى صور الهيرو، واللينك بيتأخر ثانية زيادة على الفاضي */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(go, 0));
+  else setTimeout(go, 0);
 })();

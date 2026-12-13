@@ -150,7 +150,7 @@ function catImgAttrs(cat) {
   if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
   /* صورة واحدة عادية بـsrc مباشر وبدون srcset: التابلت القديم في المحل كان بيسيب
      الكروت فاضية مع الـsrcset/التحميل المتأخر، والـ١٨٢ كيلو مش مستاهلة. */
-  return ` src="img/cat/${slug}-500x375.webp"`;
+  return ` src="img/cat/${slug}-500x375.webp" width="500" height="375"`;
 }
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {

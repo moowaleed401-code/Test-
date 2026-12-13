@@ -3269,3 +3269,13 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
   document.addEventListener('visibilitychange', onScroll);
   setInterval(function () { if (!band || !band.isConnected) pick(); upd(); }, 700);
 })();
+
+/* لينك جاي على صفحة معينة (#branches / #catering / #social): من غير ما نطلب من الزائر
+   يدوس «ابدأ» تاني. شاشة البداية تفضل لحد ما الصفحة تبقى جاهزة، وبعدها تتشال عليها. */
+(function autoStartFromHash() {
+  const h = (location.hash || '').replace('#', '');
+  if (h !== 'branches' && h !== 'catering' && h !== 'social') return;
+  const go = () => { try { if (typeof window.startKiosk === 'function') window.startKiosk(); } catch (e) {} };
+  if (document.readyState === 'complete') setTimeout(go, 0);
+  else window.addEventListener('load', () => setTimeout(go, 0));
+})();

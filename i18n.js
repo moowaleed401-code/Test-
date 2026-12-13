@@ -44,6 +44,9 @@
 
     /* splash + hero */
     'ابدأ': 'Start',
+    'ثبّت التطبيق': 'Install the app',
+    'ثبّت التطبيق على جهازك': 'Install the app on your device',
+    'اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة الرئيسية».': 'Tap Share in Safari, then Add to Home Screen.',
     'المس الشاشة وابدأ تصفح المنيو': 'Tap the screen to start browsing the menu',
     'اضغط على زر «ابدأ» لتصفّح القائمة': 'Press Start to browse the menu',
     'الطعم الأصيل بنكهة لبنانية': 'The authentic taste, Lebanese style',

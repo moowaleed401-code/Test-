@@ -21,8 +21,12 @@
         if (!c.classList.contains('search-hide') && c.getBoundingClientRect().height > 10) cats++;
       });
       var total = products + cats;
-      var label = total === 0 ? 'مفيش نتائج لـ «' + q + '»'
-        : (total === 1 ? 'نتيجة واحدة' : total + ' نتيجة') + ' لـ «' + q + '»';
+      var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+      var label = isEn
+        ? (total === 0 ? 'No results for «' + q + '»'
+          : (total === 1 ? '1 result for «' + q + '»' : total + ' results for «' + q + '»'))
+        : (total === 0 ? 'مفيش نتائج لـ «' + q + '»'
+          : (total === 1 ? 'نتيجة واحدة' : total + ' نتيجة') + ' لـ «' + q + '»');
       box.innerHTML = '<b>' + label + '</b>';
       box.classList.add('is-on');
     }

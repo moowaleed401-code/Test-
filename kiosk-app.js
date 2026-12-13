@@ -2200,7 +2200,7 @@ function runHomeSearch() {
     if (items.length < 4) {
       const near = arNearItems(q, 6).filter(x => !items.some(it => it.id === x.p.id));
       if (near.length) {
-        res.appendChild(nearHead('أقرب حاجة كمان'));
+        res.appendChild(nearHead(L2('More close matches', 'أقرب حاجة كمان')));
         const w2 = document.createElement('div');
         w2.className = 'products-grid home-search-grid';
         fillProductsGrid(w2, near.map(x => x.p), 4);
@@ -2210,7 +2210,7 @@ function runHomeSearch() {
   } else {
     const near = arNearItems(q, 8);
     if (near.length) {
-      res.appendChild(nearHead('ملقيناش «' + raw.trim() + '» بالظبط — دي أقرب حاجة'));
+      res.appendChild(nearHead(L2('Nothing exact for «' + raw.trim() + '» — here is the closest', 'ملقيناش «' + raw.trim() + '» بالظبط — دي أقرب حاجة')));
       res.appendChild(renderSuggestChips(near.slice(0, 4).map(x => nameFor(x.p)).filter(Boolean), pick));
       const wrap = document.createElement('div');
       wrap.className = 'products-grid home-search-grid';
@@ -2219,7 +2219,7 @@ function runHomeSearch() {
     } else if (!catHits) {
       const empty = document.createElement('div');
       empty.className = 'home-search-empty';
-      empty.innerHTML = '<div class="hse-ic">🔎</div><div class="hse-t">ما لقينا أي صنف بهذا الاسم</div><div class="hse-s">جرّب كلمة ثانية أو امسح البحث لعرض كل الأقسام</div>';
+      empty.innerHTML = '<div class="hse-ic">🔎</div><div class="hse-t">' + L2('No dish with that name', 'ما لقينا أي صنف بهذا الاسم') + '</div><div class="hse-s">' + L2('Try another word, or clear the search to see all categories', 'جرّب كلمة ثانية أو امسح البحث لعرض كل الأقسام') + '</div>';
       res.appendChild(empty);
       const cats = (liveState.categories || []).map(c => c.name).filter(Boolean).slice(0, 4);
       if (cats.length) res.appendChild(renderSuggestChips(cats, pick));
@@ -2955,9 +2955,14 @@ if (!liveState.lastGoodAt) {
   if (hg && !hg.children.length) showGridSkeleton(hg, 8, { children: true });
   /* وشرائح الأصناف كمان بتاخد مكانها فاضي من الأول، مش لما الداتا توصل (١٣ ديسمبر) */
   try { renderHomeChips(); } catch (e) {}
+  /* والدرج كمان: بنود التنقل الثابتة بتترسم قبل الداتا، عشان أول تحميل بطيء
+     ما يسيبش قايمة فاضية جوه الدرج (١٤ ديسمبر) */
+  try { renderNavDrawer(); } catch (e) {}
 }
 /* ── لو المنيو ما وصلش والتطبيق شغال: محاولات إعادة بفواصل، وبعدها حالة «اضغط للمحاولة» ──
-   الهيكل العظمي اللي في HTML بيفضل مكانه، فالشاشة عمرها ما تبقى فاضية. (١٣ ديسمبر) */
+   الهيكل العظمي اللي في HTML بيفضل مكانه، فالشاشة عمرها ما تبقى فاضية. (١٣ ديسمبر)
+   ومهلة على كل محاولة + مهلة نهائية: لو الطلب نفسه علّق وما رجّعش نجاح ولا فشل،
+   الحالة الهادية بتظهر برضه بدل هيكل عظمي بيفضل واقف على طول. (١٤ ديسمبر) */
 (function menuRescue() {
   const gridEl = () => document.getElementById('homeGrid');
   const paintRetry = () => {
@@ -2970,17 +2975,24 @@ if (!liveState.lastGoodAt) {
   };
   let tries = 0;
   const delays = [2000, 5000, 10000];
+  /* طلب بيعلّق (ما بيرفضش) كان بيوقف سلسلة المحاولات كلها. المهلة دي بتخليها تكمل. */
+  const settleOr = (p, ms) => Promise.race([
+    Promise.resolve(p).then(() => true, () => true),
+    new Promise(r => setTimeout(() => r(false), ms))
+  ]);
   async function attempt() {
     if (liveState.lastGoodAt) return;
     if (tries >= delays.length) { paintRetry(); return; }
     const wait = delays[tries++];
     setTimeout(async () => {
       if (liveState.lastGoodAt) return;
-      try { await fetchMenuData(); } catch (e) {}
+      try { await settleOr(fetchMenuData(), 8000); } catch (e) {}
       attempt();
     }, wait);
   }
   setTimeout(attempt, 1500);
+  /* شبكة أمان نهائية: ١٤ ثانية من غير داتا = الحالة الهادية، حتى لو الطلب لسه معلّق */
+  setTimeout(() => { if (!liveState.lastGoodAt) paintRetry(); }, 14000);
 })();
 // If the first Firestore fetch already finished before this module registered its callback (fast cache / fast network),
 // nothing would be drawn until the next 2-minute poll — draw now.

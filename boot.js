@@ -46,10 +46,10 @@
      بنحوّله لحالة هادية «تعذر تحميل المنيو — اضغط للمحاولة». (١٣ ديسمبر) */
   (function menuFallbackWatch() {
     var EN = function () { try { return document.documentElement.lang === 'en'; } catch (e) { return false; } };
-    setTimeout(function () {
-      if (typeof window.startKiosk === 'function') return;      // التطبيق شغال، مش حالتنا
+    function paint() {
       var g = document.getElementById('homeGrid');
       if (!g || g.querySelector('.hg-retry')) return;
+      if (g.querySelector('.hg-card, .cat-card')) return;       // المنيو وصل خلاص
       /* شاشة البداية بتتشال كمان، وإلا الحالة الهادية تبقى مستخبية تحتها ومحدش يقدر يلمسها */
       var ov = document.getElementById('kioskStartOverlay');
       if (ov) ov.classList.add('hidden');
@@ -61,7 +61,18 @@
       try { g.scrollIntoView({ block: 'center' }); } catch (e) {}
       var b = g.querySelector('.hg-retry-btn');
       if (b) b.addEventListener('click', function () { location.reload(); });
+    }
+    /* ٨ ثواني: التطبيق نفسه ما اشتغلش خالص (سكربت المنيو ما وصلش أو الموديول اتكسر). */
+    setTimeout(function () {
+      if (typeof window.startKiosk === 'function') return;      // التطبيق شغال، مش حالتنا
+      paint();
     }, 8000);
+    /* ١٤ ثانية: التطبيق شغال بس بيانات المنيو لسه ما وصلتش — بما فيها الطلب اللي بيعلّق
+       من غير ما يرفض، فحلقة المحاولات جوه التطبيق ما بتوصلش لحالة الفشل. (١٤ ديسمبر) */
+    setTimeout(function () {
+      if (typeof window.startKiosk !== 'function') return;      // الحالة الأولى اتعاملت فوق
+      paint();
+    }, 14000);
   })();
 
   window.KIOSK_VIEWPORT = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';

@@ -431,6 +431,13 @@ a{color:inherit}
   .pg-hero .hero-media{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:200px;margin:0;-webkit-mask-image:none;mask-image:none}
   .pg-hero .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center}
 }
+/* ديسكتوب/تابلت بالطول: الهيرو بنفس نسبة هيرو الرئيسية (1925/817) والصورة الطولية
+   تملأ الشريط كله من غير قص — نفس الشكل اللي على الموبايل بمقاس الرئيسية */
+@media (min-width:761px) and (orientation:portrait){
+  .pg-hero{height:auto;aspect-ratio:1925/817;min-height:0;max-height:none}
+  .pg-hero .hero-media{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;margin:0;-webkit-mask-image:none;mask-image:none}
+  .pg-hero .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+}
 .pg-hero .pg-copy{display:none}
 
 /* hero */
@@ -914,7 +921,7 @@ html.tallstack body.focus.stackview .fnav{position:absolute}
 <section class="pg-hero has-img" id="pgHero" aria-label="المناسبات">
   <div class="inner-back-btn" data-act="goHome" role="button" tabindex="0" aria-label="رجوع">→</div>
   <div class="hero-media"><picture>
-    <source media="(min-width:761px)" srcset="img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp">
+    <source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/anwar-hero-occasions-wide-2400-8ebc4cca.webp">
     <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="المناسبات" decoding="async">
   </picture></div>
 </section>

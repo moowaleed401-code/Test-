@@ -2739,6 +2739,9 @@ function renderSitePages() {
     const p = sitePageCfg(name);
     if (el) {
       if (ok && pageHasContent(name, p)) { el.innerHTML = map[name][1](p); safeInvoke(applyBwide, el); } /* PREVIEW: صور عريضة اتلقت قبل المستمع */
+      /* «تابعنا» بتترسم من الإعدادات الافتراضية اللي في الكود (بانر + كروت السوشيال) قبل الداتا،
+         عشان الصفحة تبقى مليانة من أول فريم بدل ما تبان فاضية أو سكلتون (١٣ ديسمبر) */
+      else if (!known && name === 'social') { el.innerHTML = map[name][1](sitePageCfg(name)); safeInvoke(applyBwide, el); }
       else if (!known) showGridSkeleton(el, 3, { children: true }); // حالة تحميل بدل صفحة فاضية
       else el.innerHTML = '';
     }

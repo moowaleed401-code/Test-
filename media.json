@@ -1,0 +1,50 @@
+{
+  "folder": "anwar-lebanon/library",
+  "images": [
+    {
+      "publicId": "anwar-lebanon/library/social-page-1440",
+      "name": "soc-1440-a0426956",
+      "url": "https://res.cloudinary.com/equ8tj7v/image/upload/v1797176775/anwar-lebanon/library/social-page-1440.jpg",
+      "width": 1200,
+      "height": 1279,
+      "bytes": 139173,
+      "format": "jpg",
+      "createdAt": "2026-12-13T15:46:15Z",
+      "note": "تابعنا على ديسكتوب 1440×900"
+    },
+    {
+      "publicId": "anwar-lebanon/library/social-page-1180",
+      "name": "soc-1180-8eb87324",
+      "url": "https://res.cloudinary.com/equ8tj7v/image/upload/v1797176774/anwar-lebanon/library/social-page-1180.jpg",
+      "width": 1200,
+      "height": 1453,
+      "bytes": 164530,
+      "format": "jpg",
+      "createdAt": "2026-12-13T15:46:14Z",
+      "note": "تابعنا على تابلت بالعرض 1180×820"
+    },
+    {
+      "publicId": "anwar-lebanon/library/social-page-820",
+      "name": "soc-820-14432c75",
+      "url": "https://res.cloudinary.com/equ8tj7v/image/upload/v1797176773/anwar-lebanon/library/social-page-820.jpg",
+      "width": 1200,
+      "height": 1771,
+      "bytes": 213730,
+      "format": "jpg",
+      "createdAt": "2026-12-13T15:46:13Z",
+      "note": "تابعنا على تابلت بالطول 820×1180"
+    },
+    {
+      "publicId": "anwar-lebanon/library/social-page-390",
+      "name": "soc-390-be4df5a6",
+      "url": "https://res.cloudinary.com/equ8tj7v/image/upload/v1797176752/anwar-lebanon/library/social-page-390.jpg",
+      "width": 780,
+      "height": 2376,
+      "bytes": 215301,
+      "format": "jpg",
+      "createdAt": "2026-12-13T15:45:52Z",
+      "note": "تابعنا على موبايل 390×844"
+    }
+  ],
+  "updatedAt": "2026-12-13T15:46:15.473Z"
+}

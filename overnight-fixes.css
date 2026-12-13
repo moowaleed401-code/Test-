@@ -828,3 +828,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* الجملتين في سطر واحد على الشاشات العريضة كان بينهم مسافة قدّ كلمة تقريبًا، فكانوا بيتلزقوا
    في بعض. المسافة بقت واضحة زي فاصل بين جملتين (Moo, Dec 13). */
 #homePromoBand .hpb-line > span + span{margin-inline-start:.85em}
+
+/* ═══ مساحة تنفّس في آخر البانل الداخلي (١٣ ديسمبر) ═══
+   آخر عنصر كان بيلزق في حرف البانل بالظبط، فكان شكله مقصوص. */
+#page-menu #view-home.active{padding-bottom:14px!important}

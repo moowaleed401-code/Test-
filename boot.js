@@ -48,6 +48,15 @@
     var EN = function () { try { return document.documentElement.lang === 'en'; } catch (e) { return false; } };
     function paint() {
       var g = document.getElementById('homeGrid');
+      /* لو اللينك جاي على صفحة، الرئيسية مخفية بالكود من أول فريم — لازم نشيل العلامة
+         وإلا حالة «تعذر تحميل المنيو» تترسم في صفحة مخفية ومحدش يشوفها */
+      var de = document.documentElement;
+      if (de.classList.contains('hash-page')) {
+        var target = de.getAttribute('data-hash-page');
+        de.classList.remove('hash-page');
+        if (target) de.classList.remove('hash-' + target);
+        de.removeAttribute('data-hash-page');
+      }
       if (!g || g.querySelector('.hg-retry')) return;
       if (g.querySelector('.hg-card, .cat-card')) return;       // المنيو وصل خلاص
       /* شاشة البداية بتتشال كمان، وإلا الحالة الهادية تبقى مستخبية تحتها ومحدش يقدر يلمسها */

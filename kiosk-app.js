@@ -1128,6 +1128,7 @@ function resetHomeView() {
   setTimeout(checkScrollIndicator, 200);
 }
 function goHome() {
+  syncHashGuard('home');
   /* الرجوع للرئيسية: نرجع كل خطوات الموقع اللي اتفتحت فوق الرئيسية مرة واحدة،
      فمش بنطلع من الموقع ولا بنقعد نضيف خطوات جديدة. */
   if (navFromHistory) { resetHomeView(); return; }
@@ -2808,6 +2809,16 @@ function openSitePageFromHashOnce() {
   showSitePage(n, !ok);
   revealAfterPendingView(n);
 }
+/* العلامة اللي خفت الرئيسية قبل أول فريم بتتشال أول ما التطبيق يمشي لصفحة تانية */
+function syncHashGuard(name) {
+  const d = document.documentElement;
+  if (!d.classList.contains('hash-page')) return;
+  const target = d.getAttribute('data-hash-page');
+  if (name === target) return;
+  d.classList.remove('hash-page');
+  if (target) d.classList.remove('hash-' + target);
+  d.removeAttribute('data-hash-page');
+}
 function updateNavActive(name) {
   document.querySelectorAll('#siteNav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === name));
   document.querySelectorAll('#navDrawerList .nav-item-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === name));
@@ -2815,6 +2826,7 @@ function updateNavActive(name) {
 function hideSitePages() { SITE_PAGE_IDS.forEach(id => document.getElementById(id)?.classList.remove('active')); }
 function showSitePage(name, force) {
   if (!force && !sitePageAvailable(name)) return;
+  syncHashGuard(name);
   resetHomeView();
   document.getElementById('view-home').classList.remove('active');
   document.getElementById('view-' + name).classList.add('active');

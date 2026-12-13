@@ -2960,6 +2960,7 @@ if (!liveState.lastGoodAt) {
     const g = gridEl(); if (!g || g.querySelector('.hg-retry')) return;
     g.innerHTML = '<div class="hg-retry"><p>' + L2('The menu could not load.', 'تعذر تحميل المنيو.') + '</p>'
       + '<button type="button" class="hg-retry-btn">' + L2('Tap to retry', 'اضغط للمحاولة') + '</button></div>';
+    try { g.scrollIntoView({ block: 'center' }); } catch (e) {}
     const b = g.querySelector('.hg-retry-btn');
     if (b) b.addEventListener('click', () => { tries = 0; setTimeout(attempt, 200); });
   };

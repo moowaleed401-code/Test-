@@ -58,6 +58,7 @@
       g.innerHTML = '<div class="hg-retry"><p>' + (EN() ? 'The menu could not load.' : 'تعذر تحميل المنيو.')
         + '</p><button type="button" class="hg-retry-btn">' + (EN() ? 'Tap to retry' : 'اضغط للمحاولة')
         + '</button></div>';
+      try { g.scrollIntoView({ block: 'center' }); } catch (e) {}
       var b = g.querySelector('.hg-retry-btn');
       if (b) b.addEventListener('click', function () { location.reload(); });
     }, 8000);

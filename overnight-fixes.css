@@ -841,3 +841,10 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   background:#fff;color:#0A3626;font:700 14px/1 'Cairo',system-ui,sans-serif;cursor:pointer;
   -webkit-tap-highlight-color:transparent}
 .hg-retry-btn:hover{border-color:#0A3626}
+
+/* ── تابعنا على الديسكت الواسع: مساحة الكروت تاخد نفس نسبة ١١٨٠ (٨٦٪ من العرض)
+   بدل ما تفضل مقطوعة على ١٠١٨ وتسيب فراغ على الجنبين. الكروت بتكبر معاها، مفيش عمود جديد،
+   وفيه سقف ١٦٠٠ بكسل عشان ما تتمطش على شاشة ٤K. أقل من ١٢٨٠ زي ما هو بالظبط. (١٣ ديسمبر) ── */
+@media (min-width:1280px){
+  #pgSocial .pg-wrap{max-width:calc(min(86vw, 1600px) + 56px)}
+}

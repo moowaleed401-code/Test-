@@ -2745,7 +2745,8 @@ function renderSitePages() {
     const link = document.querySelector(`#siteNav a[data-v="${name}"]`);
     if (link) link.hidden = !ok;
     const view = document.getElementById('view-' + name);
-    if (!ok && view && view.classList.contains('active')) safeInvoke(goHome);   // page switched off while open → back home
+    /* نسخة محفوظة قديمة ما تقفلش صفحة اللينك طلبها؛ القفل بيتم على الداتا الحيّة بس */
+    if (!ok && liveState.heroLoaded && view && view.classList.contains('active')) safeInvoke(goHome);   // page switched off while open → back home
   });
 }
 let sitePageHashDone = false;
@@ -2772,15 +2773,23 @@ function openSitePageFromHashOnce() {
   if (sitePageHashDone) return;
   const n = (location.hash || '').replace('#', '');
   if (!SITE_PAGE_DEFAULTS[n]) { sitePageHashDone = true; return; }
-  if (sitePageAvailable(n)) { sitePageHashDone = true; showSitePage(n); revealAfterPendingView(n); }
+  /* لينك على #social / #branches بيفتح الصفحة على طول، مش بعد ما الداتا توصل:
+     قبل كده كنا بنستنى sitePageAvailable، فالصفحة الرئيسية كانت بتبان لحد ما
+     الداتا أو النسخة المحفوظة تجي — ولو النسخة المحفوظة قديمة و«تابعنا» مقفول
+     فيها، كانت الرئيسية تفضل هي اللي على الشاشة. (١٣ ديسمبر)
+     لو البيانات الحيّة بعدين قالت إن الصفحة مقفولة، renderSitePages بترجّع للرئيسية. */
+  const ok = sitePageAvailable(n);
+  sitePageHashDone = true;
+  showSitePage(n, !ok);
+  revealAfterPendingView(n);
 }
 function updateNavActive(name) {
   document.querySelectorAll('#siteNav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === name));
   document.querySelectorAll('#navDrawerList .nav-item-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === name));
 }
 function hideSitePages() { SITE_PAGE_IDS.forEach(id => document.getElementById(id)?.classList.remove('active')); }
-function showSitePage(name) {
-  if (!sitePageAvailable(name)) return;
+function showSitePage(name, force) {
+  if (!force && !sitePageAvailable(name)) return;
   resetHomeView();
   document.getElementById('view-home').classList.remove('active');
   document.getElementById('view-' + name).classList.add('active');
@@ -2959,6 +2968,8 @@ if (!liveState.lastGoodAt) {
      ما يسيبش قايمة فاضية جوه الدرج (١٤ ديسمبر) */
   try { renderNavDrawer(); } catch (e) {}
 }
+/* لينك جاي على صفحة (#social / #branches): بنفتحها من أول لحظة، قبل الداتا */
+try { openSitePageFromHashOnce(); } catch (e) {}
 /* ── لو المنيو ما وصلش والتطبيق شغال: محاولات إعادة بفواصل، وبعدها حالة «اضغط للمحاولة» ──
    الهيكل العظمي اللي في HTML بيفضل مكانه، فالشاشة عمرها ما تبقى فاضية. (١٣ ديسمبر)
    ومهلة على كل محاولة + مهلة نهائية: لو الطلب نفسه علّق وما رجّعش نجاح ولا فشل،
@@ -3093,7 +3104,10 @@ window.startKiosk = function () {
   const wantPage = (hashName === 'branches' || hashName === 'catering' || hashName === 'social') ? hashName : null;
   /* لينك جاي على صفحة مش جاهزة بعد: شاشة البداية تفضل مكانها، والصفحة تفتح تحتها
      أول ما بياناتها توصل، وبعدها تتشال الشاشة على الصفحة مباشرة — الرئيسية مش بتظهر خالص. */
-  if (wantPage && !sitePageAvailable(wantPage)) {
+  /* الصفحة اللي اللينك طلبها بقت مفتوحة أصلًا (فتحناها قبل الداتا): ما نرجّعهاش للرئيسية */
+  const hashViewOpen = !!(wantPage && document.getElementById('view-' + wantPage)
+    && document.getElementById('view-' + wantPage).classList.contains('active'));
+  if (wantPage && !hashViewOpen && !sitePageAvailable(wantPage)) {
     pendingHashView = wantPage;
     safeInvoke(resetHomeView);
     if (pendingHashTimer) clearTimeout(pendingHashTimer);
@@ -3114,8 +3128,10 @@ window.startKiosk = function () {
   /* وبعد «ابدأ» نبدأ من الرئيسية دايمًا — إلا لو اللينك نفسه جاي على صفحة معينة
      (#branches / #social): بنفتح الصفحة اللي في الهاش بدل ما نرجّعه للرئيسية. */
   const hashPage = sitePageFromHash();
-  safeInvoke(resetHomeView);
-  if (hashPage) safeInvoke(showSitePage, hashPage);
+  if (!hashViewOpen) {
+    safeInvoke(resetHomeView);
+    if (hashPage) safeInvoke(showSitePage, hashPage);
+  }
   const el = document.documentElement;
   const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
   if (reqFS) { try { const _p = reqFS.call(el); if (_p && typeof _p.catch === 'function') _p.catch(() => {}); } catch (e) {} }

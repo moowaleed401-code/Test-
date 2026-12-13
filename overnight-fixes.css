@@ -864,3 +864,9 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   #pgSocial .pg-sc a.ds-btn,#pgSocial .pg-sc .ds-btn.is-pending{
     height:3em;padding:0 1.8571em!important;font:700 .875em/1 var(--ds-font-body)!important}
 }
+
+/* ── هيرو تابعنا بقى <picture> بمقاسين (عريض ٢٤٠٠×٢٤٠ / ١٦٠٠×٦٨٠) — الشكل زي ما هو بالظبط:
+   الصورة بتبان بكامل عرضها بنسبتها الطبيعية، مفيش قص ولا تظليل. (١٣ ديسمبر) ── */
+#pgSocial .pg-hero > picture{display:block;width:100%;line-height:0;font-size:0}
+#pgSocial .pg-hero > picture > img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;
+  max-height:none!important;object-fit:contain!important;display:block}

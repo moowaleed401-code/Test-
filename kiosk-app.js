@@ -2362,12 +2362,48 @@ const PAGE_HERO_ART = {
   catering: 'img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp',
   social: 'img/pages/anwar-hero-social-1600x680-428e00ae.webp'
 };
-const PAGE_HERO_NOCOPY = { catering: true }; /* الرسمة فيها اسم الصفحة، فبنخفي الكتابة فوقها ونسيب الـh1 في الـDOM */
+const PAGE_HERO_NOCOPY = { catering: true };
+/* نفس مقاسات هيرو المناسبات: شريط عريض 2400×240 على الديسكت، وصورة 1600×680 على
+   الموبايل/التابلت بالطول، ونسخة عربي ونسخة إنجليزي لكل مقاس. التبديل بيحصل عن
+   طريق media query في <picture> واللغة عن طريق AnwarI18n.lang. (١٣ ديسمبر) */
+const PAGE_HERO_SET = {
+  social: {
+    ar: { wide: 'img/pages/anwar-hero-social-wide-2400x240-e0ff7675.webp',
+          narrow: 'img/pages/anwar-hero-social-1600x680-428e00ae.webp' },
+    en: { wide: 'img/pages/anwar-hero-social-en-wide-2400x240-5b7212c6.webp',
+          narrow: 'img/pages/anwar-hero-social-en-1600x680-41126b91.webp' }
+  }
+};
+function heroLangIsEn() {
+  try {
+    return (window.AnwarI18n && window.AnwarI18n.lang)
+      ? (window.AnwarI18n.lang === 'en')
+      : (document.documentElement.lang === 'en');
+  } catch (e) { return false; }
+}
+function heroSetFor(name) {
+  const set = PAGE_HERO_SET[name];
+  if (!set) return null;
+  return heroLangIsEn() ? set.en : set.ar;
+}
+function applyHeroSetArt() {
+  const pic = document.getElementById('pgHeroPicture');
+  if (!pic) return;
+  const art = heroSetFor(pic.dataset.set || 'social');
+  if (!art) return;
+  const so = pic.querySelector('source'), im = pic.querySelector('img');
+  if (so) so.srcset = art.wide;
+  if (im && im.getAttribute('src') !== art.narrow) im.src = art.narrow;
+}
+document.addEventListener('anwar:lang', function () { try { applyHeroSetArt(); } catch (e) {} }); /* الرسمة فيها اسم الصفحة، فبنخفي الكتابة فوقها ونسيب الـh1 في الـDOM */
 function sitePageCfg(name) {
   const p = sitePagesCfg()[name] || {};
   /* الفروع والكيترنج ظاهرين افتراضيًا لو الحفظ مش مقفّلهم؛ «تابعنا» لازم يتفعّل صراحةً. */
   const base = name === 'social' ? p : Object.assign({ enabled: true }, p);
-  return PAGE_HERO_ART[name] ? Object.assign({}, base, { heroImage: PAGE_HERO_ART[name], hideHeroCopy: !!PAGE_HERO_NOCOPY[name] }) : base;
+  if (!PAGE_HERO_ART[name]) return base;
+  const cfg = Object.assign({}, base, { heroImage: PAGE_HERO_ART[name], hideHeroCopy: !!PAGE_HERO_NOCOPY[name] });
+  if (PAGE_HERO_SET[name]) cfg.heroSet = name;
+  return cfg;
 }
 function sitePageAvailable(name) {
   const p = sitePageCfg(name);
@@ -2443,7 +2479,11 @@ function tr(str) {
   try { var v = window.AnwarI18n && window.AnwarI18n.t ? window.AnwarI18n.t(str) : null; return v || str; } catch (e) { return str; }
 }
 function pgHero(p) {
-  return `<section class="pg-hero${p.heroImage ? ' has-img' : ''}${p.hideHeroCopy ? ' hide-copy' : ''}">${p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" loading="lazy" decoding="async"/>` : ''}
+  const artSet = p.heroSet ? heroSetFor(p.heroSet) : null;
+  const media = artSet
+    ? `<picture id="pgHeroPicture" data-set="${escapeHtml(p.heroSet)}"><source media="(min-width:761px) and (orientation:landscape)" srcset="${escapeHtml(artSet.wide)}"/><img src="${escapeHtml(artSet.narrow)}" alt="" loading="lazy" decoding="async"/></picture>`
+    : (p.heroImage ? `<img src="${escapeHtml(cldOptimize(p.heroImage, 1600))}" alt="" loading="lazy" decoding="async"/>` : '');
+  return `<section class="pg-hero${(artSet || p.heroImage) ? ' has-img' : ''}${p.hideHeroCopy ? ' hide-copy' : ''}">${media}
     <div class="pg-copy">${p.eyebrow ? `<p class="pg-eyebrow">${escapeHtml(p.eyebrow)}</p>` : ''}${p.title ? `<h1>${escapeHtml(p.title)}</h1>` : ''}${p.sub ? `<p class="pg-sub">${escapeHtml(p.sub)}</p>` : ''}</div></section>`;
 }
 function pgSection(title) { return `<div class="pg-sh"><h2>${escapeHtml(title)}</h2></div>`; }

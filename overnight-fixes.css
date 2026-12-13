@@ -832,3 +832,12 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* ═══ مساحة تنفّس في آخر البانل الداخلي (١٣ ديسمبر) ═══
    آخر عنصر كان بيلزق في حرف البانل بالظبط، فكان شكله مقصوص. */
 #page-menu #view-home.active{padding-bottom:14px!important}
+
+/* ═══ حالة «تعذر تحميل المنيو» (١٤ ديسمبر) — هادية، في مكان الجدول، مش بانر ═══ */
+.hg-retry{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:48px 16px;text-align:center;color:#55504a;font-family:'Cairo',system-ui,-apple-system,sans-serif}
+.hg-retry p{margin:0;font-size:15px;line-height:1.6}
+.hg-retry-btn{min-height:44px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(13,54,34,.22);
+  background:#fff;color:#0A3626;font:700 14px/1 'Cairo',system-ui,sans-serif;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.hg-retry-btn:hover{border-color:#0A3626}

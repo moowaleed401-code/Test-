@@ -497,7 +497,13 @@ function renderHomeChips() {
     sbtn.classList.toggle('open', homeSearchOpen);
     sbtn.setAttribute('aria-expanded', homeSearchOpen ? 'true' : 'false');
   }
-  list.innerHTML = shortcuts;
+  /* قبل ما الأصناف توصل: شرائح فاضية بنفس الارتفاع، عشان الجدول ما ينزلش لما الداتا تجي (Moo, Dec 13) */
+  if (chipsOn && !liveState.categories.length) {
+    const skel = '<button class="hb-chip hb-skel" type="button" tabindex="-1" aria-hidden="true" disabled><span class="hb-skel-dot"></span><span class="hb-skel-bar"></span></button>';
+    list.innerHTML = new Array(9).fill(skel).join('');
+  } else {
+    list.innerHTML = shortcuts;
+  }
   /* سهم الشريط بيتحدّث بعد ما الشرائح تترسم (Moo, Dec 10 2026) */
   if (window.__hbMore) setTimeout(window.__hbMore.update, 60);
   /* البيل بيفتح على الناحية التانية من زرار البحث (Moo, Dec 6 2026) */
@@ -2843,6 +2849,12 @@ function closeNavDrawer() {
   document.getElementById('navMenuBtn')?.addEventListener('click', openNavDrawer);
   document.getElementById('navDrawerClose')?.addEventListener('click', closeNavDrawer);
   document.getElementById('navBackdrop')?.addEventListener('click', closeNavDrawer);
+  /* Escape من أي مكان: التركيز ممكن يكون على شريحة جوه الدرج أو على زرار برّاه،
+     والضغطة لازم تقفل الدرج من أول مرة. (Moo, Dec 13) */
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !d.classList.contains('open')) return;
+    e.preventDefault(); closeNavDrawer();
+  }, true);
   document.addEventListener('keydown', (e) => {
     if (!d.classList.contains('open')) return;
     if (e.key === 'Escape') { e.preventDefault(); closeNavDrawer(); return; }
@@ -2937,6 +2949,8 @@ setCallbacks({ onRefresh: renderAll, onConnection: onConnectionChange });
 if (!liveState.lastGoodAt) {
   const hg = document.getElementById('homeGrid');
   if (hg && !hg.children.length) showGridSkeleton(hg, 8, { children: true });
+  /* وشرائح الأصناف كمان بتاخد مكانها فاضي من الأول، مش لما الداتا توصل (١٣ ديسمبر) */
+  try { renderHomeChips(); } catch (e) {}
 }
 // If the first Firestore fetch already finished before this module registered its callback (fast cache / fast network),
 // nothing would be drawn until the next 2-minute poll — draw now.

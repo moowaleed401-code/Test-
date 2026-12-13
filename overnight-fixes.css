@@ -817,3 +817,10 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 #homePromoBand .hpb-line > span + span{margin-inline-start:.5em}
 /* وانت بتدور، كروت الأقسام تنساب من اليمين للشمال زي نتائج البحث */
 #view-home.is-searching .home-grid{direction:rtl}
+
+/* ═══ شرائح فاضية مكان أصناف الرئيسية قبل ما الداتا توصل (١٣ ديسمبر) ═══
+   نفس مقاس الشريحة الحقيقية بالظبط، فالجدول ما ينزلش لما الأصناف تجي. */
+.hb-chips .hb-chip.hb-skel{pointer-events:none;opacity:.6;gap:8px}
+.hb-chips .hb-chip.hb-skel .hb-skel-dot{width:24px;height:24px;border-radius:50%;background:#e6e3dd;flex:0 0 auto}
+.hb-chips .hb-chip.hb-skel .hb-skel-bar{display:block;width:64px;height:10px;border-radius:6px;background:#e6e3dd}
+@media (max-width:600px){.hb-chips .hb-chip.hb-skel .hb-skel-dot{width:22px;height:22px}.hb-chips .hb-chip.hb-skel .hb-skel-bar{width:52px;height:9px}}

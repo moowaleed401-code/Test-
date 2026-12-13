@@ -2878,8 +2878,12 @@ function closeNavDrawer() {
       else if (act === 'categories') { safeInvoke(goHome); const g = document.getElementById('homeGrid'); if (g) g.scrollIntoView({ behavior: reducedMotionMQ.matches ? 'auto' : 'smooth', block: 'start' }); }
       else if (act === 'search') {
         safeInvoke(goHome);
+        /* نفس حالة زرار البحث في الشريط: الصف بيتفتح الأول، وبعدين ننزل عليه ونفوّس الخانة.
+           قبل كده كنا بنفوّس خانة مخفية (الصف كان hidden)، فالبند كان مابيعملش حاجة ظاهرة. */
+        homeSearchOpen = true;
+        safeInvoke(renderHomeChips);
         const s = document.getElementById('homeSearch'), i = document.getElementById('homeSearchInput');
-        if (s) s.scrollIntoView({ behavior: reducedMotionMQ.matches ? 'auto' : 'smooth', block: 'center' });
+        if (s) { s.hidden = false; s.scrollIntoView({ behavior: reducedMotionMQ.matches ? 'auto' : 'smooth', block: 'center' }); }
         if (i) i.focus({ preventScroll: true });
       }
       else if (act === 'gallery') safeInvoke(openCategory, String(b.dataset.id || ''));

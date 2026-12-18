@@ -1974,6 +1974,9 @@ function computeFocus(actives){
       /* ممنوع الشيت يطلع فوق سهمي التنقل: دايماً تحتهم */
       pt = Math.max(Math.round(bookBot + 84), pt);
       panel.style.top = Math.max(0, pt) + "px";
+      /* الشيت مايعديش آخر الشاشة: لو المساحة اللي تحته أقل من محتواه، بيتقصّر
+         وبيسكرول جواه بدل ما يطلع فوق الكتاب أو يخرج بره الشاشة */
+      if (W <= 700) panel.style.maxHeight = Math.max(140, H - pt) + "px";
     }
     /* شاشة طويلة: الكارت بيملا لحد آخر الشاشة والزرار بيتثبت في آخره (بعد ما مكانه يثبت) */
     if (S.tallStack && panel && panel.classList.contains("on")){
@@ -2381,7 +2384,7 @@ function openBook(i){
      بتبقى متقاسة ومرسومة قبل أول درجة دوران */
   b.node.classList.remove("isopen");
   if (b.front) b.front.style.transition = "none";
-  if (panel) panel.style.top = "";
+  if (panel){ panel.style.top = ""; panel.style.maxHeight = ""; }
   /* إجبار رسم الغلاف المقفول الأول، وبعدين نشيل منع الانتقال */
   if (b.front) b.front.getBoundingClientRect();
   requestAnimationFrame(function(){
@@ -2405,7 +2408,7 @@ function closeBook(fromPop){
   b.openWanted = false;
   b.node.classList.remove("isopen");
   S.panelContentH = 0;
-  if (panel) panel.style.top = "";
+  if (panel){ panel.style.top = ""; panel.style.maxHeight = ""; }
   panel.classList.remove("on");
   closeBtn.classList.remove("on");
   fnav.classList.remove("on");
@@ -2448,6 +2451,14 @@ function step(dir){
   if (panel) panel.style.top = "";
   fillPanel(b.data);
   panel.classList.add("on");
+  /* ارتفاع محتوى الشيت بيتقاس من جديد بعد كل سهم، زي ما بيحصل في openBook.
+     قبل كده S.panelContentH كان بيتصفّر ومش بيتقاس تاني، فمكان الشيت (تحت
+     الكتاب وتحت السهمين) ماكانش بيتحسب أصلاً، والشيت كان بيرجع لمقاس الـCSS
+     (58vh من تحت) اللي بيطلع فوق السهمين والكتاب على شاشة قصيرة. (١٩ ديسمبر) */
+  requestAnimationFrame(function(){
+    if (S.focus !== nxt) return;
+    S.panelContentH = Math.round(panel.offsetHeight) || 0;
+  });
   S.hover = -1;
   requestAnimationFrame(clearFnav); setTimeout(clearFnav, 120); setTimeout(clearFnav, 520);
   openTimer = setTimeout(function(){ if (S.focus === nxt) b.node.classList.add("isopen"); }, 760);

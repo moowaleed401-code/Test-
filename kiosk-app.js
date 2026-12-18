@@ -2921,7 +2921,7 @@ function showSitePage(name, force) {
     const a = e.target.closest ? e.target.closest('a[data-v]') : null;
     if (!a) return;
     e.preventDefault();
-    if (a.dataset.v === 'catering') { location.href = './occasions-orbit.html?v=20261214c' + (document.documentElement.lang === 'en' ? '&lang=en' : ''); return; } /* المناسبات بقت صفحة الكتب */
+    if (a.dataset.v === 'catering') { location.href = './occasions-orbit.html?v=20261219a' + (document.documentElement.lang === 'en' ? '&lang=en' : ''); return; } /* المناسبات بقت صفحة الكتب */
     if (a.dataset.v === 'home') safeInvoke(goHome); else showSitePage(a.dataset.v);
   });
 })();
@@ -2999,7 +2999,7 @@ function closeNavDrawer() {
     if (!act) { closeNavDrawer(); return; }                          // external link (location / call / WhatsApp)
     drawerLastFocus = null; closeNavDrawer();
     setTimeout(() => {
-      if (act === 'catering') { location.href = './occasions-orbit.html?v=20261214c' + (document.documentElement.lang === 'en' ? '&lang=en' : ''); return; }
+      if (act === 'catering') { location.href = './occasions-orbit.html?v=20261219a' + (document.documentElement.lang === 'en' ? '&lang=en' : ''); return; }
       if (act === 'home') safeInvoke(goHome);
       else if (SITE_PAGE_DEFAULTS[act]) showSitePage(act);
       else if (act === 'categories') { safeInvoke(goHome); const g = document.getElementById('homeGrid'); if (g) g.scrollIntoView({ behavior: reducedMotionMQ.matches ? 'auto' : 'smooth', block: 'start' }); }

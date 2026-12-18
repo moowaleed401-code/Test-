@@ -1219,6 +1219,7 @@ window.kioskSoftReset = kioskSoftReset;
    السكرول واللمس العادي شغالين زي ما هم. كله مستمعين عاديين، مفيش لوب. */
 (function kioskTouchLock() {
   document.documentElement.classList.add('kiosk-lock');
+  document.documentElement.classList.remove('boot-pending');   /* التطبيق بقى مسيطر: الـCSS كله متحمّل (١٨ ديسمبر) */
   const stop = function (e) { if (e.cancelable) e.preventDefault(); };
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) {
     document.addEventListener(t, stop, { passive: false });
@@ -2512,6 +2513,23 @@ function branchMapCid(b) {
   return BRANCH_MAPS[bare] || '';
 }
 function branchCidDec(cid) { try { return BigInt(cid).toString(); } catch (e) { return ''; } }
+/* لو الأدمن حفظ «رابط الإمبيد» نفسه في خانة الاتجاهات: بنطلع منه هوية المكان
+   عشان الخريطة ترسم جوه الصفحة، وما نستخدمهوش كلينك أبدًا. (١٨ ديسمبر) */
+function branchCidFromEmbed(raw) {
+  const m = /!1s(0x[0-9a-f]+):(0x[0-9a-f]+)/i.exec(String(raw || ''));
+  if (!m) return '';
+  try { return BigInt(m[2]).toString(); } catch (e) { return ''; }
+}
+/* رابط الاتجاهات اللي بيتفتح للزائر: رابط خرائط عادي في تاب جديد.
+   ممنوع أي رابط /maps/embed يتحط في href — جوجل بترفضه بره إطار. */
+function branchMapsLink(b) {
+  const raw = String((b && b.mapUrl) || '').trim();
+  if (raw && !/\/maps\/embed/i.test(raw)) return raw;
+  const cid = branchCidDec(branchMapCid(b)) || branchCidFromEmbed(raw);
+  if (cid) return 'https://www.google.com/maps?cid=' + cid;
+  const q = [b && b.name, b && b.area, b && b.address].filter(Boolean).join(' ').trim();
+  return q ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : '';
+}
 /* ساعات العمل: اللوحة أولًا. المالك قال المواعيد دي لكل الفروع (١٠ ديسمبر)
    ولسه مش مكتوبة في اللوحة، فبنستخدمها كافتراضي بس — أول ما تتكتب في اللوحة
    هي اللي تظهر، ومفيش حاجة بتتغيّر في الكود. */
@@ -2605,7 +2623,8 @@ document.addEventListener('load', function(e){
 }, true);
 
 function branchCardHtml(b, feat, multi) {
-  const cid = branchCidDec(branchMapCid(b));
+  const cid = branchCidDec(branchMapCid(b)) || branchCidFromEmbed(b.mapUrl);
+  const mapsLink = branchMapsLink(b);
   const hours = branchHours(b);
   const live = branchOpenState(hours);
   const onLbl = L2('Open now', 'مفتوح الآن'), offLbl = L2('Closed now', 'مغلق الآن');
@@ -2631,8 +2650,8 @@ function branchCardHtml(b, feat, multi) {
      «The Google Maps Embed API must be used in an iframe»). */
   const mapFrame = `<iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" title="${escapeHtml(b.name || '')}"></iframe>`;
   const map = cid
-    ? (b.mapUrl
-      ? `<a class="pg-bmapmini" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(b.name || '')}">${mapFrame}</a>`
+    ? (mapsLink
+      ? `<a class="pg-bmapmini" href="${escapeHtml(mapsLink)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(b.name || '')}">${mapFrame}</a>`
       : `<div class="pg-bmapmini">${mapFrame}</div>`)
     : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
@@ -2653,7 +2672,7 @@ function branchCardHtml(b, feat, multi) {
       </div>
       ${chip.replace('class="pg-bhrs"', 'class="pg-bhrs pg-bhrs-m"').replace(/<span class="lbl">[^<]*<\/span>/, '')}
       ${map}
-      ${b.mapUrl ? `<div class="pg-bbt"><a class="s" href="${escapeHtml(b.mapUrl)}" target="_blank" rel="noopener noreferrer">${PG_NAV}<span>${L2('Get directions', 'الاتجاهات')}</span></a></div>` : ''}
+      ${mapsLink ? `<div class="pg-bbt"><a class="s" href="${escapeHtml(mapsLink)}" target="_blank" rel="noopener noreferrer">${PG_NAV}<span>${L2('Get directions', 'الاتجاهات')}</span></a></div>` : ''}
       </article>`;
 }
 function renderBranchesPage(p) {

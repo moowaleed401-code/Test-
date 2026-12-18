@@ -2810,13 +2810,15 @@ function revealWhenPainted(overlay, name) {
   const view = name ? document.getElementById('view-' + name) : null;
   const painted = () => {
     if (!view) return true;
+    if (!view.classList.contains('active')) return false;
+    if (view.offsetHeight < 40) return false;
     const hero = view.querySelector('.pg-hero');
     const heroH = hero ? hero.getBoundingClientRect().height : 0;
     const kids = view.querySelectorAll('.pg-sc, .pg-gal, .pg-brow, .pg-grid').length;
-    return heroH > 20 && kids > 0;
+    return heroH > 20 || kids > 0;   /* أول ما الصفحة يبقى فيها بانر أو كروت مرسومة */
   };
   const tick = () => {
-    if (painted() || n++ > 60) { done(); return; }   // 60 * 50ms = 3s كحد أقصى
+    if (painted() || n++ > 30) { done(); return; }   /* سقف أمان 1.5s، مش هو اللي بيرفعها */
     setTimeout(tick, 50);
   };
   tick();
@@ -3176,6 +3178,8 @@ function tickAttractClock() {
 })();
 
 window.startKiosk = function () {
+  /* الجلسة دي بدأت الكشك: أي تحميل جديد بعد كده ما يعرضش شاشة البداية تاني. (١٨ ديسمبر) */
+  try { sessionStorage.setItem('anwarKioskStarted', '1'); } catch (e) {}
   const overlay = document.getElementById('kioskStartOverlay');
   if (!overlay || overlay.classList.contains('hidden')) return;
   window.AnwarI18n?.flushLanguage?.();

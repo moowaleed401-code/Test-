@@ -2653,7 +2653,7 @@ function branchCardHtml(b, feat, multi) {
      والكارت مش ملفوف في <a>. الرسمة بتاعتنا قاعدة تحته كاحتياطي: بتفضل ظاهرة
      لحد ما الإطار يحمّل، وبتفضل مكانها لو الإطار فشل — مش هي الخريطة نفسها.
      (١٩ ديسمبر) */
-  const map = cid ? `<div class="pg-bmapmini">${PG_MAP_ART}<iframe class="pg-bmapframe" src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms" tabindex="-1" title="${escapeHtml(b.name || '')}"></iframe></div>` : '';
+  const map = cid ? `<div class="pg-bmapmini">${PG_MAP_ART}<iframe class="pg-bmapframe" src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="eager" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms" tabindex="-1" title="${escapeHtml(b.name || '')}"></iframe></div>` : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
   const nm = b.area ? `${b.name} - ${b.area}` : b.name;
   const phoneDigits = String(b.phone || '').replace(/[^0-9]/g, '');

@@ -1945,6 +1945,17 @@ function computeFocus(actives){
       sc = Math.min(sc, Math.max(.26, availH2 / BH));
     }
     if (sc < .8) sc = .8;
+    /* لو الشيت محتاج مساحة أكتر من اللي فاضلة تحت السهمين، الكتاب بيصغر بالقدر
+       اللي يخلي الشيت ياخد محتواه كامل — بدل ما الشيت يتقصّر ويتسكرول جواه.
+       الكتاب عمره ما يصغر عن .55 من مقاسه، وبيرجع لحجمه الطبيعي لو الشيت قصير. */
+    var phFit = S.panelContentH || 0;
+    if (phFit > 80){
+      var availFit = H - topLim - 58 - 84 - phFit - 12;
+      if (availFit > 0){
+        var scFit = availFit / BH;
+        if (scFit < sc) sc = Math.max(.55, scFit);
+      }
+    }
     ty = topLim + (BH * sc) / 2;
     tx = 17 + (BW * sc) * .504 + 24;
     if (W > 700){

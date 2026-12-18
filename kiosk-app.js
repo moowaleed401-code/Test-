@@ -2648,7 +2648,12 @@ function branchCardHtml(b, feat, multi) {
   /* الخريطة بقت رسمة ثابتة، مفيش إطار جوجل خالص: على الموبايل كان الإطار بيسحب
      الصفحة كلها لصفحة الإمبيد من غير لمسة. الرسمة بتاخد نفس المساحة، والاتجاهات
      زرار عادي بيتفتح في تاب جديد — مفيش حاجة على الصفحة تقدر تودّي الزائر لغيره. (١٩ ديسمبر) */
-  const map = cid ? `<div class="pg-bmapmini">${PG_MAP_ART}</div>` : '';
+  /* الخريطة رجعت إطار جوجل حقيقي مبني من CID الفرع، وفوقه/حواليه مفيش أي لينك
+     ومفيش معالج لمس خالص: الإطار نفسه pointer-events:none فمستحيل توصله لمسة،
+     والكارت مش ملفوف في <a>. الرسمة بتاعتنا قاعدة تحته كاحتياطي: بتفضل ظاهرة
+     لحد ما الإطار يحمّل، وبتفضل مكانها لو الإطار فشل — مش هي الخريطة نفسها.
+     (١٩ ديسمبر) */
+  const map = cid ? `<div class="pg-bmapmini">${PG_MAP_ART}<iframe class="pg-bmapframe" src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms" tabindex="-1" title="${escapeHtml(b.name || '')}"></iframe></div>` : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
   const nm = b.area ? `${b.name} - ${b.area}` : b.name;
   const phoneDigits = String(b.phone || '').replace(/[^0-9]/g, '');
@@ -2670,6 +2675,26 @@ function branchCardHtml(b, feat, multi) {
       ${mapsLink ? `<div class="pg-bbt"><a class="s" href="${escapeHtml(mapsLink)}" target="_blank" rel="noopener noreferrer">${PG_NAV}<span>${L2('Get directions', 'الاتجاهات')}</span></a></div>` : ''}
       </article>`;
 }
+/* إطار الخريطة بيبان أول ما يحمّل (كلاس on). لو ما حمّلش، رسمة الموقع اللي
+   تحته هي اللي بتفضل باينة — مش مربع فاضي. مفيش أي مستمع دوس هنا. */
+function wireBranchMaps() {
+  const scope = document.getElementById('pgBranches');
+  if (!scope) return;
+  const reveal = (f) => { if (f && f.classList) f.classList.add('on'); };
+  scope.querySelectorAll('.pg-bmapframe').forEach((f) => {
+    if (f.dataset.pgWired === '1') return;
+    f.dataset.pgWired = '1';
+    f.addEventListener('load', () => reveal(f));
+  });
+  if (scope.dataset.pgMapWatch !== '1') {
+    scope.dataset.pgMapWatch = '1';
+    /* load مش بيعمل bubble، بس الكابتشر بيوصله قبل ما يوصل للإطار */
+    scope.addEventListener('load', (e) => {
+      const t = e.target;
+      if (t && t.tagName === 'IFRAME' && t.classList.contains('pg-bmapframe')) reveal(t);
+    }, true);
+  }
+}
 function renderBranchesPage(p) {
   p = pageHeroCopy('branches', p);
   const items = p.items || [];
@@ -2683,7 +2708,7 @@ function renderBranchesPage(p) {
      النص. القرار من مقاس الصورة نفسها مش من اسمها.
      (كانت السطور دي بعد return فماكانتش بتتنفذ خالص، والـ onload اللي في القالب
      الـ CSP بيمنعه — فالكروت كانت بتطلع «صورة جنب النص» لحد ما حد يلمسها.) */
-  requestAnimationFrame(() => { markBranchPhotoLayout(); watchBranchPhotoLayout(); });
+  requestAnimationFrame(() => { markBranchPhotoLayout(); watchBranchPhotoLayout(); wireBranchMaps(); });
   startBranchStateTick();
   return html;
 }

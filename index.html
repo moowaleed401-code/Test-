@@ -1,21 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="./kiosk-guard.js?v=20261218a"></script>
+<style>html.kiosk-started #kioskStartOverlay{display:none!important}</style>
 <script src="./hash-route.js?v=20261214a"></script>
-<script>/* الكشك بدأ خلاص في الجلسة دي؟ يبقى مفيش شاشة بداية على أي تحميل جديد:
-   تحديث السيرفس وركر، رابط «الرئيسية»، أو رجوع/تقدم. بتتقفل بقاعدة CSS قبل أول رسم،
-   مش بمؤقت وبعد ما تبان. (١٨ ديسمبر) */
-(function(){try{
-  if (sessionStorage.getItem('anwarKioskStarted') === '1') {
-    document.documentElement.className += ' kiosk-started';
-    document.addEventListener('DOMContentLoaded', function(){
-      var pm = document.getElementById('page-menu');
-      if (pm) pm.removeAttribute('inert');
-      var ov = document.getElementById('kioskStartOverlay');
-      if (ov) ov.classList.add('hidden');   /* نفس الحالة اللي الـCSS بيعملها، عشان أي سكربت بيقرا الكلاس */
-    });
-  }
-}catch(e){}})();</script>
+
 <script>/* language before first paint: always Arabic on a fresh load; ?lang=en|ar is the only override */
 (function(){try{var u=new URL(location.href).searchParams.get("lang");var l=(u==="en"||u==="ar")?u:"ar";if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();
 </script>

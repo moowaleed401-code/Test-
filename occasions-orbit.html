@@ -791,6 +791,11 @@ body.focus.sideview .p-shot img{height:100%;width:100%;max-width:100%;object-fit
 body.focus.sideview .p-shot figcaption{font-size:12px;padding:16px 8px 7px}
 body.focus.sideview .p-rows li{font-size:clamp(13.5px,min(1.1vw,1.9vh),18px);padding:10px 0}
 body.focus.sideview .p-actions{margin:0}
+/* الديسكتوب: نص الوصف بيكبر مع المساحة اللي الشيت واخدها فعلاً (٥٢٠px قصوى)
+   بدل ما يفضل ١٧px في شيت عريض. من ١٢٨٠ وطالع بس، فالتابلت والموبايل زي ما هم. */
+@media (min-width:1280px){
+  body.focus.sideview .p-desc{font-size:clamp(16px,1.35vw,24px);line-height:1.7;max-width:60ch}
+}
 body.focus.sideview .p-actions .btn{height:clamp(44px,6vh,58px);padding:0 clamp(20px,2.2vw,36px);
   font-size:clamp(14px,min(1.2vw,2vh),18px)}
 body.focus.sideview .close{right:clamp(16px,3vw,54px);top:14px}

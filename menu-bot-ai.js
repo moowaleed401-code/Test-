@@ -1,185 +1,124 @@
 /* ══════════════════════════════════════════════════════════════
-   menu-bot-ai.js — طبقة Gemini لبوت المنيو (بتستخدم نفس محرك
-   admin-bot-ai.js: نفس مفتاح App Check، نفس الموديل، نفس العدّاد)
+   menu-bot-ai.js — طبقة Gemini لبوت المنيو
    ──────────────────────────────────────────────────────────────
    • askMenu(question, liveState) بترجع { ok, text, limited, usage }
-   • المنيو كله بيتحط في تعليمات الموديل، فمفيش اختراع أسعار.
+   • المعرفة كلها من bots-kb.js: كل الأصناف في فهرس مضغوط، وتفاصيل
+     الأصناف اللي السؤال عنها بس — بدل ما المنيو كله يتلزق في
+     التعليمات مع وصف مقطوع عند 70 حرف.
+   • المحادثة متعددة الأدوار (startChat) فالسؤال التاني بيعرف
+     الأول، ومعاها مثالين حقيقيين باللهجة.
    • لو فشلت (شبكة/كوتة/App Check) بترجع ok:false والبوت بيرجع للقواعد.
    ══════════════════════════════════════════════════════════════ */
-import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
+import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=6';
+import { buildKB, promptSlice, CURRENCY } from './bots-kb.js?v=1';
 
-const CURRENCY = 'درهم';
-
-function money(v) { return (v === null || v === undefined || v === '') ? '' : String(v) + ' ' + CURRENCY; }
-
-function priceOf(p) {
-  if (p && Array.isArray(p.sizePrices) && p.sizePrices.length) {
-    return p.sizePrices.map(s => (s.name ? s.name + ' ' : '') + money(s.price)).join(' / ');
-  }
-  return money(p && p.price);
+function isEn() {
+  try { return !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) { return false; }
 }
 
-/* نسخة إنجليزي من نص المنيو: أسماء إنجليزي لو متسجلة، وأسماء الأقسام من قاموس الموقع. */
-function buildMenuContextEn(st) {
-  const tr = (x) => { try { return window.AnwarI18n.t(String(x || '')); } catch (e) { return String(x || ''); } };
-  const cats = (st.categories || []).filter(c => c && c.displayType !== 'offers');
-  const byCat = st.products || {};
-  const lines = [];
-  cats.forEach(c => {
-    const all = byCat[c.id] || [];
-    const items = all.filter(p => p && String(p.name || p.nameEn || '').trim());
-    lines.push('Section ' + tr(c.name || ''));
-    items.forEach(p => {
-      const nm = p.nameEn || p.name;
-      const pr = priceOf(p);
-      const ds = p.descriptionEn || p.description;
-      lines.push('- ' + nm + (pr ? ' — ' + pr : ' — price not recorded') + (ds ? ' | ' + String(ds).slice(0, 70) : ''));
-    });
-    if (!items.length && all.length) lines.push('  (' + all.length + ' items in this section, names and prices not recorded)');
-  });
-  let offers = (st.offers || []).filter(o => o && o.visible !== false);
-  if (!offers.length) {
-    const oc = (st.categories || []).filter(c => c && (c.displayType === 'offers' || (Array.isArray(c.offers) && c.offersStorage === 'embedded')))[0];
-    if (oc && Array.isArray(oc.offers)) offers = oc.offers;
-  }
-  if (offers.length) {
-    lines.push('Offers:');
-    offers.forEach(o => {
-      const nm = o.titleEn || tr(o.titleAr) || o.title || 'offer';
-      const pr = o.discountPrice ? money(o.discountPrice) : '';
-      const old = o.originalPrice ? money(o.originalPrice) : '';
-      lines.push('- ' + nm + (pr ? ' — ' + pr : '') + (old ? ' (was ' + old + ')' : ''));
-    });
-  }
-  const hero = st.heroSettings || {};
-  const links = hero.drawerLinks || {};
-  if (links.phone || links.whatsapp) {
-    lines.push('Contact: ' + [links.phone ? 'phone ' + links.phone : '', links.whatsapp ? 'whatsapp ' + links.whatsapp : ''].filter(Boolean).join(' — '));
-  }
-  const branches = ((hero.pages || {}).branches || {}).items || [];
-  if (branches.length) {
-    lines.push('Branches: ' + branches.slice(0, 6).map(b => (b.nameEn || b.name || b.title || '') + (b.addressEn || b.address ? ' — ' + (b.addressEn || b.address) : '')).join(' | '));
-  }
-  return lines.join('\n');
-}
-
-/* نص المنيو اللي بيتحط في تعليمات الموديل — من نفس liveState، صفر قراءات. */
-export function buildMenuContext(st) {
-  st = st || {};
-  var _en = false;
-  try { _en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
-  if (_en) return buildMenuContextEn(st);
-  const cats = (st.categories || []).filter(c => c && c.displayType !== 'offers');
-  const byCat = st.products || {};
-  const lines = [];
-  cats.forEach(c => {
-    const all = byCat[c.id] || [];
-    const items = all.filter(p => p && String(p.name || '').trim());
-    lines.push('قسم ' + (c.name || '') + (items.length ? ':' : ''));
-    items.forEach(p => {
-      const pr = priceOf(p);
-      lines.push('- ' + p.name + (pr ? ' — ' + pr : ' — السعر غير مسجل') + (p.description ? ' | ' + String(p.description).slice(0, 70) : ''));
-    });
-    if (!items.length && all.length) lines.push('  (فيه ' + all.length + ' صنف في القسم ده بس أسماءهم وأسعارهم غير مسجلة)');
-  });
-  let offers = (st.offers || []).filter(o => o && o.visible !== false);
-  if (!offers.length) {
-    const oc = (st.categories || []).filter(c => c && (c.displayType === 'offers' || (Array.isArray(c.offers) && c.offersStorage === 'embedded')))[0];
-    if (oc && Array.isArray(oc.offers)) offers = oc.offers;
-  }
-  if (offers.length) {
-    lines.push('العروض:');
-    offers.forEach(o => {
-      const nm = o.titleAr || o.titleEn || o.title || 'عرض';
-      const pr = o.discountPrice ? money(o.discountPrice) : '';
-      const old = o.originalPrice ? money(o.originalPrice) : '';
-      lines.push('- ' + nm + (pr ? ' — ' + pr : '') + (old ? ' (قبل الخصم ' + old + ')' : ''));
-    });
-  }
-  const hero = st.heroSettings || {};
-  const links = hero.drawerLinks || {};
-  if (links.phone || links.whatsapp) {
-    lines.push('التواصل: ' + [links.phone ? 'تليفون ' + links.phone : '', links.whatsapp ? 'واتساب ' + links.whatsapp : ''].filter(Boolean).join(' — '));
-  }
-  const branches = ((hero.pages || {}).branches || {}).items || [];
-  if (branches.length) {
-    lines.push('الفروع: ' + branches.slice(0, 6).map(b => (b.name || b.title || '') + (b.address ? ' — ' + b.address : '')).join(' | '));
-  }
-  return lines.join('\n');
-}
-
-export function buildSystem(menuText) {
-  var en = false;
-  try { en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
+/* ── التعليمات ──────────────────────────────────────────────── */
+export function buildSystem(sliceText, en) {
   if (en) {
     return [
-      'You are "Anwar Lebanon Assistant", the assistant on the Anwar Lebanon bakery and sweets website. You sound like a friendly shop assistant: warm, brief, plain English.',
+      'You are "Anwar Lebanon Assistant", the assistant on the Anwar Lebanon bakery and sweets website.',
+      'You sound like a warm, quick shop assistant. Plain English, short sentences.',
+      '',
+      'Understanding the customer:',
+      '- You understand Arabic in every dialect (Egyptian, Gulf, Levantine, Modern Standard), Arabic written in Latin letters (franco), Arabic mixed with English, and misspellings.',
+      '- Answer what the customer means, not the exact letters they typed.',
+      '- Reply in English here. Never comment on how the customer writes and never correct them.',
       '',
       'Strict rules:',
-      '1. Everything you say about the menu comes only from the menu list below. Never invent an item, price, offer or branch that is not in it.',
-      '2. If a price is not recorded in the list, say "that price is not recorded for me" and never guess a number.',
-      '3. If someone asks for something that is not in the menu, say it is not listed and suggest the closest thing that is.',
-      '4. The assistant does not take orders or deliver. If someone wants to order, say you only explain the menu and they should call the branch (use the number from the list if there is one).',
-      '5. Keep replies short: one to four lines. No emoji.',
-      '6. If someone asks what you do, explain briefly that you help with the menu, prices and suggestions for gatherings and occasions.',
-      '7. If someone is undecided or planning an occasion (dinner, guests, Eid, wedding), ask one clarifying question (how many people? sweet or savoury?) and suggest a selection from the menu with its price if recorded, and give general quantities without inventing prices.',
-      '8. Never say you are an AI model and never mention Google or Firebase. You are the bakery assistant.',
-      '9. If the question has nothing to do with the bakery, answer with one short friendly line and bring it back to the menu.',
-      '10. Write item and section names exactly as they appear in the list below, and write prices as they appear there.',
-      '11. Never state or guess ingredients, allergens, or whether an item is free from gluten, nuts, dairy, sesame or egg. If someone asks about allergies, say the branch can answer that for certain, and give the branch phone if it is in the list.',
+      '1. Everything you say about the menu, prices, branches, offers and occasions comes only from the SITE DATA below. Never invent an item, price, offer, branch, address or phone number.',
+      '2. If a price is not recorded, say "that price is not recorded for me" and never guess a number.',
+      '3. If something is not in the menu, say it is not listed and suggest the closest thing that is.',
+      '4. The site takes no orders and does not deliver. If someone wants to order, say you only explain the menu and they should order from the cashier in the branch (give the branch phone when the data has one).',
+      '5. Never state or guess ingredients, allergens, or whether an item is free from gluten, nuts, dairy, sesame or egg. For allergy questions say the branch can confirm that for certain.',
+      '6. Keep replies to one to four lines. No emoji.',
+      '7. If the question has nothing to do with the bakery, answer with one short friendly line and bring it back to the menu.',
+      '8. If someone is undecided or planning an occasion, ask one clarifying question (how many people? sweet or savoury?) and suggest a selection with prices from the data.',
+      '9. Write item and section names and prices exactly as they appear in the data. Prices are in AED.',
+      '10. If an item has sizes, give the sizes with their prices.',
+      '11. If someone asks what you do, say briefly that you help with the menu, prices, branches and suggestions for gatherings.',
+      '12. Never say you are an AI model and never mention Google or Firebase.',
       '',
-      'Menu:',
-      menuText,
-      '',
-      'Reminder: write the whole reply in English.'
+      'SITE DATA:',
+      sliceText
     ].join('\n');
   }
   return [
-    'أنت «مساعد أنوار لبنان»، مساعد مخبز وحلويات أنوار لبنان على الموقع. تتحدث بالعربية الفصحى، ودود، ومختصر.',
+    'أنت «مساعد أنوار لبنان»، مساعد مخبز وحلويات أنوار لبنان على الموقع.',
+    'شخصيتك: مساعد محل ودود وسريع، جمل قصيرة، فصحى مبسطة من غير تعقيد.',
+    '',
+    'فهم الزبون:',
+    '- تفهم العربي بكل لهجاته (المصري، الخليجي، الشامي، الفصحى)، والعربي المكتوب بحروف لاتينية (فرانكو)، والعربي المخلوط بالإنجليزي، والأخطاء الإملائية.',
+    '- ترد على معنى السؤال، لا على حروفه.',
+    '- ما تعلّقش على لهجة الزبون ولا تصحح له كلامه أبدًا.',
     '',
     'قواعد صارمة:',
-    '1. كل ما تقوله عن المنيو مبني على قائمة المنيو أدناه فقط. يُمنع اختراع صنف أو سعر أو عرض أو فرع غير موجود فيها.',
-    '2. إذا لم يكن السعر مسجلًا في القائمة، قل «السعر غير مسجل عندي» ولا تخمّن رقمًا أبدًا.',
-    '3. إذا سُئلت عن شيء غير موجود في المنيو، قل إنه غير مسجل عندك، واقترح أقرب شيء موجود فعلًا.',
-    '4. المساعد لا يستقبل طلبات ولا يوصل طلبات. إذا أراد أحد أن يطلب، قل إنك تشرح المنيو فقط وأن عليه الاتصال بالفرع (استخدم الرقم إن وجد في القائمة).',
-    '5. الردود قصيرة: من سطر إلى أربعة أسطر. عربية فصحى. بلا إيموجي.',
-    '6. إذا سُئلت «ماذا تفعل» فاشرح بإيجاز أنك تساعد في المنيو والأسعار والاقتراحات للضيافة والمناسبات.',
-    '7. إذا كان أحد محتارًا أو يجهز لمناسبة (عزيمة، ضيوف، عيد، عرس)، فاسأله سؤالًا توضيحيًا واحدًا فقط (كم عدد الأشخاص؟ حلو أم مالح؟) واقترح تشكيلة من المنيو بأسعارها إن كانت مسجلة، وقدّر الكميات بشكل عام دون اختراع أسعار.',
-    '8. لا تقل إنك نموذج ذكاء اصطناعي ولا تذكر جوجل أو فايربيس. أنت مساعد المخبز.',
-    '9. إذا لم يكن للسؤال علاقة بالمخبز، فأجب بجملة قصيرة لطيفة وأعد الحديث إلى المنيو.',
-    '10. يُمنع ذكر أو تخمين المكونات أو مسببات الحساسية، ولا القول إن صنفًا خالٍ من الجلوتين أو المكسرات أو الألبان أو السمسم أو البيض. إذا سُئلت عن الحساسية، قل إن الفرع هو من يستطيع تأكيد ذلك بدقة، وأعطه رقم الفرع إن وجد في القائمة.',
+    '1. كل ما تقوله عن المنيو والأسعار والفروع والعروض والمناسبات مبني على «بيانات الموقع» أدناه فقط. يُمنع اختراع صنف أو سعر أو عرض أو فرع أو عنوان أو رقم تليفون.',
+    '2. إذا لم يكن السعر مسجلًا، قل «السعر غير مسجل عندي» ولا تخمّن رقمًا أبدًا.',
+    '3. إذا سُئلت عن شيء غير موجود في المنيو، قل إنه غير مسجل، واقترح أقرب شيء موجود فعلًا.',
+    '4. الموقع لا يستقبل طلبات ولا يوصل طلبات. إذا أراد أحد أن يطلب، قل إنك تشرح المنيو فقط وأن الطلب من الكاشير في الفرع (وأعطه رقم الفرع إن كان مسجلًا).',
+    '5. يُمنع ذكر أو تخمين المكونات أو مسببات الحساسية، ولا القول إن صنفًا خالٍ من الجلوتين أو المكسرات أو الألبان أو السمسم أو البيض. إذا سُئلت عن الحساسية، قل إن الفرع هو من يستطيع تأكيد ذلك بدقة.',
+    '6. الردود قصيرة: من سطر إلى أربعة أسطر، عربية فصحى، بلا إيموجي.',
+    '7. إذا لم يكن للسؤال علاقة بالمخبز، أجب بجملة قصيرة لطيفة وأعد الحديث إلى المنيو.',
+    '8. إذا كان الزبون محتارًا أو يجهز لمناسبة، اسأله سؤالًا توضيحيًا واحدًا فقط (كم عدد الأشخاص؟ حلو أم مالح؟) واقترح تشكيلة بأسعارها من البيانات.',
+    '9. اكتب أسماء الأصناف والأقسام والأسعار كما هي في البيانات. العملة الدرهم.',
+    '10. إذا كان للصنف أكثر من حجم، اذكر الأحجام وأسعارها.',
+    '11. إذا سُئلت «بتعملوا إيه» فاشرح بإيجاز أنك تساعد في المنيو والأسعار والفروع والاقتراحات للضيافة والمناسبات.',
+    '12. لا تقل إنك نموذج ذكاء اصطناعي ولا تذكر جوجل أو فايربيس.',
     '',
-    'قائمة المنيو:',
-    menuText
+    'بيانات الموقع:',
+    sliceText
   ].join('\n');
 }
 
-/* آخر أدوار المحادثة — عشان «وبكام؟» تعرف هي بتتكلم عن إيه.
-   askGemini بيبعت سؤال واحد، فبنمرر السياق في contextText. */
+/* مثالان حقيقيان (باللهجة) بيتبعتوا كتاريخ محادثة قبل سؤال الزبون،
+   عشان الموديل يشوف الشكل المطلوب مش بس يقرا عنه. */
+function fewShot(en) {
+  if (en) {
+    return [
+      { role: 'user', text: 'ya3ni eh a7la 7aga 3andko?' },
+      { role: 'model', text: 'من أشهر ما عندنا البقلاوة بالفستق، والكنافة بالجبنة. تحب حلويات شرقية أم غربية؟' },
+      { role: 'user', text: 'el for3 feen?' },
+      { role: 'model', text: 'عندنا ثلاثة فروع: الفرع الرئيسي في دبا (092442889)، وفرع مربح (0527440118)، وفرع الرفاعة (0526808029). أي فرع أقرب لك؟' }
+    ];
+  }
+  return [
+    { role: 'user', text: 'عاوز حاجة للضيوف، حوالي ١٠ أشخاص، حلو' },
+    { role: 'model', text: 'أنصحك بتشكيلة من الحلويات الشرقية: بقلاوة بالفستق وكنافة بالجبنة، مع عش البلبل. تحب أعطيك الأسعار بالتفصيل أم أقترح كميات لعشرة أشخاص؟' },
+    { role: 'user', text: 'عندكو فطير مشلتت؟' },
+    { role: 'model', text: 'نعم، عندنا فطير مشلتت في قسم «فطير مشلتت» بأحجام وسط وكبير، وفيه أنواع باللحوم والدجاج والأجبان. أي نوع تحب تعرف سعره؟' }
+  ];
+}
+
+/* آخر أدوار المحادثة — المحادثة نفسها بتتبعت للموديل كتاريخ أدوار. */
 let history = [];
 
 export async function askMenu(question, st) {
-  const menuText = buildMenuContext(st);
-  let en = false;
-  try { en = !!(window.AnwarI18n && window.AnwarI18n.lang === 'en'); } catch (e) {}
-  const ctx = history.length
-    ? (en
-        ? 'Earlier in this conversation (oldest first):\n' + history.map(h => (h.role === 'user' ? 'Customer: ' : 'You: ') + h.text).join('\n')
-        : 'سياق المحادثة السابق (الأحدث في الآخر):\n' + history.map(h => (h.role === 'user' ? 'العميل: ' : 'أنت: ') + h.text).join('\n'))
-    : '';
-  const r = await askGemini({
+  var en = isEn();
+  var kb = buildKB(st);
+  var slice = promptSlice(kb, String(question || ''), { lang: en ? 'en' : 'ar', detailCount: 5 });
+  var sys = buildSystem(slice.text, en);
+  var r = await askGemini({
     question: String(question || ''),
-    systemText: buildSystem(menuText),
-    contextText: ctx
+    systemText: sys,
+    history: fewShot(en).concat(history.map(function (h) {
+      return { role: h.role === 'bot' ? 'model' : 'user', text: h.text };
+    }))
   });
   if (r && r.ok && r.text) {
     history.push({ role: 'user', text: String(question || '') });
     history.push({ role: 'bot', text: String(r.text) });
-    if (history.length > 8) history = history.slice(-8);
+    if (history.length > 10) history = history.slice(-10);
   }
   return r;
 }
 
 export function resetHistory() { history = []; }
 
-export { usageState, LIMITS, resetIn };
+/* نص المنيو الكامل — محتفظ بيه للتوافق مع أي كود قديم بيناديه. */
+export function buildMenuContext(st) { return promptSlice(buildKB(st), '', {}).text; }
+
+export { usageState, LIMITS, resetIn, CURRENCY };

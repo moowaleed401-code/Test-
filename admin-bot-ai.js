@@ -138,16 +138,31 @@ export async function askGemini(opts) {
 
   var loaded = await loadAI();
   var aiMod = loaded.aiMod;
-  var cfg = {
-    model: MODEL,
-    generationConfig: { temperature: 0.2, maxOutputTokens: 600 }
+  var gen = {
+    temperature: (opts.temperature === undefined ? 0.2 : opts.temperature),
+    maxOutputTokens: opts.maxTokens || 600
   };
+  if (opts.json) gen.responseMimeType = 'application/json';
+  var cfg = { model: MODEL, generationConfig: gen };
   if (opts.systemText) cfg.systemInstruction = opts.systemText;
   var model = aiMod.getGenerativeModel(loaded.ai, cfg);
 
-  var prompt = opts.question + (opts.contextText ? '\n\n' + opts.contextText : '');
+  var prompt = String(opts.question || '') + (opts.contextText ? '\n\n' + opts.contextText : '');
   try {
-    var res = await model.generateContent(prompt);
+    var res;
+    var hist = (opts.history || []).filter(function (h) { return h && h.text; });
+    if (hist.length) {
+      /* محادثة متعددة الأدوار: الموديل بيشوف اللي قبله بدل ما السياق
+         يتلزق كنص في آخر السؤال. */
+      var chat = model.startChat({
+        history: hist.map(function (h) {
+          return { role: (h.role === 'model' || h.role === 'bot') ? 'model' : 'user', parts: [{ text: String(h.text) }] };
+        })
+      });
+      res = await chat.sendMessage(prompt);
+    } else {
+      res = await model.generateContent(prompt);
+    }
     var text = ((res.response && res.response.text()) || '').trim();
     var um = (res.response && res.response.usageMetadata) || {};
     noteRequest((um.promptTokenCount || 0) + (um.candidatesTokenCount || 0));

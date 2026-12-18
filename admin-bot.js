@@ -16,8 +16,9 @@
    التركيب: <script type="module" src="./admin-bot.js"></script>
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
-import { KB } from './admin-bot-knowledge.js?v=3';
-import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
+import { KB } from './admin-bot-knowledge.js?v=4';
+import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=6';
+import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
 (function () {
   'use strict';
@@ -25,6 +26,14 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
   var DEBUG = !!window.ANWAR_BOT_DEBUG;
   var DRY = !!window.ANWAR_ADMIN_BOT_DRY_RUN;
   var CURRENCY = 'درهم';
+
+  /* ذاكرة المحادثة: آخر 8 أدوار، عشان «طب خليها 50» بعد «غيّر سعر البقلاوة»
+     و«لأ مش ده، التاني» تلاقي سياقها. */
+  var history = [];
+  function pushHistory(role, text) {
+    history.push({ role: role, text: String(text || '') });
+    if (history.length > 8) history = history.slice(-8);
+  }
 
   function log() { if (DEBUG) { try { console.log.apply(console, ['[admin-bot]'].concat([].slice.call(arguments))); } catch (e) {} } }
 
@@ -192,7 +201,13 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
     backup: /(نسخه احتياطيه|نسخة احتياطية|نسخه|باك اب|باكاب|backup)/,
     count: /(كام منتج|عدد المنتجات|كام صنف|الاقسام كام|احصائيات)/,
     help: /(مساعده|مساعدة|بتعرف تعمل ايه|الاوامر|help|ازاي)/,
-    cat: /(قسم|القسم|تصنيف|التصنيف)/
+    cat: /(قسم|القسم|تصنيف|التصنيف)/,
+    addProd: /(ضيف|اضيف|أضيف|زود|ازود|أزود|حط|سجل)\s+(صنف|منتج|ايكم|item|product)/,
+    delProd: /(امسح|احذف|أحذف|شيل|الغي|ألغي)\s+(صنف|منتج|المنتج|الصنف)/,
+    desc: /(وصف|الوصف|description)/,
+    branch: /(فرع|الفرع|فروع|branches)/,
+    catAdd: /(ضيف|اضيف|أضيف|زود|ازود)\s+(قسم|تصنيف)/,
+    catDel: /(امسح|احذف|أحذف|الغي|ألغي)\s+(قسم|تصنيف)/
   };
 
   function parse(text, ctx) {
@@ -301,6 +316,15 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
       };
     }
 
+    /* الأوامر اللي مش regex: الإضافة والحذف والوصف والفروع — الموديل
+       بيحوّلها لأمر منظم، والبوت بيوري كارت تأكيد قبل أي حفظ. */
+    if (R.addProd.test(nq)) return { kind: 'plan', hint: 'product.create' };
+    if (R.delProd.test(nq)) return { kind: 'plan', hint: 'product.delete' };
+    if (R.catAdd.test(nq)) return { kind: 'plan', hint: 'category.create' };
+    if (R.catDel.test(nq)) return { kind: 'plan', hint: 'category.delete' };
+    if (R.desc.test(nq) && !R.help.test(nq)) return { kind: 'plan', hint: 'product.description' };
+    if (R.branch.test(nq) && !QUESTION.test(nq)) return { kind: 'plan', hint: 'branch' };
+
     var qList2 = findTopics(nq);
     if (qList2.length && bestScore(nq) >= KB_MIN) return { kind: 'answer', topic: qList2[0], also: qList2.slice(1, 3) };
     if (raw) return { kind: 'ai' };
@@ -325,6 +349,48 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
       return api.uploadMenuImage(op.file).then(function (up) {
         return api.updateProduct(op.id, { imageUrl: up.url, imagePublicId: up.publicId || '' });
       }).then(function () { return 'الصورة اترفعت واتربطت بالصنف. تم الحفظ.'; });
+    }
+
+    if (op.type === 'product.create') {
+      return api.createProduct(op.data).then(function () { return 'الصنف اتضاف وظهر على الموقع خلال ثواني.'; });
+    }
+
+    if (op.type === 'product.delete') {
+      return api.deleteProduct(op.id).then(function () { return 'الصنف اتمسح من فاير. مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.'; });
+    }
+
+    if (op.type === 'category.create') {
+      return api.createCategory(op.data).then(function () { return 'القسم اتضاف. ضيف له أصناف من شاشة الأصناف.'; });
+    }
+
+    if (op.type === 'category.delete') {
+      return api.deleteCategory(op.id).then(function () { return 'القسم اتمسح. الأصناف اللي كانت فيه بقت من غير قسم — راجعها من شاشة الأصناف.'; });
+    }
+
+    if (op.type === 'branch.update') {
+      var heroNow = st.heroSettings || {};
+      var nextHero = JSON.parse(JSON.stringify(heroNow));
+      nextHero.pages = nextHero.pages || {};
+      nextHero.pages.branches = nextHero.pages.branches || {};
+      var items = (nextHero.pages.branches.items || []).slice();
+      if (op.index < 0 || op.index >= items.length) return Promise.reject(new Error('الفرع مش موجود في البيانات'));
+      items[op.index] = Object.assign({}, items[op.index], op.changes);
+      nextHero.pages.branches.items = items;
+      return api.saveHeroSettings(nextHero).then(function () { return 'بيانات الفرع اتحفظت.'; });
+    }
+
+    if (op.type === 'branch.image') {
+      var heroNow2 = st.heroSettings || {};
+      var nextHero2 = JSON.parse(JSON.stringify(heroNow2));
+      nextHero2.pages = nextHero2.pages || {};
+      nextHero2.pages.branches = nextHero2.pages.branches || {};
+      var items2 = (nextHero2.pages.branches.items || []).slice();
+      if (op.index < 0 || op.index >= items2.length) return Promise.reject(new Error('الفرع مش موجود في البيانات'));
+      return api.uploadMenuImage(op.file).then(function (up) {
+        items2[op.index] = Object.assign({}, items2[op.index], { image: up.url });
+        nextHero2.pages.branches.items = items2;
+        return api.saveHeroSettings(nextHero2);
+      }).then(function () { return 'صورة الفرع اتغيرت. الصورة القديمة لسه موجودة على كلاوديناري.'; });
     }
 
     if (op.type === 'hero.image') {
@@ -555,13 +621,19 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
     } catch (e) { log(e); }
   }
 
-  function aiContext(q) {
-    var hits = findTopics(norm(q)).slice(0, 4);
+  var lastSt = {};
+
+  function aiContext(q, st) {
+    var hits = findTopics(norm(q)).slice(0, 5);
     var titles = KB.map(function (t) { return '• ' + t.title + ' — ' + t.where; }).join('\n');
     var body = hits.map(function (t) {
       return '• ' + t.title + '\n  فين: ' + t.where + '\n  بيعمل إيه: ' + t.what + (t.site ? '\n  على الموقع: ' + t.site : '');
     }).join('\n');
-    return 'كل إعدادات اللوحة:\n' + titles + '\n\nأقرب إعدادات للسؤال ده:\n' + body;
+    var facts = '';
+    try { facts = siteFactsText(buildKB(st || lastSt), 'ar'); } catch (e) {}
+    return 'بيانات الموقع الحالية:\n' + facts +
+      '\n\nكل إعدادات اللوحة:\n' + titles +
+      '\n\nأقرب إعدادات للسؤال ده:\n' + (body || '(مفيش تطابق قوي — استخدم قائمة الإعدادات كلها)');
   }
 
   function askAI(q) {
@@ -577,11 +649,13 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
     var sys = 'أنت مساعد لوحة تحكم مخبز «أنوار لبنان» (الموقع ولوحة الإدارة). ' +
       'أجب بالعربية الفصحى في ثلاثة أسطر كحد أقصى، وأخبره أين يذهب بالضبط في اللوحة. ' +
       'استخدم فقط أسماء الشاشات والخانات الواردة في القائمة أدناه، ولا تخترع أسماء. ' +
+      'لو السؤال عن بيانات الموقع (فرع، سعر، صنف، مناسبات) استخدم «بيانات الموقع الحالية» الموجودة في السياق، ومتقولش رقم أو معلومة مش موجودة فيها. ' +
       'إذا لم يكن السؤال عن اللوحة أو الموقع أو المخبز، فقل إنك لست متأكدًا ولا تقترح شيئًا.';
 
-    askGemini({ question: q, contextText: aiContext(q), systemText: sys }).then(function (r) {
+    askGemini({ question: q, contextText: aiContext(q, lastSt), systemText: sys, history: history.slice(-6) }).then(function (r) {
       refreshUsage();
       if (r.ok && r.text) {
+        pushHistory('user', q); pushHistory('model', r.text);
         head.textContent = '🤖 جيميني';
         var p = document.createElement('div');
         p.className = 'anwar-abot-card-line';
@@ -623,11 +697,224 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
     });
   }
 
+  /* ── المخطّط: كلام حر → أمر منظم (JSON) → كارت تأكيد ───────── */
+  function catNameOf(st, id) {
+    var c = (st.categories || []).filter(function (x) { return x.id === id; })[0];
+    return c ? (c.name || '') : '';
+  }
+
+  function planContext(st) {
+    var prods = allProducts(st);
+    var cats = (st.categories || []).filter(function (c) { return c && c.displayType !== 'offers'; });
+    var brs = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+    var L = [];
+    L.push('الأقسام: ' + cats.map(function (c) { return c.name; }).join(' | '));
+    L.push('الفروع: ' + brs.map(function (b, i) { return (i + 1) + ') ' + b.name + (b.phone ? ' — ' + b.phone : ''); }).join(' | '));
+    L.push('الأصناف (اسم — قسم — سعر):');
+    prods.forEach(function (p) {
+      var pr = (p.price !== null && p.price !== undefined && p.price !== '') ? p.price
+        : (Array.isArray(p.sizePrices) && p.sizePrices[0] ? p.sizePrices[0].price : '');
+      L.push('• ' + p.name + ' — ' + catNameOf(st, p.categoryId) + ' — ' + (pr === '' ? 'غير مسجل' : pr));
+    });
+    return L.join('\n');
+  }
+
+  function planSystem() {
+    return [
+      'أنت مخطّط أوامر بوت لوحة تحكم مخبز «أنوار لبنان».',
+      'حوّل كلام الأدمن إلى أمر واحد فقط. ترجّع JSON فقط بدون أي كلام خارجه:',
+      '{"action":"...","product":"","category":"","branch":"","field":"","value":"","price":"","description":"","reply":"","confidence":0}',
+      '',
+      'الأوامر المسموحة:',
+      '- product.price {product, price}',
+      '- product.name {product, value}',
+      '- product.description {product, description}',
+      '- product.hide {product} / product.show {product}',
+      '- product.create {product, price, category, description}',
+      '- product.delete {product}',
+      '- category.create {category}',
+      '- category.delete {category}',
+      '- branch.update {branch, field: name|phone|address|hours|mapUrl, value}',
+      '- branch.image {branch}',
+      '- hero.image {}',
+      '- backup {}',
+      '- answer {reply}  (سؤال معلوماتي: استخدم بيانات الموقع والقائمة في السياق)',
+      '- ask {reply}     (الأمر ناقص معلومة: اكتب سؤالًا واحدًا محددًا)',
+      '- unknown {reply}',
+      '',
+      'قواعد صارمة:',
+      '1. اسم الصنف أو القسم أو الفرع لازم يكون موجودًا حرفيًا في القائمة في السياق. لو مش موجود استخدم action="ask" واسأل عن الاسم الصحيح.',
+      '2. لو الأمر ناقص قيمة أساسية (سعر جديد، اسم جديد، وصف) استخدم action="ask".',
+      '3. ما تخترعش أسعارًا أو أسماء أصناف أو فروع.',
+      '4. reply دايمًا جملة عربية قصيرة توضح اللي فهمته.',
+      '5. لو الكلام سؤال عن اللوحة أو الموقع مش أمر تعديل، استخدم action="answer" واكتب الرد في reply.',
+      '6. confidence من 0 إلى 1.'
+    ].join('\n');
+  }
+
+  function resolveProduct(st, name) { return closest(allProducts(st), name, function (p) { return p.name; }); }
+  function resolveCategory(st, name) {
+    return closest((st.categories || []).filter(function (c) { return c && c.displayType !== 'offers'; }), name, function (c) { return c.name; });
+  }
+  function resolveBranch(st, name) {
+    var items = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+    var hit = closest(items, name, function (b) { return b.name; });
+    if (!hit) return null;
+    var idx = items.indexOf(hit);
+    return { index: idx, item: hit };
+  }
+
+  function opFromPlan(plan, st) {
+    var a = String(plan.action || '').trim();
+    var prods = allProducts(st);
+
+    if (a === 'answer' || a === 'ask' || a === 'unknown') {
+      return { say: plan.reply || 'مش فاهم الأمر. جرّب صيغة أوضح.' };
+    }
+    if (a === 'backup') return { title: 'نسخة احتياطية', lines: ['هينزل ملف JSON فيه الأقسام والمنتجات والعروض والإعدادات.'], op: { type: 'backup' } };
+    if (a === 'hero.image') {
+      if (!pendingFile) return { say: 'ارفع الصورة الأول (زرار الصورة جنب الكتابة) وبعدها اكتب الأمر تاني.' };
+      return { title: 'تغيير صورة الهيرو', lines: ['الصورة: ' + pendingFile.name], op: { type: 'hero.image', file: pendingFile } };
+    }
+
+    if (a === 'product.create') {
+      var c = resolveCategory(st, plan.category);
+      if (!plan.product) return { say: 'اسم الصنف الجديد إيه؟' };
+      if (!c) return { say: 'القسم مش واضح. الأقسام المتاحة: ' + (st.categories || []).filter(function (x) { return x.displayType !== 'offers'; }).map(function (x) { return x.name; }).join('، ') + '. الصنف يتحط في أنهي قسم؟' };
+      var priceVal = plan.price === '' || plan.price === undefined ? null : String(plan.price).replace(/[^0-9.]/g, '');
+      return {
+        title: 'إضافة صنف: ' + plan.product,
+        lines: ['القسم: ' + c.name, 'السعر: ' + (priceVal ? priceVal + ' ' + CURRENCY : 'غير مسجل'), 'الوصف: ' + (plan.description || '—'), 'الصنف هيظهر على الموقع بعد الحفظ.'],
+        op: { type: 'product.create', data: { name: plan.product, nameEn: '', price: priceVal, categoryId: c.id, sectionId: '', description: plan.description || '', visible: true, displayOrder: 9999, sizes: [], sizePrices: [], detailsAr: [], detailsEn: [], flavors: [], manaeshTypes: [] } }
+      };
+    }
+
+    if (a === 'product.delete') {
+      var pd = resolveProduct(st, plan.product);
+      if (!pd) return { say: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو.' };
+      return {
+        title: 'حذف صنف نهائيًا: ' + pd.name,
+        lines: ['القسم: ' + catNameOf(st, pd.categoryId), 'ده حذف من فاير، مش إخفاء — مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لو عايز تخفيه بس، اكتب «خفي ' + pd.name + '».'],
+        op: { type: 'product.delete', id: pd.id, name: pd.name }
+      };
+    }
+
+    if (a === 'category.create') {
+      if (!plan.category) return { say: 'اسم القسم الجديد إيه؟' };
+      return {
+        title: 'إضافة قسم: ' + plan.category,
+        lines: ['القسم هيظهر في المنيو فاضي لحد ما تضيف له أصناف.'],
+        op: { type: 'category.create', data: { name: plan.category, visible: true, displayType: 'category', displayOrder: 9999, sections: [], imageUrl: '', bannerImageUrl: '', menuImageUrl: '' } }
+      };
+    }
+
+    if (a === 'category.delete') {
+      var cd = resolveCategory(st, plan.category);
+      if (!cd) return { say: 'مش لاقي القسم ده. اكتب اسمه زي ما هو في اللوحة.' };
+      var n = prods.filter(function (p) { return p.categoryId === cd.id; }).length;
+      return {
+        title: 'حذف قسم: ' + cd.name,
+        lines: ['فيه ' + n + ' صنف في القسم ده.', 'حذف القسم مش بيحذف الأصناف، بس بيسيبها من غير قسم ومش هتظهر في المنيو.', 'مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.'],
+        op: { type: 'category.delete', id: cd.id, name: cd.name }
+      };
+    }
+
+    if (a === 'branch.update' || a === 'branch.image') {
+      var br = resolveBranch(st, plan.branch);
+      if (!br) return { say: 'مش لاقي الفرع ده. الفروع: ' + ((((st.heroSettings || {}).pages) || {}).branches || {}).items || []).map(function (b) { return b.name; }).join('، ') };
+      if (a === 'branch.image') {
+        if (!pendingFile) return { say: 'ارفع صورة الفرع الأول (زرار الصورة جنب الكتابة) وبعدها اكتب الأمر تاني.' };
+        return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };
+      }
+      var field = String(plan.field || '').trim();
+      var allowed = { name: 1, phone: 1, address: 1, hours: 1, mapUrl: 1 };
+      if (!allowed[field]) return { say: 'أغيّر إيه في ' + br.item.name + '؟ (الاسم، التليفون، العنوان، المواعيد، أو رابط الخريطة)' };
+      if (plan.value === undefined || plan.value === '') return { say: 'القيمة الجديدة إيه؟' };
+      var changes = {};
+      changes[field] = String(plan.value);
+      return {
+        title: 'تعديل ' + br.item.name,
+        lines: ['الخانة: ' + field, 'القديم: ' + (br.item[field] || '—'), 'الجديد: ' + plan.value],
+        op: { type: 'branch.update', index: br.index, changes: changes }
+      };
+    }
+
+    /* أوامر معروفة في البارسر بس الموديل رجّعها كمان */
+    if (a === 'product.price' || a === 'product.name' || a === 'product.description' || a === 'product.hide' || a === 'product.show') {
+      var pp = resolveProduct(st, plan.product);
+      if (!pp) return { say: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو.' };
+      if (a === 'product.price') {
+        var np = String(plan.price || '').replace(/[^0-9.]/g, '');
+        if (!np) return { say: 'السعر الجديد كام؟' };
+        return { title: 'تغيير سعر: ' + pp.name, lines: ['السعر الحالي: ' + money(pp.price), 'السعر الجديد: ' + money(np)], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { price: np } } };
+      }
+      if (a === 'product.name') {
+        if (!plan.value) return { say: 'الاسم الجديد إيه؟' };
+        return { title: 'تغيير اسم: ' + pp.name, lines: ['الاسم الحالي: ' + pp.name, 'الاسم الجديد: ' + plan.value], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { name: String(plan.value) } } };
+      }
+      if (a === 'product.description') {
+        if (!plan.description) return { say: 'الوصف الجديد إيه؟' };
+        return { title: 'تغيير وصف: ' + pp.name, lines: ['الوصف الحالي: ' + (pp.description || '—'), 'الوصف الجديد: ' + plan.description], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { description: String(plan.description), descriptionAr: String(plan.description) } } };
+      }
+      var vis = a === 'product.show';
+      return { title: (vis ? 'إظهار ' : 'إخفاء ') + pp.name, lines: [pp.name, vis ? 'هيظهر على الموقع.' : 'هيختفي من الموقع والبيانات بتفضل محفوظة.'], op: { type: 'product.update', id: pp.id, name: pp.name, changes: { visible: vis } } };
+    }
+
+    return { say: plan.reply || 'مش فاهم الأمر. جرّب: «غيّر سعر البقلاوة لـ 45» أو «ضيف صنف جديد».' };
+  }
+
+  function planWithAI(text, hint) {
+    var box = document.createElement('div');
+    box.className = 'anwar-abot-card anwar-abot-answer anwar-abot-ai';
+    var head = document.createElement('div');
+    head.className = 'anwar-abot-card-title';
+    head.textContent = '🤖 بيفهم الأمر…';
+    box.appendChild(head);
+    els.log.appendChild(box);
+    els.log.scrollTop = els.log.scrollHeight;
+
+    var q = text + (hint ? '\n(نوع الأمر المتوقع: ' + hint + ')' : '');
+    askGemini({
+      question: q,
+      systemText: planSystem(),
+      contextText: planContext(lastSt),
+      history: history.slice(-4),
+      json: true,
+      temperature: 0.1,
+      maxTokens: 500
+    }).then(function (r) {
+      refreshUsage();
+      box.remove();
+      if (!r.ok || !r.text) {
+        if (r.limited === 'day') { msg('خلص حد النهاردة (' + LIMITS.rpd + ' سؤال). أوامر التعديل المباشرة زي «غيّر سعر …» شغالة من غير الموديل.', 'note'); return; }
+        if (r.limited === 'minute') { msg('الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. استنى نصف دقيقة وجرّب تاني.', 'note'); return; }
+        msg('مش قادر أفهم الأمر ده دلوقتي. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45» أو «خفي المعمول».', 'note');
+        return;
+      }
+      var plan = null;
+      try { plan = JSON.parse(String(r.text).replace(/^```(json)?/i, '').replace(/```$/, '').trim()); } catch (e) { plan = null; }
+      if (!plan || !plan.action) {
+        msg('مش فاهم الأمر ده. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45».', 'note');
+        return;
+      }
+      pushHistory('user', text);
+      pushHistory('model', JSON.stringify(plan));
+      var built = opFromPlan(plan, lastSt);
+      if (built.say) { msg(built.say, 'note'); return; }
+      confirmCard(built);
+    }).catch(function (e) {
+      box.remove();
+      log(e);
+      msg('مش قادر أفهم الأمر ده دلوقتي. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45».', 'note');
+    });
+  }
+
   function handle(text) {
     if (text) userMsg(text);
     if (pendingFile) msg('📎 ' + pendingFile.name, 'note');
     appModule().then(function (m) {
       var st = m.liveState || {};
+      lastSt = st;
       if (!DRY && !st.isAdmin) {
         msg('البوت ده للأدمن بس. سجّل دخول من لوحة التحكم الأول.', 'err');
         return;
@@ -643,6 +930,7 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
       }
       if (plan.kind === 'answer') { answerCard(plan.topic, plan.also); return; }
       if (plan.kind === 'ai') { askAI(String(text || '').trim()); return; }
+      if (plan.kind === 'plan') { planWithAI(String(text || '').trim(), plan.hint); return; }
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
       if (plan.kind === 'info') { msg(plan.text); return; }
       if (plan.kind === 'backup') {
@@ -650,7 +938,7 @@ import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=5';
         return;
       }
       if (text && String(text).trim().length > 2) { askAI(String(text).trim()); return; }
-      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> (مع رفع الصورة)\n• بدّل صورة الهيرو (مع رفع الصورة)\n• اعمل نسخة احتياطية\n\nواسألني أي سؤال عن اللوحة، ولو مش عارف هيسأل جيميني: «فين أغيّر سعر صنف؟» • «ليه صنف بيطلع بـ —؟»\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
+      msg('أقدر أعمل كده:\n• غيّر سعر <صنف> لـ <رقم>\n• غيّر اسم <صنف> لـ <اسم جديد>\n• غيّر وصف <صنف> لـ <الوصف>\n• ضيف صنف <اسم> بسعر <رقم> في قسم <قسم>\n• امسح صنف <اسم>\n• ضيف قسم <اسم> / امسح قسم <اسم>\n• خفي/ظهر <صنف أو قسم>\n• بدّل صورة <صنف> أو صورة الفرع أو صورة الهيرو (مع رفع الصورة)\n• غيّر تليفون/عنوان/مواعيد/خريطة فرع <اسم الفرع>\n• اعمل نسخة احتياطية\n\nواسألني أي سؤال عن اللوحة أو بيانات الموقع: «فين أغيّر سعر صنف؟» • «ليه صنف بيطلع بـ —؟» • «الفروع إيه؟»\n\nوكل حاجة بتتوري قبل الحفظ وبتستنى تأكيدك.');
     }).catch(function (err) {
       log(err);
       msg('مش قادر أوصل لداتا الموقع: ' + ((err && err.message) || err), 'err');

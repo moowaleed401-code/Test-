@@ -2645,15 +2645,10 @@ function branchCardHtml(b, feat, multi) {
   /* الخريطة الصغيرة للفرجة بس: الإطار نفسه مالوش لمس (pointer-events:none)، والكارت
      كله لينك على صفحة المكان الحقيقية في جوجل. كده لو حد داس على «خرائط Google»
      جوه الإطار مش هيطلع لصفحة الإيمبد اللي جوجل بترفضها. */
-  /* sandbox من غير allow-top-navigation: إطار جوجل عمره ما يقدر يودّي الصفحة كلها
-     لصفحة الإمبيد (كان بيحصل على الموبايل: الصفحة تفتح ثانية وبعدها تقفز لصفحة
-     «The Google Maps Embed API must be used in an iframe»). */
-  const mapFrame = `<iframe src="https://www.google.com/maps?cid=${cid}&output=embed&hl=${_isEn() ? 'en' : 'ar'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" title="${escapeHtml(b.name || '')}"></iframe>`;
-  const map = cid
-    ? (mapsLink
-      ? `<a class="pg-bmapmini" href="${escapeHtml(mapsLink)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(b.name || '')}">${mapFrame}</a>`
-      : `<div class="pg-bmapmini">${mapFrame}</div>`)
-    : '';
+  /* الخريطة بقت رسمة ثابتة، مفيش إطار جوجل خالص: على الموبايل كان الإطار بيسحب
+     الصفحة كلها لصفحة الإمبيد من غير لمسة. الرسمة بتاخد نفس المساحة، والاتجاهات
+     زرار عادي بيتفتح في تاب جديد — مفيش حاجة على الصفحة تقدر تودّي الزائر لغيره. (١٩ ديسمبر) */
+  const map = cid ? `<div class="pg-bmapmini">${PG_MAP_ART}</div>` : '';
   /* الاسم كامل: «الفرع الرئيسي - دبا» بدل ما المنطقة تبقى سطر لوحده بيتقص */
   const nm = b.area ? `${b.name} - ${b.area}` : b.name;
   const phoneDigits = String(b.phone || '').replace(/[^0-9]/g, '');

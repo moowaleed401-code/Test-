@@ -870,3 +870,9 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 #pgSocial .pg-hero > picture{display:block;width:100%;line-height:0;font-size:0}
 #pgSocial .pg-hero > picture > img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;
   max-height:none!important;object-fit:contain!important;display:block}
+
+/* ── خريطة الفرع في صفحة الفروع بقت رسمة ثابتة بدل إطار جوجل (١٩ ديسمبر)
+   الإطار كان بيفتح صفحة الإمبيد على الفون في فايرفوكس من غير لمسة. الرسمة بتاخد
+   نفس المساحة بالظبط، والاتجاهات زرار عادي في تاب جديد. ── */
+#pgBranches .pg-bmapmini .pg-mapart{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pgBranches .pg-bmapmini .pg-pin{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-70%);opacity:1}

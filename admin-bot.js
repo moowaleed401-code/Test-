@@ -243,6 +243,17 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       return { kind: 'info', text: 'عندك ' + cats.length + ' قسم و' + prods.length + ' منتج. الصور والبيانات في مشروع فاير الخاص بالموقع.' };
     }
 
+    /* صورة فرع: «غير صورة الفرع الرئيسي» أو «بدّل صورة فرع مربح» —
+       لازم تتفحص قبل صورة الصنف، وإلا الاسم بيتطابق مع صنف بالغلط. */
+    if (R.image.test(nq) && /(فرع|فروع)/.test(nq)) {
+      return { kind: 'plan', hint: 'branch.image' };
+    }
+
+    /* صورة قسم: مش مدعومة في البوت — نقول ده صريح بدل ما نغيّر صنف بالغلط */
+    if (R.image.test(nq) && /(قسم|القسم|تصنيف)/.test(nq)) {
+      return { kind: 'info', text: 'صور الأقسام مش مدعومة في البوت لسه — غيّرها من شاشة «الأقسام» ← افتح القسم ← صورة القسم. أنا بغيّر صور الأصناف وصور الفروع وصورة الهيرو.' };
+    }
+
     /* صورة الهيرو */
     if (R.hero.test(nq) && R.image.test(nq)) {
       if (!ctx.file) return { kind: 'needFile', text: 'ارفع الصورة الجديدة الأول (زرار الصورة جنب الكتابة)، وبعدها اكتب «بدّل صورة الهيرو».' };
@@ -257,7 +268,17 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     /* صورة صنف */
     if (R.image.test(nq) && !R.hero.test(nq)) {
       var pImg = closest(prods, nq, function (p) { return p.name; });
-      if (!pImg) return { kind: 'ask', text: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو، مثال: «بدّل صورة المعمول».' };
+      /* مطابقة الاسم لازم تكون حقيقية: الاسم كله جوّه الأمر، أو كل كلمة فيه
+         (أطول من 3 حروف) موجودة. غير كده نسأل بدل ما نغيّر صنف غلط. */
+      if (pImg) {
+        var hitNorm = norm(pImg.name);
+        var qNorm = norm(raw);
+        var hitWords = hitNorm.split(' ').filter(function (w) { return w.length > 3; });
+        var strong = !!hitNorm && (qNorm.indexOf(hitNorm) !== -1 ||
+          (hitWords.length > 0 && hitWords.every(function (w) { return qNorm.indexOf(w) !== -1; })));
+        if (!strong) pImg = null;
+      }
+      if (!pImg) return { kind: 'ask', text: 'مش لاقي الصنف ده بالاسم. اكتب اسمه زي ما هو في المنيو، مثال: «بدّل صورة المعمول». ولو المقصود صورة فرع اكتب «بدّل صورة فرع مربح».' };
       if (!ctx.file) return { kind: 'needFile', text: 'عايز صورة. اضغط زرار الصورة، اختار الصورة، وبعدها اكتب الأمر تاني.' };
       return {
         kind: 'confirm',

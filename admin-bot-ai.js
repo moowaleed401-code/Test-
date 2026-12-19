@@ -158,7 +158,11 @@ function directBody(opts, prompt, hist) {
   hist.forEach(function (h) {
     body.contents.push({ role: (h.role === 'model' || h.role === 'bot') ? 'model' : 'user', parts: [{ text: String(h.text) }] });
   });
-  body.contents.push({ role: 'user', parts: [{ text: prompt }] });
+  var lastParts = [{ text: prompt }];
+  /* السياق ممكن يتقسم على جزئين (البروكسي بيقبل جزئين في الرسالة) عشان
+     قائمة الأصناف الكاملة توصل للموديل بدل ما تتقص. */
+  if (opts.extraText) lastParts.push({ text: String(opts.extraText) });
+  body.contents.push({ role: 'user', parts: lastParts });
   if (opts.systemText) body.systemInstruction = { parts: [{ text: String(opts.systemText) }] };
   var gc = {
     temperature: (opts.temperature === undefined ? 0.2 : opts.temperature),
@@ -191,6 +195,12 @@ async function askProxy(opts, prompt, hist) {
   if (!j || !j.ok) {
     var why = (j && (j.error || j.status)) || 'proxy-failed';
     if (j && j.status === 429) return { ok: false, limited: 'quota', error: 'proxy-quota', detail: String(why).slice(0, 160), usage: usageState() };
+    /* «الطلب أكبر من الحد» لازم يتقال بنفسه، مش يتلبس على «الموديل مش راضي
+       يرد». البروكسي بيرد too-large للجسم الكبير، وbad-shape-text للجزء
+       اللي عدّى حد النص. */
+    if (/^(too-large|bad-shape-text|bad-shape-system-size)$/.test(String(why))) {
+      return { ok: false, error: 'payload-too-big', detail: String(why), usage: usageState() };
+    }
     return { ok: false, error: 'proxy-error', detail: String(why).slice(0, 200), usage: usageState() };
   }
   var text = String(j.text || '').trim();
@@ -261,7 +271,7 @@ export async function askGemini(opts) {
   if (before.dayLeft <= 0) return { ok: false, limited: 'day', usage: before };
   if (before.minLeft <= 0) return { ok: false, limited: 'minute', usage: before };
 
-  var prompt = String(opts.question || '') + (opts.contextText ? '\n\n' + opts.contextText : '');
+  var prompt = String(opts.question || '') + (opts.contextText ? '\n\n' + opts.contextText : '') + (opts.extraText ? '\n' + opts.extraText : '');
   var hist = (opts.history || []).filter(function (h) { return h && h.text; });
 
   /* الترتيب: المفتاح المباشر الأول لما يكون متظبط، لأن App Check بيرفض
@@ -270,6 +280,9 @@ export async function askGemini(opts) {
   if (PROXY_URL) {
     var dir = await askProxy(opts, prompt, hist);
     if (dir && dir.ok) { LAST_PATH = 'proxy'; return dir; }
+    /* الحجم مش مشكلة Firebase — لو الطلب أكبر من حد البروكسي، مفيش فايدة
+       من محاولة تانية بنفس الحجم. */
+    if (dir && dir.error === 'payload-too-big') { LAST_PATH = 'none'; return dir; }
     var fb2 = await askFirebase(opts, prompt, hist);
     if (fb2 && fb2.ok) {
       LAST_PATH = 'firebase';

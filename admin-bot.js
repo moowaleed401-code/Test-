@@ -17,7 +17,7 @@
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
 import { KB } from './admin-bot-knowledge.js?v=4';
-import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=13';
+import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=14';
 import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
 (function () {
@@ -214,27 +214,55 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     catDel: /(امسح|احذف|أحذف|الغي|ألغي)\s+(قسم|تصنيف)/
   };
 
-  /* إيجاد الفرع من كلام الأدمن من غير أي موديل: اسم الفرع كامل، أو كلمة
-     مميزة فيه (الرئيسي/مربح/الرفاعة/دبا). بيرجّع index أو -1. */
+  /* أسماء بديلة للفروع زي ما الناس بتقولها فعلاً. المجموعة بتتربط بالفرع
+     اللي اسمه أو منطقته فيها نفس الكلمة، مش بترتيب ثابت. */
+  var BRANCH_ALIASES = [
+    ['الرئيسي', 'رئيسي', 'دبا', 'دبا الفجيرة', 'الفجيرة'],
+    ['مربح'],
+    ['الرفاعة', 'الرفاعه', 'رفاعة', 'رفاعه']
+  ];
+  var BRANCH_GENERIC = ['فرع', 'الفرع', 'فروع', 'الفروع', 'فرعا', 'بفرع'];
+
+  /* كل حاجة بتتقارن بعد norm() على الطرفين. القاعدة: ممنوع باترن مكتوب
+     بالرسم الأصلي يتقارن بـ nq، لأن norm() بتحوّل ئ→ي و ة→ه و أ/إ/آ→ا،
+     فـ«الرئيسي» بتتطبّع «الرييسي» والباترن الأصلي عمره ما يطابقها. */
+  function branchAliasesOf(b) {
+    var hay = norm((b && b.name || '') + ' ' + (b && b.area || ''));
+    var out = [];
+    BRANCH_ALIASES.forEach(function (grp) {
+      var hit = grp.some(function (a) { return hay.indexOf(norm(a)) !== -1; });
+      if (hit) grp.forEach(function (a) { if (out.indexOf(a) === -1) out.push(a); });
+    });
+    return out.join('، ');
+  }
+
+  /* إيجاد الفرع من كلام الأدمن من غير أي موديل: الاسم كامل، أو كلمة مميزة
+     في الاسم/المنطقة، أو اسم بديل معروف. بيرجّع index أو -1. */
   function branchIndexFromText(text, st) {
     var items = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
     if (!items.length) return -1;
     var nq = norm(text);
-    var i, n;
+    if (!nq) return -1;
+    var hay = [], i;
+    for (i = 0; i < items.length; i++) hay.push(norm((items[i].name || '') + ' ' + (items[i].area || '')));
+    /* 1) الاسم الكامل زي ما هو مخزّن */
+    for (i = 0; i < items.length; i++) if (hay[i] && nq.indexOf(hay[i]) !== -1) return i;
+    /* 2) كلمة مميزة واحدة على الأقل من الاسم أو المنطقة (أطول كلمة تفوز) */
+    var best = -1, bestLen = 0;
     for (i = 0; i < items.length; i++) {
-      n = norm(items[i].name || '');
-      if (n && nq.indexOf(n) !== -1) return i;
+      var words = hay[i].split(' ').filter(function (w) { return w.length >= 3 && BRANCH_GENERIC.indexOf(w) === -1; });
+      for (var j = 0; j < words.length; j++) {
+        if (nq.indexOf(words[j]) !== -1 && words[j].length > bestLen) { best = i; bestLen = words[j].length; }
+      }
     }
-    var keys = [
-      [/(الرئيسي|رئيسي|دبا)/, /(الرئيسي|رئيسي|دبا)/],
-      [/مربح/, /مربح/],
-      [/(الرفاعه|الرفاعة|رفاعه|رفاعة)/, /(الرفاعه|الرفاعة|رفاعه|رفاعة)/]
-    ];
-    for (i = 0; i < keys.length; i++) {
-      if (keys[i][0].test(nq)) {
-        for (var j = 0; j < items.length; j++) {
-          if (keys[i][1].test(norm(items[j].name || ''))) return j;
-        }
+    if (best >= 0) return best;
+    /* 3) اسم بديل معروف: «دبا»، «رئيسي»، «مربح»، «الرفاعة»… */
+    for (var k = 0; k < BRANCH_ALIASES.length; k++) {
+      var grp = BRANCH_ALIASES[k].map(norm);
+      var said = grp.some(function (a) { return a && nq.indexOf(a) !== -1; });
+      if (!said) continue;
+      for (i = 0; i < items.length; i++) {
+        for (var m = 0; m < grp.length; m++) if (grp[m] && hay[i].indexOf(grp[m]) !== -1) return i;
       }
     }
     return -1;
@@ -517,6 +545,13 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       nextHero.pages.branches = nextHero.pages.branches || {};
       var items = (nextHero.pages.branches.items || []).slice();
       if (op.index < 0 || op.index >= items.length) return Promise.reject(new Error('الفرع مش موجود في البيانات'));
+      /* حاجز أخير قبل الكتابة على بيانات حقيقية: ممنوع تغيير الاسم لقيمة
+         مطابقة للاسم الحالي، وممنوع اسم فاضي. */
+      if (op.changes && Object.prototype.hasOwnProperty.call(op.changes, 'name')) {
+        var nn = String(op.changes.name || '').trim();
+        if (!nn) return Promise.reject(new Error('الاسم الجديد فاضي — مفيش حفظ.'));
+        if (norm(nn) === norm(items[op.index].name || '')) return Promise.reject(new Error('الاسم الجديد هو نفس الاسم الحالي — مفيش حفظ.'));
+      }
       items[op.index] = Object.assign({}, items[op.index], op.changes);
       nextHero.pages.branches.items = items;
       return api.saveHeroSettings(nextHero).then(function () { return 'بيانات الفرع اتحفظت.'; });
@@ -856,12 +891,15 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     var brs = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
     var L = [];
     L.push('الأقسام: ' + cats.map(function (c) { return c.name; }).join(' | '));
-    L.push('الفروع: ' + brs.map(function (b, i) { return (i + 1) + ') ' + b.name + (b.phone ? ' — ' + b.phone : ''); }).join(' | '));
-    L.push('الأصناف (اسم — قسم — سعر):');
+    L.push('الفروع: ' + brs.map(function (b, i) {
+      var al = branchAliasesOf(b);
+      return (i + 1) + ') ' + b.name + (b.area ? ' [' + b.area + ']' : '') + (b.phone ? ' — ' + b.phone : '') + (al ? ' (يُقال أيضًا: ' + al + ')' : '');
+    }).join(' | '));
+    L.push('الأصناف (اسم — سعر) — أي اسم قريب منها يعتبر نفس الصنف:');
     prods.forEach(function (p) {
       var pr = (p.price !== null && p.price !== undefined && p.price !== '') ? p.price
         : (Array.isArray(p.sizePrices) && p.sizePrices[0] ? p.sizePrices[0].price : '');
-      L.push('• ' + p.name + ' — ' + catNameOf(st, p.categoryId) + ' — ' + (pr === '' ? 'غير مسجل' : pr));
+      L.push('• ' + p.name + ' — ' + (pr === '' ? '—' : pr));
     });
     return L.join('\n');
   }
@@ -898,6 +936,9 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       '6. confidence من 0 إلى 1.',
       '7. لو الرسالة الحالية قصيرة أو إشارة — زي «خليها 55» أو «نفس الصنف بس 60» أو «لأ مش ده، قصدي …» — استخدم آخر أمر في المحادثة كمرجع، وطبّق الطلب على الصنف أو الفرع أو الخانة المذكورة فيه.',
       '8. أي رسالة تعديل — حتى لو قصيرة أو تصحيح — لازم ترجّع action من أوامر التعديل. ممنوع ترجّع action="answer" وتقول للأدمن يروح يعملها بنفسه؛ ده بيضيّع الأمر.',
+      '9. الفرع ممكن يتقال باسمه أو بمنطقته أو بأي اسم بديل مكتوب جنبه بين قوسين (يُقال أيضًا). «الرئيسي» و«رئيسي» و«دبا» كلهم الفرع الرئيسي — استخدم الفرع اللي اسمه أو منطقه في القائمة.',
+      '10. اسم الصنف ممكن يتقال ناقص أو بزيادة أداة تعريف أو بترتيب مختلف («البقلاوة» = «بقلاوة»، «فطير» = «فطيرة»). طابقه بأقرب صنف في القائمة بدل ما تسأل عن الإملاء. لو في أكتر من صنف قريبين فعلاً، استخدم action="ask" واذكر الاسمين.',
+      '11. تغيير اسم فرع لازم يكون بقيمة مختلفة عن الاسم الحالي. لو المستخدم بيأكد على فرع مش بيغيّر اسمه، استخدم action="ask" واطلب الاسم الجديد.',
       'أمثلة على الرسائل القصيرة بعد أمر:',
       '- بعد «تغيير سعر: فطير سادة» ثم «خليها 55» → {"action":"product.price","product":"فطير سادة","price":"55","reply":"تعديل سعر فطير سادة إلى 55"}',
       '- بعد أمر سعر ثم «لأ مش ده، قصدي بقلاوة بالفستق» → {"action":"product.price","product":"بقلاوة بالفستق","price":"","reply":"الصنف الصح: بقلاوة بالفستق"}',
@@ -985,8 +1026,23 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       var allowed = { name: 1, phone: 1, address: 1, hours: 1, mapUrl: 1 };
       if (!allowed[field]) return { say: 'أغيّر إيه في ' + br.item.name + '؟ (الاسم، التليفون، العنوان، المواعيد، أو رابط الخريطة)' };
       if (plan.value === undefined || plan.value === '') return { say: 'القيمة الجديدة إيه؟' };
+      var newVal = String(plan.value).trim();
+      /* حاجز أمان: تغيير الاسم لازم يكون اسم مختلف فعلاً. الأمر اللي مش
+         بيغيّر حاجة بيتحوّل لسؤال، مش لحفظ بيكتب نفس القيمة. */
+      if (field === 'name') {
+        if (!norm(newVal)) return { say: 'الاسم الجديد إيه؟' };
+        if (norm(newVal) === norm(br.item.name || '')) {
+          /* لو في صورة مرفوعة، الطلب غالبًا صورة فرع اتحوّل بالغلط لتغيير اسم */
+          if (pendingFile) {
+            return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };
+          }
+          return { say: 'الاسم الحالي هو «' + br.item.name + '» — اكتب الاسم الجديد اللي عايزه.' };
+        }
+      }
+      var curVal = br.item[field] === undefined || br.item[field] === null ? '' : String(br.item[field]);
+      if (curVal && norm(newVal) === norm(curVal)) return { say: 'القيمة دي هي نفسها الموجودة في «' + br.item.name + '» — مفيش حاجة تتغيّر.' };
       var changes = {};
-      changes[field] = String(plan.value);
+      changes[field] = newVal;
       return {
         title: 'تعديل ' + br.item.name,
         lines: ['الخانة: ' + field, 'القديم: ' + (br.item[field] || '—'), 'الجديد: ' + plan.value],
@@ -1029,10 +1085,21 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     els.log.scrollTop = els.log.scrollHeight;
 
     var q = text + (hint ? '\n(نوع الأمر المتوقع: ' + hint + ')' : '');
+    /* السياق الطويل (قائمة الأصناف) بيتقسم لجزئين لو عدّى حد الرسالة الواحدة
+       في البروكسي — عشان الموديل يشوف القائمة كلها، مش جزء منها. */
+    var ctxAll = planContext(lastSt);
+    var ctxA = ctxAll, ctxB = '';
+    if (ctxAll.length > 8000) {
+      var cut = ctxAll.lastIndexOf('\n', 8000);
+      if (cut < 2000) cut = 8000;
+      ctxA = ctxAll.slice(0, cut);
+      ctxB = ctxAll.slice(cut).replace(/^\n+/, '');
+    }
     askGemini({
       question: q,
       systemText: planSystem(),
-      contextText: planContext(lastSt),
+      contextText: ctxA,
+      extraText: ctxB,
       history: history.slice(-4),
       json: true,
       temperature: 0.1,
@@ -1048,7 +1115,11 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
           msg('المتصفح مانع سكربت التحقق من Google (reCAPTCHA)، فمش قادر أوصل للموديل.\nاسمح للسكربتات من recaptcha.google.com (أو اقفل حماية التتبع للموقع) وجرّب تاني.\nالأوامر المباشرة شغالة من غير الموديل: «غيّر سعر …» • «غيّر صورة الفرع الرئيسي» • «خفي …» • «ضيف صنف …».', 'err');
           return;
         }
-        var why = (r && r.error) ? String(r.error).slice(0, 160) : 'رد فاضي من الموديل';
+        if (r && r.error === 'payload-too-big') {
+          msg('الطلب أكبر من حد البروكسي (بيانات كتير في رسالة واحدة). جرّب تقصّر الكلام أو ابعت الأمر على مرتين — مفيش حاجة اتغيّرت.', 'err');
+          return;
+        }
+        var why = (r && (r.detail || r.error)) ? String(r.detail || r.error).slice(0, 200) : 'رد فاضي من الموديل';
         try { console.warn('[admin-bot] planner failed:', why); } catch (e) {}
         msg('مش قادر أوصل للموديل دلوقتي (مش مشكلة في صيغة الأمر).\nالسبب: ' + why + '\nالأوامر المباشرة زي «غيّر سعر البقلاوة لـ 45» و«غيّر صورة الفرع الرئيسي» شغالة من غير الموديل.', 'err');
         return;

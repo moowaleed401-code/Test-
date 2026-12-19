@@ -656,7 +656,7 @@
   var aiM = null;
   function aiModule() {
     if (aiM) return Promise.resolve(aiM);
-    return import('./menu-bot-ai.js?v=10').then(function (m) { aiM = m; return m; });
+    return import('./menu-bot-ai.js?v=11').then(function (m) { aiM = m; return m; });
   }
 
   function updateUsage(u) {

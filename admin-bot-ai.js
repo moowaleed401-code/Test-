@@ -95,6 +95,8 @@ export function resetIn() {
 var aiPromise = null;
 var AC_STARTED = false;
 var AC_INST = null;
+var AC_FAILED = false;
+var AC_LAST_ERR = '';
 function loadAI() {
   if (aiPromise) return aiPromise;
   aiPromise = (async function () {
@@ -108,9 +110,14 @@ function loadAI() {
       || appMod.initializeApp(FIREBASE_CONFIG, 'anwar-bot-ai');
     /* App Check بمفتاح Fraud Defense (reCAPTCHA Enterprise) — مطلوب لطلبات Firebase AI Logic.
        بنحاول كذا مرة لأن سكريبت reCAPTCHA ممكن ميكونش اتحمّل في أول لحظة، والطلب من غيره بيرجع 401 */
+    /* سكربت reCAPTCHA (recaptcha.google.com) بيتحمّل متأخر على شبكات الموبايل
+       وبيتمنع خالص مع حماية التتبع في Firefox. من غير توكن App Check كل
+       طلبات Firebase AI Logic بترجع 401، فبنستنى السكربت، وبنحاول كتير،
+       ولو فشل بنسجّل السبب عشان البوت يقول الحقيقة بدل «مش فاهم». */
     try {
       var acMod = mods[2];
-      for (var acTry = 0; acTry < 4; acTry++) {
+      var tok = null;
+      for (var acTry = 0; acTry < 8; acTry++) {
         try {
           if (!AC_INST) {
             AC_INST = acMod.initializeAppCheck(app, {
@@ -118,13 +125,15 @@ function loadAI() {
               isTokenAutoRefreshEnabled: true
             });
           }
-          await acMod.getToken(AC_INST, false);
-          break;
+          tok = await acMod.getToken(AC_INST, false);
+          if (tok) { AC_FAILED = false; break; }
         } catch (e) {
-          await new Promise(function (r) { setTimeout(r, 700); });
+          AC_LAST_ERR = String((e && e.message) || e);
         }
+        await new Promise(function (r) { setTimeout(r, 900); });
       }
-    } catch (e) { /* لو فشل، الطلب هيرجع خطأ واضح */ }
+      if (!tok) { AC_FAILED = true; if (!AC_LAST_ERR) AC_LAST_ERR = 'no App Check token'; }
+    } catch (e) { AC_FAILED = true; AC_LAST_ERR = String((e && e.message) || e); }
     var ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
     return { aiMod: aiMod, ai: ai };
   })();
@@ -172,6 +181,11 @@ export async function askGemini(opts) {
     if (/429|quota|RESOURCE_EXHAUSTED|rate limit|exhausted/i.test(msg)) {
       return { ok: false, limited: 'quota', error: msg, usage: usageState() };
     }
+    if (AC_FAILED || /401|UNAUTHENTICATED|app.?check|recaptcha/i.test(msg)) {
+      return { ok: false, error: 'appcheck', detail: AC_LAST_ERR || msg, usage: usageState() };
+    }
     return { ok: false, error: msg, usage: usageState() };
   }
 }
+
+export function aiDiag() { return { appCheckFailed: AC_FAILED, appCheckError: AC_LAST_ERR, model: MODEL }; }

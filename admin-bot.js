@@ -17,7 +17,7 @@
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
 import { KB } from './admin-bot-knowledge.js?v=4';
-import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=6';
+import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=7';
 import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
 (function () {
@@ -210,6 +210,32 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     catDel: /(امسح|احذف|أحذف|الغي|ألغي)\s+(قسم|تصنيف)/
   };
 
+  /* إيجاد الفرع من كلام الأدمن من غير أي موديل: اسم الفرع كامل، أو كلمة
+     مميزة فيه (الرئيسي/مربح/الرفاعة/دبا). بيرجّع index أو -1. */
+  function branchIndexFromText(text, st) {
+    var items = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+    if (!items.length) return -1;
+    var nq = norm(text);
+    var i, n;
+    for (i = 0; i < items.length; i++) {
+      n = norm(items[i].name || '');
+      if (n && nq.indexOf(n) !== -1) return i;
+    }
+    var keys = [
+      [/(الرئيسي|رئيسي|دبا)/, /(الرئيسي|رئيسي|دبا)/],
+      [/مربح/, /مربح/],
+      [/(الرفاعه|الرفاعة|رفاعه|رفاعة)/, /(الرفاعه|الرفاعة|رفاعه|رفاعة)/]
+    ];
+    for (i = 0; i < keys.length; i++) {
+      if (keys[i][0].test(nq)) {
+        for (var j = 0; j < items.length; j++) {
+          if (keys[i][1].test(norm(items[j].name || ''))) return j;
+        }
+      }
+    }
+    return -1;
+  }
+
   function parse(text, ctx) {
     var nq = norm(text), raw = String(text || '').trim();
     var st = ctx.st, prods = allProducts(st), cats = st.categories || [];
@@ -243,10 +269,44 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       return { kind: 'info', text: 'عندك ' + cats.length + ' قسم و' + prods.length + ' منتج. الصور والبيانات في مشروع فاير الخاص بالموقع.' };
     }
 
-    /* صورة فرع: «غير صورة الفرع الرئيسي» أو «بدّل صورة فرع مربح» —
-       لازم تتفحص قبل صورة الصنف، وإلا الاسم بيتطابق مع صنف بالغلط. */
+    /* صورة فرع: «غير صورة الفرع الرئيسي بالصورة دي» أو «بدّل صورة فرع مربح».
+       بتتحل محليًا من غير أي موديل — كارت الفرع ما يعتمدش على نداء AI. */
     if (R.image.test(nq) && /(فرع|فروع)/.test(nq)) {
-      return { kind: 'plan', hint: 'branch.image' };
+      var brItems = ((((ctx.st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      var bIdx = branchIndexFromText(raw, ctx.st);
+      if (bIdx < 0) {
+        return { kind: 'ask', text: 'أي فرع؟ عندنا: ' + (brItems.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
+      }
+      var bName = brItems[bIdx].name || ('فرع ' + (bIdx + 1));
+      if (!ctx.file) return { kind: 'needFile', text: 'ارفع صورة ' + bName + ' الأول (زرار الصورة جنب الكتابة)، وبعدها اكتب الأمر تاني.' };
+      return {
+        kind: 'confirm',
+        op: { type: 'branch.image', index: bIdx, file: ctx.file },
+        title: 'تغيير صورة ' + bName,
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+      };
+    }
+
+    /* بيانات فرع (تليفون/مواعيد/عنوان/خريطة): بتتحل محليًا كمان، عشان ما
+       تعتمدش على الموديل. */
+    if (/(فرع|فروع)/.test(nq) && /(تليفون|هاتف|رقم|مواعيد|ساعات|عنوان|خريطه|خريطة|لوكيشن|map)/.test(nq)) {
+      var brI2 = branchIndexFromText(raw, ctx.st);
+      var brAll = ((((ctx.st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      if (brI2 >= 0) {
+        var field = /(تليفون|هاتف|رقم)/.test(nq) ? 'phone'
+          : /(مواعيد|ساعات)/.test(nq) ? 'hours'
+          : /(خريطه|خريطة|لوكيشن|map)/.test(nq) ? 'mapUrl' : 'address';
+        var valM = raw.match(/(?:ل|الي|إلى|لـ|:)\s*([^\n]+)$/);
+        var newVal = valM ? String(valM[1]).trim() : '';
+        if (!newVal) return { kind: 'ask', text: 'القيمة الجديدة إيه؟ مثال: «غيّر تليفون فرع مربح لـ 0500000000».' };
+        var ch = {}; ch[field] = newVal;
+        return {
+          kind: 'confirm',
+          op: { type: 'branch.update', index: brI2, changes: ch },
+          title: 'تعديل ' + (brAll[brI2].name || 'الفرع'),
+          lines: ['الخانة: ' + field, 'القديم: ' + (brAll[brI2][field] || '—'), 'الجديد: ' + newVal]
+        };
+      }
     }
 
     /* صورة قسم: مش مدعومة في البوت — نقول ده صريح بدل ما نغيّر صنف بالغلط */
@@ -766,6 +826,10 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         msg('جوجل قالت إن الحد اتعدّى دلوقتي. بيتجدد لوحده بعد شوية — أوامر التعديل شغالة في الوقت ده.', 'note');
         return;
       }
+      if (r.error === 'appcheck') {
+        msg('المتصفح مانع سكربت التحقق من Google (reCAPTCHA)، فمش قادر أوصل للموديل. اسمح للسكربتات من recaptcha.google.com وجرّب تاني — وأوامر التعديل المباشرة شغالة من غيره.', 'err');
+        return;
+      }
       msg('جيميني مش راضي يرد دلوقتي. أوامر التعديل شغالة عادي، ولو السؤال عن شاشة معينة اكتب اسم الإعداد (مثال: «صورة الهيرو»).', 'note');
     }).catch(function (e) {
       box.remove();
@@ -973,7 +1037,14 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       if (!r.ok || !r.text) {
         if (r.limited === 'day') { msg('خلص حد النهاردة (' + LIMITS.rpd + ' سؤال). أوامر التعديل المباشرة زي «غيّر سعر …» شغالة من غير الموديل.', 'note'); return; }
         if (r.limited === 'minute') { msg('الحد ' + LIMITS.rpm + ' سؤال في الدقيقة. استنى نصف دقيقة وجرّب تاني.', 'note'); return; }
-        msg('مش قادر أفهم الأمر ده دلوقتي. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45» أو «خفي المعمول».', 'note');
+        /* الفشل هنا فشل وصول للموديل، مش سوء فهم للكلام — لازم يبان كده. */
+        if (r && r.error === 'appcheck') {
+          msg('المتصفح مانع سكربت التحقق من Google (reCAPTCHA)، فمش قادر أوصل للموديل.\nاسمح للسكربتات من recaptcha.google.com (أو اقفل حماية التتبع للموقع) وجرّب تاني.\nالأوامر المباشرة شغالة من غير الموديل: «غيّر سعر …» • «غيّر صورة الفرع الرئيسي» • «خفي …» • «ضيف صنف …».', 'err');
+          return;
+        }
+        var why = (r && r.error) ? String(r.error).slice(0, 160) : 'رد فاضي من الموديل';
+        try { console.warn('[admin-bot] planner failed:', why); } catch (e) {}
+        msg('مش قادر أوصل للموديل دلوقتي (مش مشكلة في صيغة الأمر).\nالسبب: ' + why + '\nالأوامر المباشرة زي «غيّر سعر البقلاوة لـ 45» و«غيّر صورة الفرع الرئيسي» شغالة من غير الموديل.', 'err');
         return;
       }
       var plan = null;
@@ -992,7 +1063,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }).catch(function (e) {
       box.remove();
       log(e);
-      msg('مش قادر أفهم الأمر ده دلوقتي. جرّب صيغة مباشرة: «غيّر سعر البقلاوة لـ 45».', 'note');
+      msg('مش قادر أوصل للموديل دلوقتي (مش مشكلة في صيغة الأمر): ' + String((e && e.message) || e).slice(0, 160) + '\nالأوامر المباشرة زي «غيّر سعر البقلاوة لـ 45» شغالة من غير الموديل.', 'err');
     });
   }
 

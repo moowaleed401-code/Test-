@@ -2815,9 +2815,9 @@ function socialFanCard(s, i) {
   let inner = `<span class="pgsf-row">${mark}<span class="pgsf-nm">${escapeHtml(name)}</span>` +
     (front ? '' : `<span class="pgsf-hd" dir="${hdDir}">${escapeHtml(hd)}</span>`) + '</span>';
   if (front) {
-    inner += `<span class="pgsf-hd pgsf-hd--front" dir="${hdDir}">${escapeHtml(hd)}</span>` +
-      `<span class="pgsf-line">${escapeHtml(en ? s.lineEn : s.lineAr)}</span>` +
-      `<span class="pgsf-cta">${en ? 'Follow us' : 'تابعنا'}</span>`;
+    inner += `<span class="pgsf-line">${escapeHtml(en ? s.lineEn : s.lineAr)}</span>` +
+      `<span class="pgsf-foot"><span class="pgsf-hd pgsf-hd--front" dir="${hdDir}">${escapeHtml(hd)}</span>` +
+      `<span class="pgsf-cta">${en ? 'Follow us' : 'تابعنا'}</span></span>`;
   }
   return `<a class="pgsf-card${front ? ' is-front' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${inner}</a>`;
 }

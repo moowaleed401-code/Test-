@@ -887,7 +887,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 #pgSocial .pgsf{
   --cw:min(74vw,300px);
   --ch:calc(var(--cw) * .58);
-  --fs:clamp(13px,calc(var(--cw) / 26),26px);
+  --fs:clamp(14px,calc(var(--cw) / 26),26px);
   --sx:calc(var(--cw) * .04);
   --sy:calc(var(--cw) * .19);
   --rz:-1.4deg;
@@ -911,11 +911,12 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   top:calc(var(--ch) / 2 + var(--spread));
   width:var(--cw);height:var(--ch);
   display:block;text-decoration:none;overflow:hidden;
+  font-size:var(--fs);
   padding:calc(var(--fs) * .8) calc(var(--fs) * 1.05);
   border-radius:calc(var(--fs) * 1.05);
   border:1px solid rgba(254,199,78,.34);
   background:
-    radial-gradient(130% 96% at 20% 0%,color-mix(in srgb,var(--tint,#174648) 26%,transparent),transparent 64%),
+    radial-gradient(130% 96% at 20% 0%,color-mix(in srgb,var(--tint,#174648) 20%,transparent),transparent 64%),
     linear-gradient(150deg,#1b5557 0%,#174648 46%,#0f3a3c 100%);
   box-shadow:0 24px 46px -26px rgba(18,58,60,.6),inset 0 1px 0 rgba(254,199,78,.12);
   transform:
@@ -953,14 +954,18 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   font:600 .62em/1.4 var(--ds-font-body);color:rgba(254,199,78,.68);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em;
 }
-#pgSocial .pgsf-hd--front{margin:0;max-width:100%;font-size:.72em;color:rgba(254,199,78,.82)}
+#pgSocial .pgsf-hd--front{margin:0;max-width:60%;font-size:.68em;color:rgba(254,199,78,.8)}
 #pgSocial .pgsf-line{
-  margin-top:.35em;font:600 .72em/1.7 var(--ds-font-body);
-  color:rgba(255,255,255,.84);max-width:32ch;
+  margin-top:.5em;font:600 .74em/1.7 var(--ds-font-body);
+  color:rgba(255,255,255,.86);max-width:30ch;
+}
+#pgSocial .pgsf-foot{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:.7em;width:100%;
 }
 #pgSocial .pgsf-cta{
-  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;
-  height:2.1em;padding:0 1.15em;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  height:2.1em;padding:0 1.15em;border-radius:999px;flex:0 0 auto;
   background:var(--fs-y);color:#174648;font:700 .7em/1 var(--ds-font-body);
 }
 @media (min-width:700px){#pgSocial .pgsf{--cw:min(64vw,420px);--sx:calc(var(--cw) * .05);--sy:calc(var(--cw) * .15)}}

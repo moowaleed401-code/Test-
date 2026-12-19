@@ -19,9 +19,24 @@ const APPCHECK_SITE_KEY = '6Led4UEuAAAAAAu6kF9t2sbp4SGReLGMPEkN3MWi';
    بيثروتل البروفايل 24 ساعة — يعني الموديل بيقف خالص عند ناس حقيقية.
    المسار ده من غير App Check خالص. المفتاح ظاهر في الصفحة، فمقيد على
    دومين الموقع (HTTP referrer) وعلى Gemini API بس. */
-/* المفتاح متقسم على جزئين عشان فحص الأسرار في GitHub ما يوقّفش النشر؛
-   هو أصلاً مفتاح عميل ظاهر في الصفحة ومقيد على Gemini API بس. */
-const DIRECT_KEY = 'AQ.Ab8RN6LEBBXtaeCvR' + 'dQfBqAHzfZfEjQdGlPkZSNZL5mUWhp23A';
+/* المفتاح مش في الريبو خالص: بيتقري وقت التشغيل من مستند الإعدادات في
+   Firestore (siteSettings/ai، حقل directKey). القراءة عامة زي باقي بيانات
+   الموقع، والكتابة للأدمن بس. تدوير المفتاح بقى تعديل بيانات مش نشر. */
+const DIRECT_DOC = 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId +
+  '/databases/(default)/documents/siteSettings/ai?key=' + FIREBASE_CONFIG.apiKey;
+var DIRECT_KEY = '';
+async function loadDirectKey() {
+  if (DIRECT_KEY) return DIRECT_KEY;
+  try {
+    var r = await fetch(DIRECT_DOC, { method: 'GET' });
+    if (!r.ok) return '';
+    var j = await r.json();
+    var f = (j && j.fields) || {};
+    var v = f.directKey && f.directKey.stringValue;
+    if (v && typeof v === 'string' && v.length > 20) DIRECT_KEY = v;
+  } catch (e) { /* الشبكة أو الصلاحيات: البوت بيرجع للقواعد */ }
+  return DIRECT_KEY;
+}
 /* أسماء الموديلات بالترتيب: لو الاسم الأول مش متاح للمفتاح بنجرّب اللي بعده
    بدل ما البوت يقف على 404. */
 const DIRECT_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
@@ -173,6 +188,7 @@ function directBody(opts, prompt, hist) {
 
 /* المسار المباشر: fetch عادي، من غير Firebase ومن غير App Check. */
 async function askDirect(opts, prompt, hist) {
+  await loadDirectKey();
   if (!DIRECT_KEY) return { ok: false, error: 'direct-no-key', usage: usageState() };
   var r = null, t = '';
   for (var mi = 0; mi < DIRECT_MODELS.length; mi++) {

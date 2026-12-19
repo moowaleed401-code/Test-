@@ -1052,3 +1052,24 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @media (prefers-reduced-motion:reduce){
   #pgSocial .pgsf-ring.b,#pgSocial .pgsf-dot{animation:none}
 }
+
+/* ═══ صفحة تابعنا: خلفية بيضاء بالكامل + كروت أكبر على الشاشات الكبيرة (٢٠ ديسمبر) ═══
+   الصفحة كانت بتورّث بيج #FBF7EF من #view-social، وفوقها غسيل أخضر خفيف على
+   #pgSocial. الاتنين بيتشالوا هنا عشان الخلفية تبقى أبيض صافي حوالين التركيب. */
+#view-social{background:#fff!important}
+#pgSocial{background:#fff!important;background-image:none!important}
+/* الكروت تكبر مع الصفحة: عمود الكروت بياخد نسبة أكبر، والكارت بياخد نسبة من
+   عموده، مع سقف من ارتفاع الشاشة عشان ما ينزلش تحت الطية. */
+@media (min-width:1280px){
+  #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,2.6vw,56px)}
+  #pgSocial .pgsf{--cw:min(calc(100cqw * .68),calc((100vh - 200px) / 1.265),640px);--sx:calc(var(--cw) * .09)}
+  #pgSocial .pgsf-title{font-size:clamp(32px,3vw,50px)}
+  #pgSocial .pgsf-sub{font-size:clamp(14px,1.1vw,17px)}
+}
+@media (min-width:1600px){
+  #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,2.4vw,64px)}
+  #pgSocial .pgsf{--cw:min(calc(100cqw * .72),calc((100vh - 150px) / 1.265),720px);--sx:calc(var(--cw) * .08)}
+  #pgSocial .pgsf-title{font-size:clamp(40px,2.9vw,56px)}
+  #pgSocial .pgsf-sub{font-size:clamp(15px,1.05vw,18px)}
+  #pgSocial .pgsf-chip{font-size:13px;padding:8px 15px}
+}

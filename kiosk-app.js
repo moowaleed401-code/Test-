@@ -2821,10 +2821,36 @@ function socialFanCard(s, i) {
   }
   return `<a class="pgsf-card${front ? ' is-front' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${inner}</a>`;
 }
+const SOCIAL_FAN_COPY = {
+  eyebrow: 'ANWAR LEBANON · SOCIAL',
+  titleAr: ['تابعنا', 'على كل منصة'],
+  titleEn: ['Follow us', 'on every platform'],
+  subAr: 'ستة أبواب إلى المخبز، ولكل باب مزاجه: صور، ومقاطع، ولقطات، وأحاديث قصيرة، وطلب إلى باب المنزل.',
+  subEn: 'Six doors into the bakery, each with its own mood: photos, clips, moments, short threads, and delivery to your door.'
+};
+const SOCIAL_CHIPS = [
+  { ar: 'فيسبوك', en: 'Facebook' }, { ar: 'إنستغرام', en: 'Instagram' }, { ar: 'تيك توك', en: 'TikTok' },
+  { ar: 'سناب شات', en: 'Snapchat' }, { ar: 'ثريدز', en: 'Threads' }, { ar: 'طلبات', en: 'Talabat' }
+];
+/* حلقات ودقّات ذهبية في الخلفية — حركة هادية على transform بس، مفيش أي إعادة تخطيط */
+function socialFanDecor() {
+  const dots = [[18, 22, 4], [72, 14, 3], [88, 52, 5], [30, 74, 3], [62, 86, 4], [46, 8, 3], [10, 56, 3], [82, 78, 4]];
+  return `<span class="pgsf-ring a" aria-hidden="true"></span><span class="pgsf-ring b" aria-hidden="true"></span>` +
+    dots.map((d, i) => `<span class="pgsf-dot d${i + 1}" aria-hidden="true" style="left:${d[0]}%;top:${d[1]}%;width:${d[2]}px;height:${d[2]}px"></span>`).join('');
+}
 function socialFan() {
   const en = _isEn();
-  return `<div class="pgsf${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}" style="--flip:${en ? -1 : 1}">` +
+  const t = en ? SOCIAL_FAN_COPY.titleEn : SOCIAL_FAN_COPY.titleAr;
+  const copy = `<div class="pgsf-copy">` +
+    `<p class="pgsf-eyebrow">${escapeHtml(SOCIAL_FAN_COPY.eyebrow)}</p>` +
+    `<h2 class="pgsf-title"><span>${escapeHtml(t[0])}</span><em>${escapeHtml(t[1])}</em></h2>` +
+    `<p class="pgsf-sub">${escapeHtml(en ? SOCIAL_FAN_COPY.subEn : SOCIAL_FAN_COPY.subAr)}</p>` +
+    `<div class="pgsf-chips">${SOCIAL_CHIPS.map(c => `<span class="pgsf-chip">${escapeHtml(en ? c.en : c.ar)}</span>`).join('')}</div>` +
+    `</div>`;
+  const fan = `<div class="pgsf${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}" style="--flip:${en ? -1 : 1}">` +
+    socialFanDecor() +
     `<div class="pgsf-stage">${SOCIAL_FAN.map(socialFanCard).join('')}</div></div>`;
+  return `<section class="pgsf-lay${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}">${copy}<div class="pgsf-slot">${fan}</div></section>`;
 }
 function socialCard(s) {
   const art = PG_SOCIAL_ART[s.kind];
@@ -2841,7 +2867,7 @@ function socialCard(s) {
 function renderSocialPage(p) {
   p = pageHeroCopy('social', p);
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + socialFan();
+  let h = pgHero(p) + '<div class="pg-wrap">' + socialFan();
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;
   const rows = [];
   if (dl.phone) rows.push(`<p class="pg-brow">${PG_ICON.ph}<a href="tel:${escapeHtml(dl.phone)}" dir="ltr">${escapeHtml(dl.phone)}</a></p>`);

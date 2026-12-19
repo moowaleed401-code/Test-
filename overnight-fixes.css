@@ -979,3 +979,76 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @media (min-width:1024px){#pgSocial .pgsf{--fh:calc(var(--ch) * .88);--cw:min(46vw,560px,calc((100vh - 230px) / 1.265));--sx:calc(var(--cw) * .22);--sy:calc(var(--cw) * .12)}}
 @media (min-width:1600px){#pgSocial .pgsf{--cw:min(42vw,720px,calc((100vh - 230px) / 1.265));--sx:calc(var(--cw) * .22)}}
 @media (prefers-reduced-motion:reduce){#pgSocial .pgsf-card{transition:none}}
+
+/* ═══ صفحة تابعنا: التركيب الكامل — كروت على جنب، كلام على الجنب التاني،
+   وحلقات ودقّات ذهبية في الخلفية (طلب Moo، ٢٠ ديسمبر) ═══
+   الخلفية لسه بيضاء، والأخضر والذهب في الكروت والخطوط بس. الكروت بتقيس
+   نفسها بعرض عمودها (container query) فمفيش مقاس ثابت ولا قص. */
+#pgSocial .pgsf-lay{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  align-items:center;gap:clamp(14px,3vw,52px);
+  position:relative;
+  margin:clamp(14px,2.2vw,30px) 0 clamp(28px,4vw,52px);
+}
+#pgSocial .pgsf-slot{container-type:inline-size;min-width:0}
+#pgSocial .pgsf{margin:0 auto}
+#pgSocial .pgsf-copy{min-width:0}
+#pgSocial .pgsf-eyebrow{
+  font:700 clamp(10px,1.1vw,12px)/1.4 'Cairo',system-ui,sans-serif;
+  letter-spacing:.34em;color:#B8830A;margin:0 0 10px;text-transform:uppercase;
+}
+#pgSocial .pgsf-title{
+  font:700 clamp(24px,3.2vw,46px)/1.3 'Aref Ruqaa','Cairo',serif;
+  color:#174648;margin:0 0 12px;letter-spacing:0;
+}
+#pgSocial .pgsf-title span,#pgSocial .pgsf-title em{display:block;font-style:normal}
+#pgSocial .pgsf-title em{color:#B8830A}
+#pgSocial .pgsf-lay.is-en .pgsf-title{font-family:var(--ds-font-body);font-weight:800;letter-spacing:-.01em}
+#pgSocial .pgsf-sub{
+  font:500 clamp(13px,1.15vw,15.5px)/1.95 var(--ds-font-body);
+  color:#4a5b57;margin:0 0 18px;max-width:42ch;
+}
+#pgSocial .pgsf-chips{display:flex;flex-wrap:wrap;gap:8px}
+#pgSocial .pgsf-chip{
+  font:700 clamp(11px,1vw,12.5px)/1 var(--ds-font-body);color:#174648;
+  padding:7px 13px;border-radius:999px;
+  border:1px solid rgba(184,131,10,.35);background:rgba(254,199,78,.10);
+  white-space:nowrap;
+}
+/* الحلقات والدقّات: ذهب وأخضر خفيف على الأبيض، مش حركة على المحتوى */
+#pgSocial .pgsf-ring{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+#pgSocial .pgsf-ring.a{
+  left:36%;top:44%;width:76%;aspect-ratio:1;
+  border:1px solid rgba(23,70,72,.07);
+  transform:translate(-50%,-50%) rotate(-12deg);
+}
+#pgSocial .pgsf-ring.b{
+  left:40%;top:46%;width:104%;height:66%;
+  border:1px solid rgba(184,131,10,.20);
+  animation:pgsf-spin 90s linear infinite;
+}
+#pgSocial .pgsf-dot{
+  position:absolute;border-radius:50%;background:#D4A830;opacity:.5;
+  box-shadow:0 0 10px 2px rgba(212,168,48,.35);pointer-events:none;z-index:0;
+  animation:pgsf-drift 9s ease-in-out infinite alternate;
+}
+#pgSocial .pgsf-dot.d2{animation-duration:11s;animation-delay:-2s;opacity:.4}
+#pgSocial .pgsf-dot.d3{animation-duration:13s;animation-delay:-4s;opacity:.35}
+#pgSocial .pgsf-dot.d4{animation-duration:8s;animation-delay:-1s;opacity:.45}
+#pgSocial .pgsf-dot.d5{animation-duration:12s;animation-delay:-5s;opacity:.4}
+#pgSocial .pgsf-dot.d6{animation-duration:10s;animation-delay:-3s;opacity:.35}
+#pgSocial .pgsf-dot.d7{animation-duration:14s;animation-delay:-6s;opacity:.3}
+#pgSocial .pgsf-dot.d8{animation-duration:9s;animation-delay:-2.5s;opacity:.45}
+@keyframes pgsf-spin{from{transform:translate(-50%,-50%) rotate(-12deg)}to{transform:translate(-50%,-50%) rotate(348deg)}}
+@keyframes pgsf-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(7px,-12px,0)}}
+/* الكارت بيقيس نفسه بعرض عموده، وبسقف من ارتفاع الشاشة */
+#pgSocial .pgsf{--cw:min(calc(100cqw * .59),calc((100vh - 250px) / 1.265),640px)}
+@media (max-width:699px){
+  #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr);gap:20px}
+  #pgSocial .pgsf{--cw:min(calc(100cqw * .78),calc((100vh - 430px) / 1.615))}
+  #pgSocial .pgsf-title{font-size:clamp(26px,7.4vw,34px)}
+  #pgSocial .pgsf-sub{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #pgSocial .pgsf-ring.b,#pgSocial .pgsf-dot{animation:none}
+}

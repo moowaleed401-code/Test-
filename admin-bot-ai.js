@@ -150,7 +150,7 @@ function loadAI() {
     try {
       var acMod = mods[2];
       var tok = null;
-      for (var acTry = 0; acTry < 8; acTry++) {
+      for (var acTry = 0; acTry < 2; acTry++) {
         try {
           if (!AC_INST) {
             AC_INST = acMod.initializeAppCheck(app, {
@@ -163,7 +163,7 @@ function loadAI() {
         } catch (e) {
           AC_LAST_ERR = String((e && e.message) || e);
         }
-        await new Promise(function (r) { setTimeout(r, 900); });
+        await new Promise(function (r) { setTimeout(r, 400); });
       }
       if (!tok) { AC_FAILED = true; if (!AC_LAST_ERR) AC_LAST_ERR = 'no App Check token'; }
     } catch (e) { AC_FAILED = true; AC_LAST_ERR = String((e && e.message) || e); }
@@ -289,29 +289,32 @@ export async function askGemini(opts) {
   var prompt = String(opts.question || '') + (opts.contextText ? '\n\n' + opts.contextText : '');
   var hist = (opts.history || []).filter(function (h) { return h && h.text; });
 
-  var fb = await askFirebase(opts, prompt, hist);
-  if (fb && fb.ok) { LAST_PATH = 'firebase'; return fb; }
-  if (fb && fb.limited) return fb;
-  /* المفتاح بيتقري من Firestore وقت الحاجة؛ لو مش موجود رجّع سبب Firebase
-     زي ما هو عشان الرسالة تفضل محددة بدل ما تبقى عامة. */
+  /* الترتيب: المفتاح المباشر الأول لما يكون متظبط، لأن App Check بيرفض
+     متصفحات كتير وبياخد ثواني قبل ما يفشل. Firebase AI Logic يبقى شبكة
+     الأمان. لو مفيش مفتاح، Firebase هو المسار الوحيد. */
   await loadDirectKey();
-  if (!DIRECT_KEY) { LAST_PATH = 'firebase'; return fb; }
-
-  var fbError = (fb && fb.error) || 'firebase-unknown';
-  var dir = await askDirect(opts, prompt, hist);
-  if (dir && dir.ok) {
-    LAST_PATH = 'direct';
-    try { console.info('[anwar-bot] firebase failed (' + fbError + ') — answer served by the direct Gemini path'); } catch (e) {}
-    return dir;
+  if (DIRECT_KEY) {
+    var dir = await askDirect(opts, prompt, hist);
+    if (dir && dir.ok) { LAST_PATH = 'direct'; return dir; }
+    var fb2 = await askFirebase(opts, prompt, hist);
+    if (fb2 && fb2.ok) {
+      LAST_PATH = 'firebase';
+      try { console.info('[anwar-bot] direct path failed (' + ((dir && dir.error) || '?') + ') — answer served by Firebase AI Logic'); } catch (e) {}
+      return fb2;
+    }
+    if (fb2 && fb2.limited) return fb2;
+    LAST_PATH = 'none';
+    return {
+      ok: false,
+      error: 'model-unreachable',
+      detail: ((dir && (dir.error || dir.limited)) || 'direct-failed') + ' / ' + ((fb2 && fb2.error) || 'firebase-failed'),
+      usage: usageState()
+    };
   }
-  LAST_PATH = 'none';
-  return {
-    ok: false,
-    error: 'model-unreachable',
-    detail: fbError + ' / ' + ((dir && (dir.error || dir.limited)) || 'direct-failed'),
-    fallback: fbError,
-    usage: usageState()
-  };
+
+  var fb = await askFirebase(opts, prompt, hist);
+  LAST_PATH = (fb && fb.ok) ? 'firebase' : 'firebase';
+  return fb;
 }
 
 export function aiDiag() {

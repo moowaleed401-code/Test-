@@ -82,10 +82,13 @@ body.focus header.site{display:none}
 }
 body.focus #stage{display:grid}
 @media (max-width:900px){
-  body.focus #stage{display:block; overflow:auto; -webkit-overflow-scrolling:touch}
-  #bookwrap{height:56vh; min-height:300px; padding:8px 6px 0}
+  body.focus #stage{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; padding-bottom:0}
+  #bookwrap{flex:0 0 auto; height:60vh; min-height:260px; padding:8px 6px 0; overflow:hidden}
   #bookmount{min-height:0}
   #bookmount casebound-book{transform:none}
+  #panel{flex:1 1 auto; overflow:auto; padding:18px 18px 96px; max-height:none; border-top:1px solid rgba(18,58,48,.10)}
+  #fnav{background:#fffdf8; border-top:1px solid rgba(18,58,48,.12); padding:8px 0 10px; bottom:0; box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+  .hint{bottom:70px; background:#fffdf8; padding:6px 0 2px; margin:0}
 }
 #bookwrap{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 10px 74px;overflow:hidden}
 #bookmount{width:100%;height:100%;min-height:280px;position:relative}
@@ -157,7 +160,6 @@ body.focus .hint{display:block}
 </style>
 </head>
 <body>
-<div class="pvbar" id="pvbar"><b>معاينة</b> <span class="t">كتاب ثلاثي الأبعاد حقيقي (casebound + three.js). الصفحة الحالية مش متغيرة.</span><div id="pvstats" class="t"></div></div>
 
 <header class="site">
   <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="" onerror="this.style.display='none'">
@@ -408,7 +410,8 @@ async function renderPage(page,w,h){
   g.addColorStop(0,"rgba(120,100,70,.05)"); g.addColorStop(1,"rgba(120,100,70,0)");
   x.fillStyle=g; x.fillRect(0,0,W,H);
 
-  if(page===1){
+  if(page===3){
+    /* title page (right page of the first spread) */
     x.fillStyle=RED; x.font='600 '+Math.round(W*0.038)+'px Cairo';
     x.fillText(d.kicker, W-M, y); y+=Math.round(W*0.075);
     x.fillStyle=GREEN; x.font='700 '+Math.round(W*0.115)+'px "El Messiri"';
@@ -419,8 +422,9 @@ async function renderPage(page,w,h){
     y=drawPara(x,d.note,W-M,y,inner,Math.round(W*0.078),4);
     x.fillStyle=GOLD; ornament(x,W/2,H-M-Math.round(W*0.10),Math.round(W*0.028));
     x.fillStyle="#7b8c85"; x.font='600 '+Math.round(W*0.032)+'px Cairo'; x.textAlign="center";
-    x.fillText("أنوار لبنان", W/2, H-M-Math.round(W*0.02));
+    x.fillText("أنوار لبنان", W/2, H-M-Math.round(W*0.02)); x.textAlign="right";
   } else if(page===2){
+    /* intro / description (left page of the first spread) */
     x.fillStyle=GREEN; x.font='600 '+Math.round(W*0.05)+'px "El Messiri"';
     x.fillText("عن المناسبة", W-M, y); y+=Math.round(W*0.09);
     x.fillStyle=INK; x.font='400 '+Math.round(W*0.046)+'px Cairo';
@@ -428,8 +432,10 @@ async function renderPage(page,w,h){
     y+=Math.round(W*0.05);
     x.fillStyle=RED; x.font='600 '+Math.round(W*0.034)+'px Cairo';
     x.fillText(d.kind, W-M, y);
-  } else if(page>=3 && page<=5){
-    var s=d.shots[page-3];
+  } else if(page===5 || page===4 || page===7){
+    /* photos: right page (5,7) and left page (4) of their spreads */
+    var idx = page===5 ? 0 : (page===4 ? 1 : 2);
+    var s=d.shots[idx];
     if(s){
       var im=await new Promise(function(res){ var i=imgEl(cdn(s.s,900)); i.onload=function(){res(i);}; i.onerror=function(){res(null);}; });
       var bh=H-M*2-Math.round(W*0.14);
@@ -437,7 +443,7 @@ async function renderPage(page,w,h){
       x.fillStyle="#5b6f68"; x.font='600 '+Math.round(W*0.036)+'px Cairo'; x.textAlign="center";
       x.fillText(s.t, W/2, M+bh+Math.round(W*0.045)); x.textAlign="right";
       x.fillStyle=GOLD; x.font='400 '+Math.round(W*0.03)+'px Cairo';
-      x.fillText((page-2)+" / 3", W-M, H-M-Math.round(W*0.02));
+      x.fillText((idx+1)+" / 3", W-M, H-M-Math.round(W*0.02));
     }
   } else if(page===6){
     x.fillStyle=GREEN; x.font='600 '+Math.round(W*0.05)+'px "El Messiri"';
@@ -453,7 +459,7 @@ async function renderPage(page,w,h){
       for(var k=0;k<l.length;k++) x.fillText(l[k], W-M-Math.round(W*0.06), y+Math.round(W*0.055)+k*Math.round(W*0.05));
       y+=Math.round(W*0.055)+l.length*Math.round(W*0.05)+Math.round(W*0.035);
     });
-  } else if(page===7){
+  } else if(page===8){
     x.fillStyle=GREEN; x.font='700 '+Math.round(W*0.075)+'px "El Messiri"';
     var t2=wrap(x,"شوف المنيو كامل",inner);
     for(var j=0;j<t2.length;j++){ x.fillText(t2[j],W-M,y); y+=Math.round(W*0.09); }
@@ -472,10 +478,10 @@ function configFor(d,h){
     title: d.title,
     print: { widthMm:190, heightMm:250, pageCount:200, binding:"casebound", paper:"coated-115" },
     cover: { front:d.cover, finish:"cloth", baseColor:d.c[0], accentColor:d.c[2] },
-    pages: { mode:"ranges", ranges:[{start:1,end:8}], redactedStyle:"skip", foreEdgeMarkers:true, renderPage:renderPage },
+    pages: { mode:"ranges", ranges:[{start:2,end:9}], redactedStyle:"skip", foreEdgeMarkers:true, renderPage:renderPage },
     theme: { mode:"light", accentColor:d.c[0] },
-    initialView: "front",
-    ui: { showToolbar:false, showScrubber:false, showJumps:false, showHint:false, enableLightbox:false, minHeightPx: Math.max(260, Math.round(h||420)) }
+    initialView: "front", initialPage: 2,
+    ui: { showToolbar:false, showScrubber:false, showJumps:false, showHint:false, enableLightbox:true, minHeightPx: Math.max(260, Math.round(h||420)) }
   };
 }
 function disposeBook(){
@@ -485,7 +491,7 @@ function disposeBook(){
 function showPlaceholder(d){
   if(!phEl){
     phEl=document.createElement("div"); phEl.className="ph";
-    phEl.innerHTML='<img alt=""><div class="load">بيتحمّل الكتاب…</div>';
+    phEl.innerHTML='<img alt="">';
     document.getElementById("bookwrap").appendChild(phEl);
   }
   phEl.querySelector("img").src=d.cover;
@@ -509,12 +515,7 @@ function mountBook(d){
     });
   });
 }
-function stats(){
-  var s="";
-  if(firstMs!=null) s+="أول رسم "+Math.round(firstMs)+" ms";
-  if(fps) s+=(s?" · ":"")+fps+" fps";
-  statsEl.textContent=s;
-}
+function stats(){}
 function open(i){
   CUR=i; var d=BOOKS[i];
   fillPanel(d);
@@ -528,7 +529,7 @@ function open(i){
     firstMs=performance.now()-t0; window.__pvFirst=firstMs; if(window.__pvT) window.__pvT.first=Math.round(performance.now()); stats();
     if(phEl) phEl.classList.add("gone");
     setTimeout(function(){
-      try{ var c=el&&el.controller; if(c){ c.open(); } }catch(e){ console.warn(e); }
+      try{ var c=el&&el.controller; if(c){ c.open(2); } }catch(e){ console.warn(e); }
     }, 700);
     document.body.classList.add("focus");
   });

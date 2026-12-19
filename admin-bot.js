@@ -101,6 +101,10 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
   /* ── معرفة اللوحة: بحث في خريطة الإعدادات ─────────────────── */
   var QUESTION = /(فين|ازاي|ازاى|إزاي|ليه|ليش|ايه|إيه|هل|ممكن|الفرق|معني|معنى|بيعمل|بتعمل|بتاع|خيار|اعداد|أعداد|اعدادات|فاضي|مش بيظهر|مش ظاهر|مش شغال|مش بيتحفظ|اغير|أغير|اعدل|أعدل|اضيف|أضيف|ازود|أزود|بتاع ايه)/;
+  /* سؤال مفتوح (اقتراح/مقارنة/سبب/رأي) لازم يوصل للموديل، مش كارت ثابت
+     من قائمة المواضيع. الاستعلامات اللي بتسمي حاجتها (سعر/تليفون/فرع/صنف)
+     والأوامر بتتمسك بالـ regex قبل البوابة دي، فبتفضل محلية زي ما هي. */
+  var OPEN_Q = /(?:^|\s)(اقترح|اقترحي|رشح|رشحي|ترشح|احسن|افضل|تنصحني|بتنصح|رايك|ينفع|ليه|ازاي|ازاى)(?=\s|$|[؟?])|الفرق بين|ايه الفرق/;
 
   var STOP = ('في من على عن مع الي اللي ده دي دا ايه هل ممكن فين ازاي ازاى ليش الفرق بين الموقع موقع صفحه الصفحة اللوحه لوحه خانه خيار اعداد اعدادات حاجه بس ولا او ثم كل اي بيعمل بتعمل بتحكم معني اسم رقم بيظهر بظهر شغال').split(' ');
   var STOPSET = {};
@@ -255,6 +259,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
 
     /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
+    if (raw && QUESTION.test(nq) && OPEN_Q.test(nq)) return { kind: 'ai' };
     if (raw && QUESTION.test(nq)) {
       var qList = findTopics(nq);
       if (qList.length && bestScore(nq) >= KB_MIN) return { kind: 'answer', topic: qList[0], also: qList.slice(1, 3) };
@@ -462,6 +467,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (R.desc.test(nq) && !R.help.test(nq)) return { kind: 'plan', hint: 'product.description' };
     if (R.branch.test(nq) && !QUESTION.test(nq)) return { kind: 'plan', hint: 'branch' };
 
+    if (raw && OPEN_Q.test(nq)) return { kind: 'ai' };
     var qList2 = findTopics(nq);
     if (qList2.length && bestScore(nq) >= KB_MIN) return { kind: 'answer', topic: qList2[0], also: qList2.slice(1, 3) };
     if (raw) return { kind: 'ai' };

@@ -1105,3 +1105,15 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @media (prefers-reduced-motion:reduce){
   #attractOverlay .at-ring,#attractOverlay .at-cta{animation:none}
 }
+
+/* ═══ أهداف اللمس: شريط الأقسام وزرار البوت تحت حد ٤٤ بكسل (اقتراح ٣، ٢٠ ديسمبر) ═══
+   المرجع: دليل كشك الخدمة الذاتية — ٤٤ بكسل حد أدنى للهدف، و٥٦ على تابلت ١٥ بوصة،
+   مع ٨ بكسل فراغ بين كل هدفين. الشريط كان ٤٢ والزرار ٤٢. */
+@media (min-width:700px){
+  .hb-chip{min-height:48px}
+  body > .anwar-abot-btn{min-height:48px}
+}
+@media (max-width:699px){
+  .hb-chip{min-height:44px}
+  body > .anwar-abot-btn{min-height:44px}
+}

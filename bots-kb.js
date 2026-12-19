@@ -316,10 +316,12 @@ export function promptSlice(kb, question, opts) {
   opts = opts || {};
   var hit = retrieve(kb, question, opts.detailCount || 5);
   var parts = [];
-  parts.push('## حقائق الموقع\n' + siteFactsText(kb, opts.lang));
   parts.push('## فهرس المنيو الكامل (اسم — سعر — قسم)\n' + catalogueText(kb, opts));
   if (hit.products.length) {
     parts.push('## تفاصيل الأصناف الأقرب لسؤال الزبون\n' + hit.products.map(productDetail).join('\n'));
   }
+  /* الحقائق في الآخر عمدًا: الموديل بيقرا آخر التعليمات أقوى، وده اللي
+     بيخليه يقول «المواعيد غير مسجلة» وهو شايفها في أول البرومبت. */
+  parts.push('## حقائق الموقع (الفروع والمواعيد والمناسبات) — استخدمها كما هي\n' + siteFactsText(kb, opts.lang));
   return { text: parts.join('\n\n'), hit: hit };
 }

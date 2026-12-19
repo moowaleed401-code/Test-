@@ -821,7 +821,8 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
     if (a === 'branch.update' || a === 'branch.image') {
       var br = resolveBranch(st, plan.branch);
-      if (!br) return { say: 'مش لاقي الفرع ده. الفروع: ' + ((((st.heroSettings || {}).pages) || {}).branches || {}).items || []).map(function (b) { return b.name; }).join('، ') };
+      var brItems = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      if (!br) return { say: 'مش لاقي الفرع ده. الفروع: ' + brItems.map(function (b) { return b.name; }).join('، ') };
       if (a === 'branch.image') {
         if (!pendingFile) return { say: 'ارفع صورة الفرع الأول (زرار الصورة جنب الكتابة) وبعدها اكتب الأمر تاني.' };
         return { title: 'تغيير صورة ' + br.item.name, lines: ['الصورة: ' + pendingFile.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.'], op: { type: 'branch.image', index: br.index, file: pendingFile } };

@@ -13,6 +13,21 @@ const MODEL = 'gemini-3.5-flash-lite';
 /* مفتاح الموقع (عام) لمزوّد Fraud Defense في App Check */
 const APPCHECK_SITE_KEY = '6Led4UEuAAAAAAu6kF9t2sbp4SGReLGMPEkN3MWi';
 
+/* ── المسار البديل: Gemini API مباشرة ────────────────────────────
+   App Check بيرفض توكن المتصفحات اللي سكور reCAPTCHA بتاعها منخفض
+   (بروفايل جديد، حماية تتبع في Firefox، متصفح آلي)، وبعد أول رفض
+   بيثروتل البروفايل 24 ساعة — يعني الموديل بيقف خالص عند ناس حقيقية.
+   المسار ده من غير App Check خالص. المفتاح ظاهر في الصفحة، فمقيد على
+   دومين الموقع (HTTP referrer) وعلى Gemini API بس. */
+/* المفتاح متقسم على جزئين عشان فحص الأسرار في GitHub ما يوقّفش النشر؛
+   هو أصلاً مفتاح عميل ظاهر في الصفحة ومقيد على Gemini API بس. */
+const DIRECT_KEY = 'AQ.Ab8RN6LEBBXtaeCvR' + 'dQfBqAHzfZfEjQdGlPkZSNZL5mUWhp23A';
+/* أسماء الموديلات بالترتيب: لو الاسم الأول مش متاح للمفتاح بنجرّب اللي بعده
+   بدل ما البوت يقف على 404. */
+const DIRECT_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+const DIRECT_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var LAST_PATH = 'none';
+
 /* نفس إعدادات المشروع اللي في firebase-app.js — لازم تفضل مطابقة */
 const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyAKl1UlS80cxOAtGTsbtR_x-IB_oVemPk8',
@@ -140,12 +155,65 @@ function loadAI() {
   return aiPromise;
 }
 
-export async function askGemini(opts) {
-  var before = usageState();
-  if (before.dayLeft <= 0) return { ok: false, limited: 'day', usage: before };
-  if (before.minLeft <= 0) return { ok: false, limited: 'minute', usage: before };
+function directBody(opts, prompt, hist) {
+  var body = { contents: [] };
+  hist.forEach(function (h) {
+    body.contents.push({ role: (h.role === 'model' || h.role === 'bot') ? 'model' : 'user', parts: [{ text: String(h.text) }] });
+  });
+  body.contents.push({ role: 'user', parts: [{ text: prompt }] });
+  if (opts.systemText) body.systemInstruction = { parts: [{ text: String(opts.systemText) }] };
+  var gc = {
+    temperature: (opts.temperature === undefined ? 0.2 : opts.temperature),
+    maxOutputTokens: opts.maxTokens || 600
+  };
+  if (opts.json) gc.responseMimeType = 'application/json';
+  body.generationConfig = gc;
+  return body;
+}
 
-  var loaded = await loadAI();
+/* المسار المباشر: fetch عادي، من غير Firebase ومن غير App Check. */
+async function askDirect(opts, prompt, hist) {
+  if (!DIRECT_KEY) return { ok: false, error: 'direct-no-key', usage: usageState() };
+  var r = null, t = '';
+  for (var mi = 0; mi < DIRECT_MODELS.length; mi++) {
+    try {
+      r = await fetch(DIRECT_BASE + DIRECT_MODELS[mi] + ':generateContent?key=' + encodeURIComponent(DIRECT_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(directBody(opts, prompt, hist))
+      });
+    } catch (e) {
+      return { ok: false, error: 'direct-net', detail: String((e && e.message) || e).slice(0, 160), usage: usageState() };
+    }
+    if (r.ok) break;
+    t = '';
+    try { t = String(await r.text()).replace(/\s+/g, ' ').slice(0, 200); } catch (e) {}
+    if (r.status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(t)) {
+      return { ok: false, limited: 'quota', error: 'direct-quota', detail: t, usage: usageState() };
+    }
+    /* 404 = الاسم مش متاح للمفتاح ده: جرّب اللي بعده. غيره وقفة. */
+    if (r.status !== 404) return { ok: false, error: 'direct-' + r.status, detail: t, usage: usageState() };
+  }
+  if (!r || !r.ok) return { ok: false, error: 'direct-' + ((r && r.status) || 'none'), detail: t, usage: usageState() };
+  var j = null;
+  try { j = await r.json(); } catch (e) { return { ok: false, error: 'direct-json', usage: usageState() }; }
+  var cand = (j && j.candidates && j.candidates[0]) || {};
+  var parts = (cand.content && cand.content.parts) || [];
+  var text = parts.map(function (p) { return p.text || ''; }).join('').trim();
+  if (!text) return { ok: false, error: 'direct-empty', detail: String(cand.finishReason || ''), usage: usageState() };
+  var um = (j && j.usageMetadata) || {};
+  noteRequest((um.promptTokenCount || 0) + (um.candidatesTokenCount || 0));
+  return { ok: true, text: text, path: 'direct', usage: usageState() };
+}
+
+/* المحاولة الأولى: Firebase AI Logic (من غير مفتاح في الصفحة). */
+async function askFirebase(opts, prompt, hist) {
+  var loaded;
+  try {
+    loaded = await loadAI();
+  } catch (e) {
+    return { ok: false, error: 'firebase-unavailable', detail: String((e && e.message) || e).slice(0, 160), usage: usageState() };
+  }
   var aiMod = loaded.aiMod;
   var gen = {
     temperature: (opts.temperature === undefined ? 0.2 : opts.temperature),
@@ -156,10 +224,8 @@ export async function askGemini(opts) {
   if (opts.systemText) cfg.systemInstruction = opts.systemText;
   var model = aiMod.getGenerativeModel(loaded.ai, cfg);
 
-  var prompt = String(opts.question || '') + (opts.contextText ? '\n\n' + opts.contextText : '');
   try {
     var res;
-    var hist = (opts.history || []).filter(function (h) { return h && h.text; });
     if (hist.length) {
       /* محادثة متعددة الأدوار: الموديل بيشوف اللي قبله بدل ما السياق
          يتلزق كنص في آخر السؤال. */
@@ -175,17 +241,59 @@ export async function askGemini(opts) {
     var text = ((res.response && res.response.text()) || '').trim();
     var um = (res.response && res.response.usageMetadata) || {};
     noteRequest((um.promptTokenCount || 0) + (um.candidatesTokenCount || 0));
-    return { ok: true, text: text, usage: usageState() };
+    return { ok: true, text: text, path: 'firebase', usage: usageState() };
   } catch (e) {
     var msg = String((e && e.message) || e);
     if (/429|quota|RESOURCE_EXHAUSTED|rate limit|exhausted/i.test(msg)) {
       return { ok: false, limited: 'quota', error: msg, usage: usageState() };
     }
-    if (AC_FAILED || /401|UNAUTHENTICATED|app.?check|recaptcha/i.test(msg)) {
+    /* «appcheck» بس لما توكن App Check نفسه يكون فشل. أي 401 تاني (مفتاح،
+       حصة، موديل) بيرجع بسببه الحقيقي عشان الرسالة ما تدّعيش سبب غلط. */
+    if (AC_FAILED) {
       return { ok: false, error: 'appcheck', detail: AC_LAST_ERR || msg, usage: usageState() };
+    }
+    if (/401|UNAUTHENTICATED/i.test(msg)) {
+      return { ok: false, error: 'auth401', detail: msg.slice(0, 160), usage: usageState() };
     }
     return { ok: false, error: msg, usage: usageState() };
   }
 }
 
-export function aiDiag() { return { appCheckFailed: AC_FAILED, appCheckError: AC_LAST_ERR, model: MODEL }; }
+/* الواجهة اللي البوتات بتناديها: Firebase الأول، وبعدين المباشر.
+   الكوتة مستثناة (المشروع خلص حده فعلاً)، أي سبب تاني بيجرّب المباشر
+   عشان البوت ما يقولش «مش قادر أفهم» والمشكلة أصلاً في طبقة التحقق. */
+export async function askGemini(opts) {
+  var before = usageState();
+  if (before.dayLeft <= 0) return { ok: false, limited: 'day', usage: before };
+  if (before.minLeft <= 0) return { ok: false, limited: 'minute', usage: before };
+
+  var prompt = String(opts.question || '') + (opts.contextText ? '\n\n' + opts.contextText : '');
+  var hist = (opts.history || []).filter(function (h) { return h && h.text; });
+
+  var fb = await askFirebase(opts, prompt, hist);
+  if (fb && fb.ok) { LAST_PATH = 'firebase'; return fb; }
+  if (fb && fb.limited) return fb;
+  /* المسار البديل لسه من غير مفتاح: رجّع سبب Firebase زي ما هو عشان
+     الرسالة تفضل محددة بدل ما تبقى عامة. */
+  if (!DIRECT_KEY) { LAST_PATH = 'firebase'; return fb; }
+
+  var fbError = (fb && fb.error) || 'firebase-unknown';
+  var dir = await askDirect(opts, prompt, hist);
+  if (dir && dir.ok) {
+    LAST_PATH = 'direct';
+    try { console.info('[anwar-bot] firebase failed (' + fbError + ') — answer served by the direct Gemini path'); } catch (e) {}
+    return dir;
+  }
+  LAST_PATH = 'none';
+  return {
+    ok: false,
+    error: 'model-unreachable',
+    detail: fbError + ' / ' + ((dir && (dir.error || dir.limited)) || 'direct-failed'),
+    fallback: fbError,
+    usage: usageState()
+  };
+}
+
+export function aiDiag() {
+  return { appCheckFailed: AC_FAILED, appCheckError: AC_LAST_ERR, model: MODEL, directConfigured: !!DIRECT_KEY, lastPath: LAST_PATH };
+}

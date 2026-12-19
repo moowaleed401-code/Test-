@@ -934,6 +934,8 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       }
       pushHistory('user', text);
       pushHistory('model', JSON.stringify(plan));
+      var act = String(plan.action || '').trim();
+      if (act === 'answer' || act === 'unknown') { askAI(String(text || '').trim()); return; }
       var built = opFromPlan(plan, lastSt);
       if (built.say) { msg(built.say, 'note'); return; }
       confirmCard(built);
@@ -985,7 +987,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         msg(fl.join('\n'));
         return;
       }
-      if (plan.kind === 'ai') { askAI(String(text || '').trim()); return; }
+      if (plan.kind === 'ai') { planWithAI(String(text || '').trim(), ''); return; }
       if (plan.kind === 'plan') { planWithAI(String(text || '').trim(), plan.hint); return; }
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }
       if (plan.kind === 'info') { msg(plan.text); return; }

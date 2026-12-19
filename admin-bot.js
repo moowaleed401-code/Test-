@@ -275,11 +275,27 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         .replace(/(^|\s)(دي|ده|دى|ديه)(\s|$)/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
-      var pImg = closest(prods, imgQuery || raw, function (p) { return p.name; });
+      /* بدل closest() بنختار من الأصناف اللي اسمها الحقيقي جوّه الأمر:
+         الاسم كله متضمَّن، أو أول كلمة في الاسم (من غير «ال») موجودة في الأمر.
+         closest() بيرجّع أول أعلى درجة، وساعات بيوقع على «بوكس معمول»
+         بدل «معمول» لمجرد الترتيب. */
+      var qnImg = norm(imgQuery || raw);
+      var stripArt = function (w) { return String(w || '').replace(/^ال/, ''); };
+      var qnWords = qnImg.split(' ').map(stripArt).filter(Boolean);
+      var imgCands = prods.filter(function (p) {
+        var n = norm(p.name);
+        if (!n) return false;
+        if (qnImg.indexOf(n) !== -1) return true;
+        var h = stripArt(n.split(' ')[0]);
+        return h.length >= 3 && qnWords.indexOf(h) !== -1;
+      });
+      imgCands.sort(function (a, b) { return norm(a.name).length - norm(b.name).length; });
+      var pImg = imgCands[0] || null;
       /* مطابقة الاسم لازم تكون حقيقية: الاسم كله جوّه الأمر، أو كل كلمة فيه
          (أطول من 3 حروف) موجودة. غير كده نسأل بدل ما نغيّر صنف غلط. */
       if (pImg) {
         var hitNorm = norm(pImg.name);
+        var _unused = 0;
         var qNorm = norm(imgQuery || raw);
         var strip = function (w) { return String(w || '').replace(/^ال/, ''); };
         var qWords = qNorm.split(' ').map(strip).filter(Boolean);

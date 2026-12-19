@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المناسبات · كتاب ثلاثي الأبعاد (معاينة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://esm.sh/casebound@0.1.0/element?deps=three@0.187.0">
+<style>
+:root{
+  --green:#123a30; --green2:#0c2a22; --red:#8c0f14; --cream:#f6ead2; --gold:#d9bf87;
+  --paper:#fbf6ec; --ink:#12312a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif; color:var(--ink); background:#f3efe6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+/* ---------- preview ribbon ---------- */
+.pvbar{
+  position:fixed; inset-inline-start:10px; bottom:10px; z-index:60;
+  background:rgba(18,58,48,.92); color:#f4e7cf; font-size:12px; line-height:1.5;
+  padding:6px 10px; border-radius:10px; max-width:min(300px,72vw); font-size:11px;
+  box-shadow:0 6px 24px rgba(0,0,0,.25); backdrop-filter:blur(4px);
+}
+.pvbar b{color:var(--gold); font-weight:700}
+.pvbar .t{opacity:.85}
+/* ---------- header ---------- */
+header.site{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+  padding:10px 16px; background:rgba(246,250,247,.94); border-bottom:1px solid rgba(18,58,48,.10);
+  backdrop-filter:blur(8px);
+}
+header.site img{width:34px;height:34px;border-radius:9px;display:block}
+header.site .brand{font-family:'El Messiri',serif;font-weight:700;color:var(--green);font-size:17px}
+header.site nav{margin-inline-start:auto;display:flex;gap:16px;font-size:13.5px;color:#2c4a42}
+header.site nav b{color:var(--red)}
+/* ---------- hero ---------- */
+.pg-hero{position:relative;overflow:hidden;background:var(--green2)}
+.pg-hero img{display:block;width:100%;height:clamp(120px,17vw,200px);object-fit:cover;object-position:center}
+.hero{max-width:1180px;margin:0 auto;padding:26px 18px 6px;text-align:center}
+.hero h1{
+  font-family:'El Messiri',serif;font-weight:700;color:var(--green);
+  font-size:clamp(26px,4.4vw,44px);margin:0 0 8px;line-height:1.25;
+}
+.hero h1 .rd{color:var(--red)}
+.hero p{margin:0;color:#5b6f68;font-size:clamp(13px,1.5vw,16px)}
+/* ---------- grid ---------- */
+.theater{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,26px)}
+@media (max-width:760px){ .grid{grid-template-columns:repeat(2,1fr)} }
+.card{
+  position:relative;border:0;padding:0;background:none;cursor:pointer;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:transform .25s ease;
+}
+.card:hover{transform:translateY(-3px)}
+.card .cv{
+  position:relative;width:100%;aspect-ratio:3/4;border-radius:4px;overflow:hidden;
+  box-shadow:0 10px 26px rgba(9,26,22,.22), 0 1px 0 rgba(255,255,255,.35) inset;
+  background:var(--green);
+}
+.card .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.card .cv:after{ /* spine hint so the card reads as a book, not a poster */
+  content:"";position:absolute;inset-block:0;inset-inline-start:0;width:7%;
+  background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 85%);
+}
+.card .nm{font-family:'El Messiri',serif;font-weight:700;font-size:15px;color:var(--green);line-height:1.35;margin:0}
+.card .nt{font-size:12px;color:#63776f;line-height:1.5;margin:0}
+/* ---------- open state ---------- */
+body.focus{overflow:hidden;background:#efeade}
+body.focus .hero,body.focus .pg-hero,body.focus .theater{opacity:0;pointer-events:none;visibility:hidden}
+body.focus header.site{display:none}
+#stage{
+  position:fixed; inset:0; z-index:30; display:none;
+  grid-template-columns:1fr minmax(300px,380px); gap:0;
+  background:linear-gradient(160deg,#f7f3ea 0%,#eae4d6 100%);
+}
+body.focus #stage{display:grid}
+@media (max-width:900px){
+  body.focus #stage{display:block; overflow:auto; -webkit-overflow-scrolling:touch}
+  #bookwrap{height:40vh; min-height:230px; padding:6px 6px 0}
+  #bookmount{min-height:0}
+  #bookmount casebound-book{transform:none}
+}
+#bookwrap{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 10px 74px;overflow:hidden}
+#bookmount{width:100%;height:100%;min-height:280px;position:relative}
+#bookmount casebound-book{width:100%;height:100%;display:block;transform:translateY(7%)}
+/* placeholder book while the 3D module loads */
+.ph{
+  position:absolute; inset:0; margin:auto; width:min(46%,340px); aspect-ratio:3/4;
+  transform:perspective(1200px) rotateY(-18deg) rotateX(3deg); transform-style:preserve-3d;
+  transition:opacity .45s ease; border-radius:3px; background:var(--green);
+  box-shadow:0 30px 60px rgba(10,30,25,.35);
+}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.ph:before{ /* page block */
+  content:"";position:absolute;inset-block:1.5%;inset-inline-start:100%;width:9px;
+  background:repeating-linear-gradient(90deg,#fdfaf3 0 1px,#e8e0cf 1px 2px);
+  transform:rotateY(90deg);transform-origin:left center;border-radius:0 2px 2px 0;
+}
+.ph:after{ /* spine */
+  content:"";position:absolute;inset-block:0;inset-inline-start:0;width:10px;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.05));
+  transform:rotateY(-90deg);transform-origin:right center;
+}
+.ph.gone{opacity:0;pointer-events:none}
+.ph .load{position:absolute;inset-inline:0;bottom:-28px;text-align:center;font-size:12px;color:#6b7d76}
+/* side panel */
+#panel{
+  background:#fffdf8; border-inline-start:1px solid rgba(18,58,48,.10);
+  padding:26px 22px 26px; overflow:auto; max-height:100vh;
+}
+@media (max-width:900px){
+  #panel{max-height:none;border-inline-start:0;border-top:1px solid rgba(18,58,48,.10);padding-bottom:96px}
+}
+#pKicker{font-size:11.5px;letter-spacing:.14em;color:var(--red);font-weight:700;margin:0 0 6px}
+#pTitle{font-family:'El Messiri',serif;font-size:26px;line-height:1.25;color:var(--green);margin:0 0 10px}
+#pNote{font-size:13.5px;color:#5b6f68;margin:0 0 16px;line-height:1.6}
+#pShots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+#pShots figure{margin:0}
+#pShots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+#pShots figcaption{font-size:10.5px;color:#7b8c85;margin-top:4px;line-height:1.35}
+#pDesc{font-size:13.5px;line-height:1.85;color:#2f4a42;margin:0}
+#pRows{list-style:none;margin:0;padding:0}
+#pRows li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:8px 0;border-bottom:1px solid rgba(18,58,48,.08)}
+#pRows b{font-weight:600;color:var(--green)}
+#pRows span{color:#6b7d76}
+#panel .cta{display:inline-block;margin-top:18px;background:var(--green);color:#f6ead2;text-decoration:none;
+  font-size:13px;padding:10px 18px;border-radius:999px;font-weight:600}
+/* controls */
+#close{
+  position:fixed;z-index:45;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;
+  border:0;background:rgba(18,58,48,.9);color:#f6ead2;display:none;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.22)
+}
+body.focus #close{display:flex}
+#close svg{width:17px;height:17px}
+#fnav{
+  position:fixed;z-index:45;inset-inline:0;bottom:16px;display:none;align-items:center;justify-content:center;gap:10px;
+}
+body.focus #fnav{display:flex}
+#fnav button{
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(18,58,48,.18);background:#fffdf8;color:var(--green);
+  font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.10)
+}
+#fnav button:disabled{opacity:.35;cursor:default}
+#fcount{font-size:12.5px;color:#5b6f68;min-width:46px;text-align:center;background:#fffdf8;border-radius:999px;padding:6px 10px;border:1px solid rgba(18,58,48,.12)}
+.hint{position:fixed;z-index:45;inset-inline:0;bottom:74px;text-align:center;font-size:11.5px;color:#6b7d76;display:none}
+body.focus .hint{display:block}
+</style>
+</head>
+<body>
+<div class="pvbar" id="pvbar"><b>معاينة</b> <span class="t">كتاب ثلاثي الأبعاد حقيقي (casebound + three.js). الصفحة الحالية مش متغيرة.</span><div id="pvstats" class="t"></div></div>
+
+<header class="site">
+  <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="" onerror="this.style.display='none'">
+  <span class="brand">أنوار لبنان</span>
+  <nav><span>الرئيسية</span><span>الفروع</span><b>المناسبات</b><span>تواصل معنا</span></nav>
+</header>
+
+<section class="pg-hero">
+  <img src="img/pages/anwar-hero-occasions-v3-2a36dda0.webp" alt="المناسبات">
+</section>
+
+<main class="hero" id="hero">
+  <h1>كل مناسبة لها كتابها<span class="rd">.</span></h1>
+  <p>حلويات ومقبلات لبنانية طازجة، تتجهز لمناسبتك وتوصلك بعناية.</p>
+</main>
+
+<section class="theater">
+  <div class="grid" id="grid"></div>
+</section>
+
+<div id="stage" aria-hidden="true">
+  <div id="bookwrap">
+    <div id="bookmount"></div>
+  </div>
+  <aside id="panel">
+    <p id="pKicker"></p>
+    <h2 id="pTitle"></h2>
+    <p id="pNote"></p>
+    <div id="pShots"></div>
+    <p id="pDesc"></p>
+    <ul id="pRows"></ul>
+    <a class="cta" href="./" id="pMenu">شوف المنيو كامل</a>
+  </aside>
+</div>
+
+<button id="close" aria-label="اقفل الكتاب">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg>
+</button>
+<div id="fnav">
+  <button id="prev" aria-label="الكتاب السابق">›</button>
+  <span id="fcount">1 / 9</span>
+  <button id="next" aria-label="الكتاب التالي">‹</button>
+</div>
+<div class="hint">اسحب الصفحة تتقلب · الأسهم بين المناسبات</div>
+<script>
+var CDN = "https://res.cloudinary.com/ytihtzxj/image/upload/";
+var RAW = "https://raw.githubusercontent.com/anwarlebanonbakery/bakery-images/main/";
+var BOOKS = [
+  { title:"الأعراس والخطوبة", kicker:"زفاف وخطوبة", kind:"حلويات",
+    note:"طاولات حلويات ومقبلات أنيقة ليومك الكبير.",
+    cover:"cv-ar-01.webp", coverEn:"cv-en-01.webp",
+    c:["#123a30","#0c2a22","#f6ead2"],
+    shots:[{s:CDN+"v1788198599/mbz7acbrygdsufq23qh7.jpg",t:"مشكل حلويات شرقية"},
+           {s:CDN+"v1788198583/wxona7xw778s1anmndx9.jpg",t:"كنافة اللوتس"},
+           {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
+    desc:"ليوم الزفاف أو الخطوبة، نجهّز طاولة الحلويات: بقلاوة ومعمول وكنافة من الحلويات الشرقية، مع بوكسات مغلّفة توزّع على الضيوف، وصواني معجنات ومقبلات خفيفة تُقدَّم قبل الحلو. وتُحدَّد التشكيلة وحجم الصواني بحسب عدد الضيوف، ويُجهَّز الطلب مما تختارونه من المنيو.",
+    rows:[{a:"بقلاوة بالفستق",b:"حلويات شرقية"},{a:"مشكل حلويات شرقية",b:"صواني"},
+          {a:"كنافة اللوتس",b:"كنافة"},{a:"بوكس عش البلبل",b:"بوكس هدية"}] },
+
+  { title:"فعاليات الشركات", kicker:"شركات ومكاتب", kind:"ضيافة",
+    note:"بوكسات إفطار وأطباق اجتماعات وضيافة للمكاتب.",
+    cover:"cv-ar-02.webp", coverEn:"cv-en-02.webp",
+    c:["#8c0f14","#6d0a0e","#f8e9d9"],
+    shots:[{s:CDN+"v1788275532/lh3dnovupzvbvutjjge3.png",t:"كرواسون بالزبدة"},
+           {s:CDN+"v1794850349/qixmhathm4mzqmbbhwxr.jpg",t:"قهوة تركي"},
+           {s:CDN+"v1794848180/itetim50c5fhbgbysxdh.jpg",t:"شاي الكرك"}],
+    desc:"لاجتماعات المكاتب والفعاليات، نجهّز بوكسات وصواني ضيافة: مناقيش صغيرة مشكّلة وكرواسون وفطائر، مع قهوة تركي وشاي كرك، وتشكيلات من النواشف والبيتي فور تُقدَّم مع القهوة. وتُضبط الكمية والتشكيلة بحسب عدد الحاضرين ووقت الفعالية.",
+    rows:[{a:"مناقيش صغيرة مشكلة",b:"معجنات"},{a:"كرواسون بالزبدة",b:"صينية"},
+          {a:"قهوة تركي",b:"مشروبات"},{a:"شاي الكرك",b:"مشروبات"}] },
+
+  { title:"أعياد الميلاد والحفلات", kicker:"أعياد وحفلات", kind:"كيك",
+    note:"كيك ومعجنات ومقبلات خفيفة يحبها الجميع.",
+    cover:"cv-ar-03.webp", coverEn:"cv-en-03.webp",
+    c:["#a8703f","#85532a","#f8ecd8"],
+    shots:[{s:RAW+"IMG-20260827-WA0005.jpg",t:"كيكة باربي"},
+           {s:RAW+"IMG-20260827-WA0006.jpg",t:"كيكة ماشا والدب"},
+           {s:RAW+"IMG-20260827-WA0012.jpg",t:"تشيز كيك"}],
+    desc:"لأعياد الميلاد، نجهّز الكيك حسب الطلب: القالب والتصميم بحسب ما يطلبه العميل، وإذا كانت الفكرة مختلفة عمّا في المنيو يمكن إبلاغنا بها لنجهّزها. وتكتمل السفرة بمعجنات ومقبلات خفيفة وكاسات جيلي للأطفال.",
+    rows:[{a:"كيكة الفراولة",b:"كيك"},{a:"كيكة باربي",b:"كيك أطفال"},
+          {a:"كيكة ماشا والدب",b:"كيك أطفال"},{a:"تشيز كيك",b:"حلويات غربية"}] },
+
+  { title:"التجمعات العائلية", kicker:"لمة العيلة", kind:"صواني",
+    note:"صواني سخية للمشاركة حول المائدة.",
+    cover:"cv-ar-04.webp", coverEn:"cv-en-04.webp",
+    c:["#1d5545","#143f35","#f4ecd9"],
+    shots:[{s:RAW+"FB_IMG_1779783656876.jpg",t:"فطير مشلتت"},
+           {s:RAW+"IMG-20260829-WA0001.jpg",t:"بيتزا ميكس جبنة"},
+           {s:RAW+"FB_IMG_1779778895475.jpg",t:"صحن هريسة"}],
+    desc:"للتجمعات العائلية، نجهّز صواني للمشاركة: فطير مشلتت وبيتزا وصحون فطائر مشكّلة، مع صحون من الحلويات الشرقية والمكسرات والمخللات. وتُضبط الصينية بحسب عدد الأشخاص، وتُضاف إليها ما ترغبونه من المنيو.",
+    rows:[{a:"فطير مشلتت",b:"من الفرن"},{a:"بيتزا ميكس جبنة",b:"بيتزا"},
+          {a:"صحن فطائر مشكل",b:"معجنات"},{a:"صحن هريسة",b:"حلويات شرقية"}] },
+
+  { title:"رمضان والعيد", kicker:"رمضان والعيد", kind:"حلويات",
+    note:"حلويات العيد وسفرة الإفطار بالصينية.",
+    cover:"cv-ar-05.webp", coverEn:"cv-en-05.webp",
+    c:["#730c10","#53080b","#f7ead6"],
+    shots:[{s:CDN+"v1788198602/fo5u8iqffxwdkzxvwrbm.jpg",t:"كنافة بالنوتيلا والمكسرات"},
+           {s:CDN+"v1788198640/ybkbikmif8biimqou2uk.jpg",t:"مشبك سوري"},
+           {s:CDN+"v1794231997/nbwsyl4aqx34gici7ol2.jpg",t:"تشكيلة حلويات بالفستق"}],
+    desc:"في رمضان والعيد، نجهّز حلويات العيد بالصينية وبالكيلو: معمول بالفستق والجوز والتمر، وكنافة بالنوتيلا والمكسرات، ومشبك سوري، وتشكيلات مغلّفة توزّع على الضيوف. وللسفرة، صواني من المعجنات والفطائر والمخللات من المنيو.",
+    rows:[{a:"معمول بالفستق",b:"معمول"},{a:"كنافة بالنوتيلا والمكسرات",b:"كنافة"},
+          {a:"مشبك سوري",b:"حلويات شرقية"},{a:"تشكيلة حلويات بالفستق",b:"تشكيلة"}] },
+
+  { title:"طلبات خاصة", kicker:"على مزاجك", kind:"كيك",
+    note:"أخبرنا بما تحتاجه وسنحققه لك.",
+    cover:"cv-ar-06.webp", coverEn:"cv-en-06.webp",
+    c:["#0f3a30","#0a2b23","#f8ecd6"],
+    shots:[{s:CDN+"v1794231910/nr91nkl6njfgb9y5jkrb.png",t:"كيكة ميرور شوكولاتة"},
+           {s:CDN+"v1788181577/yvmfyfezxs8iae9lblk2.jpg",t:"طبق شوكولاتة أزرق وذهبي"},
+           {s:CDN+"v1788181634/rhrmvuvfw3lo4mc0utph.jpg",t:"شوكولاتة تيفاني"}],
+    desc:"إذا لم تكن المناسبة أو التصميم في القائمة، يمكنكم إبلاغنا بالفكرة: تصميم كيك معيّن أو ألوان محدّدة، أو اسم أو لوحة تهنئة، أو تشكيلة شوكولاتة للهدايا، أو صينية بمقاس معيّن، فنجهّزها على الطلب ونؤكّد التفاصيل قبل التنفيذ.",
+    rows:[{a:"كيكة تهنئة",b:"كيك بالطلب"},{a:"كيكة ميرور شوكولاتة",b:"كيك بالطلب"},
+          {a:"طبق شوكولاتة أزرق وذهبي",b:"هدايا"},{a:"شوكولاتة تيفاني",b:"هدايا"}] },
+
+  { title:"الباقات", kicker:"باقات جاهزة", kind:"باقات",
+    note:"اختر الصينية.",
+    cover:"cv-ar-07.webp", coverEn:"cv-en-07.webp",
+    c:["#8a5a2f","#6d451f","#f8ecd8"],
+    shots:[{s:CDN+"v1788183895/nn6fhf3u8cl36y0wxjb8.jpg",t:"مناقيش زعتر"},
+           {s:RAW+"IMG-20260827-WA0012.jpg",t:"تشيز كيك"},
+           {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
+    rows:[{a:"Classic",b:"١٠–١٥ ضيف",d:"بقلاوة مشكلة · معمول وكنافة · صينية سمبوسك"},
+          {a:"Premium",b:"٢٠–٣٠ ضيف",d:"كل Classic + مناقيش زعتر + تشيز كيك + تشكيلة حلويات"},
+          {a:"Royal",b:"٤٠–٦٠ ضيف",d:"كل Premium + كنافة لايف + تغليف مخصص + توصيل مجاني"}] },
+
+  { title:"عننا", kicker:"الفرع", kind:"الفرع",
+    note:"٣ فروع، وطعم طازج واحد. اختار الأقرب ليك.",
+    cover:"cv-ar-08.webp", coverEn:"cv-en-08.webp",
+    c:["#123a30","#0c2a22","#f6ead2"],
+    shots:[{s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663470/fhgfcq6jwlintohufvrv.jpg",t:"الفرع الرئيسي - دبا"},
+           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png",t:"فرع مربح"},
+           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png",t:"فرع الرفاعة"}],
+    rows:[{a:"الفرع الرئيسي - دبا",b:"0507082056",phone:true},
+          {a:"فرع مربح",b:"0527440118",phone:true},
+          {a:"فرع الرفاعة",b:"0526808029",phone:true}] },
+
+  { title:"خطوات الطلب", kicker:"الطلب", kind:"الطلب",
+    note:"الطلب قبل ٢٤ ساعة على الأقل.",
+    cover:"cv-ar-09.webp", coverEn:"cv-en-09.webp",
+    c:["#8c0f14","#6d0a0e","#f8e9d9"],
+    shots:[{s:CDN+"v1794231998/xmuiomfbcnnu9o1yhfvp.jpg",t:"تشكيلة أساور وأعشاش"},
+           {s:CDN+"v1794231893/ewop2r6rxqhwgfnstodz.png",t:"كيكة تهنئة"},
+           {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
+    rows:[{a:"١. اختار المنيو",b:"باقة أو طلب على مزاجك"},
+          {a:"٢. ابعت الطلب",b:"التاريخ وعدد الضيوف والتفاصيل"},
+          {a:"٣. بنأكدلك",b:"فريقنا يأكد ويجهّز الطلب"},
+          {a:"٤. توصلك طازة",b:"في الوقت المظبوط وتغليف يليق"}] }
+];
+</script>
+<script>
+(function(){
+"use strict";
+var CASEBOUND_URL = "https://esm.sh/casebound@0.1.0/element?deps=three@0.187.0";
+var gridEl=document.getElementById("grid"), mountEl=document.getElementById("bookmount"),
+    panel=document.getElementById("panel"), stageEl=document.getElementById("stage"),
+    closeBtn=document.getElementById("close"), prevBtn=document.getElementById("prev"),
+    nextBtn=document.getElementById("next"), countEl=document.getElementById("fcount"),
+    statsEl=document.getElementById("pvstats");
+var CUR=-1, el=null, phEl=null, modP=null, firstMs=null, fps=0, frames=0, lastT=0;
+
+/* ---------- helpers ---------- */
+function cdn(u,w){ return String(u).replace("/image/upload/","/image/upload/c_limit,w_"+w+"/"); }
+function imgEl(u){ var i=new Image(); i.crossOrigin="anonymous"; i.src=u; return i; }
+function preload(){
+  var list=BOOKS.map(function(d){return d.cover;});
+  list.forEach(function(u){ var i=new Image(); i.src=u; });
+}
+function loadModule(){
+  if(!modP) modP=import(CASEBOUND_URL);
+  return modP;
+}
+function ready(){ return loadModule().then(function(){ return customElements.whenDefined("casebound-book"); }); }
+
+/* ---------- grid ---------- */
+BOOKS.forEach(function(d,i){
+  var b=document.createElement("button");
+  b.className="card"; b.type="button"; b.setAttribute("data-i",i);
+  b.innerHTML='<span class="cv"><img src="'+d.cover+'" alt="" loading="'+(i<3?"eager":"lazy")+'" decoding="async"></span>'+
+              '<p class="nm">'+d.title+'</p><p class="nt">'+d.note+'</p>';
+  b.addEventListener("click",function(){ open(i); });
+  gridEl.appendChild(b);
+});
+
+/* ---------- panel ---------- */
+function fillPanel(d){
+  document.getElementById("pKicker").textContent=d.kicker;
+  document.getElementById("pTitle").textContent=d.title;
+  document.getElementById("pNote").textContent=d.note;
+  document.getElementById("pShots").innerHTML=d.shots.map(function(s){
+    return '<figure><img src="'+cdn(s.s,420)+'" alt="" loading="lazy" decoding="async"><figcaption>'+s.t+'</figcaption></figure>';
+  }).join("");
+  document.getElementById("pDesc").textContent=d.desc||"";
+  document.getElementById("pRows").innerHTML=(d.rows||[]).map(function(r){
+    return '<li><b>'+r.a+'</b><span>'+r.b+'</span></li>';
+  }).join("");
+  countEl.textContent=(CUR+1)+" / "+BOOKS.length;
+}
+
+/* ---------- page painting ---------- */
+var PAPER="#fbf6ec", INK="#12312a", GOLD="#c8a86a", RED="#8c0f14", GREEN="#123a30";
+function fontsReady(){
+  if(!document.fonts) return Promise.resolve();
+  return Promise.all([
+    document.fonts.load('700 40px "El Messiri"'),
+    document.fonts.load('600 24px "El Messiri"'),
+    document.fonts.load('400 20px "Cairo"'),
+    document.fonts.load('600 16px "Cairo"')
+  ]).catch(function(){}).then(function(){ return document.fonts.ready; });
+}
+function wrap(ctx,text,maxW){
+  var words=String(text||"").split(/\s+/), lines=[], line="";
+  for(var i=0;i<words.length;i++){
+    var t=line?line+" "+words[i]:words[i];
+    if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=words[i]; }
+    else line=t;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function drawPara(ctx,text,x,y,maxW,lh,maxLines){
+  var lines=wrap(ctx,text,maxW);
+  if(maxLines) lines=lines.slice(0,maxLines);
+  for(var i=0;i<lines.length;i++) ctx.fillText(lines[i],x,y+i*lh);
+  return y+lines.length*lh;
+}
+function rule(ctx,x,y,w){ ctx.save(); ctx.strokeStyle=GOLD; ctx.lineWidth=Math.max(1,w*0.004); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+w,y); ctx.stroke(); ctx.restore(); }
+function ornament(ctx,cx,cy,r){
+  ctx.save(); ctx.strokeStyle=GOLD; ctx.lineWidth=Math.max(1,r*0.16);
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,r*0.34,0,Math.PI*2); ctx.fillStyle=GOLD; ctx.fill(); ctx.restore();
+}
+function coverFit(ctx,im,bx,by,bw,bh){
+  var ir=im.width/im.height, br=bw/bh, w,h,x,y;
+  if(ir>br){ h=bh; w=bh*ir; y=by; x=bx+(bw-w)/2; } else { w=bw; h=bw/ir; x=bx; y=by+(bh-h)/2; }
+  ctx.save(); ctx.beginPath(); ctx.rect(bx,by,bw,bh); ctx.clip(); ctx.drawImage(im,x,y,w,h); ctx.restore();
+}
+async function renderPage(page,w,h){
+  (window.__pvPages=window.__pvPages||[]).push(page);
+  var d=BOOKS[CUR]||BOOKS[0];
+  await fontsReady();
+  var c=document.createElement("canvas"); c.width=Math.max(2,Math.round(w)); c.height=Math.max(2,Math.round(h));
+  var x=c.getContext("2d");
+  x.fillStyle=PAPER; x.fillRect(0,0,c.width,c.height);
+  x.direction="rtl"; x.textAlign="right"; x.textBaseline="top";
+  var W=c.width,H=c.height,M=Math.round(W*0.12), inner=W-2*M, y=M;
+  /* subtle paper shade toward the gutter */
+  var g=x.createLinearGradient(W,0,W*0.55,0);
+  g.addColorStop(0,"rgba(120,100,70,.05)"); g.addColorStop(1,"rgba(120,100,70,0)");
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+
+  if(page===1){
+    x.fillStyle=RED; x.font='600 '+Math.round(W*0.038)+'px Cairo';
+    x.fillText(d.kicker, W-M, y); y+=Math.round(W*0.075);
+    x.fillStyle=GREEN; x.font='700 '+Math.round(W*0.115)+'px "El Messiri"';
+    var tl=wrap(x,d.title,inner);
+    for(var i=0;i<tl.length;i++){ x.fillText(tl[i],W-M,y); y+=Math.round(W*0.135); }
+    y+=Math.round(W*0.02); rule(x,M,y,inner); y+=Math.round(W*0.06);
+    x.fillStyle="#4a6159"; x.font='400 '+Math.round(W*0.05)+'px Cairo';
+    y=drawPara(x,d.note,W-M,y,inner,Math.round(W*0.078),4);
+    x.fillStyle=GOLD; ornament(x,W/2,H-M-Math.round(W*0.10),Math.round(W*0.028));
+    x.fillStyle="#7b8c85"; x.font='600 '+Math.round(W*0.032)+'px Cairo'; x.textAlign="center";
+    x.fillText("أنوار لبنان", W/2, H-M-Math.round(W*0.02));
+  } else if(page===2){
+    x.fillStyle=GREEN; x.font='600 '+Math.round(W*0.05)+'px "El Messiri"';
+    x.fillText("عن المناسبة", W-M, y); y+=Math.round(W*0.09);
+    x.fillStyle=INK; x.font='400 '+Math.round(W*0.046)+'px Cairo';
+    y=drawPara(x,d.desc,W-M,y,inner,Math.round(W*0.078));
+    y+=Math.round(W*0.05);
+    x.fillStyle=RED; x.font='600 '+Math.round(W*0.034)+'px Cairo';
+    x.fillText(d.kind, W-M, y);
+  } else if(page>=3 && page<=5){
+    var s=d.shots[page-3];
+    if(s){
+      var im=await new Promise(function(res){ var i=imgEl(cdn(s.s,900)); i.onload=function(){res(i);}; i.onerror=function(){res(null);}; });
+      var bh=H-M*2-Math.round(W*0.14);
+      if(im) coverFit(x,im,M,M,inner,bh); else { x.fillStyle="#e7dfcd"; x.fillRect(M,M,inner,bh); }
+      x.fillStyle="#5b6f68"; x.font='600 '+Math.round(W*0.036)+'px Cairo'; x.textAlign="center";
+      x.fillText(s.t, W/2, M+bh+Math.round(W*0.045)); x.textAlign="right";
+      x.fillStyle=GOLD; x.font='400 '+Math.round(W*0.03)+'px Cairo';
+      x.fillText((page-2)+" / 3", W-M, H-M-Math.round(W*0.02));
+    }
+  } else if(page===6){
+    x.fillStyle=GREEN; x.font='600 '+Math.round(W*0.05)+'px "El Messiri"';
+    x.fillText("إزاي بيتم الطلب", W-M, y); y+=Math.round(W*0.10);
+    var rows=d.rows||[];
+    rows.forEach(function(r,i){
+      x.fillStyle=RED; x.font='700 '+Math.round(W*0.045)+'px Cairo';
+      x.fillText(String(i+1), W-M, y);
+      x.fillStyle=INK; x.font='600 '+Math.round(W*0.042)+'px Cairo';
+      x.fillText(r.a, W-M-Math.round(W*0.06), y);
+      x.fillStyle="#5b6f68"; x.font='400 '+Math.round(W*0.036)+'px Cairo';
+      var l=wrap(x,r.b,inner-Math.round(W*0.06));
+      for(var k=0;k<l.length;k++) x.fillText(l[k], W-M-Math.round(W*0.06), y+Math.round(W*0.055)+k*Math.round(W*0.05));
+      y+=Math.round(W*0.055)+l.length*Math.round(W*0.05)+Math.round(W*0.035);
+    });
+  } else if(page===7){
+    x.fillStyle=GREEN; x.font='700 '+Math.round(W*0.075)+'px "El Messiri"';
+    var t2=wrap(x,"شوف المنيو كامل",inner);
+    for(var j=0;j<t2.length;j++){ x.fillText(t2[j],W-M,y); y+=Math.round(W*0.09); }
+    y+=Math.round(W*0.02); rule(x,M,y,inner); y+=Math.round(W*0.06);
+    x.fillStyle="#4a6159"; x.font='400 '+Math.round(W*0.045)+'px Cairo';
+    drawPara(x,"كل حاجة بنجهزها من المنيو: حلويات شرقية ومعجنات وضيافة، تختارها وتحدد الكمية والموعد.",W-M,y,inner,Math.round(W*0.075));
+  } else {
+    x.fillStyle=GOLD; ornament(x,W/2,H/2,Math.round(W*0.03));
+  }
+  return c;
+}
+
+/* ---------- book ---------- */
+function configFor(d,h){
+  return {
+    title: d.title,
+    print: { widthMm:190, heightMm:250, pageCount:200, binding:"casebound", paper:"coated-115" },
+    cover: { front:d.cover, finish:"cloth", baseColor:d.c[0], accentColor:d.c[2] },
+    pages: { mode:"ranges", ranges:[{start:1,end:8}], redactedStyle:"skip", foreEdgeMarkers:true, renderPage:renderPage },
+    theme: { mode:"light", accentColor:d.c[0] },
+    initialView: "front",
+    ui: { showToolbar:false, showScrubber:false, showJumps:false, showHint:false, enableLightbox:false, minHeightPx: Math.max(260, Math.round(h||420)) }
+  };
+}
+function disposeBook(){
+  if(el){ try{ el.remove(); }catch(e){} el=null; }
+  mountEl.innerHTML="";
+}
+function showPlaceholder(d){
+  if(!phEl){
+    phEl=document.createElement("div"); phEl.className="ph";
+    phEl.innerHTML='<img alt=""><div class="load">بيتحمّل الكتاب…</div>';
+    document.getElementById("bookwrap").appendChild(phEl);
+  }
+  phEl.querySelector("img").src=d.cover;
+  phEl.classList.remove("gone");
+}
+function mountBook(d){
+  return ready().then(function(){
+    if(window.__pvT) window.__pvT.ready=Math.round(performance.now());
+    disposeBook();
+    var e=document.createElement("casebound-book");
+    e.config=configFor(d, mountEl.clientHeight);
+    el=e;
+    if(window.__pvT) window.__pvT.mounted=Math.round(performance.now());
+    return new Promise(function(resolve){
+      var done=false;
+      function fin(){ if(done) return; done=true; resolve(e); }
+      e.addEventListener("book-state", function(){ requestAnimationFrame(function(){ requestAnimationFrame(fin); }); });
+      e.addEventListener("book-error", function(ev){ console.warn("book-error", ev.detail); fin(); });
+      mountEl.appendChild(e);
+      setTimeout(fin, 12000);
+    });
+  });
+}
+function stats(){
+  var s="";
+  if(firstMs!=null) s+="أول رسم "+Math.round(firstMs)+" ms";
+  if(fps) s+=(s?" · ":"")+fps+" fps";
+  statsEl.textContent=s;
+}
+function open(i){
+  CUR=i; var d=BOOKS[i];
+  fillPanel(d);
+  document.body.classList.add("focus");
+  stageEl.setAttribute("aria-hidden","false");
+  showPlaceholder(d);
+  prevBtn.disabled=false; nextBtn.disabled=false;
+  var t0=performance.now(); window.__pvT0=t0; firstMs=null; fps=0; stats();
+  window.__pvT={click:Math.round(t0), ready:0, mounted:0, first:0};
+  mountBook(d).then(function(){
+    firstMs=performance.now()-t0; window.__pvFirst=firstMs; if(window.__pvT) window.__pvT.first=Math.round(performance.now()); stats();
+    if(phEl) phEl.classList.add("gone");
+    setTimeout(function(){
+      try{ var c=el&&el.controller; if(c){ c.open(); } }catch(e){ console.warn(e); }
+    }, 700);
+    document.body.classList.add("focus");
+  });
+}
+function close(){
+  document.body.classList.remove("focus");
+  stageEl.setAttribute("aria-hidden","true");
+  setTimeout(disposeBook, 260);
+  CUR=-1;
+}
+function step(dir){
+  if(CUR<0) return;
+  var n=(CUR+dir+BOOKS.length)%BOOKS.length;
+  open(n);
+}
+closeBtn.addEventListener("click",close);
+prevBtn.addEventListener("click",function(){ step(-1); });
+nextBtn.addEventListener("click",function(){ step(1); });
+document.addEventListener("keydown",function(e){
+  if(CUR<0) return;
+  if(e.key==="Escape") close();
+  if(e.key==="ArrowLeft") step(1);
+  if(e.key==="ArrowRight") step(-1);
+});
+history.replaceState(null,"",location.href);
+
+/* fps sampler */
+(function loop(t){
+  if(CUR>=0){
+    if(lastT){ frames++; if(t-lastT>=500){ fps=Math.round(frames*1000/(t-lastT)); frames=0; lastT=t; stats(); } }
+    else lastT=t;
+  } else { frames=0; lastT=0; }
+  requestAnimationFrame(loop);
+})(0);
+
+/* idle warm-up: covers, then the 3D module */
+function idle(fn){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:2500}); else setTimeout(fn,1200); }
+idle(function(){ preload(); });
+idle(function(){ ready().catch(function(e){ console.warn("casebound load failed",e); }); });
+window.__pv={open:open,close:close,step:step,ready:ready};
+})();
+</script>
+</body>
+</html>

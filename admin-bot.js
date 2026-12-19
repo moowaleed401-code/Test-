@@ -278,6 +278,33 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       if (epT) return { kind: 'answer', topic: epT, also: [] };
     }
 
+    /* لو في صورة مرفوعة والكلام فيه كلمة «صورة»، النية صورة — مش تغيير اسم
+       ولا وصف ولا أي حاجة تانية، مهما كان اللي بعد كده في الكلام. الملف
+       المرفوع هو أقوى دليل على النية، والموديل مش بيتسأل عن «هل دي صورة؟». */
+    var IMG_NOUN = /(صوره|صور|الصوره)/;
+    if (ctx.file && IMG_NOUN.test(nq)) {
+      var brItemsF = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      var bIdxF = branchIndexFromText(raw, st);
+      if (/(فرع|فروع)/.test(nq) || bIdxF >= 0) {
+        if (bIdxF < 0) return { kind: 'ask', text: 'صورة أنهي فرع؟ عندنا: ' + (brItemsF.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
+        var bNameF = brItemsF[bIdxF].name || ('فرع ' + (bIdxF + 1));
+        return {
+          kind: 'confirm',
+          op: { type: 'branch.image', index: bIdxF, file: ctx.file },
+          title: 'تغيير صورة ' + bNameF,
+          lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+        };
+      }
+      if (R.hero.test(nq)) {
+        return {
+          kind: 'confirm',
+          op: { type: 'hero.image', file: ctx.file },
+          title: 'تغيير صورة الهيرو',
+          lines: ['الصورة الجديدة: ' + ctx.file.name, 'باقي إعدادات الهيرو (الارتفاع، التغطية، النص) هتفضل زي ما هي.']
+        };
+      }
+    }
+
     /* سؤال عن الفروع/المواعيد → بيانات الموقع الحقيقية، مش خريطة اللوحة.
        لازم يتفحص قبل أسئلة اللوحة، وبشرط إن السؤال مش أمر تعديل. */
     var ASK_FACTS = /(فروع|فرع|مكانكم|عنوانكم|بتفتحوا|بتقفلوا|مواعيد|ساعات العمل|تليفونات|ارقام)/;
@@ -1135,6 +1162,21 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       var act = String(plan.action || '').trim();
       if (act === 'answer' || act === 'unknown') { askAI(String(text || '').trim()); return; }
       var built = opFromPlan(plan, lastSt);
+      /* لو في ملف مرفوع والكلام فيه كلمة «صورة»، أي قرار مش صورة بيتردّ
+         للنية الحقيقية: الصورة تتغيّر. السؤال الوحيد المسموح هو «أنهي هدف؟». */
+      if (pendingFile && /(صوره|صور|الصوره)/.test(norm(text))) {
+        var localImg = null;
+        try { localImg = parse(text, { st: lastSt, file: pendingFile }); } catch (e) { localImg = null; }
+        var isImgOp = built && built.op && /\.image$/.test(String(built.op.type));
+        if (!isImgOp) {
+          if (localImg && localImg.kind === 'confirm' && localImg.op && /\.image$/.test(String(localImg.op.type))) {
+            built = localImg;
+          } else {
+            msg((localImg && localImg.text) ? localImg.text : 'عايز أغيّر صورة إيه؟ فرع، صنف، ولا صورة الهيرو؟', 'note');
+            return;
+          }
+        }
+      }
       if (built.say) { msg(built.say, 'note'); return; }
       confirmCard(built);
     }).catch(function (e) {

@@ -680,7 +680,7 @@ html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line{font-size:min(14.
 #pgBranches .pg-bgrid > .pg-bcard{display:grid!important;flex-direction:row!important;width:auto!important;margin:0!important;min-width:0!important}
 
 /* الصورة: عمود كامل الارتفاع على جنب */
-#pgBranches .pg-bphoto{grid-area:photo;position:relative;background:#f1ece4;overflow:hidden}
+#pgBranches .pg-bphoto{grid-area:photo;position:relative;background:#f1f1ef;overflow:hidden}
 #pgBranches .pg-feat .pg-bphoto,#pgBranches .pg-bgrid .pg-bphoto{
   min-height:0!important;max-height:none!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
 #pgBranches .pg-bphoto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -697,11 +697,11 @@ html[lang="en"] #pgBranches .pg-bhead{direction:ltr;text-align:left}
 
 /* شريحة ساعات العمل */
 #pgBranches .pg-bhrs{display:flex;align-items:center;gap:9px;margin:0;min-width:0;
-  background:#fbf7f0;border:1px solid #efe6d8;border-radius:12px;padding:7px 11px;direction:rtl}
+  background:#fff;border:1px solid rgba(23,70,72,.18);border-radius:12px;padding:7px 11px;direction:rtl}
 html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
-#pgBranches .pg-bhrs .lbl{font:500 10.5px var(--ds-font-ui);color:#8a7a63;padding-inline-start:9px;
-  border-inline-start:1px solid #e7dbc9;white-space:nowrap}
-#pgBranches .pg-bhrs strong{font:700 17px/1.2 var(--ds-font-ui);color:#3a2314;letter-spacing:.01em;white-space:nowrap}
+#pgBranches .pg-bhrs .lbl{font:500 10.5px var(--ds-font-ui);color:#5b6b66;padding-inline-start:9px;
+  border-inline-start:1px solid rgba(23,70,72,.16);white-space:nowrap}
+#pgBranches .pg-bhrs strong{font:700 17px/1.2 var(--ds-font-ui);color:#174648;letter-spacing:.01em;white-space:nowrap}
 #pgBranches .pg-bhrs .bclock{width:15px;height:15px;flex:none}
 #pgBranches .pg-btop .pg-bhrs{flex:none}
 #pgBranches .pg-bhrs-m{display:none}

@@ -17,7 +17,7 @@
    (محتاج menu-bot.css متحمّل، لأن ده بيورّث شكله منه)
    ══════════════════════════════════════════════════════════════ */
 import { KB } from './admin-bot-knowledge.js?v=4';
-import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=9';
+import { askGemini, usageState, LIMITS, resetIn } from './admin-bot-ai.js?v=10';
 import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
 (function () {

@@ -22,13 +22,16 @@ const APPCHECK_SITE_KEY = '6Led4UEuAAAAAAu6kF9t2sbp4SGReLGMPEkN3MWi';
 /* المفتاح مش في الريبو خالص: بيتقري وقت التشغيل من مستند الإعدادات في
    Firestore (siteSettings/ai، حقل directKey). القراءة عامة زي باقي بيانات
    الموقع، والكتابة للأدمن بس. تدوير المفتاح بقى تعديل بيانات مش نشر. */
-const DIRECT_DOC = 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId +
-  '/databases/(default)/documents/siteSettings/ai?key=' + FIREBASE_CONFIG.apiKey;
+/* الرابط بيتحسب وقت الحاجة عشان FIREBASE_CONFIG معرّف بعد الجزء ده في الملف */
+function directDocUrl() {
+  return 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId +
+    '/databases/(default)/documents/siteSettings/ai?key=' + FIREBASE_CONFIG.apiKey;
+}
 var DIRECT_KEY = '';
 async function loadDirectKey() {
   if (DIRECT_KEY) return DIRECT_KEY;
   try {
-    var r = await fetch(DIRECT_DOC, { method: 'GET' });
+    var r = await fetch(directDocUrl(), { method: 'GET' });
     if (!r.ok) return '';
     var j = await r.json();
     var f = (j && j.fields) || {};

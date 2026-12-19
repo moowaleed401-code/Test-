@@ -1019,12 +1019,12 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 #pgSocial .pgsf-ring{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
 #pgSocial .pgsf-ring.a{
   left:36%;top:44%;width:76%;aspect-ratio:1;
-  border:1px solid rgba(23,70,72,.07);
+  border:1px solid rgba(23,70,72,.11);
   transform:translate(-50%,-50%) rotate(-12deg);
 }
 #pgSocial .pgsf-ring.b{
   left:40%;top:46%;width:104%;height:66%;
-  border:1px solid rgba(184,131,10,.20);
+  border:1px solid rgba(184,131,10,.32);
   animation:pgsf-spin 90s linear infinite;
 }
 #pgSocial .pgsf-dot{

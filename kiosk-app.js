@@ -2836,7 +2836,7 @@ function socialStripRow(d) {
   const line = en ? d.lineEn : d.lineAr;
   const handle = en ? d.hEn : d.hAr;
   const inner = `<span class="pgs-mark${d.kind === 'talabat' ? ' is-word' : ''}" aria-hidden="true">${art}</span>` +
-    `<span class="pgs-txt"><strong>${escapeHtml(name)}</strong><span class="pgs-line">${escapeHtml(line)}</span></span>` +
+    `<span class="pgs-txt" dir="${en ? 'ltr' : 'rtl'}"><strong>${escapeHtml(name)}</strong><span class="pgs-line">${escapeHtml(line)}</span></span>` +
     `<span class="pgs-hd" dir="${d.dir || 'auto'}">${escapeHtml(handle)}</span>` +
     `<span class="pgs-go" aria-hidden="true">${SOCIAL_ARROW}</span>`;
   return href
@@ -2844,7 +2844,7 @@ function socialStripRow(d) {
     : `<div class="pgs-row" data-kind="${escapeHtml(d.kind)}">${inner}</div>`;
 }
 function socialStrip() {
-  return `<div class="pgs-strip" role="list">${SOCIAL_STRIP.map(socialStripRow).join('')}</div>`;
+  return `<div class="pgs-strip" role="list" dir="${_isEn() ? 'ltr' : 'rtl'}">${SOCIAL_STRIP.map(socialStripRow).join('')}</div>`;
 }
 function renderSocialPage(p) {
   p = pageHeroCopy('social', p);

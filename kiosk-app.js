@@ -456,7 +456,7 @@ function hgCategoryCard(cat, catIdx, i) {
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   const heroId = 'cat-' + String(cat.id != null ? cat.id : catIdx);
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media"><img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="eager" decoding="async"/>${hgGoHTML()}</div>
+    <div class="hg-media"><img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
     <div class="info"><div class="name">${name}</div><div class="price hg-count">${countLabelHtml(cat)}</div></div>
   </div>`;
 }
@@ -513,7 +513,7 @@ function hgCatCard(cat, idx, i) {
   const name = escapeHtml(cat.name || '');
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   return `<div class="cat-card${cat.wide ? ' wide' : ''}" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${idx}" data-hero-id="cat-${escapeHtml(String(cat.id != null ? cat.id : idx))}">
-    <div class="cat-img-wrap"><img class="cat-img"${catImgAttrs(cat)} alt="${name}" loading="eager" decoding="async"/><div class="cat-img-overlay"></div></div>
+    <div class="cat-img-wrap"><img class="cat-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/><div class="cat-img-overlay"></div></div>
     <div class="cat-body"><div class="cat-name">${name}</div><div class="cat-meta"><div class="cat-count">${escapeHtml(countLabel(cat))}</div><div class="cat-arrow" aria-hidden="true">←</div></div></div>
   </div>`;
 }

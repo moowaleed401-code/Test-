@@ -473,6 +473,26 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
 
     /* الاسم */
+    /* تغيير اسم فرع: لازم يفضل فرع. من غير الحاجز ده «غير اسم الفرع
+       الرئيسي» بيتمطّط لأقرب صنف وبيغيّر اسم صنف مكان الفرع. */
+    if (R.name.test(nq) && /(فرع|فروع)/.test(nq)) {
+      var brItemsN = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      var bIdxN = branchIndexFromText(raw, st);
+      if (bIdxN < 0) return { kind: 'ask', text: 'اسم أنهي فرع؟ عندنا: ' + (brItemsN.map(function (b) { return b.name; }).join('، ') || 'مفيش فروع مسجلة') + '.' };
+      var curN = brItemsN[bIdxN].name || '';
+      var afterN = raw.split(/\s(?:ل|الي|إلى|لـ)\s*/).pop();
+      var cleanN = String(afterN || '').replace(/^[-:ـ\s]+/, '').trim();
+      if (!cleanN || norm(cleanN) === norm(curN)) {
+        return { kind: 'ask', text: 'الاسم الحالي هو «' + curN + '» — اكتب الاسم الجديد بعد «لـ»، مثال: «غيّر اسم ' + curN + ' لـ اسم جديد».' };
+      }
+      return {
+        kind: 'confirm',
+        op: { type: 'branch.update', index: bIdxN, changes: { name: cleanN } },
+        title: 'تغيير اسم ' + curN,
+        lines: ['الاسم الحالي: ' + curN, 'الاسم الجديد: ' + cleanN]
+      };
+    }
+
     if (R.name.test(nq)) {
       /* الاسم القديم بس، من غير الجزء اللي بعد «لـ» — عشان الاسم الجديد مايلخبطش المطابقة */
       var oldPart = raw.replace(/\s+(?:ل|الي|إلى|لـ)\s+.*$/, '');

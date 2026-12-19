@@ -879,3 +879,63 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    نفس المساحة بالظبط، والاتجاهات زرار عادي في تاب جديد. ── */
 #pgBranches .pg-bmapmini .pg-mapart{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 #pgBranches .pg-bmapmini .pg-pin{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-70%);opacity:1;z-index:0}
+
+/* ═══ تابعنا: شريط المنصات الفاخر (٢٠ ديسمبر) ═══
+   كل منصة صف كامل بدل كارت في شبكة. المقاسات كلها من عرض الشاشة، فالصف
+   بياخد العرض الحقيقي من ٣٩٠ لحد ١٩٢٠ من غير أي عرض ثابت بيصغر. */
+#pgSocial .pgs-strip{margin:10px 0 26px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#0f332d 0%,#0c2a26 52%,#0a2421 100%);
+  border:1px solid rgba(216,180,90,.30);
+  box-shadow:0 26px 60px -34px rgba(10,36,33,.85), inset 0 1px 0 rgba(255,255,255,.05)}
+#pgSocial .pgs-row{position:relative;display:grid;align-items:center;
+  grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"mark txt go";
+  gap:clamp(10px,1.4vw,26px);padding:clamp(12px,1.5vw,26px) clamp(14px,2.4vw,46px);
+  text-decoration:none;color:inherit;overflow:hidden;
+  border-bottom:1px solid rgba(216,180,90,.22);
+  background:linear-gradient(270deg, var(--pgs-band) 0%, rgba(14,47,42,0) 66%)}
+#pgSocial .pgs-row::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--pgs-edge);opacity:.9}
+#pgSocial .pgs-row::after{content:"";position:absolute;inset-block:-40%;inset-inline-end:-4%;
+  width:clamp(160px,26vw,420px);pointer-events:none;background:radial-gradient(closest-side, var(--pgs-halo), transparent 72%);opacity:.55}
+#pgSocial .pgs-row[data-kind="facebook"]{--pgs-band:rgba(8,102,255,.20);--pgs-edge:#0866FF;--pgs-halo:rgba(8,102,255,.30)}
+#pgSocial .pgs-row[data-kind="instagram"]{--pgs-band:rgba(255,0,105,.18);--pgs-edge:#FF0069;--pgs-halo:rgba(247,119,55,.26)}
+#pgSocial .pgs-row[data-kind="tiktok"]{--pgs-band:rgba(37,244,238,.14);--pgs-edge:#25F4EE;--pgs-halo:rgba(254,44,85,.24)}
+#pgSocial .pgs-row[data-kind="snapchat"]{--pgs-band:rgba(255,252,0,.10);--pgs-edge:#FFFC00;--pgs-halo:rgba(255,252,0,.18)}
+#pgSocial .pgs-row[data-kind="threads"]{--pgs-band:rgba(207,207,207,.12);--pgs-edge:#CFCFCF;--pgs-halo:rgba(255,255,255,.16)}
+#pgSocial .pgs-row[data-kind="talabat"]{--pgs-band:rgba(255,90,0,.18);--pgs-edge:#FF5A00;--pgs-halo:rgba(255,90,0,.26)}
+#pgSocial .pgs-mark{grid-area:mark;position:relative;display:grid;place-items:center;flex:none;
+  width:clamp(44px,4.6vw,76px);height:clamp(44px,4.6vw,76px);border-radius:50%;
+  background:rgba(6,26,23,.55);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 0 0 5px rgba(216,180,90,.06), inset 0 0 22px rgba(255,255,255,.05)}
+#pgSocial .pgs-mark svg{width:clamp(19px,2.05vw,34px);height:clamp(19px,2.05vw,34px)}
+#pgSocial .pgs-mark.is-word svg{width:clamp(26px,2.9vw,48px);height:auto}
+#pgSocial .pgs-txt{grid-area:txt;position:relative;min-width:0;display:flex;align-items:baseline;
+  gap:clamp(10px,1.6vw,28px);flex-wrap:wrap}
+#pgSocial .pgs-txt strong{font:700 clamp(19px,1.85vw,34px)/1.35 'Aref Ruqaa','Cairo',serif;color:#fff;letter-spacing:.01em}
+#pgSocial .pgs-line{font:400 clamp(12.5px,.95vw,17px)/1.7 'Cairo',system-ui,sans-serif;color:rgba(246,241,230,.74)}
+#pgSocial .pgs-hd{grid-area:hd;position:relative;font:600 clamp(11.5px,.9vw,15px)/1.4 'Cairo',system-ui,sans-serif;
+  color:rgba(216,180,90,.92);white-space:nowrap}
+#pgSocial .pgs-go{grid-area:go;position:relative;display:grid;place-items:center;
+  width:clamp(30px,2.4vw,44px);height:clamp(30px,2.4vw,44px);border-radius:50%;
+  border:1px solid rgba(216,180,90,.45);color:#d8b45a;background:rgba(216,180,90,.05)}
+#pgSocial .pgs-go svg{width:clamp(12px,1vw,18px);height:clamp(12px,1vw,18px)}
+#pgSocial .pgs-row:hover .pgs-go{background:rgba(216,180,90,.16)}
+/* التابلت والشاشات المتوسطة: المعرّف ينزل تحت السطر بدل ما يزنق الصف */
+@media (max-width:1024px){
+  #pgSocial .pgs-row{grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"mark txt go" ". hd .";row-gap:6px}
+  #pgSocial .pgs-hd{justify-self:start;white-space:normal}
+}
+/* الموبايل: العلامة على اليمين، والاسم والسطر تحتها، والمعرّف في الآخر */
+@media (max-width:560px){
+  #pgSocial .pgs-strip{margin:4px 0 18px}
+  #pgSocial .pgs-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mark txt" "hd hd";
+    gap:10px 12px;padding:12px 14px}
+  #pgSocial .pgs-go{display:none}
+  #pgSocial .pgs-txt{display:block}
+  #pgSocial .pgs-txt strong{display:block;margin-bottom:2px}
+  #pgSocial .pgs-hd{justify-self:end}
+}
+/* الشاشات العريضة: الصف ياخد العرض كله بنفس نسبة ١١٨٠ (٨٦٪ بسقف ١٦٠٠) */
+@media (min-width:1280px){
+  #pgSocial .pgs-strip{margin-top:10px}
+}

@@ -2783,6 +2783,49 @@ const EXTRA_SOCIAL = [
 ];
 const TINT = {"facebook": "#0866FF", "instagram": "#FF0069", "tiktok": "#25F4EE", "snapchat": "#FFFC00", "threads": "#FFFFFF", "talabat": "#FF5A00"};
 const TINT_A = {"facebook": "26%", "instagram": "26%", "tiktok": "30%", "snapchat": "26%", "threads": "18%", "talabat": "26%"};
+/* ═══ تابعنا: كروت مروحية (مفهوم ٣ اللي اختاره Moo، ٢٠ ديسمبر) ═══
+   الصفحة بخلفيتها البيضاء زي باقي الموقع، والأخضر والذهب في الكروت نفسها.
+   الكروت اللي ورا متباعدة عمدًا (مسافة رأسية كبيرة) فكل كارت منها باين
+   ككارت مستقل، مش شريحة رفيعة ورا اللي قدامه. المقاسات كلها نسبة من عرض
+   الكارت (--cw) فالصفحة بتتظبط لوحدها على كل شاشة من غير مقاسات ثابتة. */
+const SOCIAL_FAN = [
+  { kind: 'instagram', ar: 'إنستغرام', en: 'Instagram', hd: 'anwarlebanon_bakery',
+    lineAr: 'صور المنتجات الجديدة، وتفاصيل الكيك المصنوع على الطلب.',
+    lineEn: 'New products and the details of our made-to-order cakes.' },
+  { kind: 'facebook', ar: 'فيسبوك', en: 'Facebook', hd: 'مخبز وحلويات أنوار لبنان', hdEn: 'Anwar Lebanon Bakery' },
+  { kind: 'talabat', ar: 'طلبات', en: 'Talabat', hd: 'متوفر على طلبات', hdEn: 'Available on Talabat' },
+  { kind: 'tiktok', ar: 'تيك توك', en: 'TikTok', hd: 'anwarlebanon' },
+  { kind: 'snapchat', ar: 'سناب شات', en: 'Snapchat', hd: 'anwarlebanon' },
+  { kind: 'threads', ar: 'ثريدز', en: 'Threads', hd: 'anwarlebanon_bakery' }
+];
+function socialFanHref(kind) {
+  if (SOCIAL_LINKS[kind]) return SOCIAL_LINKS[kind];
+  const x = EXTRA_SOCIAL.find(s => s.kind === kind);
+  return x ? x.href : '';
+}
+function socialFanCard(s, i) {
+  const en = _isEn();
+  const name = en ? (s.en || s.ar) : s.ar;
+  const hd = en ? (s.hdEn || s.hd) : s.hd;
+  const hdDir = /[\u0600-\u06FF]/.test(hd) ? 'rtl' : 'ltr';
+  const href = socialFanHref(s.kind);
+  const art = PG_SOCIAL_ART[s.kind] || '';
+  const mark = `<span class="pgsf-mark" role="img" aria-label="${escapeHtml(name)}">${art}</span>`;
+  const front = i === 0;
+  let inner = `<span class="pgsf-row">${mark}<span class="pgsf-nm">${escapeHtml(name)}</span>` +
+    (front ? '' : `<span class="pgsf-hd" dir="${hdDir}">${escapeHtml(hd)}</span>`) + '</span>';
+  if (front) {
+    inner += `<span class="pgsf-hd pgsf-hd--front" dir="${hdDir}">${escapeHtml(hd)}</span>` +
+      `<span class="pgsf-line">${escapeHtml(en ? s.lineEn : s.lineAr)}</span>` +
+      `<span class="pgsf-cta">${en ? 'Follow us' : 'تابعنا'}</span>`;
+  }
+  return `<a class="pgsf-card${front ? ' is-front' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${inner}</a>`;
+}
+function socialFan() {
+  const en = _isEn();
+  return `<div class="pgsf${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}" style="--flip:${en ? -1 : 1}">` +
+    `<div class="pgsf-stage">${SOCIAL_FAN.map(socialFanCard).join('')}</div></div>`;
+}
 function socialCard(s) {
   const art = PG_SOCIAL_ART[s.kind];
   const ic = art ? `<div class="pg-si" role="img" aria-label="${escapeHtml(s.name)}">${art}</div>`
@@ -2798,7 +2841,7 @@ function socialCard(s) {
 function renderSocialPage(p) {
   p = pageHeroCopy('social', p);
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${[...siteSocials(), ...EXTRA_SOCIAL].map(socialCard).join('')}</div>`;
+  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + socialFan();
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;
   const rows = [];
   if (dl.phone) rows.push(`<p class="pg-brow">${PG_ICON.ph}<a href="tel:${escapeHtml(dl.phone)}" dir="ltr">${escapeHtml(dl.phone)}</a></p>`);

@@ -267,12 +267,20 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
     /* صورة صنف */
     if (R.image.test(nq) && !R.hero.test(nq)) {
-      var pImg = closest(prods, nq, function (p) { return p.name; });
+      /* كلمات الأمر نفسها («صورة»، «بدّل») مش جزء من اسم الصنف — لو سيبناها
+         بتطابق أصناف اسمها فيه «صورة» وتغلب الصنف المقصود. */
+      var imgQuery = String(raw)
+        .replace(/(بدل|بدّل|غير|غيّر|استبدل|ركب|حط)/g, ' ')
+        .replace(/(بالصوره|بالصورة|الصوره|الصورة|صوره|صورة|صور)/g, ' ')
+        .replace(/(^|\s)(دي|ده|دى|ديه)(\s|$)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      var pImg = closest(prods, imgQuery || raw, function (p) { return p.name; });
       /* مطابقة الاسم لازم تكون حقيقية: الاسم كله جوّه الأمر، أو كل كلمة فيه
          (أطول من 3 حروف) موجودة. غير كده نسأل بدل ما نغيّر صنف غلط. */
       if (pImg) {
         var hitNorm = norm(pImg.name);
-        var qNorm = norm(raw);
+        var qNorm = norm(imgQuery || raw);
         var strip = function (w) { return String(w || '').replace(/^ال/, ''); };
         var qWords = qNorm.split(' ').map(strip).filter(Boolean);
         var head = strip(hitNorm.split(' ')[0]);

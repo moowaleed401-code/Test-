@@ -1077,7 +1077,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* ═══ شاشة السكون «المس الشاشة للطلب» (اقتراح ٢، ٢٠ ديسمبر) ═══ */
 #attractOverlay{
   position:fixed;inset:0;z-index:9000;display:grid;place-items:center;
-  background:radial-gradient(120% 90% at 50% 40%,rgba(10,45,38,.88),rgba(5,24,21,.96));
+  background:rgba(6,30,26,.92);
   opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;
   pointer-events:none;
 }

@@ -3591,9 +3591,9 @@ function showAttract() {
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<span class="at-ring"></span><span class="at-ring b"></span>' +
       '<div class="at-box"><img src="img/logo-256.webp" alt="">' +
-      `<div class="at-l1">${L2('Touch the screen to order', 'المس الشاشة للطلب')}</div>` +
+      `<div class="at-l1">${L2('Touch the screen', 'المس الشاشة')}</div>` +
       `<div class="at-l2">${L2('Anwar Lebanon Bakery & Sweets · Diba · Marbah · Al Rifaa', 'مخبز وحلويات أنوار لبنان · دبا · مربح · الرفاعة')}</div>` +
-      `<div class="at-cta">${L2('Start your order', 'ابدأ الطلب')}</div></div>`;
+      `<div class="at-cta">${L2('Browse the menu', 'تصفح المنيو')}</div></div>`;
     document.body.appendChild(el);
   }
   el.classList.add('show');

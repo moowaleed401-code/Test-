@@ -3567,3 +3567,45 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(go, 0));
   else setTimeout(go, 0);
 })();
+
+/* ═══ شاشة «المس الشاشة للطلب» بعد فترة سكون (اقتراح ٢، ٢٠ ديسمبر) ═══
+   الكشك اللي واقف لوحده من غير لمس بيبقى شكله ميت؛ الشاشة دي بتنادي الزبون
+   وتقول له يعمل إيه في كلمتين، وأي لمسة بتشيلها فورًا. مش بتظهر لو شاشة
+   البداية لسه مفتوحة ولا لوحة الأدمن مفتوحة. */
+const ATTRACT_IDLE_MS = 90000;
+let attractTimer = null;
+function attractEl() { return document.getElementById('attractOverlay'); }
+function hideAttract() {
+  const el = attractEl();
+  if (el) el.classList.remove('show');
+}
+function showAttract() {
+  if (document.hidden) return;
+  if (document.getElementById('kioskStartOverlay') && !document.getElementById('kioskStartOverlay').classList.contains('hidden')) return;
+  const admin = document.getElementById('adminOverlay');
+  if (admin && admin.classList.contains('show')) return;
+  let el = attractEl();
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'attractOverlay';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span class="at-ring"></span><span class="at-ring b"></span>' +
+      '<div class="at-box"><img src="img/logo-256.webp" alt="">' +
+      `<div class="at-l1">${L2('Touch the screen to order', 'المس الشاشة للطلب')}</div>` +
+      `<div class="at-l2">${L2('Anwar Lebanon Bakery & Sweets · Diba · Marbah · Al Rifaa', 'مخبز وحلويات أنوار لبنان · دبا · مربح · الرفاعة')}</div>` +
+      `<div class="at-cta">${L2('Start your order', 'ابدأ الطلب')}</div></div>`;
+    document.body.appendChild(el);
+  }
+  el.classList.add('show');
+}
+function resetAttractTimer() {
+  hideAttract();
+  if (attractTimer) clearTimeout(attractTimer);
+  attractTimer = setTimeout(showAttract, ATTRACT_IDLE_MS);
+}
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => {
+  document.addEventListener(ev, resetAttractTimer, { passive: true });
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) hideAttract(); });
+window.__attract = { show: showAttract, hide: hideAttract, reset: resetAttractTimer };
+resetAttractTimer();

@@ -19,32 +19,12 @@ const APPCHECK_SITE_KEY = '6Led4UEuAAAAAAu6kF9t2sbp4SGReLGMPEkN3MWi';
    بيثروتل البروفايل 24 ساعة — يعني الموديل بيقف خالص عند ناس حقيقية.
    المسار ده من غير App Check خالص. المفتاح ظاهر في الصفحة، فمقيد على
    دومين الموقع (HTTP referrer) وعلى Gemini API بس. */
-/* المفتاح مش في الريبو خالص: بيتقري وقت التشغيل من مستند الإعدادات في
-   Firestore (siteSettings/ai، حقل directKey). القراءة عامة زي باقي بيانات
-   الموقع، والكتابة للأدمن بس. تدوير المفتاح بقى تعديل بيانات مش نشر. */
-/* الرابط بيتحسب وقت الحاجة عشان FIREBASE_CONFIG معرّف بعد الجزء ده في الملف */
-function directDocUrl() {
-  return 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId +
-    '/databases/(default)/documents/siteSettings/ai?key=' + FIREBASE_CONFIG.apiKey;
-}
-var DIRECT_KEY = '';
-async function loadDirectKey() {
-  if (DIRECT_KEY) return DIRECT_KEY;
-  try {
-    var r = await fetch(directDocUrl(), { method: 'GET' });
-    if (!r.ok) return '';
-    var j = await r.json();
-    var f = (j && j.fields) || {};
-    var v = f.directKey && f.directKey.stringValue;
-    if (v && typeof v === 'string' && v.length > 20) DIRECT_KEY = v;
-  } catch (e) { /* الشبكة أو الصلاحيات: البوت بيرجع للقواعد */ }
-  return DIRECT_KEY;
-}
-/* أسماء الموديلات بالترتيب: لو الاسم الأول مش متاح للمفتاح بنجرّب اللي بعده
-   بدل ما البوت يقف على 404. */
-const DIRECT_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-const DIRECT_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-var LAST_PATH = 'none';
+/* ── المسار البديل: بروكسي Apps Script ──────────────────────────
+   المفتاح عايش في Script Properties على السيرفر، ومش بيوصل للمتصفح خالص.
+   البوت بيبعت JSON كـ text/plain (طلب بسيط، من غير preflight) والبروكسي
+   بيرد JSON مع Access-Control-Allow-Origin: *. */
+const PROXY_URL = 'https://script.google.com/macros/s/AKfycbzbduAx6iFS2Cw7WDcrH2usdwQso9MRVX5iNSbHOujOmyQnGXYLAO-Wq--vmiWhN7yE/exec';
+var LAST_PATH = 'none';var LAST_PATH = 'none';
 
 /* نفس إعدادات المشروع اللي في firebase-app.js — لازم تفضل مطابقة */
 const FIREBASE_CONFIG = {
@@ -189,40 +169,35 @@ function directBody(opts, prompt, hist) {
   return body;
 }
 
-/* المسار المباشر: fetch عادي، من غير Firebase ومن غير App Check. */
-async function askDirect(opts, prompt, hist) {
-  await loadDirectKey();
-  if (!DIRECT_KEY) return { ok: false, error: 'direct-no-key', usage: usageState() };
-  var r = null, t = '';
-  for (var mi = 0; mi < DIRECT_MODELS.length; mi++) {
-    try {
-      r = await fetch(DIRECT_BASE + DIRECT_MODELS[mi] + ':generateContent?key=' + encodeURIComponent(DIRECT_KEY), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(directBody(opts, prompt, hist))
-      });
-    } catch (e) {
-      return { ok: false, error: 'direct-net', detail: String((e && e.message) || e).slice(0, 160), usage: usageState() };
-    }
-    if (r.ok) break;
-    t = '';
-    try { t = String(await r.text()).replace(/\s+/g, ' ').slice(0, 200); } catch (e) {}
-    if (r.status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(t)) {
-      return { ok: false, limited: 'quota', error: 'direct-quota', detail: t, usage: usageState() };
-    }
-    /* 404 = الاسم مش متاح للمفتاح ده: جرّب اللي بعده. غيره وقفة. */
-    if (r.status !== 404) return { ok: false, error: 'direct-' + r.status, detail: t, usage: usageState() };
+/* البروكسي: fetch عادي، والمفتاح مش موجود في الصفحة. */
+async function askProxy(opts, prompt, hist) {
+  var r;
+  try {
+    r = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(directBody(opts, prompt, hist))
+    });
+  } catch (e) {
+    return { ok: false, error: 'proxy-net', detail: String((e && e.message) || e).slice(0, 160), usage: usageState() };
   }
-  if (!r || !r.ok) return { ok: false, error: 'direct-' + ((r && r.status) || 'none'), detail: t, usage: usageState() };
+  if (!r.ok) {
+    var t = '';
+    try { t = String(await r.text()).replace(/\s+/g, ' ').slice(0, 200); } catch (e) {}
+    return { ok: false, error: 'proxy-' + r.status, detail: t, usage: usageState() };
+  }
   var j = null;
-  try { j = await r.json(); } catch (e) { return { ok: false, error: 'direct-json', usage: usageState() }; }
-  var cand = (j && j.candidates && j.candidates[0]) || {};
-  var parts = (cand.content && cand.content.parts) || [];
-  var text = parts.map(function (p) { return p.text || ''; }).join('').trim();
-  if (!text) return { ok: false, error: 'direct-empty', detail: String(cand.finishReason || ''), usage: usageState() };
-  var um = (j && j.usageMetadata) || {};
+  try { j = await r.json(); } catch (e) { return { ok: false, error: 'proxy-json', usage: usageState() }; }
+  if (!j || !j.ok) {
+    var why = (j && (j.error || j.status)) || 'proxy-failed';
+    if (j && j.status === 429) return { ok: false, limited: 'quota', error: 'proxy-quota', detail: String(why).slice(0, 160), usage: usageState() };
+    return { ok: false, error: 'proxy-error', detail: String(why).slice(0, 200), usage: usageState() };
+  }
+  var text = String(j.text || '').trim();
+  if (!text) return { ok: false, error: 'proxy-empty', usage: usageState() };
+  var um = j.usage || {};
   noteRequest((um.promptTokenCount || 0) + (um.candidatesTokenCount || 0));
-  return { ok: true, text: text, path: 'direct', usage: usageState() };
+  return { ok: true, text: text, path: 'proxy', usage: usageState() };
 }
 
 /* المحاولة الأولى: Firebase AI Logic (من غير مفتاح في الصفحة). */
@@ -292,14 +267,13 @@ export async function askGemini(opts) {
   /* الترتيب: المفتاح المباشر الأول لما يكون متظبط، لأن App Check بيرفض
      متصفحات كتير وبياخد ثواني قبل ما يفشل. Firebase AI Logic يبقى شبكة
      الأمان. لو مفيش مفتاح، Firebase هو المسار الوحيد. */
-  await loadDirectKey();
-  if (DIRECT_KEY) {
-    var dir = await askDirect(opts, prompt, hist);
-    if (dir && dir.ok) { LAST_PATH = 'direct'; return dir; }
+  if (PROXY_URL) {
+    var dir = await askProxy(opts, prompt, hist);
+    if (dir && dir.ok) { LAST_PATH = 'proxy'; return dir; }
     var fb2 = await askFirebase(opts, prompt, hist);
     if (fb2 && fb2.ok) {
       LAST_PATH = 'firebase';
-      try { console.info('[anwar-bot] direct path failed (' + ((dir && dir.error) || '?') + ') — answer served by Firebase AI Logic'); } catch (e) {}
+      try { console.info('[anwar-bot] proxy failed (' + ((dir && dir.error) || '?') + ') — answer served by Firebase AI Logic'); } catch (e) {}
       return fb2;
     }
     if (fb2 && fb2.limited) return fb2;
@@ -307,7 +281,7 @@ export async function askGemini(opts) {
     return {
       ok: false,
       error: 'model-unreachable',
-      detail: ((dir && (dir.error || dir.limited)) || 'direct-failed') + ' / ' + ((fb2 && fb2.error) || 'firebase-failed'),
+      detail: ((dir && (dir.error || dir.limited)) || 'proxy-failed') + ' / ' + ((fb2 && fb2.error) || 'firebase-failed'),
       usage: usageState()
     };
   }
@@ -318,5 +292,5 @@ export async function askGemini(opts) {
 }
 
 export function aiDiag() {
-  return { appCheckFailed: AC_FAILED, appCheckError: AC_LAST_ERR, model: MODEL, directConfigured: !!DIRECT_KEY, lastPath: LAST_PATH };
+  return { appCheckFailed: AC_FAILED, appCheckError: AC_LAST_ERR, model: MODEL, proxyConfigured: !!PROXY_URL, lastPath: LAST_PATH };
 }

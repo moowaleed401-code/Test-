@@ -2795,61 +2795,10 @@ function socialCard(s) {
     : `<span class="ds-btn ds-btn--primary is-pending" aria-disabled="true">تابعنا</span>`;
   return `<article class="pg-sc" data-kind="${escapeHtml(s.kind||'')}" style="--tint:${TINT[s.kind]||'#174648'};--tint-a:${TINT_A[s.kind]||'12%'}"><div class="pg-si-wrap">${ic}</div><div class="pg-sc-t"><h3>${escapeHtml(s.name)}</h3><p class="pg-hd" dir="${dir}"${sub.full ? ` title="${escapeHtml(sub.full)}"` : ''}>${escapeHtml(sub.text)}</p></div>${cta}</article>`;
 }
-
-/* ── صفحة تابعنا: شريط أفقي فاخر بدل شبكة الكروت (Moo، ٢٠ ديسمبر) ──
-   كل منصة صف كامل: علامتها في دايرة بحد ذهبي، اسمها، سطر واحد يقول إيه اللي
-   فيها، والمعرّف الحقيقي، وآخر الصف سهم ذهبي. خلفية الصف تدريجة من لون المنصة
-   بتذوب في أخضر الموقع، وفاصل ذهبي رفيع بين الصفوف. كل المقاسات بـ clamp/vw
-   عشان الصف ياخد عرض الشاشة الحقيقي من الموبايل لحد 1920 من غير ما يبقى نقطة. */
-const SOCIAL_STRIP = [
-  { kind: 'facebook', ar: 'فيسبوك', en: 'Facebook',
-    lineAr: 'صفحتنا الرسمية: المنشورات والعروض وإعلانات المناسبات.',
-    lineEn: 'Our official page: posts, offers and occasion announcements.',
-    hAr: 'مخبز وحلويات أنوار لبنان', hEn: 'Anwar Lebanon Bakery & Sweets', dir: 'auto' },
-  { kind: 'instagram', ar: 'إنستغرام', en: 'Instagram',
-    lineAr: 'صور المنتجات الجديدة، وتفاصيل الكيك المصنوع على الطلب.',
-    lineEn: 'New products, and the details of every cake made to order.',
-    hAr: 'anwarlebanon_bakery', hEn: 'anwarlebanon_bakery', dir: 'ltr' },
-  { kind: 'tiktok', ar: 'تيك توك', en: 'TikTok',
-    lineAr: 'مقاطع قصيرة من داخل المخبز: العجين، والفرن، والتزيين.',
-    lineEn: 'Short clips from inside the bakery: dough, oven and decorating.',
-    hAr: 'anwarlebanon', hEn: 'anwarlebanon', dir: 'ltr' },
-  { kind: 'snapchat', ar: 'سناب شات', en: 'Snapchat',
-    lineAr: 'لقطات اليوم أولًا بأول، وما يُجهَّز للطلب في اللحظة نفسها.',
-    lineEn: 'Today as it happens, and what is being prepared to order right now.',
-    hAr: 'anwarlebanon', hEn: 'anwarlebanon', dir: 'ltr' },
-  { kind: 'threads', ar: 'ثريدز', en: 'Threads',
-    lineAr: 'أحاديث قصيرة وأسئلة وأجوبة عن المنيو والمناسبات.',
-    lineEn: 'Short threads, questions and answers about the menu and occasions.',
-    hAr: 'anwarlebanon_bakery', hEn: 'anwarlebanon_bakery', dir: 'ltr' },
-  { kind: 'talabat', ar: 'طلبات', en: 'Talabat',
-    lineAr: 'اطلب من المنيو كاملًا، ويصلك إلى باب المنزل.',
-    lineEn: 'Order the whole menu, delivered to your door.',
-    hAr: 'متوفر على طلبات', hEn: 'Available on Talabat', dir: 'auto' }
-];
-const SOCIAL_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>';
-function socialStripRow(d) {
-  const en = _isEn();
-  const href = SOCIAL_LINKS[d.kind] || (EXTRA_SOCIAL.filter(x => x.kind === d.kind)[0] || {}).href || '';
-  const art = PG_SOCIAL_ART[d.kind] || '';
-  const name = en ? d.en : d.ar;
-  const line = en ? d.lineEn : d.lineAr;
-  const handle = en ? d.hEn : d.hAr;
-  const inner = `<span class="pgs-mark${d.kind === 'talabat' ? ' is-word' : ''}" aria-hidden="true">${art}</span>` +
-    `<span class="pgs-txt" dir="${en ? 'ltr' : 'rtl'}"><strong>${escapeHtml(name)}</strong><span class="pgs-line">${escapeHtml(line)}</span></span>` +
-    `<span class="pgs-hd" dir="${d.dir || 'auto'}">${escapeHtml(handle)}</span>` +
-    `<span class="pgs-go" aria-hidden="true">${SOCIAL_ARROW}</span>`;
-  return href
-    ? `<a class="pgs-row" data-kind="${escapeHtml(d.kind)}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-    : `<div class="pgs-row" data-kind="${escapeHtml(d.kind)}">${inner}</div>`;
-}
-function socialStrip() {
-  return `<div class="pgs-strip" role="list" dir="${_isEn() ? 'ltr' : 'rtl'}">${SOCIAL_STRIP.map(socialStripRow).join('')}</div>`;
-}
 function renderSocialPage(p) {
   p = pageHeroCopy('social', p);
   const dl = (liveState.heroSettings || {}).drawerLinks || {};
-  let h = pgHero(p) + '<div class="pg-wrap">' + socialStrip();
+  let h = pgHero(p) + '<div class="pg-wrap">' + pgSection('تجدنا على') + `<div class="pg-grid">${[...siteSocials(), ...EXTRA_SOCIAL].map(socialCard).join('')}</div>`;
   if ((p.gallery || []).length) h += pgSection('من مطبخنا') + `<div class="pg-gal">${p.gallery.map(g => `<img src="${escapeHtml(cldOptimize(g.image, 500))}" alt="" loading="lazy" decoding="async"/>`).join('')}</div>`;
   const rows = [];
   if (dl.phone) rows.push(`<p class="pg-brow">${PG_ICON.ph}<a href="tel:${escapeHtml(dl.phone)}" dir="ltr">${escapeHtml(dl.phone)}</a></p>`);

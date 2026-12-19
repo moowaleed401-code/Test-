@@ -274,10 +274,10 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       /* الاسم بس، من غير «غير سعر» — عشان نعرف إذا كان الاسم يطابق كذا صنف */
       var nameOnly = pricePart.replace(/^(ممكن|لو سمحت|بليز)\s+/, '')
         .replace(/^(غير|غيّر|عدل|عدّل|خلي|خلى|ظبط|اظبط|ضبط)\s+(سعر|السعر|بسعر)\s*/, '').trim();
-      var nameNorm = norm(nameOnly);
+      var nameNorm = norm(nameOnly).replace(/^ال/, '');
       if (nameNorm) {
         var cands = prods.filter(function (p) {
-          var n = norm(p.name);
+          var n = norm(p.name).replace(/^ال/, '');
           return n && (n.indexOf(nameNorm) !== -1 || nameNorm.indexOf(n) !== -1);
         });
         var uniqNames = [];
@@ -775,7 +775,8 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       '3. ما تخترعش أسعارًا أو أسماء أصناف أو فروع.',
       '4. reply دايمًا جملة عربية قصيرة توضح اللي فهمته.',
       '5. لو الكلام سؤال عن اللوحة أو الموقع مش أمر تعديل، استخدم action="answer" واكتب الرد في reply.',
-      '6. confidence من 0 إلى 1.'
+      '6. confidence من 0 إلى 1.',
+      '7. لو الرسالة الحالية قصيرة أو إشارة — زي «خليها 55» أو «نفس الصنف بس 60» أو «لأ مش ده، قصدي …» — استخدم آخر أمر في المحادثة كمرجع، وطبّق الطلب على الصنف أو الفرع أو الخانة المذكورة فيه. لو الرسالة تصحّح الهدف بس من غير قيمة جديدة، رجّع نفس الأمر مع الهدف الجديد وقيمة فاضية (action=product.price وprice="") عشان البوت يسأل عن القيمة.'
     ].join('\n');
   }
 

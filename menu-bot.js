@@ -132,6 +132,10 @@
     return money(p && p.price);
   }
 
+  /* النص اللي بيظهر مكان السعر لو مش مدرج في القائمة — الزبون بيسأل
+     الكاشير اللي واقف قدامه، مش «غير مسجل» اللي بتبان ناقصة. */
+  var ASK_CASHIER = 'غير مدرج في القائمة — اسأل الكاشير في الفرع';
+
   function productLine(p) {
     var price = priceOf(p);
     return '• ' + (p.name || 'صنف') + (price ? ' — ' + price : '');
@@ -173,7 +177,7 @@
 
   function productAnswer(x) {
     var p = x.p;
-    var txt = (p.name || 'الصنف') + '\nالسعر: ' + (priceOf(p) || 'غير مسجل') + '\nالقسم: ' + (x.cat.name || '');
+    var txt = (p.name || 'الصنف') + '\nالسعر: ' + (priceOf(p) || ASK_CASHIER) + '\nالقسم: ' + (x.cat.name || '');
     if (p.description) txt += '\n' + p.description;
     return { text: txt, chips: [{ label: 'افتح القسم', act: { type: 'category', id: x.cat.id } }] };
   }
@@ -317,7 +321,7 @@
 
     if (ASK_HOURS.test(nq)) {
       return {
-        text: 'المواعيد غير مسجلة عندي في المنيو. اتصل بالفرع للتأكد.',
+        text: 'مواعيد العمل: من 6 صباحًا حتى 12 منتصف الليل، كل يوم.',
         chips: contactChips(links)
       };
     }
@@ -345,7 +349,7 @@
     if (!strongProd && !strongCat) {
       if (ASK_PRICE.test(nq) && !anyName && session.lastItem) {
         var last = session.lastItem;
-        return { text: 'بنتكلم عن ' + (last.p.name || 'الصنف') + ':\nالسعر: ' + (priceOf(last.p) || 'غير مسجل') + '\nالقسم: ' + (last.cat.name || ''), chips: [{ label: 'افتح القسم', act: { type: 'category', id: last.cat.id } }] };
+        return { text: 'بنتكلم عن ' + (last.p.name || 'الصنف') + ':\nالسعر: ' + (priceOf(last.p) || ASK_CASHIER) + '\nالقسم: ' + (last.cat.name || ''), chips: [{ label: 'افتح القسم', act: { type: 'category', id: last.cat.id } }] };
       }
       if (ASK_PRICE.test(nq) && !anyName && !session.lastItem && session.lastCat) {
         var lc = session.lastCat;
@@ -356,14 +360,14 @@
           var range = (lo.p.price ? money(lo.p.price) + ' لـ ' + money(hi.p.price) : '');
           return { text: 'أسعار ' + lc.name + (range ? ' من ' + range : '') + ':\n' + priced2.slice(0, 4).map(function (x) { return productLine(x.p); }).join('\n'), chips: [{ label: 'افتح القسم', act: { type: 'category', id: lc.id } }] };
         }
-        return { text: 'أسعار ' + lc.name + ' غير مسجلة عندي في المنيو. اتصل بالفرع للتأكد.', chips: [{ label: 'افتح القسم', act: { type: 'category', id: lc.id } }] };
+        return { text: 'أسعار ' + lc.name + ' غير مدرجة في القائمة — اسأل الكاشير في الفرع.', chips: [{ label: 'افتح القسم', act: { type: 'category', id: lc.id } }] };
       }
       if (ASK_SIZE.test(nq) && session.lastItem) {
         var lp = session.lastItem.p;
         if (Array.isArray(lp.sizePrices) && lp.sizePrices.length) {
           return { text: (lp.name || 'الصنف') + ' متاح بأحجام:\n' + lp.sizePrices.map(function (s) { return '• ' + (s.name || 'حجم') + ' — ' + money(s.price); }).join('\n'), chips: [{ label: 'افتح القسم', act: { type: 'category', id: session.lastItem.cat.id } }] };
         }
-        return { text: (lp.name || 'الصنف') + ' سعره ' + (priceOf(lp) || 'غير مسجل') + '، ومفيش أحجام متسجلة ليه في المنيو.', chips: [{ label: 'افتح القسم', act: { type: 'category', id: session.lastItem.cat.id } }] };
+        return { text: (lp.name || 'الصنف') + ' سعره ' + (priceOf(lp) || ASK_CASHIER) + '، ومفيش أحجام متسجلة ليه في المنيو.', chips: [{ label: 'افتح القسم', act: { type: 'category', id: session.lastItem.cat.id } }] };
       }
       if (MORE_LIKE.test(nq) && session.lastCat) {
         var sameCat = st.items.filter(function (x) { return x.cat.id === session.lastCat.id; }).slice(0, 3);

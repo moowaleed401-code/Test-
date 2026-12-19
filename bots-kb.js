@@ -218,7 +218,8 @@ export function productDetail(p) {
   if (p.details && p.details.length) out.push('  تفاصيل: ' + p.details.join('، '));
   if (p.flavors && p.flavors.length) out.push('  نكهات: ' + p.flavors.join('، '));
   if (p.types && p.types.length) out.push('  أنواع: ' + p.types.join('، '));
-  if (p.visible === false) out.push('  (الصنف مخفي من الموقع حاليًا)');
+  if (p.image) out.push('  الصورة: مسجلة');
+  out.push(p.visible === false ? '  متاح: لا (مخفي من الموقع حاليًا)' : '  متاح: نعم (ظاهر في المنيو)');
   return out.join('\n');
 }
 

@@ -889,7 +889,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   --ch:calc(var(--cw) * .58);
   --fh:var(--ch); /* الكارت المفتوح: على الموبايل بنفس الطول، وعلى الواسع بيقصر شوية */
   --fs:clamp(14px,calc(var(--cw) / 24),26px);
-  --sx:calc(var(--cw) * .07);
+  --sx:calc(var(--cw) * .04);
   --sy:calc(var(--cw) * .19);
   --rz:-1.4deg;
   --ry:-3.2deg;

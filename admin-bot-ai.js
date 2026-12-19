@@ -292,8 +292,9 @@ export async function askGemini(opts) {
   var fb = await askFirebase(opts, prompt, hist);
   if (fb && fb.ok) { LAST_PATH = 'firebase'; return fb; }
   if (fb && fb.limited) return fb;
-  /* المسار البديل لسه من غير مفتاح: رجّع سبب Firebase زي ما هو عشان
-     الرسالة تفضل محددة بدل ما تبقى عامة. */
+  /* المفتاح بيتقري من Firestore وقت الحاجة؛ لو مش موجود رجّع سبب Firebase
+     زي ما هو عشان الرسالة تفضل محددة بدل ما تبقى عامة. */
+  await loadDirectKey();
   if (!DIRECT_KEY) { LAST_PATH = 'firebase'; return fb; }
 
   var fbError = (fb && fb.error) || 'firebase-unknown';

@@ -273,9 +273,14 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       if (pImg) {
         var hitNorm = norm(pImg.name);
         var qNorm = norm(raw);
-        var hitWords = hitNorm.split(' ').filter(function (w) { return w.length > 3; });
+        var strip = function (w) { return String(w || '').replace(/^ال/, ''); };
+        var qWords = qNorm.split(' ').map(strip).filter(Boolean);
+        var head = strip(hitNorm.split(' ')[0]);
+        /* مطابقة قوية = اسم الصنف كله جوّه الأمر، أو كلمة اسمه الأولى
+           (من غير «ال») موجودة ككلمة في الأمر. ده بيمنع «شوكولاتة إل إلينا»
+           من الفوز على «صورة الفرع الرئيسي» وبيسمح بـ «بدّل صورة المعمول». */
         var strong = !!hitNorm && (qNorm.indexOf(hitNorm) !== -1 ||
-          (hitWords.length > 0 && hitWords.every(function (w) { return qNorm.indexOf(w) !== -1; })));
+          (head.length >= 3 && qWords.indexOf(head) !== -1));
         if (!strong) pImg = null;
       }
       if (!pImg) return { kind: 'ask', text: 'مش لاقي الصنف ده بالاسم. اكتب اسمه زي ما هو في المنيو، مثال: «بدّل صورة المعمول». ولو المقصود صورة فرع اكتب «بدّل صورة فرع مربح».' };

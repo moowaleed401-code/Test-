@@ -83,7 +83,7 @@ body.focus header.site{display:none}
 body.focus #stage{display:grid}
 @media (max-width:900px){
   body.focus #stage{display:block; overflow:auto; -webkit-overflow-scrolling:touch}
-  #bookwrap{height:40vh; min-height:230px; padding:6px 6px 0}
+  #bookwrap{height:56vh; min-height:300px; padding:8px 6px 0}
   #bookmount{min-height:0}
   #bookmount casebound-book{transform:none}
 }
@@ -150,6 +150,8 @@ body.focus #fnav{display:flex}
 }
 #fnav button:disabled{opacity:.35;cursor:default}
 #fcount{font-size:12.5px;color:#5b6f68;min-width:46px;text-align:center;background:#fffdf8;border-radius:999px;padding:6px 10px;border:1px solid rgba(18,58,48,.12)}
+.pvbar{display:none}
+@media (min-width:901px){.pvbar{display:block}}
 .hint{position:fixed;z-index:45;inset-inline:0;bottom:74px;text-align:center;font-size:11.5px;color:#6b7d76;display:none}
 body.focus .hint{display:block}
 </style>

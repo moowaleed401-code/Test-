@@ -916,7 +916,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   border-radius:calc(var(--fs) * 1.05);
   border:1px solid rgba(254,199,78,.34);
   background:
-    radial-gradient(130% 96% at 20% 0%,color-mix(in srgb,var(--tint,#174648) 20%,transparent),transparent 64%),
+    radial-gradient(155% 118% at 14% 0%,color-mix(in srgb,var(--tint,#174648) 13%,transparent),transparent 66%),
     linear-gradient(150deg,#1b5557 0%,#174648 46%,#0f3a3c 100%);
   box-shadow:0 24px 46px -26px rgba(18,58,60,.6),inset 0 1px 0 rgba(254,199,78,.12);
   transform:
@@ -926,6 +926,10 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
     rotateY(calc(var(--ry) * var(--i) * var(--flip)));
   z-index:calc(10 - var(--i));
   transition:border-color .24s,box-shadow .24s,filter .24s;
+}
+#pgSocial .pgsf-card::before{ /* نفس حرف الذهب الرفيع اللي جوه كروت الموقع */
+  content:'';position:absolute;inset:.52em;border-radius:calc(var(--fs) * .62);
+  border:1px solid rgba(254,199,78,.14);pointer-events:none;
 }
 #pgSocial .pgsf-card::after{ /* العمق من تعتيم خفيف: الكارت اللي ورا باين برضو */
   content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;

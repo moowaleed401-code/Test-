@@ -975,9 +975,9 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   height:2.1em;padding:0 1.15em;border-radius:999px;flex:0 0 auto;
   background:var(--fs-y);color:#174648;font:700 .7em/1 var(--ds-font-body);
 }
-@media (min-width:700px){#pgSocial .pgsf{--fh:calc(var(--ch) * .90);--cw:min(64vw,420px,calc((100vh - 230px) / 1.415));--sx:calc(var(--cw) * .14);--sy:calc(var(--cw) * .15)}}
-@media (min-width:1024px){#pgSocial .pgsf{--fh:calc(var(--ch) * .88);--cw:min(46vw,560px,calc((100vh - 230px) / 1.265));--sx:calc(var(--cw) * .22);--sy:calc(var(--cw) * .12)}}
-@media (min-width:1600px){#pgSocial .pgsf{--cw:min(42vw,720px,calc((100vh - 230px) / 1.265));--sx:calc(var(--cw) * .22)}}
+@media (min-width:700px){#pgSocial .pgsf{--fh:calc(var(--ch) * .90);--sx:calc(var(--cw) * .14);--sy:calc(var(--cw) * .15)}}
+@media (min-width:1024px){#pgSocial .pgsf{--fh:calc(var(--ch) * .88);--sx:calc(var(--cw) * .14);--sy:calc(var(--cw) * .12)}}
+@media (min-width:1600px){#pgSocial .pgsf{--sx:calc(var(--cw) * .14)}}
 @media (prefers-reduced-motion:reduce){#pgSocial .pgsf-card{transition:none}}
 
 /* ═══ صفحة تابعنا: التركيب الكامل — كروت على جنب، كلام على الجنب التاني،
@@ -1042,7 +1042,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 @keyframes pgsf-spin{from{transform:translate(-50%,-50%) rotate(-12deg)}to{transform:translate(-50%,-50%) rotate(348deg)}}
 @keyframes pgsf-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(7px,-12px,0)}}
 /* الكارت بيقيس نفسه بعرض عموده، وبسقف من ارتفاع الشاشة */
-#pgSocial .pgsf{--cw:min(calc(100cqw * .59),calc((100vh - 250px) / 1.265),640px)}
+#pgSocial .pgsf{--cw:min(calc(100cqw * .56),calc((100vh - 250px) / 1.265),640px)}
 @media (max-width:699px){
   #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr);gap:20px}
   #pgSocial .pgsf{--cw:min(calc(100cqw * .78),calc((100vh - 430px) / 1.615))}

@@ -885,10 +885,11 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    كل مقاس نسبة من عرض الكارت --cw، فمفيش بكسل ثابت ولا حاجة بتصغر على ١٩٢٠.
    الكروت اللي ورا بينها مسافة رأسية كبيرة (--sy) فكل واحد باين ككارت لوحده. */
 #pgSocial .pgsf{
-  --cw:min(74vw,300px,calc((100vh - 190px) / 1.65));
+  --cw:min(74vw,300px,calc((100vh - 230px) / 1.586));
   --ch:calc(var(--cw) * .58);
+  --fh:calc(var(--ch) * .84); /* الكارت المفتوح قدامه أقصر: المحتوى يبقى ملزوق مش سايح */
   --fs:clamp(14px,calc(var(--cw) / 24),26px);
-  --sx:calc(var(--cw) * .05);
+  --sx:calc(var(--cw) * .07);
   --sy:calc(var(--cw) * .19);
   --rz:-1.4deg;
   --ry:-3.2deg;
@@ -903,7 +904,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   pointer-events:none;
 }
 #pgSocial .pgsf-stage{
-  position:relative;height:calc(var(--ch) + var(--spread) + var(--head));
+  position:relative;height:calc(var(--head) + var(--ch) / 2 + var(--spread) + var(--fh) / 2);
   perspective:1800px;perspective-origin:50% 62%;
 }
 #pgSocial .pgsf-card{
@@ -939,6 +940,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 #pgSocial .pgsf-card:hover{border-color:rgba(254,199,78,.72);filter:brightness(1.05)}
 #pgSocial .pgsf-card:focus-visible{outline:2px solid var(--fs-y);outline-offset:3px}
 #pgSocial .pgsf-card.is-front{
+  height:var(--fh);
   display:flex;flex-direction:column;align-items:flex-start;
   border-color:rgba(254,199,78,.62);
   box-shadow:0 36px 64px -30px rgba(18,58,60,.66),inset 0 1px 0 rgba(254,199,78,.2);
@@ -973,7 +975,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   height:2.1em;padding:0 1.15em;border-radius:999px;flex:0 0 auto;
   background:var(--fs-y);color:#174648;font:700 .7em/1 var(--ds-font-body);
 }
-@media (min-width:700px){#pgSocial .pgsf{--cw:min(64vw,420px,calc((100vh - 190px) / 1.45));--sx:calc(var(--cw) * .07);--sy:calc(var(--cw) * .15)}}
-@media (min-width:1024px){#pgSocial .pgsf{--cw:min(46vw,560px,calc((100vh - 200px) / 1.30));--sx:calc(var(--cw) * .11);--sy:calc(var(--cw) * .12)}}
-@media (min-width:1600px){#pgSocial .pgsf{--cw:min(42vw,720px,calc((100vh - 200px) / 1.30));--sx:calc(var(--cw) * .14)}}
+@media (min-width:700px){#pgSocial .pgsf{--cw:min(64vw,420px,calc((100vh - 230px) / 1.386));--sx:calc(var(--cw) * .14);--sy:calc(var(--cw) * .15)}}
+@media (min-width:1024px){#pgSocial .pgsf{--cw:min(46vw,560px,calc((100vh - 230px) / 1.236));--sx:calc(var(--cw) * .22);--sy:calc(var(--cw) * .12)}}
+@media (min-width:1600px){#pgSocial .pgsf{--cw:min(42vw,720px,calc((100vh - 230px) / 1.236));--sx:calc(var(--cw) * .22)}}
 @media (prefers-reduced-motion:reduce){#pgSocial .pgsf-card{transition:none}}

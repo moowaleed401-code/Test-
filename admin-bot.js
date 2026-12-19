@@ -220,6 +220,14 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       if (epT) return { kind: 'answer', topic: epT, also: [] };
     }
 
+    /* سؤال عن الفروع/المواعيد → بيانات الموقع الحقيقية، مش خريطة اللوحة.
+       لازم يتفحص قبل أسئلة اللوحة، وبشرط إن السؤال مش أمر تعديل. */
+    var ASK_FACTS = /(فروع|فرع|مكانكم|عنوانكم|بتفتحوا|بتقفلوا|مواعيد|ساعات العمل|تليفونات|ارقام)/;
+    var ACTION_WORD = /(غير|غيّر|عدل|عدّل|خلي|خلى|ضيف|اضيف|أضيف|امسح|احذف|اخفي|خفي|ظهر|بدل|بدّل|ازود|زود)/;
+    if (raw && QUESTION.test(nq) && ASK_FACTS.test(nq) && !ACTION_WORD.test(nq)) {
+      return { kind: 'facts' };
+    }
+
     /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
     if (raw && QUESTION.test(nq)) {
       var qList = findTopics(nq);
@@ -263,6 +271,25 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (R.price.test(nq) || R.price2.test(nq)) {
       var numMatch = nq.match(/(\d+(?:[.,]\d+)?)/);
       var pricePart = raw.replace(/\s+(?:ل|الي|إلى|لـ|ب)\s*\d[\s\S]*$/, '');
+      /* الاسم بس، من غير «غير سعر» — عشان نعرف إذا كان الاسم يطابق كذا صنف */
+      var nameOnly = pricePart.replace(/^(ممكن|لو سمحت|بليز)\s+/, '')
+        .replace(/^(غير|غيّر|عدل|عدّل|خلي|خلى|ظبط|اظبط|ضبط)\s+(سعر|السعر|بسعر)\s*/, '').trim();
+      var nameNorm = norm(nameOnly);
+      if (nameNorm) {
+        var cands = prods.filter(function (p) {
+          var n = norm(p.name);
+          return n && (n.indexOf(nameNorm) !== -1 || nameNorm.indexOf(n) !== -1);
+        });
+        var uniqNames = [];
+        cands.forEach(function (p) { if (uniqNames.indexOf(p.name) === -1) uniqNames.push(p.name); });
+        if (uniqNames.length > 3) {
+          return {
+            kind: 'ask',
+            text: 'فيه ' + uniqNames.length + ' صنف بالاسم ده: ' + uniqNames.slice(0, 8).join('، ') +
+              (uniqNames.length > 8 ? ' وغيرهم' : '') + '.\nأي واحد بالظبط؟ اكتب اسمه كامل زي ما هو في المنيو.'
+          };
+        }
+      }
       var pPrice = closest(prods, pricePart, function (p) { return p.name; });
       if (!pPrice) return { kind: 'ask', text: 'مش لاقي الصنف. اكتب الاسم زي ما هو في المنيو، مثال: «غيّر سعر البقلاوة لـ 45».' };
       if (!numMatch) return { kind: 'ask', text: 'مكتوبش السعر الجديد. مثال: «غيّر سعر ' + (pPrice.name || '') + ' لـ 45».' };
@@ -923,13 +950,34 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       var ctx = { st: st, file: pendingFile };
       var plan = parse(text, ctx);
       if (plan.kind === 'confirm') {
+        /* الأوامر اللي البارسر فهمها بتتسجل في الذاكرة كمان، عشان «خليها 55»
+           أو «لأ، قصدي الصنف التاني» بعدها يلاقي سياقها. */
+        pushHistory('user', String(text || ''));
+        pushHistory('model', 'أمر جاهز للتأكيد: ' + (plan.title || '') + ' — ' + (plan.lines || []).join(' · '));
         if (plan.op.type === 'product.image' || plan.op.type === 'hero.image') {
           pendingFile = null; els.fileInput.value = ''; els.attach.hidden = true;
         }
         confirmCard(plan);
         return;
       }
-      if (plan.kind === 'answer') { answerCard(plan.topic, plan.also); return; }
+      if (plan.kind === 'answer') {
+        pushHistory('user', String(text || ''));
+        pushHistory('model', 'سؤال عن اللوحة: ' + (plan.topic && plan.topic.title || ''));
+        answerCard(plan.topic, plan.also);
+        return;
+      }
+      if (plan.kind === 'facts') {
+        pushHistory('user', String(text || ''));
+        pushHistory('model', 'سؤال عن الفروع والمواعيد');
+        var kbNow = buildKB(st);
+        var fl = ['الفروع (' + kbNow.branches.length + '):'];
+        kbNow.branches.forEach(function (b) {
+          fl.push('• ' + b.name + (b.area ? ' — ' + b.area : '') + (b.phone ? ' — تليفون ' + b.phone : '') + (b.address ? ' — ' + b.address : ''));
+        });
+        fl.push('مواعيد العمل: ' + kbNow.hours.hoursAr);
+        msg(fl.join('\n'));
+        return;
+      }
       if (plan.kind === 'ai') { askAI(String(text || '').trim()); return; }
       if (plan.kind === 'plan') { planWithAI(String(text || '').trim(), plan.hint); return; }
       if (plan.kind === 'needFile' || plan.kind === 'ask') { msg(plan.text, 'note'); return; }

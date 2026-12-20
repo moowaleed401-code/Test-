@@ -1139,3 +1139,9 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 }
 #view-home .anwar-bot-btn:not(.is-open) .anwar-bot-btn-txt{display:none!important}
 #view-home .anwar-bot-btn.is-open{width:48px!important;height:48px!important;padding:0!important;justify-content:center!important}
+
+/* 18) صيغة أخف للصور: AVIF مع WebP كبديل (اقتراح ٥، ٢٠ ديسمبر)
+   كل صورة هيرو اتلفّت في <picture> وفوقها <source type="image/avif">، والمتصفح
+   اللي مابيفهمش AVIF بينزل الـWebP زي الأول بالظبط. الـpicture نفسها display:contents
+   عشان ماتغيّرش أي حاجة في التخطيط — الصور position:absolute جوه #menuHero زي ما هي. */
+#menuHero picture.hero-pic{display:contents}

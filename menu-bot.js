@@ -152,10 +152,13 @@
   var ASK_OFFERS = /(عروض|عرض|خصم|تخفيض|اوفر|offer)/;
   var ASK_BRANCH = /(فرع|فروع|عنوان|فين مكانكم|مكانكم|موقعكم|لوكيشن|بتواجدوا فين)/;
   var ASK_PHONE = /(رقم|تليفون|تلفون|موبايل|واتس|واتساب|كلمكم|اتصل)/;
-  var ASK_HOURS = /(مواعيد|امتي بتفتحوا|امتى بتفتحوا|بتفتحوا|بتقفلوا|ساعات العمل|فاتحين)/;
+  var ASK_HOURS = /(مواعيد|امتي بتفتحوا|امتى بتفتحوا|بتفتحوا|بتفتحون|تفتحون|متى تفتح|امتى تفتح|متى يفتح|بتقفلوا|بتقفلون|يقفل|ساعات العمل|ساعات|فاتحين|open|hours)/;
   var ASK_CATER = /(كاترينج|كيترنج|مناسبات|افراح|أفراح|حفلات|بوفيه|عزيمه|عزومه)/;
-  var ASK_PRICE = /(بكام|سعر|اسعار|أسعار|كام|price)/;
+  var ASK_PRICE = /(بكام|سعر|اسعار|أسعار|كام|شحال|كم حق|بكم درهم|كم درهم|بكم|se3r|bkam|price)/;
   var ASK_ALL = /(الاغلي|الأغلى|اغلي|ارخص|أرخص|اقل سعر|اكثر سعر)/;
+  /* سؤال وجود صنف: «عندكم/تبيعون/في منه/متوفر» — من غيرها المطابقة
+     الضعيفة بترد باسم صنف على سؤال مش عن المنيو أصلاً. */
+  var ASK_EXISTS = /(عندكم|عندكو|عندکم|عندك|هل يوجد|هل عندكم|تبيعون|تبيعوا|تبيعون|بتقدموا|بتقدمون|تقدمون|متوفر|موجود|في منه|فيه منه|في عندكم)/;
   var ASK_SIZE = /(حجم|احجام|أحجام|كيلو|نص كيلو|ربع كيلو|كميه|كمية|علبه|علبة|قطعه|قطعة|افراد|كبير|وسط|صغير|سايز)/;
   var MORE_LIKE = /(زي كده|زي ده|زيه|زيها|حاجه زي|تاني زي|بديل|في حاجه زي)/;
   var NEGATE = /^(لا|لأ|مش ده|مش كده|مش قصدي|قصدي|انا اقصد|غلط|مش هو)/;
@@ -166,7 +169,7 @@
      مش سؤال عن مكوناته. لازم كلمة سؤال معاها. */
   var ALLERGY_INTENT = /(حساسي|مسبب|مكونات|خالي من|ينفع|ممنوع|بتاع ايه|فيه|هل|بيحتوي|يحتوي)/;
   var CONFUSED = /(مش فاهم|مش فاهمه|مش واضح|مش مفهوم|وضحلي|وضح لي|ايه ده|ايه دا|ازاي يعني)/;
-  var UNDECIDED = /(مش عارف|مش عارفه|مش متاكد|محتار|محتاره|اقترح|ترشح|رشح لي|ايه رايك|ايه الاحسن|ايه احسن|ساعدني اختار|اختار ايه|للضيوف|للضيافه|هديه|حاجه خفيفه|حاجه جديده|حاجه مميزه|اي حاجه|اي حاجة|حاجه حلوه|مش لاقي حاجه)/;
+  var UNDECIDED = /(مش عارف|مش عارفه|مش متاكد|محتار|محتاره|اقترح|ترشح|رشح لي|رشحلي|ايه رايك|شو رايك|شنو رايك|ايش رايك|رايك|تنصحني|تنصحوني|انصحني|نصيحة|نصيحه|ابا شي|ابغي شي|ابغى شي|ابا حلو|اغوى|غاوي|احلى شي|الاحلى|شنو اخذ|ايه اخذ|ايش اخذ|recommend|suggest|ايه الاحسن|ايه احسن|ساعدني اختار|اختار ايه|للضيوف|للضيافه|هديه|حاجه خفيفه|حاجه جديده|حاجه مميزه|اي حاجه|اي حاجة|حاجه حلوه|مش لاقي حاجه)/;
 
   /* جلسة المحادثة: بتخلي البوت يفتكر آخر صنف/قسم اتكلمنا عنه،
      عشان «وبكام؟» بعد «البقلاوة» تعرف هي بتتكلم عن إيه. */
@@ -281,7 +284,7 @@
       };
     }
 
-    if (ORDER_WORDS.test(nq)) {
+    if (ORDER_WORDS.test(nq) && !UNDECIDED.test(nq)) {
       var contact = [];
       if (links.phone) contact.push({ label: 'اتصال', act: { type: 'tel', value: links.phone } });
       if (links.whatsapp) contact.push({ label: 'واتساب', act: { type: 'wa', value: links.whatsapp } });
@@ -301,17 +304,36 @@
       return { text: out.join('\n\n') };
     }
 
+    /* فرع بالاسم: نجيب الفرع المسؤول الأول، وبعده الباقي */
     if (ASK_BRANCH.test(nq)) {
       if (!branches.length) {
         return { text: 'الفروع غير مسجلة في الصفحة حاليًا.' + (links.phone ? ' كلمنا على ' + links.phone + '.' : ''), chips: contactChips(links) };
       }
-      var lines = branches.slice(0, 6).map(function (b) {
+      var asked = null, i2;
+      for (i2 = 0; i2 < branches.length; i2++) {
+        var nb = norm(branches[i2].name || '');
+        if (nb && nq.indexOf(nb) !== -1) { asked = branches[i2]; break; }
+      }
+      if (!asked) {
+        for (i2 = 0; i2 < branches.length; i2++) {
+          var na = norm(branches[i2].area || '');
+          if (na && nq.indexOf(na) !== -1) { asked = branches[i2]; break; }
+        }
+      }
+      var fmt = function (b) {
         var nm = b.name || b.title || 'فرع';
-        var ph = b.phone || b.tel || '';
+        var ph2 = b.phone || b.tel || '';
         var ad = b.address || b.text || b.sub || '';
-        return '• ' + nm + (ad ? ' — ' + ad : '') + (ph ? '\n   ' + ph : '');
-      });
-      return { text: 'الفروع:\n' + lines.join('\n'), chips: contactChips(links) };
+        return '• ' + nm + (ad ? ' — ' + ad : '') + (ph2 ? '\n   ' + ph2 : '');
+      };
+      if (asked) {
+        var rest = branches.filter(function (b) { return b !== asked; });
+        return {
+          text: fmt(asked) + (rest.length ? '\n\nباقي الفروع:\n' + rest.slice(0, 5).map(fmt).join('\n') : ''),
+          chips: contactChips(links)
+        };
+      }
+      return { text: 'الفروع:\n' + branches.slice(0, 6).map(fmt).join('\n'), chips: contactChips(links) };
     }
 
     if (ASK_PHONE.test(nq) && !ASK_PRICE.test(nq)) {
@@ -450,6 +472,14 @@
     }
 
     /* قسم بالاسم؟ */
+    /* بوّابة النية: المطابقة الضعيفة (30-55) مش كفاية لوحدها. لو الكلام
+       مفيهوش أي إشارة إنه عن المنيو (سعر/وجود/قسم/فرع/مواعيد/اقتراح/عروض)
+       والمطابقة مش قوية، منجاوبش باسم صنف — نسيبها للموديل والرد العام. */
+    var MENU_CUE = ASK_PRICE.test(nq) || ASK_EXISTS.test(nq) || ASK_CATS.test(nq) || ASK_OFFERS.test(nq) ||
+                   ASK_BRANCH.test(nq) || ASK_HOURS.test(nq) || UNDECIDED.test(nq) || ASK_ALL.test(nq) ||
+                   ASK_SIZE.test(nq) || MORE_LIKE.test(nq) || ASK_CATER.test(nq) || ASK_PHONE.test(nq);
+    if (!MENU_CUE && !strongProd && !strongCat) return null;
+
     var catHit = ch.s >= 30 ? ch.it : null;
     if (catHit && (ASK_PRICE.test(nq) === false || nq.length <= norm(catHit.name).length + 6)) {
       var prods = st.items.filter(function (x) { return x.cat.id === catHit.id; });
@@ -727,7 +757,10 @@
       }
       /* القواعد = شبكة الأمان: بترد دايمًا لو الموديل اتأخر أو خلص الحد */
       function useRules(note) {
-        var out = reply(text, cat);
+        var out = reply(text, cat) || {
+          text: 'لست متأكدًا من فهم قصدك. أنا أجيب من قائمة المنيو: سعر صنف، وما في قسم، والعروض، والفروع.\nاسألني مثلًا: «بكم البقلاوة؟» أو «ماذا يوجد في الحلويات الشرقية؟» أو «اقترح لي شيئًا».',
+          chips: aiChips(st)
+        };
         typing(false);
         if (note) bubble(note, 'bot');
         if (isEn()) {
@@ -739,8 +772,12 @@
         bubble(out.text, 'bot');
         setChips(out.chips);
       }
+      /* سقف زمني للموديل: لو ما ردّش في 9 ثواني، البوت يجاوب من القواعد
+         فورًا بدل ما يسيب العميل قدام مؤشر كتابة ما بيخلصش. */
+      var aiTimeout = new Promise(function (res) { setTimeout(function () { res({ ok: false, timedOut: true }); }, 9000); });
       aiModule().then(function (ai) {
-        ai.askMenu(text, st).then(function (r) {
+        Promise.race([ai.askMenu(text, st), aiTimeout]).then(function (r) {
+          if (r && r.timedOut) return useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.'));
           updateUsage(r.usage);
           if (r.ok && r.text) {
             typing(false);

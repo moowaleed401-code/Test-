@@ -1142,7 +1142,8 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       ctxA = ctxAll.slice(0, cut);
       ctxB = ctxAll.slice(cut).replace(/^\n+/, '');
     }
-    askGemini({
+    var planTimeout = new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'timeout', detail: 'no answer in 20s' }); }, 20000); });
+    Promise.race([askGemini({
       question: q,
       systemText: planSystem(),
       contextText: ctxA,
@@ -1151,7 +1152,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       json: true,
       temperature: 0.1,
       maxTokens: 500
-    }).then(function (r) {
+    }), planTimeout]).then(function (r) {
       refreshUsage();
       box.remove();
       if (!r.ok || !r.text) {

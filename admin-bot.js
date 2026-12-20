@@ -1045,7 +1045,19 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     ].join('\n');
   }
 
-  function resolveProduct(st, name) { return closest(allProducts(st), name, function (p) { return p.name; }); }
+  /* مطابقة الصنف: الاسم الكامل المذكور جوّه الأمر بيفوز على أقرب اسم،
+     وبعد كده أطول اسم متضمَّن. «كنافة بالقشطة» لازم تفضل «كنافة بالقشطة»
+     مش «كنافة» لمجرد إنها أقصر. */
+  function resolveProduct(st, name) {
+    var prods = allProducts(st);
+    var nq = norm(name);
+    var best = null, bestLen = -1;
+    prods.forEach(function (p) {
+      var np = norm(p.name);
+      if (np && nq.indexOf(np) !== -1 && np.length > bestLen) { best = p; bestLen = np.length; }
+    });
+    return best || closest(prods, name, function (p) { return p.name; });
+  }
   function resolveCategory(st, name) {
     return closest((st.categories || []).filter(function (c) { return c && c.displayType !== 'offers'; }), name, function (c) { return c.name; });
   }
@@ -1234,6 +1246,19 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       var act = String(plan.action || '').trim();
       if (act === 'answer' || act === 'unknown') { askAI(String(text || '').trim()); return; }
       var built = opFromPlan(plan, lastSt);
+      /* حاجز: ممنوع إنشاء أو حذف صنف من غير فعل أمر واضح. «اعمل لي قهوة»
+         كانت بتطلع كارت «إضافة صنف: قهوة» — ده مش أمر إضافة. */
+      if (built && built.op) {
+        var tN = norm(text);
+        if (built.op.type === 'product.create' && !/(ضيف|اضيف|أضيف|ازود|زود|حط|سجل|اضف|أضف|add)/.test(tN)) {
+          msg('مش هضيف صنف من غير أمر واضح. لو عايز تضيف: «ضيف صنف <الاسم> بسعر <رقم> في قسم <قسم>».', 'note');
+          return;
+        }
+        if (built.op.type === 'product.delete' && !/(امسح|احذف|أحذف|شيل|الغي|ألغي|delete)/.test(tN)) {
+          msg('مش هحذف صنف من غير أمر واضح. لو عايز تحذف: «امسح صنف <الاسم>».', 'note');
+          return;
+        }
+      }
       /* لو في ملف مرفوع والكلام فيه كلمة «صورة»، أي قرار مش صورة بيتردّ
          للنية الحقيقية: الصورة تتغيّر. السؤال الوحيد المسموح هو «أنهي هدف؟». */
       if (pendingFile && /(صوره|صور|الصوره)/.test(norm(text))) {

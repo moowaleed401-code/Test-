@@ -56,7 +56,6 @@
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -237,38 +236,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -327,7 +304,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -336,25 +312,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -362,29 +327,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -429,10 +386,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -442,18 +395,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -473,14 +414,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -497,23 +430,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -631,10 +548,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -695,22 +608,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -756,10 +663,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid.pg-bgrid{
@@ -850,7 +753,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -1031,38 +933,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -1121,7 +1001,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -1130,25 +1009,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -1156,29 +1024,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -1223,10 +1083,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -1236,18 +1092,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -1267,14 +1111,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -1291,23 +1127,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -1425,10 +1245,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -1489,22 +1305,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -1550,10 +1360,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid.pg-bgrid{
@@ -1788,38 +1594,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -1878,7 +1662,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -1887,25 +1670,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -1913,29 +1685,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -1980,10 +1744,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -1993,18 +1753,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -2024,14 +1772,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -2048,23 +1788,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -2182,10 +1906,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -2246,22 +1966,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -2307,10 +2021,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid.pg-bgrid{
@@ -2353,7 +2063,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -2534,38 +2243,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -2624,7 +2311,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -2633,25 +2319,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -2659,29 +2334,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -2726,10 +2393,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -2739,18 +2402,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -2770,14 +2421,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -2794,23 +2437,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -2928,10 +2555,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -2992,22 +2615,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -3053,10 +2670,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid{
@@ -3099,7 +2712,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -3280,38 +2892,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -3370,7 +2960,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -3379,25 +2968,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -3405,29 +2983,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -3472,10 +3042,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -3485,18 +3051,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -3516,14 +3070,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -3540,23 +3086,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -3674,10 +3204,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -3738,22 +3264,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -3819,7 +3339,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -4000,38 +3519,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -4090,7 +3587,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -4099,25 +3595,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -4125,29 +3610,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -4192,10 +3669,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -4205,18 +3678,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -4236,14 +3697,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -4260,23 +3713,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -4394,10 +3831,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -4458,22 +3891,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -4519,10 +3946,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid.pg-bgrid{
@@ -4613,7 +4036,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -4794,38 +4216,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -4884,7 +4284,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -4893,25 +4292,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -4919,29 +4307,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -4986,10 +4366,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -4999,18 +4375,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -5030,14 +4394,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -5054,23 +4410,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -5188,10 +4528,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -5252,22 +4588,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -5313,10 +4643,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid.pg-bgrid{
@@ -5551,38 +4877,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -5641,7 +4945,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -5650,25 +4953,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -5676,29 +4968,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -5743,10 +5027,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -5756,18 +5036,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -5787,14 +5055,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -5811,23 +5071,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -5945,10 +5189,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -6009,22 +5249,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -6070,10 +5304,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid.pg-bgrid{
@@ -6116,7 +5346,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -6297,38 +5526,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -6387,7 +5594,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -6396,25 +5602,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -6422,29 +5617,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -6489,10 +5676,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -6502,18 +5685,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -6533,14 +5704,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -6557,23 +5720,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -6691,10 +5838,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -6755,22 +5898,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -6816,10 +5953,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── كروت السوشيال كلها بنفس الطول: الهاندل في سطر واحد والزرار ملزوق تحت ── */
 #pgSocial .pg-grid{ align-items:stretch!important; }
-#pgSocial .pg-sc{ display:flex!important; flex-direction:column; align-items:center; justify-content:flex-start!important; }
-#pgSocial .pg-sc h3{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-sc .pg-hd{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-bottom:14px; }
-#pgSocial .pg-sc a.ds-btn{ margin-top:auto; }
 
 /* ── الفروع: الفرعين تحت الرئيسي جنب بعض بنص العرض كل واحد وصورة كبيرة ── */
 #pgBranches .pg-bgrid{
@@ -6862,7 +5995,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* Phones: compact rail, tap to open as a drawer over a dim backdrop; no hover behaviour. */
 .rail-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-.rail-backdrop.show{opacity:1;pointer-events:auto}
 @media (max-width:650px){
   #adminOverlay{--rail-w:60px;--rail-w-open:min(250px,80vw)}
   #adminOverlay #appRoot.show > .sidebar.rail{padding:12px 6px;border-radius:16px 0 0 16px}
@@ -7043,38 +6175,16 @@ html{background:var(--cream,#fbf7ee)}
   opacity:var(--pd-bar-o);transform:translateY(calc((1 - var(--pd-bar-o))*8px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* release after a pull: spring back */
 #view-product.pd-settle .pd-hero-wrap{transition:height .5s var(--pd-spring)}
-#view-product.pd-settle .pd-hero-img{transition:transform .5s var(--pd-spring)}
-html.pd-open{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){#view-product.pd-settle .pd-hero-wrap,#view-product.pd-settle .pd-hero-img{transition:none}.pd-bar-title{transform:none}}
 
 /* ═══ home-redesign.css ═══ */
 /* Header: hamburger + 2 socials (left) · brand (center) · 2 socials + logo (right). Physical order forced with ltr grid. */
 #view-home .kiosk-top-bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;direction:ltr;
   padding:0;background:var(--green-deep-grad);box-shadow:0 2px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.fx-hdr-hidden #view-home.active .kiosk-top-bar{transform:translateY(-100%)}
-#view-home #kioskTopBar.kiosk-top-bar{padding:max(10px,env(safe-area-inset-top)) 12px 10px 12px!important;gap:8px!important}
-#kioskTopBar .kt-side{display:flex;align-items:center;gap:8px;min-width:0}
-#kioskTopBar .kt-left{justify-content:flex-start}
-#kioskTopBar .kt-right{justify-content:flex-end}
-#kioskTopBar .kiosk-brand{justify-self:center;direction:rtl;text-align:center;display:block;min-width:0}
-#kioskTopBar .kiosk-brand-textwrap{display:grid;position:relative;min-width:0;height:auto}
-#kioskTopBar .kiosk-brand-text{position:static;grid-area:1 / 1;display:block;text-align:center;font-size:17px;line-height:1.25;white-space:nowrap}
-#kioskTopBar .kt-social{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;text-decoration:none;flex:0 0 auto;transition:transform .2s ease,opacity .2s ease}
 #kioskTopBar .kt-social:hover{transform:translateY(-1px);opacity:.9}
 #kioskTopBar .kt-social:active{transform:scale(.94)}
-#kioskTopBar .kt-social .social-mini-icon{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#kioskTopBar .kt-social svg{width:54%;height:54%;display:block}
-#kioskTopBar .social-mini-icon.facebook{background:#1877F2}
-#kioskTopBar .social-mini-icon.instagram{background:radial-gradient(circle at 30% 105%,#FFD600 0 13%,#FF7A00 32%,#FF0069 58%,#D300C5 78%,#7638FA 100%)}
-#kioskTopBar .social-mini-icon.tiktok{background:#050505}
-#kioskTopBar .social-mini-icon.snapchat{background:#FFFC00;color:#111}
-#kioskTopBar .kt-menu-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);display:grid;place-content:center;gap:4px;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
 #kioskTopBar .kt-menu-btn:hover{background:rgba(255,255,255,.16)}
 #kioskTopBar .kt-menu-btn:active{transform:scale(.94)}
-#kioskTopBar .kt-menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
-#kioskTopBar .kt-logo{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-tap-highlight-color:transparent}
-#kioskTopBar .kt-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;box-sizing:border-box}
-#kioskTopBar .kt-logo.no-logo img{display:none}
 #kioskTopBar .kt-logo.no-logo::after{content:'أ';color:#fff;font:900 20px/1 'Tajawal',sans-serif}
 #kioskTopBar a:focus-visible,#kioskTopBar button:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:420px){
@@ -7102,29 +6212,9 @@ html.pd-open{overscroll-behavior-y:contain}
   #kioskTopBar .kt-logo{width:46px;height:46px}
   #kioskTopBar .kiosk-brand-text{font-size:20px}
 }
-
-/* Hero slider */
-#view-home .menu-hero.hero-slider-on{height:auto!important;min-height:0!important;max-height:min(72vh,640px)!important;aspect-ratio:var(--hs-ratio,16 / 9);overflow:hidden;flex:0 0 auto;background:var(--green-deep)}
-.menu-hero.hero-slider-on .menu-hero-bg,.menu-hero.hero-slider-on .menu-hero-overlay,.menu-hero.hero-slider-on .menu-hero-glow,.menu-hero.hero-slider-on .menu-hero-content{display:none!important}
-.hs{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.hs-slides{position:absolute;inset:0}
-.hs-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
-.hs-slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
-.hs-img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
-.hs-fit-contain .hs-img{object-fit:contain}
-.hs-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,16,12,.72) 0%,rgba(8,16,12,0) 58%);pointer-events:none}
-.hs-cap{position:absolute;inset-inline:60px;bottom:34px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:#fff;text-align:right;max-width:min(560px,86%)}
-.hs-title{font:800 clamp(20px,5.4vw,36px)/1.15 'Tajawal',sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.hs-sub{font:600 clamp(13px,3.4vw,17px)/1.4 'Tajawal',sans-serif;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.hs-btn{margin-top:4px;display:inline-block;padding:9px 20px;border-radius:999px;background:#E4C55A;color:#10261b;font:800 14px 'Tajawal',sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .2s ease}
 .hs-btn:active{transform:scale(.96)}
-.hs-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,30,20,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s ease}
 .hs-arrow:hover{background:rgba(10,30,20,.7)}
-.hs-next{left:10px}.hs-prev{right:10px}
-.hs-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;pointer-events:none}
-.hs-dot{pointer-events:auto;position:relative;width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.6);cursor:pointer;transition:width .25s ease,background .25s ease}
 .hs-dot::after{content:'';position:absolute;inset:-9px -4px}
-.hs-dot.is-active{width:22px;background:#E4C55A}
 .hs-arrow:focus-visible,.hs-dot:focus-visible,.hs-btn:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:520px){.hs-arrow{width:32px;height:32px}.hs-cap{inset-inline:50px;bottom:30px}}
 
@@ -7155,7 +6245,6 @@ html.pd-open{overscroll-behavior-y:contain}
 .hb-chips .home-search{flex:none;display:block;width:auto;max-width:none;padding:0;margin:0;background:transparent;animation:hsPeek .22s cubic-bezier(.2,.8,.25,1) both}
 .hb-chips .home-search .home-search-box{width:200px;max-width:200px;height:34px;padding:0 12px;gap:7px;border-radius:999px;box-shadow:0 3px 10px rgba(13,54,34,.1);border:1.5px solid rgba(13,54,34,.16)}
 .hb-chips .home-search .home-search-box input{font-size:16px}
-.hb-chips .home-search .home-search-box .hsb-ic svg{width:16px;height:16px}
 .hb-chips .home-search .hsb-clear{width:22px;height:22px}
 @keyframes hsPeek{from{opacity:0;transform:translateX(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hb-chips .home-search{animation:none}}
@@ -7164,25 +6253,14 @@ html.pd-open{overscroll-behavior-y:contain}
   .hb-chips .home-search .home-search-box input{font-size:16px}
   .hb-chips .home-search .home-search-box .hsb-ic svg{width:15px;height:15px}
 }
-.search-hide{display:none!important}
-#view-home.is-searching .home-promo,#view-home.is-searching .scroll-more-indicator{display:none!important}
 .home-search-results{max-width:1000px;margin:0 auto;padding:6px 0 26px}
 .home-search-results[hidden]{display:none}
-.home-search-empty{text-align:center;padding:34px 20px;color:#556b5e}
-.home-search-empty .hse-ic{font-size:30px;margin-bottom:6px}
-.home-search-empty .hse-t{font:800 16px 'Tajawal',sans-serif;color:#102d20}
-.home-search-empty .hse-s{font:500 13.5px 'Tajawal',sans-serif;margin-top:4px}
-.hs-near-head{font:800 14px 'Tajawal',sans-serif;color:#102d20;margin:16px 18px 8px;text-align:start}
-.hs-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 4px}
-.hs-suggest-l{font:700 12.5px 'Tajawal',sans-serif;color:#556b5e}
-.hs-chip{font:700 12.5px 'Tajawal',sans-serif;color:#0D3622;background:#fff;border:1px solid #dfe6e1;border-radius:999px;padding:7px 12px;cursor:pointer}
 .hs-chip:hover{background:#f3f7f4}
 
 
 /* Categories: ALL active categories, no pagination. 2 columns on phones, 3 from tablet up, 1 only on very narrow screens */
 @media (max-width:339px){}
 @media (min-width:600px){}
-#homeGrid .cat-card{animation-delay:calc(min(var(--i,0),12) * 45ms + 40ms)!important;transition:transform .25s ease,box-shadow .25s ease,scale .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeGrid .cat-card:hover{scale:1.015}
 #homeGrid .cat-card:active{scale:.97}
 
@@ -7190,29 +6268,21 @@ html.pd-open{overscroll-behavior-y:contain}
 .home-promo[hidden]{display:none}
 @media (min-width:600px){}
 a.promo-banner:active{transform:scale(.992)}
-.promo-img{display:block;width:100%;height:auto}
 
 /* Navigation drawer */
 .nav-backdrop{position:fixed;inset:0;z-index:690;background:rgba(6,18,12,.5);opacity:0;transition:opacity .3s ease}
 .nav-backdrop[hidden]{display:none}
-.nav-backdrop.show{opacity:1}
 .nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:700;width:min(84vw,320px);display:flex;flex-direction:column;direction:rtl;color:#fff;background:linear-gradient(180deg,#0A2E1C 0%,#14432B 100%);box-shadow:14px 0 40px rgba(0,0,0,.35);transform:translateX(-104%);transition:transform .32s cubic-bezier(.22,.61,.36,1);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
-.nav-drawer.open{transform:none}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.nav-drawer-title{font:900 20px 'Tajawal',sans-serif}
 .nav-drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav-drawer-list{display:flex;flex-direction:column;padding:8px 0;flex:1}
 .nav-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font:700 16px 'Tajawal',sans-serif;text-align:right;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .nav-item-btn:hover,.nav-item-btn:active{background:rgba(255,255,255,.09)}
 .nav-item-btn svg{flex:0 0 auto;color:#E4C55A}
 .nav-drawer button:focus-visible,.nav-drawer a:focus-visible{outline:2px solid #E4C55A;outline-offset:-2px}
-.nav-drawer-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
-.nav-drawer .kiosk-clock{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;width:auto!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
-html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* Back to top */
 .back-to-top{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--green-deep);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.back-to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .back-to-top:active{scale:.94}
 .back-to-top:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 
@@ -7257,10 +6327,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   #adminOverlay .hs2-fields{grid-column:1/-1}
   #adminOverlay .hs2-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
 }
-
-/* ═══ card-tap-motion.css — ميل بسيط + لمعة على صورة الكارت أول ما الزبون يلمسه (Moo, Dec 6 2026).
-   لمس مش hover (شاشة الفرع ملهاش ماوس)، وبيتقفل خالص لو الجهاز طالب تقليل الحركة. ═══ */
-.prod-card .prod-img-wrap{position:relative}
 .prod-card,.hg-card{will-change:transform}
 .prod-card .prod-img-wrap::after,.hg-card .hg-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
   opacity:0;transition:opacity .2s ease;
@@ -7270,18 +6336,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .prod-card.tilting .prod-img-wrap::after,.hg-card.tilting .hg-media::after{opacity:0}
   .prod-card,.hg-card{will-change:auto}
 }
-
-/* ═══ card-flip.css — مسحة clip-path عند لمس كارت الصنف بتكشف كارت أخضر بالاسم والسعر.
-   فكرة Codrops "Double Image Hover" بقت لمس بدل hover (Moo, Dec 6 2026).
-   لما يبقى فيه صورة تانية للصنف (فكرة 7) نفس المسحة تكشفها بدل الكارت الأخضر. ═══ */
-.prod-card .prod-flip-card{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:linear-gradient(150deg,#0D3622,#17553a 52%,#0D3622);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 10px;
-  text-align:center;clip-path:inset(0 0 0 100%)}
-.prod-card .prod-flip-card .fc-name{font:800 15px/1.25 'Tajawal',sans-serif;color:#fff;max-width:100%;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-card .prod-flip-card .fc-price{font:900 19px 'Tajawal',sans-serif;color:#E3C258}
-.prod-card.flipping .prod-flip-card{opacity:1;animation:cardFlipWipe .62s cubic-bezier(.35,0,.2,1) both}
 @keyframes cardFlipWipe{
   0%{clip-path:inset(0 0 0 100%)}
   40%{clip-path:inset(0 0 0 0)}
@@ -7301,14 +6355,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hg-card.magic-on::before,.hg-card.magic-on::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.hg-card::before,.hg-card::after{transition:none}}
-
-/* ═══ accordion-gallery.css — المعرض بقى شريط بانلات، اللي تدوس عليه يتوسع (React Bits Accordion Gallery، محوّل CSS) ═══ */
-.gallery-view.acc-on{columns:auto!important;display:flex;gap:8px;align-items:stretch;overflow-x:auto;
-  height:min(56vh,440px);padding:12px 14px;column-gap:0;scroll-snap-type:x proximity}
-.gallery-view.acc-on .gallery-item{flex:0 0 auto;width:72px;margin:0!important;border-radius:14px;overflow:hidden;
-  position:relative;scroll-snap-align:center;transition:width .42s cubic-bezier(.2,.8,.25,1)}
-.gallery-view.acc-on .gallery-item.acc-open{width:min(70vw,290px)}
-.gallery-view.acc-on .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-view.acc-on .gallery-item::after{content:"";position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1.5px rgba(201,162,39,0);transition:box-shadow .3s}
 .gallery-view.acc-on .gallery-item.acc-open::after{box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.75)}
@@ -7325,23 +6371,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* ═══ kinetic-title.css — عناوين عربية حركية: الكلام بيطلع كلمة كلمة من تحت معاها blur، وخط دهبي بيرسم تحته (L1) ═══ */
 .kt{--kt-stagger:58ms}
-.kt .kt-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.kt .kt-i{display:inline-block;will-change:transform,opacity,filter;
-  transform:translateY(112%) rotate(1.6deg);opacity:0;filter:blur(5px);
-  transition:transform .66s cubic-bezier(.18,.82,.22,1) calc(140ms + var(--i,0) * var(--kt-stagger)),
-             opacity .42s ease calc(140ms + var(--i,0) * var(--kt-stagger)),
-             filter .5s ease calc(140ms + var(--i,0) * var(--kt-stagger))}
-.kt.kt-on .kt-i{transform:none;opacity:1;filter:none}
-.kt .kt-i.kt-sheen{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-image:linear-gradient(100deg,currentColor 0%,currentColor 28%,#E8C766 50%,currentColor 72%,currentColor 100%);
-  background-size:220% 100%;background-position:120% 0;background-repeat:repeat-x}
-.kt .kt-i.kt-sheen.kt-go{animation:ktSheen 1.25s ease .28s 1 both}
 @keyframes ktSheen{from{background-position:120% 0}to{background-position:-20% 0}}
-.kt-bar{display:block;height:2px;width:100%;max-width:210px;margin-top:.34em;border-radius:2px;
-  background:linear-gradient(90deg,rgba(201,162,39,0),#C9A227 55%,rgba(201,162,39,0));
-  transform:scaleX(0);transform-origin:right center;opacity:0}
-.kt-on + .kt-bar,.kt-bar.kt-bar-on{opacity:1;transform:scaleX(1);
-  transition:transform .8s cubic-bezier(.2,.8,.25,1) .18s,opacity .3s ease .18s}
 @media(prefers-reduced-motion:reduce){
   .kt .kt-i{transform:none;opacity:1;filter:none;transition:none}
   .kt .kt-i.kt-sheen{-webkit-text-fill-color:currentColor;background:none;animation:none}
@@ -7459,10 +6489,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 }
 :is(#pgCatering,#pgBranches,#pgSocial) :is(.pg-occ,.pg-pk,.pg-sc,.pg-bcard):active{ transform:scale(.985); }
 :is(#pgCatering,#pgBranches) :is(.pg-occ,.pg-pk) .pg-body{ display:flex; flex-direction:column; gap:6px; flex:1; padding:14px 14px 16px; }
-#pgCatering .pg-occ img{ height:auto!important; aspect-ratio:16/10; object-fit:cover; }
-#pgCatering .pg-occ h3,#pgCatering .pg-pk h3{ font-size:clamp(15px,2.4vw,20px); margin:0; }
-#pgCatering .pg-occ p,#pgCatering .pg-pk li{ font-size:clamp(11px,1.5vw,13.5px); }
-#pgCatering .pg-pk ul{ margin:0; }
 
 /* الأزرار: مفيش قص ولا سطرين */
 #pgBranches .pg-bbt{ gap:8px; margin-top:auto; }
@@ -7523,22 +6549,16 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* كروت "تابعنا": الهاندل الطويل في سطر واحد بنقط، وكل الكروت بنفس الطول */
 #pgSocial .pg-sc .pg-bsub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-#pgSocial .pg-grid > .pg-sc{ justify-content:space-between; min-height:210px; text-align:center; }
-#pgSocial .pg-sc .pg-bbt{ margin-top:auto; }
-#pgSocial .pg-sc .pg-bbt a{ width:100%; }
 
 /* صفحة تابعنا: البانر بتاعها صورة جاهزة فيها كلام، فمش بنحط عليها تظليل ولا بنقصّها.
    الصورة بتبان بلونها وبكامل عرضها، والعنوان بييجي تحتها على أبيض. */
 #pgSocial .pg-hero{ display:block!important; height:auto!important; aspect-ratio:auto!important; min-height:0!important; max-height:none!important; background:#fff!important; }
 #pgSocial .pg-hero.has-img::after{ display:none!important; content:none!important; background:none!important; }
-#pgSocial .pg-hero > img{ position:relative!important; inset:auto!important; width:100%!important; height:auto!important; max-height:none!important; object-fit:contain!important; display:block; }
 #pgSocial .pg-hero .pg-copy,
 #pgSocial .pg-copy{
   position:relative!important; inset:auto!important; top:auto!important; transform:none!important;
   max-width:none!important; width:100%; padding:18px 18px 6px; text-align:center;
 }
-#pgSocial .pg-copy h1{ font-size:clamp(22px,3.6vw,32px); margin:0 0 6px; color:var(--ds-green); }
-#pgSocial .pg-copy .pg-sub{ font-size:clamp(12.5px,1.6vw,15px); color:#2a3a35; margin:0; }
 
 /* design-system.css بيتحمّل بعد الملف ده وفيه repeat(3)!important للجريد على التابلت،
    فبنزوّد الأولوية عشان ٤ في السطر تكسب فعلًا */
@@ -7595,20 +6615,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 @media (min-width:900px){
   #menuHero.hero-rotator-on{background-image:url(img/hero/hero-bg.webp)}
 }
-#menuHero.hero-rotator-on .menu-hero-bg,
-#menuHero.hero-rotator-on .menu-hero-content{display:none!important}
-.hr{position:absolute;inset:0;z-index:2;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.hr-plate{position:absolute;top:0;bottom:0;left:0;width:47%}
-.hr-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;opacity:0;transition:opacity .65s ease;will-change:opacity}
-.hr-plate img.is-on{opacity:1}
-.hr-brand{position:absolute;top:0;bottom:0;right:0;width:49%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-inline-end:2.5%;text-align:center}
-.hr-brand picture{height:74%;display:flex;align-items:center;justify-content:center;max-width:100%}
-.hr-lockup{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.26))}
-.hr-tag{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(10px,1.55vw,17px);line-height:1.3;color:#F4E4B0;letter-spacing:.2px;margin-top:2.2%;min-height:1.35em;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.hr-tag.is-in{opacity:1;transform:none}
-.hr-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:6px;z-index:3}
-.hr-dot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.42);cursor:pointer;transition:background .2s ease,transform .2s ease}
-.hr-dot.is-on{background:#FDC856;transform:scale(1.35)}
 .hr-dot:focus-visible{outline:2px solid #E4C55A;outline-offset:2px}
 @media (max-width:520px){
   .hr-plate{width:46%}
@@ -7654,31 +6660,10 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   content:''; display:block; width:min(250px,54vw); height:1px; margin:0 auto clamp(18px,2.6vw,26px);
   background:linear-gradient(90deg,transparent,rgba(254,199,78,.95),transparent);
 }
-#pgSocial .pg-sh h2{
-  font:700 clamp(29px,5vw,46px)/1.45 'Aref Ruqaa','Cairo',serif;
-  color:var(--fs-g); margin:0; letter-spacing:0;
-}
 
 /* الشبكة: ٢ على الموبايل و٣ على الواسع، بفراغ يخلّي الصفحة تتنفّس */
 @media (min-width:601px){
   #pgSocial .pg-grid > *{ flex:0 0 calc((100% - 2*var(--pg-gap))/3)!important; }
-}
-
-/* الكارت */
-#pgSocial .pg-sc{
-  position:relative; isolation:isolate;
-  background:
-    linear-gradient(148deg,
-      color-mix(in srgb, var(--tint,#174648) var(--tint-a,12%), #174648) 0%,
-      #174648 54%,
-      color-mix(in srgb, var(--tint,#174648) 6%, #10393b) 100%);
-  border:1px solid rgba(254,199,78,.30);
-  border-radius:20px;
-  padding:clamp(26px,3.2vw,36px) clamp(14px,1.8vw,22px) clamp(20px,2.4vw,26px);
-  box-shadow:0 10px 26px rgba(18,58,60,.16), inset 0 1px 0 rgba(254,199,78,.10);
-  min-height:0!important;
-  text-align:center;
-  transition:transform .26s cubic-bezier(.22,.61,.36,1), box-shadow .26s, border-color .26s;
 }
 #pgSocial .pg-sc::before{
   content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit;
@@ -7703,31 +6688,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* الأيقونة: حلقة ذهبية رفيعة وخطوط ذهبية */
 #pgSocial .pg-si-wrap{ display:flex; justify-content:center; }
-#pgSocial .pg-si{
-  width:64px; height:64px; margin:0;
-  border-radius:50%; border:1px solid rgba(254,199,78,.42);
-  background:rgba(254,199,78,.055)!important;
-  box-shadow:0 0 0 7px rgba(254,199,78,.045);
-  color:var(--fs-y); display:grid; place-items:center;
-  transition:box-shadow .26s, border-color .26s;
-}
 #pgSocial .pg-sc:hover .pg-si{ border-color:rgba(254,199,78,.7); box-shadow:0 0 0 8px rgba(254,199,78,.08); }
-#pgSocial .pg-si svg{ width:30px; height:30px; display:block; }
-#pgSocial .pg-si{ background:rgba(255,255,255,.055)!important; }
-
-/* الاسم بالحرف الكاليجرافي، والمعرّف بذهب هادي */
-#pgSocial .pg-sc h3{
-  font:700 clamp(21px,2.8vw,27px)/1.5 'Aref Ruqaa','Cairo',serif;
-  color:var(--fs-y); margin:20px 0 5px; letter-spacing:0;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
-}
-#pgSocial .pg-sc .pg-hd{
-  color:rgba(254,199,78,.62)!important;
-  font:600 clamp(11.5px,1.5vw,13px)/1.5 var(--ds-font-body);
-  margin:0 0 20px!important; min-height:1.5em;
-  direction:ltr; text-align:center!important; letter-spacing:.01em;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
-}
 
 /* الزر: إطار ذهبي، ويتقلب ذهبي كامل عند الهوفر */
 #pgSocial .pg-sc a.ds-btn,#pgSocial .pg-sc .ds-btn.is-pending{
@@ -7742,7 +6703,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   background:var(--fs-y)!important; color:var(--fs-g)!important; border-color:var(--fs-y)!important;
 }
 #pgSocial .pg-sc a.ds-btn:focus-visible{ outline:2px solid var(--fs-y); outline-offset:3px; }
-#pgSocial .pg-sc .ds-btn.is-pending{ cursor:default; opacity:.9; }
 
 /* بلوك التواصل: يكمّل نفس اللغة بدل ما يبدأ أبيض فجأة */
 #pgSocial .pg-rq{
@@ -7750,7 +6710,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   background:linear-gradient(180deg,rgba(23,70,72,.06),rgba(23,70,72,.015));
   border:1px solid rgba(23,70,72,.10);
 }
-#pgSocial .pg-rq h2{ font:700 clamp(24px,3.2vw,32px)/1.45 'Aref Ruqaa','Cairo',serif; color:var(--fs-g); }
 
 @media (max-width:600px){
   #pgSocial .pg-si{ width:58px; height:58px; }
@@ -7761,9 +6720,6 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
   #pgSocial .pg-sc,#pgSocial .pg-si,#pgSocial .pg-sc::before,#pgSocial .pg-sc::after{ transition:none; }
   #pgSocial .pg-sc:hover{ transform:none; }
 }
-
-/* نص الكارت في عمود، والكارت الأخير لو جه لوحده ياخد السطر كله كشريط تواصل */
-#pgSocial .pg-sc-t{ display:flex; flex-direction:column; align-items:center; min-width:0; width:100%; }
 #pgSocial .pg-grid > .pg-sc:last-child:nth-child(odd){
   flex:0 0 100%!important;
   flex-direction:row!important; align-items:center; justify-content:flex-start!important;
@@ -7782,9 +6738,7 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-si
 
 /* ── تفاصيل الصنف: سطور قصيرة تحت الوصف (عربي/إنجليزي) ── */
 .pd-details{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
-.pd-details li{position:relative;padding-inline-start:17px;font-size:13.5px;line-height:1.65;color:#2a3a35}
 .pd-details li::before{content:'';position:absolute;inset-inline-start:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#8c0f14;opacity:.5}
-html[lang="en"] .pd-details li{font-size:14px;line-height:1.55;letter-spacing:.005em}
 
 /* ── وصف الصنف: كارت ورق كريمي زي كارت المنيو، مش فقرة رمادية ── */
 #pd-desc-block{
@@ -7815,16 +6769,12 @@ html[lang="en"] .pd-details li{font-size:14px;line-height:1.55;letter-spacing:.0
   padding-top:12px;
   gap:8px;
 }
-#pd-desc-block .pd-details li{ font-size:13.5px; line-height:1.7; color:#31443d; }
 #pd-desc-block .pd-details li::before{ background:#c9a227; opacity:.85; top:.62em; }
-html[lang="en"] #pd-desc-block .pd-section-label{ letter-spacing:.12em; }
-html[lang="en"] #pd-desc-block .pd-desc{ font-size:15px; line-height:1.75; letter-spacing:.004em; }
 @media (max-width:600px){
   #pd-desc-block{ padding:14px 14px 13px; margin:14px 0 2px; }
   #pd-desc-block .pd-desc{ font-size:14px; line-height:1.85; }
 }
 .pd-allergy{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(13,54,34,.05);color:#3f5a4b;font:600 12.5px 'Tajawal',sans-serif;line-height:1.6}
-html[lang="en"] .pd-allergy{font-size:13px;line-height:1.55;letter-spacing:.005em}
 /* iOS Safari zooms the page when a tapped field is under 16px. Keep the home search at 16px in both languages. */
 .home-search .home-search-box input,
 .hb-chips .home-search .home-search-box input{font-size:16px !important}
@@ -7832,8 +6782,6 @@ html[lang="en"] .pd-allergy{font-size:13px;line-height:1.55;letter-spacing:.005e
 @media (max-width:520px){html[lang="en"] .pr-copy{left:50%}html[lang="en"] .pr-tag{font-size:clamp(12px,3.2vw,18px);line-height:1.2}}
 /* كل سطر في البانر يفضل سطر واحد: السطر مايتكسرش تاني */
 .pr-tag .pr-l{white-space:nowrap}
-html[lang="en"] .pr-copy{left:60%}
-html[lang="en"] .pr-tag{font-size:clamp(14px,2.5vw,32px)}
 @media (max-width:520px){html[lang="en"] .pr-copy{left:60%;right:1%}html[lang="en"] .pr-tag{letter-spacing:-0.01em}html[lang="en"] .pr-tag{font-size:clamp(14px,4.4vw,22px)}}
 /* على الموبايل الكلام يطلع لفوق بعيد عن زرار الشات وطبق الصورة */
 @media (max-width:520px){.pr-copy{left:58%;right:4%;top:6px;bottom:auto;height:auto;justify-content:flex-start;padding-top:0}

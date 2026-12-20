@@ -31,7 +31,7 @@
 
 /* حجاب أقوى: الكلام الأبيض لازم يفضل مقروء فوق الصور */
 #kioskStartOverlay .ks-veil{
-  background:linear-gradient(180deg, rgba(5,16,11,.80) 0%, rgba(5,16,11,.68) 45%, rgba(5,16,11,.85) 100%) !important;
+  background:linear-gradient(180deg, rgba(5,16,11,.93) 0%, rgba(5,16,11,.86) 45%, rgba(5,16,11,.96) 100%) !important;
 }
 #kioskStartOverlay .ks-content{ position:relative; z-index:3 }
 

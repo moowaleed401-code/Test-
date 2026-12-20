@@ -295,16 +295,21 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
     /* إجابة على سؤال «صورة أنهي فرع؟»: الدور اللي فات سأل عن فرع، فالرد
        «الرئيسي» لازم يتحسب اسم فرع مش موضوع في اللوحة. */
-    if (ctx.pending === 'branch' && ctx.file && branchIndexFromText(raw, st) >= 0) {
+    if (ctx.pending === 'branch' && branchIndexFromText(raw, st) >= 0) {
       var brItemsP = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
       var bIdxP = branchIndexFromText(raw, st);
       var bNameP = brItemsP[bIdxP].name || ('فرع ' + (bIdxP + 1));
-      return {
-        kind: 'confirm',
-        op: { type: 'branch.image', index: bIdxP, file: ctx.file },
-        title: 'تغيير صورة ' + bNameP,
-        lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
-      };
+      if (ctx.file) {
+        return {
+          kind: 'confirm',
+          op: { type: 'branch.image', index: bIdxP, file: ctx.file },
+          title: 'تغيير صورة ' + bNameP,
+          lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+        };
+      }
+      /* الإجابة وصلت والملف اتشال مع الرسالة اللي فاتت: نثبّت الفرع ونطلب الصورة،
+         بدل ما نرد بموضوع من اللوحة زي «شبكة الرئيسية». */
+      return { kind: 'ask', text: 'تمام — ' + bNameP + '. ارفع الصورة وبعدها اكتب «صورة ' + bNameP + '» أو ابعت الصورة مع الأمر على طول.' };
     }
     if (ctx.file && IMG_NOUN.test(nq)) {
       var brItemsF = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];

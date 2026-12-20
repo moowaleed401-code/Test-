@@ -505,32 +505,21 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       /* الاسم بس، من غير «غير سعر» — عشان نعرف إذا كان الاسم يطابق كذا صنف */
       var nameOnly = pricePart.replace(/^(ممكن|لو سمحت|بليز)\s+/, '')
         .replace(/^(غير|غيّر|عدل|عدّل|خلي|خلى|ظبط|اظبط|ضبط)\s+(سعر|السعر|بسعر)\s*/, '').trim();
-      var nameNorm = norm(nameOnly).replace(/^ال/, '');
-      if (nameNorm) {
-        var cands = prods.filter(function (p) {
-          var n = norm(p.name).replace(/^ال/, '');
-          return n && (n.indexOf(nameNorm) !== -1 || nameNorm.indexOf(n) !== -1);
-        });
-        var uniqNames = [];
-        cands.forEach(function (p) { if (uniqNames.indexOf(p.name) === -1) uniqNames.push(p.name); });
-        if (uniqNames.length > 3) {
-          return {
-            kind: 'ask',
-            text: 'فيه ' + uniqNames.length + ' صنف بالاسم ده: ' + uniqNames.slice(0, 8).join('، ') +
-              (uniqNames.length > 8 ? ' وغيرهم' : '') + '.\nأي واحد بالظبط؟ اكتب اسمه كامل زي ما هو في المنيو.'
-          };
-        }
-      }
-      var pPrice = closest(prods, pricePart, function (p) { return p.name; });
-      if (!pPrice) return { kind: 'ask', text: 'مش لاقي الصنف. اكتب الاسم زي ما هو في المنيو، مثال: «غيّر سعر البقلاوة لـ 45».' };
-      if (!numMatch) return { kind: 'ask', text: 'مكتوبش السعر الجديد. مثال: «غيّر سعر ' + (pPrice.name || '') + ' لـ 45».' };
+      if (!numMatch) return { kind: 'ask', text: 'مكتوبش السعر الجديد. مثال: «غيّر سعر البقلاوة لـ 45».' };
       var newPrice = numMatch[1].replace(',', '.');
-      return {
-        kind: 'confirm',
-        op: { type: 'product.update', id: pPrice.id, name: pPrice.name, changes: { price: newPrice } },
-        title: 'تغيير سعر: ' + (pPrice.name || ''),
-        lines: ['السعر الحالي: ' + money(pPrice.price), 'السعر الجديد: ' + money(newPrice)]
+      var pickP = productPick(st, nameOnly || pricePart);
+      var priceCard = function (pp) {
+        return {
+          kind: 'confirm',
+          op: { type: 'product.update', id: pp.id, name: pp.name, changes: { price: newPrice } },
+          title: 'تغيير سعر: ' + (pp.name || ''),
+          lines: ['السعر الحالي: ' + money(pp.price), 'السعر الجديد: ' + money(newPrice)]
+        };
       };
+      if (pickP.hit) return priceCard(pickP.hit);
+      return askPick(pickP, priceCard, pickP.cands.length
+        ? 'فيه أكتر من صنف قريب من «' + String(nameOnly || pricePart).trim() + '». أنهي واحد؟'
+        : 'مفيش صنف بالاسم ده في القائمة.');
     }
 
     /* الاسم */
@@ -557,33 +546,59 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (R.name.test(nq)) {
       /* الاسم القديم بس، من غير الجزء اللي بعد «لـ» — عشان الاسم الجديد مايلخبطش المطابقة */
       var oldPart = raw.replace(/\s+(?:ل|الي|إلى|لـ)\s+.*$/, '');
-      var pName = closest(prods, oldPart, function (p) { return p.name; });
-      var catName = closest(cats, oldPart, function (c) { return c.name; });
-      var target = pName ? { kind: 'product', obj: pName } : (catName ? { kind: 'category', obj: catName } : null);
-      if (!target) return { kind: 'ask', text: 'مش لاقي الاسم القديم. مثال: «غيّر اسم البقلاوة لـ بقلاوة بالفستق».' };
       var after = raw.split(/\s(?:ل|الي|إلى|لـ)\s*/).pop();
       var clean = String(after || '').replace(/^[-:ـ\s]+/, '').trim();
-      if (!clean || norm(clean) === norm(target.obj.name)) {
-        return { kind: 'ask', text: 'مكتوبش الاسم الجديد. مثال: «غيّر اسم ' + (target.obj.name || '') + ' لـ اسم جديد».' };
-      }
-      return {
-        kind: 'confirm',
-        op: target.kind === 'product'
-          ? { type: 'product.update', id: target.obj.id, name: target.obj.name, changes: { name: clean } }
-          : { type: 'category.update', id: target.obj.id, name: target.obj.name, changes: { name: clean } },
-        title: 'تغيير اسم ' + (target.kind === 'product' ? 'صنف' : 'قسم'),
-        lines: ['الاسم الحالي: ' + (target.obj.name || ''), 'الاسم الجديد: ' + clean]
+      var pickN = productPick(st, oldPart);
+      var nameCardP = function (pp) {
+        return {
+          kind: 'confirm',
+          op: { type: 'product.update', id: pp.id, name: pp.name, changes: { name: clean } },
+          title: 'تغيير اسم صنف',
+          lines: ['الاسم الحالي: ' + (pp.name || ''), 'الاسم الجديد: ' + clean]
+        };
       };
+      if (pickN.pool === 'exact' || pickN.pool === 'sub') {
+        if (!pickN.hit) return askPick(pickN, nameCardP, 'فيه أكتر من صنف قريب من «' + String(oldPart).trim() + '». أنهي واحد؟');
+        if (!clean || norm(clean) === norm(pickN.hit.name)) {
+          return { kind: 'ask', text: 'مكتوبش الاسم الجديد. مثال: «غيّر اسم ' + pickN.hit.name + ' لـ اسم جديد».' };
+        }
+        return nameCardP(pickN.hit);
+      }
+      var catName = closest(cats, oldPart, function (c) { return c.name; });
+      if (catName) {
+        if (!clean || norm(clean) === norm(catName.name)) {
+          return { kind: 'ask', text: 'مكتوبش الاسم الجديد. مثال: «غيّر اسم ' + catName.name + ' لـ اسم جديد».' };
+        }
+        return {
+          kind: 'confirm',
+          op: { type: 'category.update', id: catName.id, name: catName.name, changes: { name: clean } },
+          title: 'تغيير اسم قسم',
+          lines: ['الاسم الحالي: ' + catName.name, 'الاسم الجديد: ' + clean]
+        };
+      }
+      if (pickN.cands.length) return askPick(pickN, nameCardP, 'مفيش صنف بالاسم ده بالظبط. أنهي واحد؟');
+      return { kind: 'ask', text: 'مش لاقي الاسم القديم. مثال: «غيّر اسم البقلاوة لـ بقلاوة بالفستق».' };
     }
 
     /* إخفاء / إظهار */
     if (R.hide.test(nq) || R.show.test(nq)) {
       var isHide = R.hide.test(nq) && !R.show.test(nq);
-      var pVis = closest(prods, nq, function (p) { return p.name; });
-      var cVis = closest(cats, nq, function (c) { return c.name; });
+      var visName = raw.replace(/^(اخفي|أخفي|خفي|اظهر|أظهر|ظهر|رجع|ارجع|أرجع)\s+/, '').replace(/^(صنف|منتج|قسم|تصنيف)\s+/, '').trim() || nq;
+      var pickV = productPick(st, visName);
+      var visible = !isHide;
+      var visCardP = function (pp) {
+        return {
+          kind: 'confirm',
+          op: { type: 'product.update', id: pp.id, name: pp.name, changes: { visible: visible } },
+          title: (visible ? 'إظهار ' : 'إخفاء ') + 'صنف',
+          lines: [pp.name || '', visible ? 'هيظهر على الموقع للزباين.' : 'هيختفي من الموقع، والبيانات بتفضل محفوظة.']
+        };
+      };
+      if (!pickV.hit && pickV.cands.length) return askPick(pickV, visCardP, 'فيه أكتر من حاجة قريبة من «' + visName + '». أنهي واحد؟');
+      var pVis = pickV.hit;
+      var cVis = pVis ? null : closest(cats, nq, function (c) { return c.name; });
       var visTarget = pVis ? { kind: 'product', obj: pVis } : (cVis ? { kind: 'category', obj: cVis } : null);
       if (!visTarget) return { kind: 'ask', text: 'مش لاقي اللي عايز تخفيه. اكتب اسم الصنف أو القسم.' };
-      var visible = !isHide;
       return {
         kind: 'confirm',
         op: visTarget.kind === 'product'
@@ -600,17 +615,18 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (R.delProd.test(nq)) {
       var delName = raw.replace(/^(امسح|احذف|أحذف|شيل|الغي|ألغي)\s+(صنف|منتج|المنتج|الصنف)\s*/, '').trim();
       if (!delName) return { kind: 'ask', text: 'امسح أنهي صنف؟ اكتب: «امسح صنف <الاسم>».' };
-      var pDel = resolveProduct(st, delName);
-      if (!pDel) return { kind: 'ask', text: 'صنف «' + delName + '» مش موجود في القائمة. اكتب الاسم زي ما هو في المنيو.' };
-      if (norm(pDel.name) !== norm(delName)) {
-        return { kind: 'ask', text: 'صنف «' + delName + '» غير موجود بالاسم ده. هل تقصد «' + pDel.name + '»؟ لو أيوه اكتب: «امسح صنف ' + pDel.name + '».' };
-      }
-      return {
-        kind: 'confirm',
-        op: { type: 'product.delete', id: pDel.id, name: pDel.name },
-        title: 'حذف صنف نهائيًا: ' + pDel.name,
-        lines: ['القسم: ' + catNameOf(st, pDel.categoryId), 'ده حذف من فاير، مش إخفاء — مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لو عايز تخفيه بس، اكتب «خفي ' + pDel.name + '».']
+      var pickD = productPick(st, delName);
+      var delCardP = function (pp) {
+        return {
+          kind: 'confirm',
+          op: { type: 'product.delete', id: pp.id, name: pp.name },
+          title: 'حذف صنف نهائيًا: ' + pp.name,
+          lines: ['القسم: ' + catNameOf(st, pp.categoryId), 'ده حذف من فاير، مش إخفاء — مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لو عايز تخفيه بس، اكتب «خفي ' + pp.name + '».']
+        };
       };
+      if (pickD.hit && normName(pickD.hit.name) === normName(delName)) return delCardP(pickD.hit);
+      if (pickD.cands.length) return askPick(pickD, delCardP, 'مفيش صنف بالاسم ده بالظبط. أنهي واحد تقصد؟');
+      return { kind: 'ask', text: 'صنف «' + delName + '» مش موجود في القائمة.' };
     }
 
     /* ── الإضافة محليًا ─────────────────────────────────────── */
@@ -641,15 +657,19 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       var descParts = raw.split(/\s+(?:ل|الي|إلى|لـ)\s+/);
       var descName = (descParts[0] || '').replace(/^(غير|غيّر|عدل|عدّل|خلي|خلى)\s+(وصف|الوصف)\s*/, '').trim();
       var descVal = descParts.length > 1 ? descParts.slice(1).join(' ').trim() : '';
-      var pDesc = descName ? resolveProduct(st, descName) : null;
-      if (!pDesc) return { kind: 'ask', text: 'وصف أنهي صنف؟ مثال: «غيّر وصف البقلاوة لـ بقلاوة بالفستق الحلبي».' };
-      if (!descVal) return { kind: 'ask', text: 'الوصف الجديد إيه؟' };
-      return {
-        kind: 'confirm',
-        op: { type: 'product.update', id: pDesc.id, name: pDesc.name, changes: { description: descVal, descriptionAr: descVal } },
-        title: 'تغيير وصف: ' + pDesc.name,
-        lines: ['الوصف الحالي: ' + (pDesc.description || '—'), 'الوصف الجديد: ' + descVal]
+      var pickDs = descName ? productPick(st, descName) : { hit: null, cands: [], pool: 'none' };
+      var descCardP = function (pp) {
+        return {
+          kind: 'confirm',
+          op: { type: 'product.update', id: pp.id, name: pp.name, changes: { description: descVal, descriptionAr: descVal } },
+          title: 'تغيير وصف: ' + pp.name,
+          lines: ['الوصف الحالي: ' + (pp.description || '—'), 'الوصف الجديد: ' + descVal]
+        };
       };
+      if (!pickDs.hit && pickDs.cands.length) return askPick(pickDs, descCardP, 'فيه أكتر من صنف قريب من «' + descName + '». أنهي واحد؟');
+      if (!pickDs.hit) return { kind: 'ask', text: 'مفيش صنف بالاسم ده. مثال: «غيّر وصف البقلاوة لـ بقلاوة بالفستق الحلبي».' };
+      if (!descVal) return { kind: 'ask', text: 'الوصف الجديد إيه؟' };
+      return descCardP(pickDs.hit);
     }
 
     /* ── الأقسام محليًا ─────────────────────────────────────── */
@@ -1169,6 +1189,83 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     });
     return best || closest(prods, name, function (p) { return p.name; });
   }
+  /* اسم للمقارنة: من غير «ال» في أول كل كلمة، ومن غير مسافات زيادة. */
+  function normName(s) {
+    return norm(s).replace(/\s+/g, ' ').trim().split(' ').map(function (w) {
+      return w.replace(/^ال/, '').replace(/^لل/, '');
+    }).join(' ');
+  }
+  /* مطابقة أسماء الأصناف: ممنوع نرجّع صنف الاسم اللي قاله الأدمن مش موجود فيه
+     فعلًا. بنرجّع hit لما تكون المطابقة واضحة، وغير كده بنرجّع أقرب ٦ للاختيار. */
+  function productPick(st, name) {
+    var prods = allProducts(st);
+    var nq = normName(name);
+    if (!nq) return { hit: null, cands: [], pool: 'none' };
+    var exact = [], sub = [], fuzzy = [];
+    prods.forEach(function (p) {
+      var np = normName(p.name || '');
+      if (!np) return;
+      if (np === nq) { exact.push({ p: p, s: 100 }); return; }
+      if (nq.length >= 3 && np.indexOf(nq) !== -1) { sub.push({ p: p, s: 60 + Math.min(20, nq.length) }); return; }
+      var nw = np.split(' '), qw = nq.split(' '), hit = 0, miss = 0, ex = 0;
+      qw.forEach(function (w) {
+        if (w.length < 2) return;
+        if (nw.indexOf(w) !== -1) { hit += 3; ex++; }
+        else if (nw.some(function (x) { return x.length > 2 && (x.indexOf(w) === 0 || w.indexOf(x) === 0); })) hit += 2;
+        else if (nw.some(function (x) { return lev(x, w) <= (w.length >= 6 ? 2 : 1); })) hit += 1;
+        else miss++;
+      });
+      /* fuzzy بس لو كلمة من اللي قالها الأدمن موجودة حرفيًا في اسم الصنف —
+         عشان «مكرونة» ما تجيبش «بقلاوة مبرومة» كأنها أقرب حاجة. */
+      if (hit && !miss && ex) fuzzy.push({ p: p, s: 30 + hit * 6 });
+    });
+    var by = function (a, b) { return b.s - a.s; };
+    exact.sort(by); fuzzy.sort(by);
+    /* المطابقة الجزئية: الأقرب هو اللي اسمه يبدأ بالكلمة وبعده الأقصر اسمًا. */
+    sub.sort(function (a, b) {
+      var an = normName(a.p.name), bn = normName(b.p.name);
+      var as = an.indexOf(nq) === 0 ? 1 : 0, bs = bn.indexOf(nq) === 0 ? 1 : 0;
+      if (as !== bs) return bs - as;
+      return an.length - bn.length;
+    });
+    var pool = exact.length ? exact : (sub.length ? sub : fuzzy);
+    var kind = exact.length ? 'exact' : (sub.length ? 'sub' : (fuzzy.length ? 'fuzzy' : 'none'));
+    var pick = null;
+    if (kind === 'exact' || (kind === 'sub' && pool.length === 1)) pick = pool[0].p;
+    else if (kind === 'fuzzy' && pool.length && pool[0].s >= 42 && (!pool[1] || pool[0].s - pool[1].s >= 6)) pick = pool[0].p;
+    var cands = pool.slice(0, 6).map(function (x) { return x.p; });
+    var sugg = [];
+    if (!cands.length) {
+      var loose = [];
+      prods.forEach(function (p2) {
+        var np2 = normName(p2.name || '');
+        if (!np2) return;
+        var nw2 = np2.split(' '), qw2 = nq.split(' '), h = 0;
+        qw2.forEach(function (w) {
+          if (w.length < 2) return;
+          if (w.length >= 3 && nw2.some(function (x) { return x.length > 2 && (x.indexOf(w) === 0 || w.indexOf(x) === 0); })) h += 2;
+        });
+        if (h) loose.push({ p: p2, s: h });
+      });
+      loose.sort(by);
+      sugg = loose.slice(0, 3).map(function (x) { return x.p; });
+    }
+    return { hit: pick, cands: cands, sugg: sugg, pool: kind };
+  }
+  /* سؤال مرقّم بقائمة قصيرة، والإجابة بالرقم بترجّع الكارت الصح. */
+  var pendingPick = null;
+  function askPick(pick, make, lead) {
+    if (pick.cands.length) {
+      pendingPick = { list: pick.cands, make: make };
+      var lines = pick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; });
+      return { kind: 'ask', text: lead + '\n' + lines.join('\n') + '\nاكتب الرقم، أو اكتب الاسم كامل زي ما هو في المنيو.' };
+    }
+    pendingPick = null;
+    if (pick.sugg && pick.sugg.length) {
+      return { kind: 'ask', text: lead + '\nأقرب حاجة في القائمة: ' + pick.sugg.map(function (p) { return p.name; }).join('، ') + '.' };
+    }
+    return { kind: 'ask', text: lead };
+  }
   function resolveCategory(st, name) {
     return closest((st.categories || []).filter(function (c) { return c && c.displayType !== 'offers'; }), name, function (c) { return c.name; });
   }
@@ -1206,7 +1303,11 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
 
     if (a === 'product.delete') {
-      var pd = resolveProduct(st, plan.product);
+      var pdPick = productPick(st, plan.product);
+      if (!pdPick.hit || normName(pdPick.hit.name) !== normName(plan.product)) {
+        return { say: 'مش هحذف من غير اسم كامل مطابق. ' + (pdPick.cands.length ? 'أقرب حاجة: ' + pdPick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; }).join(' — ') : 'مفيش صنف بالاسم ده.') };
+      }
+      var pd = pdPick.hit;
       if (!pd) return { say: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو.' };
       return {
         title: 'حذف صنف نهائيًا: ' + pd.name,
@@ -1273,7 +1374,10 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
     /* أوامر معروفة في البارسر بس الموديل رجّعها كمان */
     if (a === 'product.price' || a === 'product.name' || a === 'product.description' || a === 'product.hide' || a === 'product.show') {
-      var pp = resolveProduct(st, plan.product);
+      var ppPick = productPick(st, plan.product);
+      if (!ppPick.hit && ppPick.cands.length) return { say: 'فيه أكتر من صنف قريب من «' + plan.product + '»: ' + ppPick.cands.map(function (p, i) { return (i + 1) + ') ' + p.name; }).join(' — ') + '. اكتب الاسم كامل.' };
+      if (!ppPick.hit) return { say: 'مفيش صنف بالاسم ده في القائمة. اكتب الاسم زي ما هو في المنيو.' };
+      var pp = ppPick.hit;
       if (!pp) return { say: 'مش لاقي الصنف ده. اكتب اسمه زي ما هو في المنيو.' };
       if (a === 'product.price') {
         var np = String(plan.price || '').replace(/[^0-9.]/g, '');
@@ -1414,6 +1518,20 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       lastSt = st;
       if (!DRY && !st.isAdmin) {
         msg('البوت ده للأدمن بس. سجّل دخول من لوحة التحكم الأول.', 'err');
+        return;
+      }
+      /* رد برقم على سؤال «أنهي واحد؟» بيختار من القائمة المرقّمة. */
+      var dg = String(text || '').trim();
+      if (/^\d{1,2}$/.test(dg) && pendingPick && pendingPick.list && pendingPick.list.length) {
+        var idxP = parseInt(dg, 10) - 1;
+        if (idxP >= 0 && idxP < pendingPick.list.length) {
+          var chosen = pendingPick.list[idxP];
+          var made = null;
+          try { made = pendingPick.make(chosen); } catch (e) { made = null; }
+          pendingPick = null;
+          if (made) { confirmCard(made); return; }
+        }
+        msg('الرقم مش من القائمة. اكتب رقم من 1 لـ ' + pendingPick.list.length + '، أو الاسم كامل.', 'note');
         return;
       }
       var ctx = { st: st, file: pendingFile, pending: pendingAsk };

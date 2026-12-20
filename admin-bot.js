@@ -295,7 +295,12 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     }
     /* إجابة على سؤال «صورة أنهي فرع؟»: الدور اللي فات سأل عن فرع، فالرد
        «الرئيسي» لازم يتحسب اسم فرع مش موضوع في اللوحة. */
-    if (ctx.pending === 'branch' && branchIndexFromText(raw, st) >= 0) {
+    var pendingAnswerOK = ctx.pending === 'branch'
+      && nq.split(' ').filter(Boolean).length <= 4
+      && !/^(فروع|الفروع|فرع|الفرع)$/.test(nq)
+      && !/(سعر|ضيف|امسح|خفي|ظهر|تليفون|عنوان|مواعيد)/.test(nq)
+      && branchIndexFromText(raw, st) >= 0;
+    if (pendingAnswerOK) {
       var brItemsP = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
       var bIdxP = branchIndexFromText(raw, st);
       var bNameP = brItemsP[bIdxP].name || ('فرع ' + (bIdxP + 1));

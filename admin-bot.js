@@ -906,7 +906,16 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       ok.disabled = true; no.disabled = true;
       ok.textContent = 'بيحفظ…';
       appModule().then(function (api) {
-        return apply(plan.op, api, api.liveState || {});
+        return apply(plan.op, api, api.liveState || {}).then(function (res) {
+          /* بعد أي كتابة ناجحة الحالة المحفوظة تتحدّث فورًا، عشان سؤال
+             «كام صنف» بعد الحفظ على طول يدّي الرقم الصح من غير reload. */
+          var fin = function () { return res; };
+          try {
+            if (typeof api.fetchMenuData === 'function') return api.fetchMenuData().then(fin, fin);
+            if (typeof api.reloadSettings === 'function') return Promise.resolve(api.reloadSettings()).then(fin, fin);
+          } catch (e) {}
+          return res;
+        });
       }).then(function (done) {
         card.classList.add('is-done');
         row.remove();

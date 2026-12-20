@@ -1106,6 +1106,11 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    كبر على شاشة صغيرة السكشن بيكبر معاه ومفيش حاجة بتتقص. */
 #pgSocial{overflow:hidden}
 
+/* وضع الكشك (ملء الشاشة على التابلت): شريط «ثبّت التطبيق» مالوش لزمة على جهاز
+   الكشك، وكان بيقعد فوق آخر الكروت. بيختفي في الوضع ده بس — الزيارة العادية زي
+   ما هي. الشرط هو نفس زرار «ملء الشاشة» في الدرج (fullscreen.js بيعملها على html). */
+html:fullscreen #appInstallWrap,html:-webkit-full-screen #appInstallWrap{display:none!important}
+
 /* ═══ شاشة السكون «المس الشاشة للطلب» (اقتراح ٢، ٢٠ ديسمبر) ═══ */
 #attractOverlay{
   position:fixed;inset:0;z-index:2147482200;display:grid;place-items:center;

@@ -748,6 +748,8 @@
     setChips([]);
     typing(true);
     appModule().then(function (m) {
+      var answered = false;
+      var guard = null;
       var st = m.liveState || {};
       var cat = catalog(st);
       if (!cat.cats.length && !cat.items.length) {
@@ -766,6 +768,8 @@
       }
       /* القواعد = شبكة الأمان: بترد دايمًا لو الموديل اتأخر أو خلص الحد */
       function useRules(note) {
+        answered = true;
+        try { clearTimeout(guard); } catch (e) {}
         var out = reply(text, cat) || {
           text: 'لست متأكدًا من فهم قصدك. أنا أجيب من قائمة المنيو: سعر صنف، وما في قسم، والعروض، والفروع.\nاسألني مثلًا: «بكم البقلاوة؟» أو «ماذا يوجد في الحلويات الشرقية؟» أو «اقترح لي شيئًا».',
           chips: aiChips(st)
@@ -781,26 +785,39 @@
         bubble(out.text, 'bot');
         setChips(out.chips);
       }
+      /* شبكة أمان أخيرة: مهما كان السبب — استيراد متعلّق، نداء ما رجعش،
+         استثناء صامت — لازم يظهر رد في 13 ثانية. */
+      guard = setTimeout(function () {
+        if (answered) return;
+        answered = true;
+        try { useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.')); }
+        catch (e) { typing(false); bubble('لست متأكدًا من فهم قصدك. أسألني عن صنف أو سعر أو قسم.', 'bot'); }
+      }, 13000);
       /* سقف زمني للموديل: لو ما ردّش في 9 ثواني، البوت يجاوب من القواعد
          فورًا بدل ما يسيب العميل قدام مؤشر كتابة ما بيخلصش. */
       var aiTimeout = new Promise(function (res) { setTimeout(function () { res({ ok: false, timedOut: true }); }, 9000); });
-      aiModule().then(function (ai) {
-        Promise.race([ai.askMenu(text, st), aiTimeout]).then(function (r) {
-          if (r && r.timedOut) return useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.'));
-          updateUsage(r.usage);
-          if (r.ok && r.text) {
-            typing(false);
-            bubble(r.text, 'bot');
-            setChips(aiChips(st));
-            return;
-          }
-          var lim = (r.usage && r.usage.limits) || {};
-          if (r.limited === 'day') return useRules(T('خلص حد النهاردة (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). بيتجدد بعد ' + ai.resetIn() + '. هجاوبك من المنيو على طول.', 'That is today\'s free limit of ' + lim.rpd + ' questions. It resets in ' + ai.resetIn() + '.'));
-          if (r.limited === 'minute') return useRules(T('على وجه السرعة: الحد ' + lim.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى — وسأجيبك الآن من المنيو.', 'One at a time: the limit is ' + lim.rpm + ' questions a minute. Give it half a minute and try again.'));
-          if (r.limited === 'quota') return useRules(T('الخدمة الذكية مشغولة حاليًا، وسأجيبك من المنيو.', 'The smart service is busy right now.'));
-          return useRules(null);
-        }).catch(function (e) { log('ai failed', e); useRules(null); });
-      }).catch(function (e) { log('ai module failed', e); useRules(null); });
+      /* الرِّيس على السلسلة كلها، مش على النداء بس: لو استيراد موديل الذكاء
+         نفسه اتعلّق، المؤقّت بيفوز وبنرد من القواعد. */
+      Promise.race([
+        aiModule().then(function (ai) { return ai.askMenu(text, st); }),
+        aiTimeout
+      ]).then(function (r) {
+        if (r && r.timedOut) return useRules(T('المساعد الذكي بطيء دلوقتي — جاوبتك من المنيو على طول.', 'The smart assistant is slow right now — answering you from the menu.'));
+        updateUsage(r.usage);
+        if (r.ok && r.text) {
+          answered = true;
+          try { clearTimeout(guard); } catch (e) {}
+          typing(false);
+          bubble(r.text, 'bot');
+          setChips(aiChips(st));
+          return;
+        }
+        var lim = (r.usage && r.usage.limits) || {};
+        if (r.limited === 'day') return useRules(T('خلص حد النهاردة (' + lim.rpd + ' سؤال في اليوم على الطبقة المجانية). بيتجدد بعد ' + ai.resetIn() + '. هجاوبك من المنيو على طول.', 'That is today\'s free limit of ' + lim.rpd + ' questions. It resets in ' + ai.resetIn() + '.'));
+        if (r.limited === 'minute') return useRules(T('على وجه السرعة: الحد ' + lim.rpm + ' سؤال في الدقيقة. انتظر نصف دقيقة وحاول مرة أخرى — وسأجيبك الآن من المنيو.', 'One at a time: the limit is ' + lim.rpm + ' questions a minute. Give it half a minute and try again.'));
+        if (r.limited === 'quota') return useRules(T('الخدمة الذكية مشغولة حاليًا، وسأجيبك من المنيو.', 'The smart service is busy right now.'));
+        return useRules(null);
+      }).catch(function (e) { log('ai failed', e); useRules(null); });
     }).catch(function (err) {
       typing(false);
       log(err);

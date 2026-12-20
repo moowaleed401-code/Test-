@@ -31,7 +31,13 @@
 
 /* حجاب أقوى: الكلام الأبيض لازم يفضل مقروء فوق الصور */
 #kioskStartOverlay .ks-veil{
-  background:linear-gradient(180deg, rgba(5,16,11,.93) 0%, rgba(5,16,11,.86) 45%, rgba(5,16,11,.96) 100%) !important;
+  background:linear-gradient(180deg, rgba(5,16,11,.72) 0%, rgba(5,16,11,.60) 45%, rgba(5,16,11,.78) 100%) !important;
+  /* الغامق بيظهر مع الحيطة بالظبط: صورة الفريم الأول (الـposter) فيها الغامق جوّاها،
+     فلو الغامق اتفرض عليها كمان كانت أول لحظة هتبان أغمق من الشاشة المستقرة.
+     فالغامق بيبدأ شفاف وبيطلع مع الحيطة في نفس الـ0.9 ثانية. */
+  opacity:0; transition:opacity .9s ease;
+}
+#kioskStartOverlay:has(#ksWall.is-ready) .ks-veil{ opacity:1 }
 }
 #kioskStartOverlay .ks-content{ position:relative; z-index:3 }
 

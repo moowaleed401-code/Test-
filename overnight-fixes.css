@@ -1149,3 +1149,35 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    نفس فكرة الهيرو: <picture><source type="image/avif"> والـWebP جواه كبديل.
    display:contents عشان اللفة ماتغيّرش التخطيط ولا تخلي الصورة inline-block. */
 picture.pic-avif{display:contents}
+
+/* ═══ تابعنا: الكارت بيتسحب بالإيد، وضهره صورة صفحة المنصة (٢٠ ديسمبر) ═══
+   الكارت بقى ليه وش وضهر: الوش زي ما هو معتمد، والضهر صورة الصفحة الحقيقية
+   بمقاس الكارت (cover). السحب بيحرّك الكارت مع الإيد، ولو عدّى ٢٨٪ من عرضه
+   بيتقلب على ضهره، ولو رجع بيفضل زي ما هو. الـoverflow اتشال من الكارت عشان
+   preserve-3d يشتغل (overflow بيحوّل الـ3D لتسطيح). */
+#pgSocial .pgsf-card{
+  padding:0; overflow:visible; transform-style:preserve-3d; touch-action:pan-y;
+  transition:border-color .24s,box-shadow .24s,filter .24s,transform .34s cubic-bezier(.22,.61,.36,1);
+  transform:
+    translate(-50%,-50%)
+    translate3d(calc(var(--dx,0px) + var(--flip) * var(--sx) * var(--i)),calc(var(--dy,0px) + var(--sy) * var(--i) * -1),0)
+    rotateZ(calc(var(--rz) * var(--i) * var(--flip) + var(--dz,0deg)))
+    rotateY(calc(var(--ry) * var(--i) * var(--flip) + var(--flipY,0deg)));
+}
+#pgSocial .pgsf-card.is-drag{z-index:40;transition:border-color .24s,box-shadow .24s,filter .24s}
+#pgSocial .pgsf-card .pgsf-face{
+  position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+#pgSocial .pgsf-card .pgsf-front{
+  display:flex;flex-direction:column;align-items:flex-start;
+  padding:calc(var(--fs) * .8) calc(var(--fs) * 1.05);
+}
+#pgSocial .pgsf-card .pgsf-back{
+  transform:rotateY(180deg);background-size:cover;background-position:top center;background-color:#0f3a3c;
+}
+#pgSocial .pgsf-card.is-flipped{--flipY:180deg}
+#pgSocial .pgsf-card.is-flipped::before,#pgSocial .pgsf-card.is-flipped::after{opacity:0}
+#pgSocial .pgsf-card.has-back{cursor:grab}
+#pgSocial .pgsf-card.is-drag{cursor:grabbing}
+#pgSocial .pgsf-card{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}

@@ -2819,6 +2819,16 @@ const SOCIAL_FAN = [
   { kind: 'snapchat', ar: 'سناب شات', en: 'Snapchat', hd: 'anwarlebanon' },
   { kind: 'threads', ar: 'ثريدز', en: 'Threads', hd: 'anwarlebanon_bakery' }
 ];
+/* ═══ ضهر الكارت: صورة صفحة المنصة الحقيقية (٢٠ ديسمبر) ═══
+   الصور متصوّرة من صفحات المخبز نفسها، ومقصوصة على نسبة الكارت (٦٤٠×٣٧٢)
+   وبتتحط cover فبتملا الكارت من غير ما تتمطّط. فيسبوك وطلبات مفيش لهم صورة
+   لأني ما قدرتش أوصلهم — الكروت دي بتفضل وش بس. */
+const SOCIAL_BACK = {
+  instagram: 'img/social/instagram.webp',
+  tiktok: 'img/social/tiktok.webp',
+  snapchat: 'img/social/snapchat.webp',
+  threads: 'img/social/threads.webp'
+};
 function socialFanHref(kind) {
   if (SOCIAL_LINKS[kind]) return SOCIAL_LINKS[kind];
   const x = EXTRA_SOCIAL.find(s => s.kind === kind);
@@ -2840,7 +2850,10 @@ function socialFanCard(s, i) {
       `<span class="pgsf-foot"><span class="pgsf-cta">${en ? 'Follow us' : 'تابعنا'}</span>` +
       `<span class="pgsf-hd pgsf-hd--front" dir="${hdDir}">${escapeHtml(hd)}</span></span>`;
   }
-  return `<a class="pgsf-card${front ? ' is-front' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${inner}</a>`;
+  const back = SOCIAL_BACK[s.kind] || '';
+  const faces = `<span class="pgsf-face pgsf-front">${inner}</span>` +
+    (back ? `<span class="pgsf-face pgsf-back" style="background-image:url('${escapeHtml(back)}')" aria-hidden="true"></span>` : '');
+  return `<a class="pgsf-card${front ? ' is-front' : ''}${back ? ' has-back' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${faces}</a>`;
 }
 const SOCIAL_FAN_COPY = {
   eyebrow: 'ANWAR LEBANON · SOCIAL',
@@ -3630,3 +3643,54 @@ function resetAttractTimer() {
 document.addEventListener('visibilitychange', () => { if (document.hidden) hideAttract(); });
 window.__attract = { show: showAttract, hide: hideAttract, reset: resetAttractTimer };
 resetAttractTimer();
+
+/* ═══ تابعنا: سحب الكروت بالإيد (٢٠ ديسمبر) ═══
+   مؤشر واحد بيمسك الكارت، الكارت بيمشي مع الإيد بميل بسيط، ولو عدّى ٢٨٪ من عرضه
+   بيتقلب على ضهره (صورة الصفحة). لو مشي ٨ بكسل أو أكتر بنلغي فتح اللينك عشان
+   السحب ما يبقاش ضغطة. touch-action:pan-y على الكارت فالسحب الرأسي بيسكرول عادي. */
+(function wireSocialFan() {
+  if (window.__fanDragWired) return;
+  window.__fanDragWired = true;
+  let d = null;
+  const FLIP_AT = 0.28, MOVE_AT = 8;
+  function cardOf(t) { return t && t.closest ? t.closest('#pgSocial .pgsf-card') : null; }
+  document.addEventListener('dragstart', function (e) { if (cardOf(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('pointerdown', function (e) {
+    const card = cardOf(e.target);
+    if (!card || e.button > 0) return;
+    /* من غير كده المتصفح بيبدأ سحب اللينك الأصلي وبيلغي الـpointer (pointercancel) */
+    card.draggable = false;
+    e.preventDefault();
+    const r = card.getBoundingClientRect();
+    d = { card, id: e.pointerId, x0: e.clientX, y0: e.clientY, w: r.width, moved: 0, dx: 0 };
+    card.classList.add('is-drag');
+    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    d.dx = dx;
+    d.moved = Math.max(d.moved, Math.hypot(dx, dy));
+    d.card.style.setProperty('--dx', dx + 'px');
+    d.card.style.setProperty('--dy', dy + 'px');
+    d.card.style.setProperty('--dz', Math.max(-7, Math.min(7, dx / 16)) + 'deg');
+  }, { passive: true });
+  function end(e) {
+    if (!d || (e && e.pointerId !== undefined && e.pointerId !== d.id)) return;
+    const c = d.card, dx = d.dx, moved = d.moved, w = d.w;
+    d = null;
+    c.classList.remove('is-drag');
+    c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.style.removeProperty('--dz');
+    if (c.classList.contains('has-back') && Math.abs(dx) > w * FLIP_AT) {
+      const on = c.classList.toggle('is-flipped');
+      c.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    if (moved > MOVE_AT) { c.dataset.noNav = '1'; setTimeout(function () { delete c.dataset.noNav; }, 80); }
+  }
+  document.addEventListener('pointerup', end, { passive: true });
+  document.addEventListener('pointercancel', end, { passive: true });
+  document.addEventListener('click', function (e) {
+    const c = cardOf(e.target);
+    if (c && c.dataset.noNav) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+})();

@@ -268,6 +268,24 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     return -1;
   }
 
+  /* القيمة الجديدة في أمر فرع: كل اللي بعد آخر «لـ / إلى / الى» — مش أول «ل»
+     في الجملة. «تليفون» فيها ل، وكانت بتقصّ القيمة عندها. */
+  function valueAfter(raw) {
+    var s = String(raw || '');
+    var marks = ['لـ', 'إلى', 'الى', 'الي'];
+    var best = -1, mlen = 0;
+    marks.forEach(function (m) {
+      var i = s.lastIndexOf(m);
+      if (i > best) { best = i; mlen = m.length; }
+    });
+    if (best < 0) {
+      var c = s.lastIndexOf(':');
+      if (c >= 0) { best = c; mlen = 1; }
+    }
+    if (best < 0) return '';
+    return s.slice(best + mlen).replace(/^[\s\u0640]+/, '').trim();
+  }
+
   function parse(text, ctx) {
     var nq = norm(text), raw = String(text || '').trim();
     var st = ctx.st, prods = allProducts(st), cats = st.categories || [];
@@ -346,8 +364,18 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     if (raw && QUESTION.test(nq) && ASK_FACTS.test(nq) && !ACTION_WORD.test(nq)) {
       return { kind: 'facts' };
     }
+    /* «الفروع» لوحدها سؤال بيانات، مش أمر ومش سؤال موديل. */
+    if (raw && /^(الفروع|فروع|فروعكم|الفروع ايه|الفروع ايش|الفروع كام)$/.test(nq.trim())) {
+      return { kind: 'facts' };
+    }
 
     /* سؤال عن اللوحة → إجابة من خريطة الإعدادات (قبل أوامر التعديل) */
+    /* «إزاي أغيّر سعر صنف؟» سؤال شرح — بيجاوب محليًا من خريطة اللوحة. */
+    if (raw && /(ازاي|إزاي|كيف|طريقه|طريقة|منين|فين)/.test(nq) && /(سعر|السعر|اسعار|أسعار)/.test(nq) && /(صنف|منتج|اصناف|أصناف|الاصناف)/.test(nq)) {
+      var pt = findTopics(nq).filter(function (t) { return /price|سعر/i.test(String(t.id) + ' ' + String(t.title)); })[0];
+      if (pt) return { kind: 'answer', topic: pt, also: [] };
+      return { kind: 'info', text: 'لتغيير سعر صنف: الشريط الجانبي ← الأصناف ← افتح الصنف ← خانة السعر ← احفظ.\nأو اكتب مباشرة: «غيّر سعر <الصنف> لـ <رقم>».' };
+    }
     if (raw && QUESTION.test(nq) && OPEN_Q.test(nq)) return { kind: 'ai' };
     if (raw && QUESTION.test(nq)) {
       var qList = findTopics(nq);
@@ -390,8 +418,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         var field = /(تليفون|هاتف|رقم)/.test(nq) ? 'phone'
           : /(مواعيد|ساعات)/.test(nq) ? 'hours'
           : /(خريطه|خريطة|لوكيشن|map)/.test(nq) ? 'mapUrl' : 'address';
-        var valM = raw.match(/(?:ل|الي|إلى|لـ|:)\s*([^\n]+)$/);
-        var newVal = valM ? String(valM[1]).trim() : '';
+        var newVal = valueAfter(raw);
         if (!newVal) return { kind: 'ask', text: 'القيمة الجديدة إيه؟ مثال: «غيّر تليفون فرع مربح لـ 0500000000».' };
         var ch = {}; ch[field] = newVal;
         return {
@@ -1002,7 +1029,8 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       'لو السؤال عن بيانات الموقع (فرع، سعر، صنف، مناسبات) استخدم «بيانات الموقع الحالية» الموجودة في السياق، ومتقولش رقم أو معلومة مش موجودة فيها. ' +
       'إذا لم يكن السؤال عن اللوحة أو الموقع أو المخبز، فقل إنك لست متأكدًا ولا تقترح شيئًا.';
 
-    askGemini({ question: q, contextText: aiContext(q, lastSt), systemText: sys, history: history.slice(-6) }).then(function (r) {
+    var aiTO = new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'timeout', detail: 'no answer in 14s' }); }, 14000); });
+    Promise.race([askGemini({ question: q, contextText: aiContext(q, lastSt), systemText: sys, history: history.slice(-6) }), aiTO]).then(function (r) {
       refreshUsage();
       if (r.ok && r.text) {
         pushHistory('user', q); pushHistory('model', r.text);
@@ -1279,7 +1307,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       ctxA = ctxAll.slice(0, cut);
       ctxB = ctxAll.slice(cut).replace(/^\n+/, '');
     }
-    var planTimeout = new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'timeout', detail: 'no answer in 20s' }); }, 20000); });
+    var planTimeout = new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'timeout', detail: 'no answer in 14s' }); }, 14000); });
     Promise.race([askGemini({
       question: q,
       systemText: planSystem(),
@@ -1359,6 +1387,18 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
 
   function handle(text) {
     if (text) userMsg(text);
+    /* حارس: لو آخر حاجة في اللوج فضلت «بيفهم الأمر…» أو «جيميني يفكر…»
+       عشرين ثانية، البوت بيرد بنفسه — مفيش دور بيخلص من غير رد. */
+    setTimeout(function () {
+      try {
+        var kids = [].slice.call(els.log.children);
+        var last = kids[kids.length - 1];
+        var t = last ? (last.innerText || '') : '';
+        if (!/بيفهم الأمر|جيميني يفكر|بيفكر/.test(t)) return;
+        try { last.remove(); } catch (e) {}
+        msg('الموديل اتأخر في الرد، ومش هسيبك مستني: جرّب صيغة مباشرة زي «غيّر سعر البقلاوة لـ 45» أو «خفي البقلاوة»، أو ابعت السؤال تاني بعد نص دقيقة. مفيش حاجة اتغيّرت.', 'err');
+      } catch (e) {}
+    }, 20000);
     if (pendingFile) msg('📎 ' + pendingFile.name, 'note');
     appModule().then(function (m) {
       var st = m.liveState || {};

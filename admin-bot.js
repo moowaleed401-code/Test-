@@ -282,6 +282,30 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
        ولا وصف ولا أي حاجة تانية، مهما كان اللي بعد كده في الكلام. الملف
        المرفوع هو أقوى دليل على النية، والموديل مش بيتسأل عن «هل دي صورة؟». */
     var IMG_NOUN = /(صوره|صور|الصوره)/;
+    var ALL_BRANCHES = /(كل فرع|كل الفروع|جميع الفروع|الفرعين|التلاته|الثلاثه|مع كل فرع)/;
+    if (ctx.file && IMG_NOUN.test(nq) && ALL_BRANCHES.test(nq)) {
+      var brAllB = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      if (!brAllB.length) return { kind: 'ask', text: 'مفيش فروع مسجلة.' };
+      return {
+        kind: 'confirm',
+        op: { type: 'branch.imageAll', file: ctx.file, count: brAllB.length },
+        title: 'تغيير صورة كل الفروع (' + brAllB.length + ')',
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'هتتحط على: ' + brAllB.map(function (b) { return b.name; }).join('، '), 'الصور القديمة هتفضل محفوظة على كلاوديناري.']
+      };
+    }
+    /* إجابة على سؤال «صورة أنهي فرع؟»: الدور اللي فات سأل عن فرع، فالرد
+       «الرئيسي» لازم يتحسب اسم فرع مش موضوع في اللوحة. */
+    if (ctx.pending === 'branch' && ctx.file && branchIndexFromText(raw, st) >= 0) {
+      var brItemsP = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
+      var bIdxP = branchIndexFromText(raw, st);
+      var bNameP = brItemsP[bIdxP].name || ('فرع ' + (bIdxP + 1));
+      return {
+        kind: 'confirm',
+        op: { type: 'branch.image', index: bIdxP, file: ctx.file },
+        title: 'تغيير صورة ' + bNameP,
+        lines: ['الصورة الجديدة: ' + ctx.file.name, 'الصورة القديمة هتفضل محفوظة على كلاوديناري.']
+      };
+    }
     if (ctx.file && IMG_NOUN.test(nq)) {
       var brItemsF = ((((st.heroSettings || {}).pages) || {}).branches || {}).items || [];
       var bIdxF = branchIndexFromText(raw, st);
@@ -604,6 +628,19 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       return api.saveHeroSettings(nextHero).then(function () { return 'بيانات الفرع اتحفظت.'; });
     }
 
+    if (op.type === 'branch.imageAll') {
+      var heroAll = st.heroSettings || {};
+      var nextAll = JSON.parse(JSON.stringify(heroAll));
+      nextAll.pages = nextAll.pages || {};
+      nextAll.pages.branches = nextAll.pages.branches || {};
+      var itemsAll = (nextAll.pages.branches.items || []).slice();
+      return api.uploadMenuImage(op.file).then(function (upAll) {
+        itemsAll = itemsAll.map(function (b) { return Object.assign({}, b, { image: upAll.url }); });
+        nextAll.pages.branches.items = itemsAll;
+        return api.saveHeroSettings(nextAll);
+      }).then(function () { return 'صورة كل الفروع اتغيرت. الصور القديمة لسه موجودة على كلاوديناري.'; });
+    }
+
     if (op.type === 'branch.image') {
       var heroNow2 = st.heroSettings || {};
       var nextHero2 = JSON.parse(JSON.stringify(heroNow2));
@@ -633,7 +670,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
   }
 
   /* ── الواجهة ───────────────────────────────────────────────── */
-  var els = {}, opened = false, pendingFile = null;
+  var els = {}, opened = false, pendingFile = null, pendingAsk = null;
 
   function build() {
     if (document.getElementById('anwarAdminBotBtn')) return;
@@ -1221,14 +1258,15 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
         msg('البوت ده للأدمن بس. سجّل دخول من لوحة التحكم الأول.', 'err');
         return;
       }
-      var ctx = { st: st, file: pendingFile };
+      var ctx = { st: st, file: pendingFile, pending: pendingAsk };
       var plan = parse(text, ctx);
+      pendingAsk = (plan.kind === 'ask' && /فرع/.test(String(plan.text || ''))) ? 'branch' : null;
       if (plan.kind === 'confirm') {
         /* الأوامر اللي البارسر فهمها بتتسجل في الذاكرة كمان، عشان «خليها 55»
            أو «لأ، قصدي الصنف التاني» بعدها يلاقي سياقها. */
         pushHistory('user', String(text || ''));
         pushHistory('model', 'أمر جاهز للتأكيد: ' + (plan.title || '') + ' — ' + (plan.lines || []).join(' · '));
-        if (plan.op.type === 'product.image' || plan.op.type === 'hero.image' || plan.op.type === 'branch.image') {
+        if (/^(.+\.)?image(All)?$/.test(String(plan.op.type || '')) || plan.op.type === 'branch.imageAll') {
           pendingFile = null; els.fileInput.value = ''; els.attach.hidden = true;
         }
         confirmCard(plan);

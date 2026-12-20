@@ -1145,3 +1145,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
    اللي مابيفهمش AVIF بينزل الـWebP زي الأول بالظبط. الـpicture نفسها display:contents
    عشان ماتغيّرش أي حاجة في التخطيط — الصور position:absolute جوه #menuHero زي ما هي. */
 #menuHero picture.hero-pic{display:contents}
+/* 19) صور الأقسام والبانرات بقت AVIF مع WebP كبديل (٢٠ ديسمبر)
+   نفس فكرة الهيرو: <picture><source type="image/avif"> والـWebP جواه كبديل.
+   display:contents عشان اللفة ماتغيّرش التخطيط ولا تخلي الصورة inline-block. */
+picture.pic-avif{display:contents}

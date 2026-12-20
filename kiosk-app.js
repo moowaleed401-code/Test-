@@ -144,6 +144,27 @@ const REPO_CAT_IMAGES = {
 function repoCatSlug(cat) {
   return REPO_CAT_IMAGES[String((cat && cat.name) || '').trim()] || '';
 }
+/* ═══ AVIF: نفس الصورة بصيغة أخف (٢٠ ديسمبر) ═══
+   الصور اللي بتتبني في HTML بتلف في <picture> و<source type="image/avif">، والمتصفح
+   اللي مابيفهمهاش بينزل الـWebP زي الأول. والصور اللي بتتحط بـ.src بتتحوّل للـAVIF
+   وقت التشغيل بعد اختبار دعم المتصفح. الرقم اللي بيتحمل بيقل ٣٥٪ في المتوسط. */
+const AVIF_OK = (function () {
+  try { const c = document.createElement('canvas'); c.width = c.height = 1;
+    return c.toDataURL('image/avif').indexOf('data:image/avif') === 0; } catch (e) { return false; }
+})();
+function avifUrl(u) {
+  return (AVIF_OK && typeof u === 'string' && /\.webp(\?|$)/.test(u)) ? u.replace(/\.webp/, '.avif') : u;
+}
+function avifDeep(o) {
+  if (typeof o === 'string') return avifUrl(o);
+  if (Array.isArray(o)) return o.map(avifDeep);
+  if (o && typeof o === 'object') { const r = {}; Object.keys(o).forEach(k => { r[k] = avifDeep(o[k]); }); return r; }
+  return o;
+}
+function avifPic(webpUrl, imgHTML) {
+  if (!/\.webp(\?|$)/.test(webpUrl)) return imgHTML;
+  return '<picture class="pic-avif"><source type="image/avif" srcset="' + escapeHtml(webpUrl.replace(/\.webp/, '.avif')) + '">' + imgHTML + '</picture>';
+}
 /* كارت القسم: 4:3 — 250×188 (1×) و500×375 (2×) من نفس الصورة */
 function catImgAttrs(cat) {
   const slug = repoCatSlug(cat);
@@ -155,12 +176,12 @@ function catImgAttrs(cat) {
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
   const slug = repoCatSlug(cat);
-  return slug ? `img/cat/${slug}-500x375.webp` : cldOptimize((cat && cat.imageUrl) || '', 500);
+  return slug ? avifUrl(`img/cat/${slug}-500x375.webp`) : cldOptimize((cat && cat.imageUrl) || '', 500);
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
   const slug = repoCatSlug(cat);
-  if (slug) return `img/cat/${slug}-2200x934.webp`;
+  if (slug) return avifUrl(`img/cat/${slug}-2200x934.webp`);
   return cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', width || 900);
 }
 
@@ -456,7 +477,7 @@ function hgCategoryCard(cat, catIdx, i) {
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   const heroId = 'cat-' + String(cat.id != null ? cat.id : catIdx);
   return `<div class="hg-card" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${catIdx}" data-hero-id="${escapeHtml(heroId)}">
-    <div class="hg-media"><img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/>${hgGoHTML()}</div>
+    <div class="hg-media">${avifPic(catCardImage(cat), `<img class="hg-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/>`)}${hgGoHTML()}</div>
     <div class="info"><div class="name">${name}</div><div class="price hg-count">${countLabelHtml(cat)}</div></div>
   </div>`;
 }
@@ -513,7 +534,7 @@ function hgCatCard(cat, idx, i) {
   const name = escapeHtml(cat.name || '');
   const lazy = i < EAGER_COUNT ? 'eager' : 'lazy';
   return `<div class="cat-card${cat.wide ? ' wide' : ''}" style="--i:${i}" role="link" tabindex="0" data-cat-idx="${idx}" data-hero-id="cat-${escapeHtml(String(cat.id != null ? cat.id : idx))}">
-    <div class="cat-img-wrap"><img class="cat-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/><div class="cat-img-overlay"></div></div>
+    <div class="cat-img-wrap">${avifPic(catCardImage(cat), `<img class="cat-img"${catImgAttrs(cat)} alt="${name}" loading="${lazy}" decoding="async"/>`)}<div class="cat-img-overlay"></div></div>
     <div class="cat-body"><div class="cat-name">${name}</div><div class="cat-meta"><div class="cat-count">${escapeHtml(countLabel(cat))}</div><div class="cat-arrow" aria-hidden="true">←</div></div></div>
   </div>`;
 }
@@ -1836,7 +1857,7 @@ function renderHeroRotator(hero) {
 
 /* ── البانر الترويجي (بيظهر بس لو متفعّل وفيه صورة) ── */
 /* ═══ البانر السفلي: نفس خلفية Moo بالظبط + طبق بيتغيّر + كلام حقيقي ═══ */
-const PROMO_PLATES = {
+const PROMO_PLATES = avifDeep({
   'الحلويات الشرقية': 'img/hero/plates/norm/sharqiya.webp?v=20261208n18',
   'فطير مشلتت': 'img/hero/plates/norm/feteer.webp?v=20261208n18',
   'قوالب الكيك': 'img/hero/plates/norm/cakes.webp?v=20261208n18',
@@ -1849,7 +1870,7 @@ const PROMO_PLATES = {
   'المشروبات والتحلية': 'img/hero/plates/norm/drinks.webp?v=20261208n18',
   'حلويات غربية': 'img/hero/plates/norm/western.webp?v=20261208n20',
   'فطائر ومعجنات': 'img/hero/plates/norm/fatayer.webp?v=20261208n18'
-};
+});
 const PROMO_ROT_INTERVAL = 7500;
 const promoRot = { slides: [], idx: 0, front: 0, timer: null, busy: false, root: null, paused: false, fs: '', textTimer: null };
 function promoRotSlides() {
@@ -2358,11 +2379,11 @@ function sitePagesKnown() {
   return !!loadPagesSnapshot();
 }
 /* بانرات الصفحات بقت صور جاهزة فيها اسم الصفحة، وبتتقدم من الريبو (مش من إعدادات الموقع) */
-const PAGE_HERO_ART = {
+const PAGE_HERO_ART = avifDeep({
   branches: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg',
   catering: 'img/pages/anwar-hero-occasions-1600x680-v2-d35cb966.webp',
   social: 'img/pages/anwar-hero-social-1600x680-428e00ae.webp'
-};
+});
 const PAGE_HERO_NOCOPY = { catering: true };
 /* نفس مقاسات هيرو المناسبات: شريط عريض 2400×240 على الديسكت، وصورة 1600×680 على
    الموبايل/التابلت بالطول، ونسخة عربي ونسخة إنجليزي لكل مقاس. التبديل بيحصل عن
@@ -3573,7 +3594,7 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
    وتقول له يعمل إيه في كلمتين، وأي لمسة بتشيلها فورًا. مش بتظهر لو شاشة
    البداية لسه مفتوحة ولا لوحة الأدمن مفتوحة. */
 const ATTRACT_IDLE_MS = 90000;
-let attractTimer = null;
+let attractIdleTimer = null;
 function attractEl() { return document.getElementById('attractOverlay'); }
 function hideAttract() {
   const el = attractEl();
@@ -3600,8 +3621,8 @@ function showAttract() {
 }
 function resetAttractTimer() {
   hideAttract();
-  if (attractTimer) clearTimeout(attractTimer);
-  attractTimer = setTimeout(showAttract, ATTRACT_IDLE_MS);
+  if (attractIdleTimer) clearTimeout(attractIdleTimer);
+  attractIdleTimer = setTimeout(showAttract, ATTRACT_IDLE_MS);
 }
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => {
   document.addEventListener(ev, resetAttractTimer, { passive: true });

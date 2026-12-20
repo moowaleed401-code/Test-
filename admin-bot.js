@@ -748,6 +748,10 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
     no.addEventListener('click', function () {
       card.classList.add('is-done');
       row.remove();
+      /* الإلغاء بينضّف الصورة المرفوعة كمان: قبل كده كانت بتفضل معلّقة
+         فالصورة كانت بتتحسب جزء من الأمر اللي بعده. */
+      pendingFile = null;
+      try { els.fileInput.value = ''; els.attach.hidden = true; } catch (e) {}
       msg('اتلغى. مفيش أي حاجة اتغيرت.', 'note');
     });
     ok.addEventListener('click', function () {
@@ -1224,7 +1228,7 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
            أو «لأ، قصدي الصنف التاني» بعدها يلاقي سياقها. */
         pushHistory('user', String(text || ''));
         pushHistory('model', 'أمر جاهز للتأكيد: ' + (plan.title || '') + ' — ' + (plan.lines || []).join(' · '));
-        if (plan.op.type === 'product.image' || plan.op.type === 'hero.image') {
+        if (plan.op.type === 'product.image' || plan.op.type === 'hero.image' || plan.op.type === 'branch.image') {
           pendingFile = null; els.fileInput.value = ''; els.attach.hidden = true;
         }
         confirmCard(plan);

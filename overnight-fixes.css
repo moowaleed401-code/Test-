@@ -1069,7 +1069,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* شاشات قصيرة (١٣٦٦×٧٦٨ وأمثالها): الكارت الأمامي كان بينزل تحت الطية بـ٥٠ بكسل،
    فبنقلل التباعد الرأسي للفان من غير ما نصغّر الكروت. */
 @media (min-width:1024px) and (max-height:800px){
-  #pgSocial .pgsf{--sy:calc(var(--cw) * .085)}
+  #pgSocial .pgsf{--sy:calc(var(--cw) * .072)}
 }
 @media (min-width:1600px){
   #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,2.4vw,64px)}
@@ -1079,6 +1079,32 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   #pgSocial .pgsf-sub{font-size:clamp(15px,1.05vw,18px)}
   #pgSocial .pgsf-chip{font-size:13px;padding:8px 15px}
 }
+
+/* شاشات عريضة وقصيرة نسبيًا (١٦٠٠×٩٠٠ وأمثالها): الكارت الأمامي كان بيعِدّي
+   الطية بـ٣ بكسل والسكرول بـ٢٨، فبنقلل تباعد الفان شوية من غير ما نصغّر الكروت. */
+@media (min-width:1600px) and (max-height:960px){
+  #pgSocial .pgsf{--sy:calc(var(--cw) * .055)}
+}
+
+/* ١٥٣٦×٨٦٤ (لابتوب ويندوز شائع): الكارت الأمامي كان بينزل ٤٨ بكسل تحت الطية،
+   فبنقلل تباعد الفان في المدى ده بدل ما نصغّر الكروت. */
+@media (min-width:1280px) and (max-width:1599px) and (max-height:880px){
+  #pgSocial .pgsf{--sy:calc(var(--cw) * .085)}
+}
+
+/* ═══ صفحة تابعنا: من غير أي سكرول على الديسك (٢٠ ديسمبر) ═══
+   البانر والكروت الستة والكلام بيدخلوا كلهم في الشاشة على ١٤٤٠×٩٠٠ و١٩٢٠×١٠٨٠،
+   بس كان فاضل تحت الكروت فراغ (٥٢ هامش + ٧٢ بادنج) بيعمل سكرول فاضي ٨٦ بكسل
+   على ١٤٤٠ و٧١ بكسل على ١٩٢٠، والبَار بيبان جنب الصفحة كإن فيه حاجة تحت.
+   الفراغ ده بيتشال على الديسك بس، والموبايل والتابلت زي ما هما. */
+@media (min-width:1024px) and (min-height:640px){
+  #view-social #pgSocial .pg-wrap{padding-bottom:0!important}
+  #view-social #pgSocial .pgsf-lay{margin-bottom:0!important}
+}
+/* الحلقة الذهبية الكبيرة (pgsf-ring.a) طرفها كان بيطلع ٣ بكسل تحت الطية على
+   ١٦٠٠×٩٠٠ فيعمل سكرول. القص على حدود السكشن نفسه مش على الشاشة، فلو المحتوى
+   كبر على شاشة صغيرة السكشن بيكبر معاه ومفيش حاجة بتتقص. */
+#pgSocial{overflow:hidden}
 
 /* ═══ شاشة السكون «المس الشاشة للطلب» (اقتراح ٢، ٢٠ ديسمبر) ═══ */
 #attractOverlay{

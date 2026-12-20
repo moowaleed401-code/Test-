@@ -1066,9 +1066,15 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   #pgSocial .pgsf-title{font-size:clamp(32px,3vw,50px)}
   #pgSocial .pgsf-sub{font-size:clamp(14px,1.1vw,17px)}
 }
+/* شاشات قصيرة (١٣٦٦×٧٦٨ وأمثالها): الكارت الأمامي كان بينزل تحت الطية بـ٥٠ بكسل،
+   فبنقلل التباعد الرأسي للفان من غير ما نصغّر الكروت. */
+@media (min-width:1024px) and (max-height:800px){
+  #pgSocial .pgsf{--sy:calc(var(--cw) * .085)}
+}
 @media (min-width:1600px){
   #pgSocial .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,2.4vw,64px)}
-  #pgSocial .pgsf{--cw:min(calc(100cqw * .72),calc((100vh - 150px) / 1.265),720px);--sx:calc(var(--cw) * .08)}
+  /* ١٩٢٠×١٠٨٠: الكارت الكبير كان بينزل تحت الطية بـ٨٨ بكسل، فقللنا تباعد الفان */
+  #pgSocial .pgsf{--cw:min(calc(100cqw * .72),calc((100vh - 150px) / 1.265),720px);--sx:calc(var(--cw) * .08);--sy:calc(var(--cw) * .075)}
   #pgSocial .pgsf-title{font-size:clamp(40px,2.9vw,56px)}
   #pgSocial .pgsf-sub{font-size:clamp(15px,1.05vw,18px)}
   #pgSocial .pgsf-chip{font-size:13px;padding:8px 15px}
@@ -1162,7 +1168,7 @@ picture.pic-avif{display:contents}
     translate(-50%,-50%)
     translate3d(calc(var(--dx,0px) + var(--flip) * var(--sx) * var(--i)),calc(var(--dy,0px) + var(--sy) * var(--i) * -1),0)
     rotateZ(calc(var(--rz) * var(--i) * var(--flip) + var(--dz,0deg)))
-    rotateY(calc(var(--ry) * var(--i) * var(--flip) + var(--flipY,0deg)));
+    rotateY(calc(var(--ry) * var(--i) * var(--flip)));
 }
 #pgSocial .pgsf-card.is-drag{z-index:40;transition:border-color .24s,box-shadow .24s,filter .24s}
 #pgSocial .pgsf-card .pgsf-face{
@@ -1173,11 +1179,23 @@ picture.pic-avif{display:contents}
   display:flex;flex-direction:column;align-items:flex-start;
   padding:calc(var(--fs) * .8) calc(var(--fs) * 1.05);
 }
-#pgSocial .pgsf-card .pgsf-back{
-  transform:rotateY(180deg);background-size:cover;background-position:top center;background-color:#0f3a3c;
+#pgSocial .pgsf-card .pgsf-back{background-color:#0f3a3c;display:block}
+#pgSocial .pgsf-card .pgsf-back img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  object-position:var(--bp,top center);-webkit-user-drag:none;pointer-events:none;
 }
 #pgSocial .pgsf-card.is-flipped{--flipY:180deg}
 #pgSocial .pgsf-card.is-flipped::before,#pgSocial .pgsf-card.is-flipped::after{opacity:0}
 #pgSocial .pgsf-card.has-back{cursor:grab}
 #pgSocial .pgsf-card.is-drag{cursor:grabbing}
 #pgSocial .pgsf-card{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+/* الوش والضهر بيتبدلوا بالشفافية مش بـbackface-visibility: الكارت نفسه بيلف
+   ١٨٠° (عشان الحركة تبان)، والوش بيختفي والضهر بيظهر في نص اللفة. الـbackface
+   في كروم ماكانش بيخفي الوش على كارت preserve-3d، فكان الضهر بيطلع وش معكوس. */
+#pgSocial .pgsf-card .pgsf-front{transition:opacity .12s linear .11s}
+#pgSocial .pgsf-card .pgsf-back{opacity:0;transition:opacity .12s linear .11s}
+#pgSocial .pgsf-card.is-flipped .pgsf-front{opacity:0}
+#pgSocial .pgsf-card.is-flipped .pgsf-back{opacity:1}
+#pgSocial .pgsf-card.is-flipped{box-shadow:0 30px 54px -26px rgba(18,58,60,.66),inset 0 1px 0 rgba(254,199,78,.2)}
+/* الكارت المقلوب يطلع فوق الباقي، عشان كروت الضهر اللي ورا تبان لو اتقلبت */
+#pgSocial .pgsf-card.is-flipped{z-index:30}

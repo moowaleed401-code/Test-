@@ -2827,7 +2827,9 @@ const SOCIAL_BACK = {
   instagram: 'img/social/instagram.webp',
   tiktok: 'img/social/tiktok.webp',
   snapchat: 'img/social/snapchat.webp',
-  threads: 'img/social/threads.webp'
+  threads: 'img/social/threads.webp',
+  facebook: 'img/social/facebook.webp',
+  talabat: 'img/social/talabat.webp'
 };
 function socialFanHref(kind) {
   if (SOCIAL_LINKS[kind]) return SOCIAL_LINKS[kind];
@@ -2852,7 +2854,7 @@ function socialFanCard(s, i) {
   }
   const back = SOCIAL_BACK[s.kind] || '';
   const faces = `<span class="pgsf-face pgsf-front">${inner}</span>` +
-    (back ? `<span class="pgsf-face pgsf-back" style="background-image:url('${escapeHtml(back)}')" aria-hidden="true"></span>` : '');
+    (back ? `<span class="pgsf-face pgsf-back" aria-hidden="true"><img src="${escapeHtml(back)}" alt="" draggable="false" loading="lazy" decoding="async"></span>` : '');
   return `<a class="pgsf-card${front ? ' is-front' : ''}${back ? ' has-back' : ''}" data-kind="${escapeHtml(s.kind)}" style="--i:${i};--tint:${TINT[s.kind] || '#174648'}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name + ' — ' + hd)}">${faces}</a>`;
 }
 const SOCIAL_FAN_COPY = {

@@ -1127,3 +1127,15 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   #view-home #home-menu{order:2}
   #view-home #homePromoBand{order:5;margin-top:18px}
 }
+
+/* 17) زرار «اسأل عن المنيو» بقى دايرة ٤٨ في الركن (اقتراح ٤-ب، ٢٠ ديسمبر)
+   لما الأقسام طلعت فوق الطية، الشريط الطويل (١٣١×٤٢) قعد فوق كارت القسم الرابع
+   وغطّى ٤٤٧٥ بكسل² من صورته. الدايرة نفس الحالة المصممة للموبايل في menu-bot.css
+   (سطر ٢١٤) — بس بنستخدمها على كل المقاسات، والتغطية نزلت لـ١١٥٢ بكسل² على
+   حرف الكارت، والزرار كمان بقى هدف لمس ٤٨ مش ٤٢. */
+#view-home .anwar-bot-btn:not(.is-open){
+  width:48px!important;height:48px!important;padding:0!important;
+  justify-content:center!important;border-radius:999px!important;
+}
+#view-home .anwar-bot-btn:not(.is-open) .anwar-bot-btn-txt{display:none!important}
+#view-home .anwar-bot-btn.is-open{width:48px!important;height:48px!important;padding:0!important;justify-content:center!important}

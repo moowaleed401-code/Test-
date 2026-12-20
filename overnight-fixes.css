@@ -1073,3 +1073,10 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   #pgSocial .pgsf-sub{font-size:clamp(15px,1.05vw,18px)}
   #pgSocial .pgsf-chip{font-size:13px;padding:8px 15px}
 }
+
+/* ═══ AVIF مع بديل WebP (٢٠ ديسمبر) ═══
+   الصور اتلفّت في <picture><source type="image/avif"> والـWebP جواها كبديل،
+   والمتصفح اللي مابيفهمش AVIF بينزل الـWebP زي الأول. الـdisplay:contents عشان
+   اللفة ماتغيّرش التخطيط: الصور absolute جوه الهيرو، وكروت الأقسام زي ما هي. */
+#menuHero picture.hero-pic{display:contents}
+picture.pic-avif{display:contents}

@@ -977,12 +977,22 @@ window.addEventListener("visibilitychange", () => {
 ══════════════════════════════════════ */
 let idleLogoutTimer = null;
 export function resetAdminIdleTimer() {
+  window.__idleResetAt = Date.now();   // تشخيص بس: بيتأكد إن الحركة بتوصل للفنكشن
   if (idleLogoutTimer) clearTimeout(idleLogoutTimer);
   if (!liveState.isAdmin) return;
   idleLogoutTimer = setTimeout(() => {
     adminLogout();
   }, ADMIN_IDLE_LOGOUT_MS);
 }
+/* المؤقت كان بيتظبط مرة واحدة وقت تسجيل الدخول، فأي جلسة أطول من ٥ دقايق كانت
+   بتقفل لوحدها ولو الأدمن شغال. دلوقتي أي حركة (لمس/كتابة/سكرول/رجوع للتاب) بتعيد
+   ضبطه. الفنكشن نفسه بيخرج فورًا لو مش أدمن، فالاستماع ده مالوش تكلفة. */
+(function watchAdminActivity() {
+  if (typeof document === 'undefined') return;
+  const bump = () => resetAdminIdleTimer();
+  ['pointerdown', 'keydown', 'wheel', 'touchstart', 'visibilitychange'].forEach(ev =>
+    document.addEventListener(ev, bump, { passive: true }));
+})();
 
 export async function adminLogin(email, password) {
   await signInWithEmailAndPassword(auth, email, password);
@@ -1036,7 +1046,9 @@ onAuthStateChanged(auth, async (user) => {
     }
     uncertain = verdict === 'unknown';
   }
-  liveState.isAdmin = !!user && !uncertain;
+  /* لو فحص الأدمن رجع 'unknown' (شبكة) بنسيب العلم زي ما كان بدل ما نحوّله false:
+     قبل كده كان أي تعطيشة شبكة بتطرد الأدمن من الواجهة وهو داخل. */
+  if (!uncertain) liveState.isAdmin = !!user;
   await fetchMenuData(); // إعادة تحميل بصلاحيات مختلفة (يشوف المخفي لو أدمن)
   const info = { denied: deniedFlag, uncertain };
   deniedFlag = false;

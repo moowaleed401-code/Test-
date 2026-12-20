@@ -567,13 +567,87 @@ import { buildKB, siteFactsText } from './bots-kb.js?v=1';
       };
     }
 
-    /* الأوامر اللي مش regex: الإضافة والحذف والوصف والفروع — الموديل
-       بيحوّلها لأمر منظم، والبوت بيوري كارت تأكيد قبل أي حفظ. */
-    if (R.addProd.test(nq)) return { kind: 'plan', hint: 'product.create' };
-    if (R.delProd.test(nq)) return { kind: 'plan', hint: 'product.delete' };
-    if (R.catAdd.test(nq)) return { kind: 'plan', hint: 'category.create' };
-    if (R.catDel.test(nq)) return { kind: 'plan', hint: 'category.delete' };
-    if (R.desc.test(nq) && !R.help.test(nq)) return { kind: 'plan', hint: 'product.description' };
+    /* ── الحذف محليًا ──────────────────────────────────────────
+       «امسح صنف X» بيتحل من غير موديل. الاسم لازم يطابق الاسم الكامل:
+       الاسم الناقص بيسأل، مش بيحذف حاجة قريبة منه. */
+    if (R.delProd.test(nq)) {
+      var delName = raw.replace(/^(امسح|احذف|أحذف|شيل|الغي|ألغي)\s+(صنف|منتج|المنتج|الصنف)\s*/, '').trim();
+      if (!delName) return { kind: 'ask', text: 'امسح أنهي صنف؟ اكتب: «امسح صنف <الاسم>».' };
+      var pDel = resolveProduct(st, delName);
+      if (!pDel) return { kind: 'ask', text: 'صنف «' + delName + '» مش موجود في القائمة. اكتب الاسم زي ما هو في المنيو.' };
+      if (norm(pDel.name) !== norm(delName)) {
+        return { kind: 'ask', text: 'صنف «' + delName + '» غير موجود بالاسم ده. هل تقصد «' + pDel.name + '»؟ لو أيوه اكتب: «امسح صنف ' + pDel.name + '».' };
+      }
+      return {
+        kind: 'confirm',
+        op: { type: 'product.delete', id: pDel.id, name: pDel.name },
+        title: 'حذف صنف نهائيًا: ' + pDel.name,
+        lines: ['القسم: ' + catNameOf(st, pDel.categoryId), 'ده حذف من فاير، مش إخفاء — مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.', 'لو عايز تخفيه بس، اكتب «خفي ' + pDel.name + '».']
+      };
+    }
+
+    /* ── الإضافة محليًا ─────────────────────────────────────── */
+    if (R.addProd.test(nq)) {
+      var addRest = raw.replace(/^(ضيف|اضيف|أضيف|زود|ازود|أزود|حط|سجل)\s+(صنف|منتج|ايكم|item|product)\s*/, '').trim();
+      if (!addRest) return { kind: 'ask', text: 'اسم الصنف الجديد إيه؟ مثال: «ضيف صنف كنافة بالقشطة بسعر 20 في قسم حلويات».' };
+      var addCat = null;
+      var catSplit = addRest.split(/\s+(?:في|ب)\s*(?:قسم|القسم)\s+/);
+      var headPart = catSplit[0];
+      if (catSplit.length > 1) addCat = resolveCategory(st, catSplit.slice(1).join(' '));
+      var addPriceM = headPart.match(/(\d+(?:[.,]\d+)?)/);
+      var addName = headPart.replace(/\s*(?:بسعر|بـ|ب|سعر)\s*\d+(?:[.,]\d+)?.*$/, '').replace(/\s+(?:بسعر|بـ|ب|سعر)\s*$/, '').trim();
+      if (!addName) return { kind: 'ask', text: 'اسم الصنف الجديد إيه؟' };
+      if (!addCat) {
+        return { kind: 'ask', text: 'الصنف «' + addName + '» يتحط في أنهي قسم؟ الأقسام: ' + (st.categories || []).filter(function (x) { return x.displayType !== 'offers'; }).slice(0, 8).map(function (x) { return x.name; }).join('، ') + '.' };
+      }
+      var addPrice = addPriceM ? addPriceM[1].replace(',', '.') : null;
+      return {
+        kind: 'confirm',
+        op: { type: 'product.create', data: { name: addName, nameEn: '', price: addPrice, categoryId: addCat.id, sectionId: '', description: '', visible: true, displayOrder: 9999, sizes: [], sizePrices: [], detailsAr: [], detailsEn: [], flavors: [], manaeshTypes: [] } },
+        title: 'إضافة صنف: ' + addName,
+        lines: ['القسم: ' + addCat.name, 'السعر: ' + (addPrice ? money(addPrice) : 'غير مسجل'), 'الصنف هيظهر على الموقع بعد الحفظ.']
+      };
+    }
+
+    /* ── الوصف محليًا ───────────────────────────────────────── */
+    if (R.desc.test(nq) && !R.help.test(nq)) {
+      var descParts = raw.split(/\s+(?:ل|الي|إلى|لـ)\s+/);
+      var descName = (descParts[0] || '').replace(/^(غير|غيّر|عدل|عدّل|خلي|خلى)\s+(وصف|الوصف)\s*/, '').trim();
+      var descVal = descParts.length > 1 ? descParts.slice(1).join(' ').trim() : '';
+      var pDesc = descName ? resolveProduct(st, descName) : null;
+      if (!pDesc) return { kind: 'ask', text: 'وصف أنهي صنف؟ مثال: «غيّر وصف البقلاوة لـ بقلاوة بالفستق الحلبي».' };
+      if (!descVal) return { kind: 'ask', text: 'الوصف الجديد إيه؟' };
+      return {
+        kind: 'confirm',
+        op: { type: 'product.update', id: pDesc.id, name: pDesc.name, changes: { description: descVal, descriptionAr: descVal } },
+        title: 'تغيير وصف: ' + pDesc.name,
+        lines: ['الوصف الحالي: ' + (pDesc.description || '—'), 'الوصف الجديد: ' + descVal]
+      };
+    }
+
+    /* ── الأقسام محليًا ─────────────────────────────────────── */
+    if (R.catAdd.test(nq)) {
+      var cNew = raw.replace(/^(ضيف|اضيف|أضيف|زود|ازود)\s+(قسم|تصنيف)\s*/, '').trim();
+      if (!cNew) return { kind: 'ask', text: 'اسم القسم الجديد إيه؟' };
+      return {
+        kind: 'confirm',
+        op: { type: 'category.create', data: { name: cNew, visible: true, displayType: 'category', displayOrder: 9999, sections: [], imageUrl: '', bannerImageUrl: '', menuImageUrl: '' } },
+        title: 'إضافة قسم: ' + cNew,
+        lines: ['القسم هيظهر في المنيو فاضي لحد ما تضيف له أصناف.']
+      };
+    }
+    if (R.catDel.test(nq)) {
+      var cDelName = raw.replace(/^(امسح|احذف|أحذف|الغي|ألغي)\s+(قسم|تصنيف)\s*/, '').trim();
+      var cDel = cDelName ? resolveCategory(st, cDelName) : null;
+      if (!cDel) return { kind: 'ask', text: 'مش لاقي القسم ده. الأقسام: ' + (st.categories || []).slice(0, 8).map(function (x) { return x.name; }).join('، ') + '.' };
+      var nInCat = prods.filter(function (p) { return p.categoryId === cDel.id; }).length;
+      return {
+        kind: 'confirm',
+        op: { type: 'category.delete', id: cDel.id, name: cDel.name },
+        title: 'حذف قسم: ' + cDel.name,
+        lines: ['فيه ' + nInCat + ' صنف في القسم ده.', 'حذف القسم مش بيحذف الأصناف، بس بيسيبها من غير قسم ومش هتظهر في المنيو.', 'مفيش رجوع بعد الحفظ إلا من نسخة احتياطية.']
+      };
+    }
     if (R.branch.test(nq) && !QUESTION.test(nq)) return { kind: 'plan', hint: 'branch' };
 
     if (raw && OPEN_Q.test(nq)) return { kind: 'ai' };

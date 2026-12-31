@@ -63,7 +63,7 @@ add('bmp-cards',`<g class="in" style="--d:${1.5-i*.2}s"><g class="fl" style="--f
 <path d="M${px} ${y+h}V${py-78}" stroke="#2c2523" stroke-opacity=".55" stroke-width="3"/>
 <rect x="${x}" y="${y+14}" width="${w}" height="${h}" rx="30" fill="#1c140e" opacity=".35" filter="url(#bmp-b)"/>
 <rect class="bd" x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="#0b0b0d" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
-<clipPath id="bmp-${id}"><rect x="${x+10}" y="${y+10}" width="${w-20}" height="188" rx="22"/></clipPath><g clip-path="url(#bmp-${id})"><rect x="${x}" y="${y}" width="${w}" height="200" fill="#777"/><image href="${d.img}" x="${x+10}" y="${y+10}" width="${w-20}" height="188" preserveAspectRatio="${d.pos||'xMidYMid'} slice" onerror="this.remove()"/></g>
+<clipPath id="bmp-${id}"><rect x="${x+10}" y="${y+10}" width="${w-20}" height="188" rx="22"/></clipPath><g clip-path="url(#bmp-${id})"><rect x="${x}" y="${y}" width="${w}" height="200" fill="#141014"/><image href="${d.img}" x="${x+10}" y="${y+10}" width="${w-20}" height="188" preserveAspectRatio="${d.pos||'xMidYMid'} slice" onerror="this.remove()"/></g>
 
 <text x="${x+w-24}" y="${y+242}" text-anchor="start" font-size="32" font-weight="700" fill="#fff">${name}</text>
 ${rate?`<text direction="ltr" x="${x+24}" y="${y+240}" font-size="26" font-weight="700" fill="#fff"><tspan fill="#F2BC6B">★</tspan> ${rate}</text>`:''}

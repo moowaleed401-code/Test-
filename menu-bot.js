@@ -308,7 +308,7 @@
        مفيش إجابة صنف غير لو كل كلمة في السؤال موجودة ككلمة كاملة في اسم
        صنف (أو قسم). غير كده: «لا يوجد عندنا X» + أقرب ٣ أصناف حقيقية.
        («سوشي» مكانتش تطلع «مشبك سوري» و«بامية» مكانتش تقترح «نسكافيه») */
-    if (ASK_EXISTS.test(nq) && !ASK_BRANCH.test(nq) && !ASK_HOURS.test(nq) &&
+    if (ASK_EXISTS.test(nq) && !UNDECIDED.test(nq) && !ASK_BRANCH.test(nq) && !ASK_HOURS.test(nq) &&
         !ASK_PHONE.test(nq) && !ASK_CATER.test(nq) && !ASK_OFFERS.test(nq) && !ASK_ALL.test(nq)) {
       var EX_VERB = /^(عندكم|عندكو|عندکم|عندك|هل|يوجد|تبيعون|تبيعوا|بتبيعوا|بتقدموا|بتقدمون|تقدمون|متوفر|موجود|فيه|منه|عندنا|بدكم|3andok|3andoko|do|you|have|got)$/;
       var exWords = nq.replace(/[؟?،,.!]/g, ' ').split(/\s+/)
@@ -342,15 +342,16 @@
             return nw.some(function (n) { return n.length >= 3 && (n.indexOf(w) === 0 || w.indexOf(n) === 0); });
           });
         }).slice(0, 3);
+        var genericSugg = false;
         if (!suggE.length) {
           var bigCat = st.cats.filter(function (c) { return c.displayType !== 'offers'; })
             .map(function (c) { return { c: c, n: st.items.filter(function (x) { return x.cat.id === c.id; }).length }; })
             .sort(function (a, b) { return b.n - a.n; })[0];
-          if (bigCat) suggE = st.items.filter(function (x) { return x.cat.id === bigCat.c.id; }).slice(0, 3);
+          if (bigCat) { suggE = st.items.filter(function (x) { return x.cat.id === bigCat.c.id; }).slice(0, 3); genericSugg = true; }
         }
         return {
           text: 'لا يوجد عندنا «' + askedE + '» في قائمة المنيو 🙈' +
-            (suggE.length ? '\nأقرب ما لدينا:\n' + suggE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nهل تحب أن أخبرك بتفاصيل أحدها؟' : '\nهل تحب أن أعرض لك شيئًا آخر؟'),
+            (suggE.length ? '\n' + (genericSugg ? 'من أشهر ما لدينا:' : 'أقرب ما لدينا:') + '\n' + suggE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nهل تحب أن أخبرك بتفاصيل أحدها؟' : '\nهل تحب أن أعرض لك شيئًا آخر؟'),
           chips: catChips(st, 4)
         };
       }

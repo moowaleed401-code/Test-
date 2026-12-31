@@ -43,10 +43,6 @@ body, button{font-family: var(--ds-font-body);}
 .site-header .brand{justify-self: end; display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; min-width: 0px;}
 .bt{display: flex; flex-direction: column; align-items: center; line-height: 1;}
 .bt b{font: 600 26px var(--ds-font-display); color: var(--ds-red); white-space: nowrap;}
-/* الاسم العربي في هيدر المناسبات كان بيتحط بخط Playfair اللاتيني (مش عريض ومش عربي).
-   نفس وزن الإنجليزي بالظبط بس بخط El Messiri 700 زي باقي الموقع. */
-html[lang="ar"] .site-header .bt b{font-family: "El Messiri", "Cairo", serif; font-weight: 700; letter-spacing: 0;}
-html[lang="ar"] .site-header .bt span{font-family: "El Messiri", "Cairo", serif; letter-spacing: .08em;}
 .bt span{font: 500 10px var(--ds-font-ui); letter-spacing: 0.2em; color: var(--ds-red); margin-top: 5px; white-space: nowrap;}
 .site-header .kt-logo{flex: 0 0 auto; display: grid; place-items: center; height: 46px; min-width: 46px;}
 .site-header .kt-logo img{height: 46px; width: auto; display: block; mix-blend-mode: multiply;}
@@ -999,6 +995,12 @@ body.focus.sideview .p-shots.posters .p-shot{border-radius:8px}
 body.focus.sideview .p-shots.posters .p-shot figcaption{height:26px;font-size:9px;padding:0 2px}
 body.focus.sideview .p-shots.posters .p-shot img{bottom:26px;height:calc(100% - 26px)!important;padding:5px 5px 1px}
 </style>
+<style>
+/* الاسم العربي في هيدر المناسبات كان بيتحط بخط Playfair اللاتيني (مش عريض ومش عربي).
+   نفس وزن الإنجليزي بالظبط بس بخط El Messiri 700 زي باقي الموقع. */
+html[lang="ar"] .site-header .bt b{font-family: "El Messiri", "Cairo", serif; font-weight: 700; letter-spacing: 0;}
+html[lang="ar"] .site-header .bt span{font-family: "El Messiri", "Cairo", serif; letter-spacing: .08em;}
+</style>
 </head>
 <body>
 <script>if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("embed");</script>
@@ -1102,73 +1104,25 @@ var CDN = "https://res.cloudinary.com/ytihtzxj/image/upload/";
 var RAW = "https://raw.githubusercontent.com/anwarlebanonbakery/bakery-images/main/";
 
 var BOOKS = [
-  { title:"الأعراس والخطوبة", kicker:"زفاف وخطوبة", kind:"حلويات",
-    note:"طاولات حلويات ومقبلات أنيقة ليومك الكبير.",
-    cover:"cv-ar-01.webp", coverEn:"cv-en-01.webp",
+{ title:"نبذة", kicker:"الفرع", kind:"الفرع",
+    note:"٣ فروع، وطعم طازج واحد. اختر الأقرب إليك.",
+    cover:"cv-ar-08.webp", coverEn:"cv-en-08.webp",
     c:["#123a30","#0c2a22","#f6ead2"],
-    shots:[{s:CDN+"v1788198599/mbz7acbrygdsufq23qh7.jpg",t:"مشكل حلويات شرقية"},
-           {s:CDN+"v1788198583/wxona7xw778s1anmndx9.jpg",t:"كنافة اللوتس"},
-           {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
-    desc:"ليوم الزفاف أو الخطوبة، نجهّز طاولة الحلويات: بقلاوة ومعمول وكنافة من الحلويات الشرقية، مع بوكسات مغلّفة توزّع على الضيوف، وصواني معجنات ومقبلات خفيفة تُقدَّم قبل الحلو. وتُحدَّد التشكيلة وحجم الصواني بحسب عدد الضيوف، ويُجهَّز الطلب مما تختارونه من المنيو.",
-    rows:[{a:"بقلاوة بالفستق",b:"حلويات شرقية"},{a:"مشكل حلويات شرقية",b:"صواني"},
-          {a:"كنافة اللوتس",b:"كنافة"},{a:"بوكس عش البلبل",b:"بوكس هدية"}] },
-
-  { title:"فعاليات الشركات", kicker:"شركات ومكاتب", kind:"ضيافة",
-    note:"بوكسات إفطار وأطباق اجتماعات وضيافة للمكاتب.",
-    cover:"cv-ar-02.webp", coverEn:"cv-en-02.webp",
-    c:["#8c0f14","#6d0a0e","#f8e9d9"],
-    shots:[{s:CDN+"v1788275532/lh3dnovupzvbvutjjge3.png",t:"كرواسون بالزبدة"},
-           {s:CDN+"v1794850349/qixmhathm4mzqmbbhwxr.jpg",t:"قهوة تركي"},
-           {s:CDN+"v1794848180/itetim50c5fhbgbysxdh.jpg",t:"شاي الكرك"}],
-    desc:"لاجتماعات المكاتب والفعاليات، نجهّز بوكسات وصواني ضيافة: مناقيش صغيرة مشكّلة وكرواسون وفطائر، مع قهوة تركي وشاي كرك، وتشكيلات من النواشف والبيتي فور تُقدَّم مع القهوة. وتُضبط الكمية والتشكيلة بحسب عدد الحاضرين ووقت الفعالية.",
-    rows:[{a:"مناقيش صغيرة مشكلة",b:"معجنات"},{a:"كرواسون بالزبدة",b:"صينية"},
-          {a:"قهوة تركي",b:"مشروبات"},{a:"شاي الكرك",b:"مشروبات"}] },
-
-  { title:"أعياد الميلاد والحفلات", kicker:"أعياد وحفلات", kind:"كيك",
-    note:"كيك ومعجنات ومقبلات خفيفة يحبها الجميع.",
-    cover:"cv-ar-03.webp", coverEn:"cv-en-03.webp",
-    c:["#a8703f","#85532a","#f8ecd8"],
-    shots:[{s:RAW+"IMG-20260827-WA0005.jpg",t:"كيكة باربي"},
-           {s:RAW+"IMG-20260827-WA0006.jpg",t:"كيكة ماشا والدب"},
-           {s:RAW+"IMG-20260827-WA0012.jpg",t:"تشيز كيك"}],
-    desc:"لأعياد الميلاد، نجهّز الكيك حسب الطلب: القالب والتصميم بحسب ما يطلبه العميل، وإذا كانت الفكرة مختلفة عمّا في المنيو يمكن إبلاغنا بها لنجهّزها. وتكتمل السفرة بمعجنات ومقبلات خفيفة وكاسات جيلي للأطفال.",
-    rows:[{a:"كيكة الفراولة",b:"كيك"},{a:"كيكة باربي",b:"كيك أطفال"},
-          {a:"كيكة ماشا والدب",b:"كيك أطفال"},{a:"تشيز كيك",b:"حلويات غربية"}] },
-
-  { title:"التجمعات العائلية", kicker:"اجتماع العائلة", kind:"صواني",
-    note:"صواني سخية للمشاركة حول المائدة.",
-    cover:"cv-ar-04.webp", coverEn:"cv-en-04.webp",
-    c:["#1d5545","#143f35","#f4ecd9"],
-    shots:[{s:RAW+"FB_IMG_1779783656876.jpg",t:"فطير مشلتت"},
-           {s:RAW+"IMG-20260829-WA0001.jpg",t:"بيتزا ميكس جبنة"},
-           {s:RAW+"FB_IMG_1779778895475.jpg",t:"صحن هريسة"}],
-    desc:"للتجمعات العائلية، نجهّز صواني للمشاركة: فطير مشلتت وبيتزا وصحون فطائر مشكّلة، مع صحون من الحلويات الشرقية والمكسرات والمخللات. وتُضبط الصينية بحسب عدد الأشخاص، وتُضاف إليها ما ترغبونه من المنيو.",
-    rows:[{a:"فطير مشلتت",b:"من الفرن"},{a:"بيتزا ميكس جبنة",b:"بيتزا"},
-          {a:"صحن فطائر مشكل",b:"معجنات"},{a:"صحن هريسة",b:"حلويات شرقية"}] },
-
-  { title:"رمضان والعيد", kicker:"رمضان والعيد", kind:"حلويات",
-    note:"حلويات العيد وسفرة الإفطار بالصينية.",
-    cover:"cv-ar-05.webp", coverEn:"cv-en-05.webp",
-    c:["#730c10","#53080b","#f7ead6"],
-    shots:[{s:CDN+"v1788198602/fo5u8iqffxwdkzxvwrbm.jpg",t:"كنافة بالنوتيلا والمكسرات"},
-           {s:CDN+"v1788198640/ybkbikmif8biimqou2uk.jpg",t:"مشبك سوري"},
-           {s:CDN+"v1794231997/nbwsyl4aqx34gici7ol2.jpg",t:"تشكيلة حلويات بالفستق"}],
-    desc:"في رمضان والعيد، نجهّز حلويات العيد بالصينية وبالكيلو: معمول بالفستق والجوز والتمر، وكنافة بالنوتيلا والمكسرات، ومشبك سوري، وتشكيلات مغلّفة توزّع على الضيوف. وللسفرة، صواني من المعجنات والفطائر والمخللات من المنيو.",
-    rows:[{a:"معمول بالفستق",b:"معمول"},{a:"كنافة بالنوتيلا والمكسرات",b:"كنافة"},
-          {a:"مشبك سوري",b:"حلويات شرقية"},{a:"تشكيلة حلويات بالفستق",b:"تشكيلة"}] },
-
-  { title:"طلبات خاصة", kicker:"بحسب طلبك", kind:"كيك",
-    note:"أخبرنا بما تحتاجه وسنحققه لك.",
-    cover:"cv-ar-06.webp", coverEn:"cv-en-06.webp",
-    c:["#0f3a30","#0a2b23","#f8ecd6"],
-    shots:[{s:CDN+"v1794231910/nr91nkl6njfgb9y5jkrb.png",t:"كيكة ميرور شوكولاتة"},
-           {s:CDN+"v1788181577/yvmfyfezxs8iae9lblk2.jpg",t:"طبق شوكولاتة أزرق وذهبي"},
-           {s:CDN+"v1788181634/rhrmvuvfw3lo4mc0utph.jpg",t:"شوكولاتة تيفاني"}],
-    desc:"إذا لم تكن المناسبة أو التصميم في القائمة، يمكنكم إبلاغنا بالفكرة: تصميم كيك معيّن أو ألوان محدّدة، أو اسم أو لوحة تهنئة، أو تشكيلة شوكولاتة للهدايا، أو صينية بمقاس معيّن، فنجهّزها على الطلب ونؤكّد التفاصيل قبل التنفيذ.",
-    rows:[{a:"كيكة تهنئة",b:"كيك بالطلب"},{a:"كيكة ميرور شوكولاتة",b:"كيك بالطلب"},
-          {a:"طبق شوكولاتة أزرق وذهبي",b:"هدايا"},{a:"شوكولاتة تيفاني",b:"هدايا"}] },
-
-  { title:"العروض", kicker:"عروض جاهزة", kind:"عروض",
+    shots:[{s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663470/fhgfcq6jwlintohufvrv.jpg",t:"الفرع الرئيسي - دبا"},
+           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1600,c_limit/v1796663549/xmtrmktryeouothxybux.png",t:"فرع مربح"},
+           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1600,c_limit/v1796663497/n1biamrzanbwowjgpjpx.png",t:"فرع الرفاعة"}],
+    rows:[{a:"الفرع الرئيسي - دبا",b:"0507082056",phone:true},
+          {a:"فرع مربح",b:"0527440118",phone:true},
+          {a:"فرع الرفاعة",b:"0526808029",phone:true}],
+    pages:[{ l:{k:"الفروع", t:"فروعنا",
+                rows:[["الفرع الرئيسي - دبا","0507082056"],["فرع مربح","0527440118"],["فرع الرفاعة","0526808029"]],
+                n:"نستقبلكم في الفروع الثلاثة"},
+             r:{k:"نبذة", t:"عن أنوار لبنان",
+                rows:[["مخبز وحلويات","معجنات وحلويات شرقية وكيك ومناقيش"],
+                      ["ساعات العمل","6 صباحاً – 12 منتصف الليل"],
+                      ["التوصيل","إلى جميع أنحاء الإمارات"]],
+                n:"طعم الأصالة... منذ أكثر من 40 عاماً"} }] },
+{ title:"العروض", kicker:"عروض جاهزة", kind:"عروض",
     note:"عروض جاهزة بأسعارها.",
     cover:"cv-ar-07b.webp", coverEn:"cv-en-07b.webp",
     c:["#8a5a2f","#6d451f","#f8ecd8"],
@@ -1211,27 +1165,67 @@ var BOOKS = [
   }
 }
       ] },
-
-  { title:"نبذة", kicker:"الفرع", kind:"الفرع",
-    note:"٣ فروع، وطعم طازج واحد. اختر الأقرب إليك.",
-    cover:"cv-ar-08.webp", coverEn:"cv-en-08.webp",
+{ title:"الأعراس والخطوبة", kicker:"زفاف وخطوبة", kind:"حلويات",
+    note:"طاولات حلويات ومقبلات أنيقة ليومك الكبير.",
+    cover:"cv-ar-01.webp", coverEn:"cv-en-01.webp",
     c:["#123a30","#0c2a22","#f6ead2"],
-    shots:[{s:"https://res.cloudinary.com/equ8tj7v/image/upload/v1796663470/fhgfcq6jwlintohufvrv.jpg",t:"الفرع الرئيسي - دبا"},
-           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1600,c_limit/v1796663549/xmtrmktryeouothxybux.png",t:"فرع مربح"},
-           {s:"https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_1600,c_limit/v1796663497/n1biamrzanbwowjgpjpx.png",t:"فرع الرفاعة"}],
-    rows:[{a:"الفرع الرئيسي - دبا",b:"0507082056",phone:true},
-          {a:"فرع مربح",b:"0527440118",phone:true},
-          {a:"فرع الرفاعة",b:"0526808029",phone:true}],
-    pages:[{ l:{k:"الفروع", t:"فروعنا",
-                rows:[["الفرع الرئيسي - دبا","0507082056"],["فرع مربح","0527440118"],["فرع الرفاعة","0526808029"]],
-                n:"نستقبلكم في الفروع الثلاثة"},
-             r:{k:"نبذة", t:"عن أنوار لبنان",
-                rows:[["مخبز وحلويات","معجنات وحلويات شرقية وكيك ومناقيش"],
-                      ["ساعات العمل","6 صباحاً – 12 منتصف الليل"],
-                      ["التوصيل","إلى جميع أنحاء الإمارات"]],
-                n:"طعم الأصالة... منذ أكثر من 40 عاماً"} }] },
-
-  { title:"خطوات الطلب", kicker:"الطلب", kind:"الطلب",
+    shots:[{s:CDN+"v1788198599/mbz7acbrygdsufq23qh7.jpg",t:"مشكل حلويات شرقية"},
+           {s:CDN+"v1788198583/wxona7xw778s1anmndx9.jpg",t:"كنافة اللوتس"},
+           {s:CDN+"v1788198619/nm1dattkqe271lh6ag0d.jpg",t:"بوكس عش البلبل"}],
+    desc:"ليوم الزفاف أو الخطوبة، نجهّز طاولة الحلويات: بقلاوة ومعمول وكنافة من الحلويات الشرقية، مع بوكسات مغلّفة توزّع على الضيوف، وصواني معجنات ومقبلات خفيفة تُقدَّم قبل الحلو. وتُحدَّد التشكيلة وحجم الصواني بحسب عدد الضيوف، ويُجهَّز الطلب مما تختارونه من المنيو.",
+    rows:[{a:"بقلاوة بالفستق",b:"حلويات شرقية"},{a:"مشكل حلويات شرقية",b:"صواني"},
+          {a:"كنافة اللوتس",b:"كنافة"},{a:"بوكس عش البلبل",b:"بوكس هدية"}] },
+{ title:"فعاليات الشركات", kicker:"شركات ومكاتب", kind:"ضيافة",
+    note:"بوكسات إفطار وأطباق اجتماعات وضيافة للمكاتب.",
+    cover:"cv-ar-02.webp", coverEn:"cv-en-02.webp",
+    c:["#8c0f14","#6d0a0e","#f8e9d9"],
+    shots:[{s:CDN+"v1788275532/lh3dnovupzvbvutjjge3.png",t:"كرواسون بالزبدة"},
+           {s:CDN+"v1794850349/qixmhathm4mzqmbbhwxr.jpg",t:"قهوة تركي"},
+           {s:CDN+"v1794848180/itetim50c5fhbgbysxdh.jpg",t:"شاي الكرك"}],
+    desc:"لاجتماعات المكاتب والفعاليات، نجهّز بوكسات وصواني ضيافة: مناقيش صغيرة مشكّلة وكرواسون وفطائر، مع قهوة تركي وشاي كرك، وتشكيلات من النواشف والبيتي فور تُقدَّم مع القهوة. وتُضبط الكمية والتشكيلة بحسب عدد الحاضرين ووقت الفعالية.",
+    rows:[{a:"مناقيش صغيرة مشكلة",b:"معجنات"},{a:"كرواسون بالزبدة",b:"صينية"},
+          {a:"قهوة تركي",b:"مشروبات"},{a:"شاي الكرك",b:"مشروبات"}] },
+{ title:"أعياد الميلاد والحفلات", kicker:"أعياد وحفلات", kind:"كيك",
+    note:"كيك ومعجنات ومقبلات خفيفة يحبها الجميع.",
+    cover:"cv-ar-03.webp", coverEn:"cv-en-03.webp",
+    c:["#a8703f","#85532a","#f8ecd8"],
+    shots:[{s:RAW+"IMG-20260827-WA0005.jpg",t:"كيكة باربي"},
+           {s:RAW+"IMG-20260827-WA0006.jpg",t:"كيكة ماشا والدب"},
+           {s:RAW+"IMG-20260827-WA0012.jpg",t:"تشيز كيك"}],
+    desc:"لأعياد الميلاد، نجهّز الكيك حسب الطلب: القالب والتصميم بحسب ما يطلبه العميل، وإذا كانت الفكرة مختلفة عمّا في المنيو يمكن إبلاغنا بها لنجهّزها. وتكتمل السفرة بمعجنات ومقبلات خفيفة وكاسات جيلي للأطفال.",
+    rows:[{a:"كيكة الفراولة",b:"كيك"},{a:"كيكة باربي",b:"كيك أطفال"},
+          {a:"كيكة ماشا والدب",b:"كيك أطفال"},{a:"تشيز كيك",b:"حلويات غربية"}] },
+{ title:"التجمعات العائلية", kicker:"اجتماع العائلة", kind:"صواني",
+    note:"صواني سخية للمشاركة حول المائدة.",
+    cover:"cv-ar-04.webp", coverEn:"cv-en-04.webp",
+    c:["#1d5545","#143f35","#f4ecd9"],
+    shots:[{s:RAW+"FB_IMG_1779783656876.jpg",t:"فطير مشلتت"},
+           {s:RAW+"IMG-20260829-WA0001.jpg",t:"بيتزا ميكس جبنة"},
+           {s:RAW+"FB_IMG_1779778895475.jpg",t:"صحن هريسة"}],
+    desc:"للتجمعات العائلية، نجهّز صواني للمشاركة: فطير مشلتت وبيتزا وصحون فطائر مشكّلة، مع صحون من الحلويات الشرقية والمكسرات والمخللات. وتُضبط الصينية بحسب عدد الأشخاص، وتُضاف إليها ما ترغبونه من المنيو.",
+    rows:[{a:"فطير مشلتت",b:"من الفرن"},{a:"بيتزا ميكس جبنة",b:"بيتزا"},
+          {a:"صحن فطائر مشكل",b:"معجنات"},{a:"صحن هريسة",b:"حلويات شرقية"}] },
+{ title:"رمضان والعيد", kicker:"رمضان والعيد", kind:"حلويات",
+    note:"حلويات العيد وسفرة الإفطار بالصينية.",
+    cover:"cv-ar-05.webp", coverEn:"cv-en-05.webp",
+    c:["#730c10","#53080b","#f7ead6"],
+    shots:[{s:CDN+"v1788198602/fo5u8iqffxwdkzxvwrbm.jpg",t:"كنافة بالنوتيلا والمكسرات"},
+           {s:CDN+"v1788198640/ybkbikmif8biimqou2uk.jpg",t:"مشبك سوري"},
+           {s:CDN+"v1794231997/nbwsyl4aqx34gici7ol2.jpg",t:"تشكيلة حلويات بالفستق"}],
+    desc:"في رمضان والعيد، نجهّز حلويات العيد بالصينية وبالكيلو: معمول بالفستق والجوز والتمر، وكنافة بالنوتيلا والمكسرات، ومشبك سوري، وتشكيلات مغلّفة توزّع على الضيوف. وللسفرة، صواني من المعجنات والفطائر والمخللات من المنيو.",
+    rows:[{a:"معمول بالفستق",b:"معمول"},{a:"كنافة بالنوتيلا والمكسرات",b:"كنافة"},
+          {a:"مشبك سوري",b:"حلويات شرقية"},{a:"تشكيلة حلويات بالفستق",b:"تشكيلة"}] },
+{ title:"طلبات خاصة", kicker:"بحسب طلبك", kind:"كيك",
+    note:"أخبرنا بما تحتاجه وسنحققه لك.",
+    cover:"cv-ar-06.webp", coverEn:"cv-en-06.webp",
+    c:["#0f3a30","#0a2b23","#f8ecd6"],
+    shots:[{s:CDN+"v1794231910/nr91nkl6njfgb9y5jkrb.png",t:"كيكة ميرور شوكولاتة"},
+           {s:CDN+"v1788181577/yvmfyfezxs8iae9lblk2.jpg",t:"طبق شوكولاتة أزرق وذهبي"},
+           {s:CDN+"v1788181634/rhrmvuvfw3lo4mc0utph.jpg",t:"شوكولاتة تيفاني"}],
+    desc:"إذا لم تكن المناسبة أو التصميم في القائمة، يمكنكم إبلاغنا بالفكرة: تصميم كيك معيّن أو ألوان محدّدة، أو اسم أو لوحة تهنئة، أو تشكيلة شوكولاتة للهدايا، أو صينية بمقاس معيّن، فنجهّزها على الطلب ونؤكّد التفاصيل قبل التنفيذ.",
+    rows:[{a:"كيكة تهنئة",b:"كيك بالطلب"},{a:"كيكة ميرور شوكولاتة",b:"كيك بالطلب"},
+          {a:"طبق شوكولاتة أزرق وذهبي",b:"هدايا"},{a:"شوكولاتة تيفاني",b:"هدايا"}] },
+{ title:"خطوات الطلب", kicker:"الطلب", kind:"الطلب",
     note:"الطلب قبل ٢٤ ساعة على الأقل.",
     cover:"cv-ar-09.webp", coverEn:"cv-en-09.webp",
     c:["#8c0f14","#6d0a0e","#f8e9d9"],
@@ -1246,7 +1240,7 @@ var BOOKS = [
     closing:"أنوار لبنان.. نحن نهتم بتفاصيل طلبك ليصلك بأفضل جودة. 🧡",
     rows:[] }
 ];
-var BOOKS_EN = [{"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "Offers", "kicker": "Ready offers", "kind": "Offers", "note": "Ready offers with their prices.", "desc": null, "rows": [{"a": "Anwar Lebanon's best offers", "b": "230 AED"}, {"a": "Eid offers", "b": "350 AED"}, {"a": "The complete school meal", "b": "10 AED"}, {"a": "The daily saver meal", "b": "7 AED"}, {"a": "The loyalty card", "b": "A gift worth 100 AED"}, {"a": "School prices", "b": "The price list"}],"acc":[{"t": "Anwar Lebanon's best offers", "p": "230 AED"}, {"t": "Eid offers", "p": "350 AED"}, {"t": "The loyalty card", "p": "A gift worth 100 AED"}, {"t": "School prices", "p": "The price list"}, {"t": "The complete school meal", "p": "10 AED"}, {"t": "The daily saver meal", "p": "7 AED"}], "posters": [{"s": "img/offers/offers-1-best.jpg", "t": "Anwar Lebanon's best offers"}, {"s": "img/offers/offers-2-eid.jpg", "t": "Eid offers"}, {"s": "img/offers/offers-3-loyalty.jpg", "t": "The loyalty card"}, {"s": "img/offers/offers-4-school-prices.jpg", "t": "School prices"}, {"s": "img/offers/offers-5-school-meal.jpg", "t": "The complete school meal"}, {"s": "img/offers/offers-6-daily-saver.jpg", "t": "The daily saver meal"}], "pages": [{"l": {"k": "About", "t": "Offers", "para": "This page gathers the ready offers Anwar Lebanon makes: sweet packages, the Eid offer, the loyalty card, and the school prices and meals.", "n": "Every offer is written by its own name, exactly as it appears in its advert."}, "r": {"k": "The offers", "sent": "Six ready offers, each with its own name.", "items": ["Anwar Lebanon's best offers", "Eid offers", "The loyalty card", "School prices", "The complete school meal", "The daily saver meal"], "plain": true}}], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "pages": [{"l": {"k": "Branches", "t": "Our branches", "rows": [["Main branch - Dibba", "0507082056"], ["Marbah branch", "0527440118"], ["Al Rifaa branch", "0526808029"]], "n": "You are welcome in all three branches"}, "r": {"k": "About", "t": "About Anwar Lebanon", "rows": [["Bakery and sweets", "Pastries, oriental sweets, cakes and manakish"], ["Opening hours", "6 am - 12 midnight"], ["Delivery", "To all of the UAE"]], "n": "The taste of the original... for more than 40 years"}}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": null, "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"], "steps": ["Choose the products you would like from our product list.", "Contact us by phone or through the Talabat app.", "Set the quantity and the delivery address.", "Confirm your order and let us prepare it with care.", "Your order arrives fresh at your door."], "closing": "Anwar Lebanon.. we look after every detail so your order reaches you at its best."}];
+var BOOKS_EN = [{"title": "About Us", "kicker": "The branch", "kind": "Branch", "note": "3 branches, one fresh taste. Pick the closest to you.", "desc": null, "rows": [{"a": "Main branch - Dibba", "b": "0507082056"}, {"a": "Marbah branch", "b": "0527440118"}, {"a": "Al Rifaa branch", "b": "0526808029"}], "pages": [{"l": {"k": "Branches", "t": "Our branches", "rows": [["Main branch - Dibba", "0507082056"], ["Marbah branch", "0527440118"], ["Al Rifaa branch", "0526808029"]], "n": "You are welcome in all three branches"}, "r": {"k": "About", "t": "About Anwar Lebanon", "rows": [["Bakery and sweets", "Pastries, oriental sweets, cakes and manakish"], ["Opening hours", "6 am - 12 midnight"], ["Delivery", "To all of the UAE"]], "n": "The taste of the original... for more than 40 years"}}], "shots": ["Main branch - Dibba", "Marbah branch", "Al Rifaa branch"]}, {"title": "Offers", "kicker": "Ready offers", "kind": "Offers", "note": "Ready offers with their prices.", "desc": null, "rows": [{"a": "Anwar Lebanon's best offers", "b": "230 AED"}, {"a": "Eid offers", "b": "350 AED"}, {"a": "The complete school meal", "b": "10 AED"}, {"a": "The daily saver meal", "b": "7 AED"}, {"a": "The loyalty card", "b": "A gift worth 100 AED"}, {"a": "School prices", "b": "The price list"}], "acc": [{"t": "Anwar Lebanon's best offers", "p": "230 AED"}, {"t": "Eid offers", "p": "350 AED"}, {"t": "The loyalty card", "p": "A gift worth 100 AED"}, {"t": "School prices", "p": "The price list"}, {"t": "The complete school meal", "p": "10 AED"}, {"t": "The daily saver meal", "p": "7 AED"}], "posters": [{"s": "img/offers/offers-1-best.jpg", "t": "Anwar Lebanon's best offers"}, {"s": "img/offers/offers-2-eid.jpg", "t": "Eid offers"}, {"s": "img/offers/offers-3-loyalty.jpg", "t": "The loyalty card"}, {"s": "img/offers/offers-4-school-prices.jpg", "t": "School prices"}, {"s": "img/offers/offers-5-school-meal.jpg", "t": "The complete school meal"}, {"s": "img/offers/offers-6-daily-saver.jpg", "t": "The daily saver meal"}], "pages": [{"l": {"k": "About", "t": "Offers", "para": "This page gathers the ready offers Anwar Lebanon makes: sweet packages, the Eid offer, the loyalty card, and the school prices and meals.", "n": "Every offer is written by its own name, exactly as it appears in its advert."}, "r": {"k": "The offers", "sent": "Six ready offers, each with its own name.", "items": ["Anwar Lebanon's best offers", "Eid offers", "The loyalty card", "School prices", "The complete school meal", "The daily saver meal"], "plain": true}}], "shots": ["Zaatar manakish", "Cheesecake", "Bulbul nest box"]}, {"title": "Weddings and Engagements", "kicker": "Weddings & engagements", "kind": "Sweets", "note": "Elegant sweet and savoury tables for your big day.", "desc": "For a wedding or engagement we set up the sweet table: baklava, maamoul and kunafa from the oriental sweets, with wrapped boxes to hand to your guests, and trays of pastries and light savouries served before the sweets. The selection and tray sizes follow your guest count, and everything is prepared from what you choose on the menu.", "rows": null, "shots": ["Assorted oriental sweets", "Lotus kunafa", "Bulbul nest box"]}, {"title": "Corporate Events", "kicker": "Corporate & offices", "kind": "Hospitality", "note": "Breakfast boxes, meeting platters and office catering.", "desc": "For office meetings and events we prepare hospitality boxes and trays: assorted mini manakish, croissants and pies, with Turkish coffee and karak tea, plus assortments of nuts and petit four served with coffee. Quantities and selection are set by the number of guests and the time of your event.", "rows": null, "shots": ["Butter croissant", "Turkish coffee", "Karak tea"]}, {"title": "Birthdays and Parties", "kicker": "Birthdays & parties", "kind": "Cake", "note": "Cakes, pastries and light bites everyone loves.", "desc": "For birthdays we make the cake to order: the shape and design as you ask, and if your idea is different from what is on the menu, tell us and we will make it. The table is completed with pastries, light bites and jelly cups for the children.", "rows": null, "shots": ["Barbie cake", "Masha and the Bear cake", "Cheesecake"]}, {"title": "Family Gatherings", "kicker": "Family time", "kind": "Trays", "note": "Generous trays to share around the table.", "desc": "For family gatherings we prepare trays to share: meshaltet fatir, pizza and plates of assorted pies, with plates of oriental sweets, nuts and pickles. The tray is sized to your number of guests, and you can add anything you like from the menu.", "rows": null, "shots": ["Meshaltet fatir", "Cheese mix pizza", "Harissa plate"]}, {"title": "Ramadan and Eid", "kicker": "Ramadan & Eid", "kind": "Sweets", "note": "Eid sweets and iftar spreads on the tray.", "desc": "In Ramadan and Eid we make Eid sweets by the tray and by the kilo: maamoul with pistachio, walnut and dates, kunafa with Nutella and nuts, Syrian mushabbak, and wrapped assortments to hand to guests. For the table, trays of pastries, pies and pickles from the menu.", "rows": null, "shots": ["Kunafa with Nutella and nuts", "Syrian mushabbak", "Pistachio sweets assortment"]}, {"title": "Special Orders", "kicker": "Your way", "kind": "Cake", "note": "Tell us what you need and we will make it.", "desc": "If your occasion or design is not on the list, tell us the idea: a particular cake design or colours, a name or a congratulation plaque, a chocolate assortment for gifts, or a tray in a specific size. We make it to order and confirm every detail with you before we start.", "rows": null, "shots": ["Chocolate mirror cake", "Blue and gold chocolate plate", "Tiffany chocolate"]}, {"title": "How to Order", "kicker": "Ordering", "kind": "Order", "note": "Order at least 24 hours ahead.", "desc": null, "rows": null, "shots": ["Bracelet and nest assortment", "Congratulation cake", "Bulbul nest box"], "steps": ["Choose the products you would like from our product list.", "Contact us by phone or through the Talabat app.", "Set the quantity and the delivery address.", "Confirm your order and let us prepare it with care.", "Your order arrives fresh at your door."], "closing": "Anwar Lebanon.. we look after every detail so your order reaches you at its best."}];
 
 
 
@@ -2217,7 +2211,10 @@ function computeGrid(actives){
     var inRow = Math.min(cols, actives.length - r * cols);
     var col = idx % cols;
     var rowW = (inRow - 1) * gapX;
-    var x = W / 2 - rowW / 2 + col * gapX;
+    /* العربي بيتقرأ من اليمين: أول كتاب في الترتيب يقف على أقصى اليمين،
+       والإنجليزي بيفضل من الشمال زي ما هو. */
+    var rtl = (document.documentElement.getAttribute("dir") || "rtl") !== "ltr";
+    var x = rtl ? (W / 2 + rowW / 2 - col * gapX) : (W / 2 - rowW / 2 + col * gapX);
     var y = rowTop[r] + shift + bh / 2;
     x += (S.mx - .5) * -10 * b.seed;
     y += (S.my - .5) * -6 * b.seed;
@@ -2488,7 +2485,7 @@ function render(){
     var zi = String(Math.round(600 + p.z));
     if (c.zi !== zi){ st.zIndex = zi; c.zi = zi; }
     if (b.cap){
-      var showCap = (S.layout === "grid" && S.focus < 0 && b.active && b.capX != null);
+      var showCap = (S.layout === "grid" && S.focus < 0 && b.active && b.released && b.capX != null);
       if (b.capX != null){
         var cw = b.capW.toFixed(0) + "px";
         if (c.cw !== cw){ b.cap.style.width = cw; c.cw = cw; }
@@ -2943,7 +2940,6 @@ function openBook(i){
   warmBook(i);
   setTimeout(function(){ warmBook(i + 1); warmBook(i - 1); }, 400);
   S.focus = i;
-  try { window.AnwarStats && window.AnwarStats.track('open_occasion_book', { book: ((window.BOOKS && BOOKS[b.i]) || {}).title || '' }); } catch (e) {}
   b.openWanted = true;
   document.body.classList.add("focus", "noanim");
   if (!S.pushed){ try{ history.pushState({occ:1}, "", location.href); S.pushed = true; }catch(e){} }

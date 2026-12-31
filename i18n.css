@@ -189,3 +189,22 @@ html[lang="ar"] .site-header .sh-nav a{ font-weight:600; }
   html[lang="ar"] #homeGrid .hg-card .price.hg-count{ font-size:11px !important; }
   html[lang="ar"] #view-home .hb-chip{ font-size:15px !important; }
 }
+
+/* ==== إصلاحات مراجعة 2027-01-01 (مستقلة — امسح من هنا لآخر الملف للرجوع) ==== */
+/* 7) السطر الزيادة في الوضع الإنجليزي (العربي مالوش نفس السطر) */
+html[lang="en"] #page-menu #view-home .home-promo-band .hpb-line > span:first-child{display:none!important}
+/* 8 + 6) الكابشن ما يخرجش بره الشريط، وارتفاعه يفضل ثابت مع اللغة */
+#page-menu #view-home .home-promo-band{overflow:hidden!important}
+#page-menu #view-home .home-promo-band .hpb-line{max-height:2.6em!important;overflow:hidden!important}
+/* 5) هيرو صفحة القسم أرفع عشان المنتجات تبان فوق الفولد — هيرو الرئيسية ممنوع */
+#view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero{
+  height:clamp(150px,22vw,290px)!important;min-height:150px!important;max-height:290px!important;
+}
+/* 13) النقطة الخضراء تظهر بس لما الاتصال يتقطع */
+#connStatusDot{display:none!important}
+#connStatusDot.offline{display:block!important}
+/* 18) زر اللغة أوضح في الوضع الإنجليزي */
+.lang-toggle[lang="ar"]{font-size:17px!important;font-weight:700!important}
+/* 10) شريط "ثبّت التطبيق" ما يغطيش آخر محتوى تابعنا */
+html.hash-social #view-social{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+/* ==== نهاية إصلاحات مراجعة 2027-01-01 ==== */

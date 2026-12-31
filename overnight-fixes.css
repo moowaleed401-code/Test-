@@ -1216,3 +1216,6 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
 @media (max-width:900px){#pgBranches .pgsf-art{width:100%;margin-inline-end:0}}
 #pgBranches .pgsf-chip[data-go]{cursor:pointer;font-family:inherit}
 #pgBranches .pgsf-chip[data-go]:hover{background:rgba(254,199,78,.28);border-color:rgba(184,131,10,.7)}
+/* ── منع أي شريط أبيض على اليمين + شيل النقطة الخضرا (١ يناير، طلب Moo) ── */
+#view-branches,#view-social{overflow-x:hidden}
+html.hash-branches .conn-status-dot{display:none!important}

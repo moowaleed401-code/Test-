@@ -85,3 +85,59 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
    للصفحة (وكان بيعلّق في طور الـdelay). الكروت هي المدخل الوحيد للفرع، فظهورها
    مش ممكن يعتمد على تايمر أنيميشن: بنشيل أنيميشن الدخول عنها ونسيب الحركة العائمة. (١ يناير) */
 #pgBranches #bmp-cards .in{animation:none!important;opacity:1!important;translate:none!important}
+
+/* الموبايل: الكروت على الموبايل-موك-أب نفسه (مش لستة تحت)، مكبّرة ومقروءة،
+   ومفيش تراكب بينها. نفس الـSVG ونفس بناء الكروت — تغيير مواضع/مقاس بس. (١ يناير) */
+@media (max-width:699px){
+  #pgBranches .pgsf-art,#pgBranches .pgsf-art svg{overflow:visible}
+  #pgBranches #bmp-cards .card{transform-box:fill-box;transform-origin:50% 50%}
+  #pgBranches #bmp-cards [data-k="dibba"]{transform:translate(-517px,-112px) scale(2.0)}
+  #pgBranches #bmp-cards [data-k="rifaa"]{transform:translate(-104px,308px) scale(2.0)}
+  #pgBranches #bmp-cards [data-k="mirbah"]{transform:translate(248px,814px) scale(2.0)}
+}
+
+/* ═══ كروت الفروع الأصلية (١ يناير، طلب Moo): تملأ الشاشة وتكبر معاها ═══
+   نفس الكروت ونفس الكود — مقاسات بس. الصورة بعرض الكارت، والنص والأزرار
+   بيتكبروا مع الشاشة بـ clamp/vw بدل البكسل الثابت. */
+@media (min-width:700px){
+  /* مفيش عمود فاضي على الجنبين */
+  #pgBranches .pg-wrap{max-width:none!important;width:100%!important;padding-inline:clamp(14px,2.4vw,44px)!important}
+  #pgBranches .pg-bgrid.pg-bgrid{gap:clamp(16px,1.5vw,30px)!important}
+}
+/* الصورة فوق بعرض الكارت في كل الكروت (مش جنب النص) */
+#pgBranches .pg-feat,#pgBranches .pg-bcard{
+  grid-template-columns:1fr!important;
+  grid-template-areas:"photo" "head" "map" "btns"!important;
+  grid-template-rows:auto auto auto auto!important}
+#pgBranches .pg-bphoto,#pgBranches .pg-feat .pg-bphoto,#pgBranches .pg-bgrid .pg-bphoto,#pgBranches .pg-bwide .pg-bphoto{
+  width:100%!important;height:auto!important;aspect-ratio:16/7!important;max-height:none!important}
+#pgBranches .pg-feat .pg-bphoto,#pgBranches .pg-feat.pg-bwide .pg-bphoto{aspect-ratio:16/6!important;max-height:clamp(240px,26vw,440px)!important}
+/* النصوص والأزرار بتكبر مع الشاشة */
+#pgBranches .pg-bhead{padding:clamp(14px,1.4vw,26px) clamp(14px,1.5vw,28px) 0!important}
+#pgBranches .pg-btop h3{font-size:clamp(20px,1.9vw,32px)!important}
+#pgBranches .pg-bgrid .pg-btop h3{font-size:clamp(19px,1.6vw,30px)!important}
+#pgBranches .pg-bgrid .pg-bhead .pg-bst{font-size:clamp(10.5px,.75vw,13px)!important;padding:4px 10px!important}
+#pgBranches .pg-bgrid .pg-bhead .pg-brow{font-size:clamp(12px,.9vw,16px)!important}
+#pgBranches .pg-bgrid .pg-bhrs strong{font-size:clamp(14px,1.05vw,19px)!important}
+#pgBranches .pg-bwa,#pgBranches .pg-bgrid .pg-bwa{height:clamp(42px,3vw,56px)!important;font-size:clamp(13px,1vw,18px)!important}
+#pgBranches .pg-bmapmini,#pgBranches .pg-bgrid .pg-bmapmini{height:clamp(150px,20vh,300px)!important;margin:clamp(10px,1vw,18px) clamp(14px,1.5vw,26px) 0!important}
+#pgBranches .pg-bbt,#pgBranches .pg-bgrid .pg-bbt{margin:clamp(10px,1vw,18px) clamp(14px,1.5vw,26px) clamp(14px,1.4vw,24px)!important}
+#pgBranches .pg-bbt a,#pgBranches .pg-bgrid .pg-bbt a{height:clamp(40px,2.8vw,52px)!important;font-size:clamp(12.5px,.95vw,17px)!important}
+/* الموبايل: كارت واحد بعرض الشاشة، تحت بعض، كبير ومقروء */
+@media (max-width:699px){
+  #pgBranches .pg-bgrid.pg-bgrid{grid-template-columns:1fr!important;gap:14px!important}
+  #pgBranches .pg-feat,#pgBranches .pg-bcard{
+    grid-template-columns:1fr!important;
+    grid-template-areas:"photo" "head" "hrs" "map" "btns"!important;
+    grid-template-rows:auto auto auto auto auto!important}
+  #pgBranches .pg-bphoto,#pgBranches .pg-feat .pg-bphoto,#pgBranches .pg-bgrid .pg-bphoto,#pgBranches .pg-bwide .pg-bphoto,#pgBranches .pg-feat.pg-bwide .pg-bphoto,#pgBranches .pg-bcard.pg-bwide .pg-bphoto{aspect-ratio:16/8!important;max-height:none!important;height:auto!important}
+  #pgBranches .pg-btop h3,#pgBranches .pg-bgrid .pg-btop h3{font-size:clamp(19px,5.2vw,24px)!important}
+  #pgBranches .pg-bgrid .pg-bhead{padding:14px 14px 0!important}
+  #pgBranches .pg-bgrid .pg-bhead .pg-bst{font-size:10.5px!important;padding:4px 9px!important}
+  #pgBranches .pg-bgrid .pg-bhead .pg-brow{font-size:12.5px!important}
+  #pgBranches .pg-bgrid .pg-bhrs-m strong{font-size:13.5px!important}
+  #pgBranches .pg-bgrid .pg-bwa{height:44px!important;font-size:14px!important}
+  #pgBranches .pg-bgrid .pg-bmapmini{height:150px!important;margin:12px 14px 0!important}
+  #pgBranches .pg-bgrid .pg-bbt{margin:12px 14px 14px!important}
+  #pgBranches .pg-bgrid .pg-bbt a{height:40px!important;font-size:13px!important}
+}

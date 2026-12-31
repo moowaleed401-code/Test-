@@ -192,9 +192,9 @@ html[lang="ar"] .site-header .sh-nav a{ font-weight:600; }
 
 /* ==== إصلاحات مراجعة 2027-01-01 (مستقلة — امسح من هنا لآخر الملف للرجوع) ==== */
 /* 7) السطر الزيادة في الوضع الإنجليزي (العربي مالوش نفس السطر) */
-html[lang="en"] #page-menu #view-home .home-promo-band .hpb-line > span:first-child{display:none!important}
+html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line > span:first-child{display:none!important}
 /* 8 + 6) الكابشن ما يخرجش بره الشريط، وارتفاعه يفضل ثابت مع اللغة */
-#page-menu #view-home .home-promo-band{overflow:hidden!important}
+#page-menu #view-home .home-promo-band{overflow:hidden!important;flex:0 0 auto!important;height:auto!important}
 #page-menu #view-home .home-promo-band .hpb-line{max-height:2.6em!important;overflow:hidden!important}
 /* 5) هيرو صفحة القسم أرفع عشان المنتجات تبان فوق الفولد — هيرو الرئيسية ممنوع */
 #view-inner:not(.gallery-mode):not(.offers-mode) .inner-banner-wrap.pg-hero{
@@ -208,3 +208,4 @@ html[lang="en"] #page-menu #view-home .home-promo-band .hpb-line > span:first-ch
 /* 10) شريط "ثبّت التطبيق" ما يغطيش آخر محتوى تابعنا */
 html.hash-social #view-social{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 /* ==== نهاية إصلاحات مراجعة 2027-01-01 ==== */
+

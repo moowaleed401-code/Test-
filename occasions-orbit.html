@@ -1312,7 +1312,9 @@ function applyLang(){
     set(".inside .ibrand", en ? "Anwar Lebanon" : "أنوار لبنان");
     set(".inside .isub", en ? "Occasions" : "المناسبات");
     set(".inside .iname", b.title);
-    set(".gcap .gt", b.title);
+    /* i18n: كابشن الكتاب لازم يتحدّث مع اللغة حتى لو الـ.gcap مركّب برّه node (مراجعة 2027-01-01) */
+    var gcapEl = node.querySelector(".gcap .gt") || (r.cap && r.cap.querySelector(".gt"));
+    if (gcapEl && gcapEl.textContent !== b.title) gcapEl.textContent = b.title;
     set(".gcap .gd", b.note);
     /* الخطوات المطبوعة جوه الكتاب لازم تتبدّل مع اللغة كمان (Moo) */
     if (b.steps && b.steps.length){
@@ -3498,4 +3500,5 @@ html.embed #occDrawer{display:none!important}
 </script>
 </body>
 </html>
+
 

@@ -2936,6 +2936,13 @@ window.clearFnav = clearFnav;
 function openBook(i){
   if (i < 0 || i > books.length - 1) return;
   var b = books[i];
+  /* إحصائيات: أي كتاب مناسبات بيتفتح — الاسم واللغة. مش بيأثر على الفتح لو
+     الإحصائيات مش محمّلة أو وقعت. */
+  try{
+    if (window.AnwarStats && window.AnwarStats.track){
+      window.AnwarStats.track("open_occasion_book", { book: (b.data && b.data.title) || "", language: LANG() });
+    }
+  }catch(e){}
   /* صور الكتاب واللي جنبه تبدأ تتحمّل قبل ما الشيت يظهر */
   warmBook(i);
   setTimeout(function(){ warmBook(i + 1); warmBook(i - 1); }, 400);
@@ -3276,7 +3283,7 @@ function doRelease(){ if (released || !booted) return; released = true; releaseB
   });
 })();
 </script>
-<script src="./analytics.js?v=20261231a"></script>
+<script src="./analytics.js?v=20261231d"></script>
 <script src="./i18n.js?v=20261212splang"></script>
 <style id="preview-books3d">
 /* PREVIEW ONLY - the card cover becomes the reference 3D book. Grid view only; nothing after entering a book changes.

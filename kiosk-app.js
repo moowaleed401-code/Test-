@@ -2922,16 +2922,11 @@ function fanSection(copyCfg, slotHtml, opts) {
   const en = _isEn();
   const t = en ? copyCfg.titleEn : copyCfg.titleAr;
   const sub = en ? copyCfg.subEn : copyCfg.subAr;
-  const chips = (copyCfg.chips || []).map(c => {
-    const label = escapeHtml(en ? (c.en || c.ar) : c.ar);
-    return c.go ? `<button class="pgsf-chip" data-go="${escapeHtml(c.go)}">${label}</button>`
-                : `<span class="pgsf-chip">${label}</span>`;
-  }).join('');
+  // الشرائح (pills) اتشالت من الصفحتين — الكروت/الموبايل هي اللي بتفتح التفاصيل. (١ يناير)
   const copy = `<div class="pgsf-copy">` +
     `<p class="pgsf-eyebrow">${escapeHtml(copyCfg.eyebrow)}</p>` +
     `<h2 class="pgsf-title"><span>${escapeHtml(t[0])}</span><em>${escapeHtml(t[1])}</em></h2>` +
     `<p class="pgsf-sub">${escapeHtml(sub)}</p>` +
-    `<div class="pgsf-chips">${chips}</div>` +
     `</div>`;
   const fan = `<div class="pgsf${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}" style="--flip:${en ? -1 : 1}">` +
     socialFanDecor() +

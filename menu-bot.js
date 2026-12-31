@@ -304,26 +304,55 @@
       };
     }
 
-    /* «عندكم X؟»: لو فيه كلمة في السؤال ليها مطابقة وكلمة تانية ملهاش أي
-       مطابقة في المنيو كله، يعني الصنف المطلوب مش موجود — منأكدش وجوده
-       ومنقترحش حاجة قريبة كأنها هي. («بيتزا بالأناناس» مكانتش تطلع «ميني بيتزا») */
-    if (ASK_EXISTS.test(nq)) {
-      var exWords = nq.replace(/[؟?،,.]/g, ' ').split(/\s+/).filter(function (w) {
-        return w.length >= 3 && !/^(عندكم|عندكو|عندکم|عندك|هل|يوجد|تبيعون|تبيعوا|بتقدموا|بتقدمون|تقدمون|متوفر|موجود|فيه|منه|عندنا|3andok|3andoko|do|you|have)$/.test(w);
-      });
+    /* أسئلة الوجود: «عندكم X؟» / «فيه X؟» / «بتبيعوا X؟»
+       مفيش إجابة صنف غير لو كل كلمة في السؤال موجودة ككلمة كاملة في اسم
+       صنف (أو قسم). غير كده: «لا يوجد عندنا X» + أقرب ٣ أصناف حقيقية.
+       («سوشي» مكانتش تطلع «مشبك سوري» و«بامية» مكانتش تقترح «نسكافيه») */
+    if (ASK_EXISTS.test(nq) && !ASK_BRANCH.test(nq) && !ASK_HOURS.test(nq) &&
+        !ASK_PHONE.test(nq) && !ASK_CATER.test(nq) && !ASK_OFFERS.test(nq) && !ASK_ALL.test(nq)) {
+      var EX_VERB = /^(عندكم|عندكو|عندکم|عندك|هل|يوجد|تبيعون|تبيعوا|بتبيعوا|بتقدموا|بتقدمون|تقدمون|متوفر|موجود|فيه|منه|عندنا|بدكم|3andok|3andoko|do|you|have|got)$/;
+      var exWords = nq.replace(/[؟?،,.!]/g, ' ').split(/\s+/)
+        .filter(function (w) { return w.length >= 3 && !EX_VERB.test(w); })
+        .map(function (w) { return bareAl(w); });
+      exWords = exWords.filter(function (w, i) { return exWords.indexOf(w) === i; });
       if (exWords.length) {
-        var allHay = st.items.map(function (x) { return norm(x.p.name) + ' ' + norm(x.cat.name); }).join(' | ') + ' | ' + st.cats.map(function (c) { return norm(c.name); }).join(' | ');
-        var hitW = exWords.filter(function (w) { return allHay.indexOf(w) !== -1; });
-        var missW = exWords.filter(function (w) { return allHay.indexOf(w) === -1; });
-        if (hitW.length && missW.length) {
-          var nearE = nearestItems(st, exWords.join(' '), 3);
-          var askedE = String(t || '').replace(/[؟?]/g, '').replace(ASK_EXISTS, '').replace(/^\s+/, '').trim();
-          return {
-            text: 'لا يوجد عندنا «' + askedE + '» في قائمة المنيو 🙈' +
-              (nearE.length ? '\nأقرب ما لدينا:\n' + nearE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nهل تحب أن أخبرك بتفاصيل أحدها؟' : '\nهل تحب أن أعرض لك شيئًا آخر؟'),
-            chips: catChips(st, 4)
-          };
+        var wordMatch = function (name) {
+          var nw = bareAl(norm(name)).split(' ');
+          return exWords.every(function (w) { return nw.indexOf(w) !== -1; });
+        };
+        var prodHitE = st.items.filter(function (x) { return wordMatch(x.p.name); })
+          .sort(function (a, b) { return norm(a.p.name).length - norm(b.p.name).length; })[0];
+        if (prodHitE) { remember(prodHitE); return productAnswer(prodHitE); }
+        var catHitE = st.cats.filter(function (c) { return wordMatch(c.name); })[0];
+        if (catHitE && exWords.length === 1) {
+          var prodsE = st.items.filter(function (x) { return x.cat.id === catHitE.id; });
+          if (prodsE.length) {
+            session.lastCat = catHitE;
+            return {
+              text: (catHitE.name || 'القسم') + ' فيه ' + prodsE.length + ' صنف:\n' + prodsE.slice(0, 10).map(function (x) { return productLine(x.p); }).join('\n'),
+              chips: [{ label: 'افتح القسم', act: { type: 'category', id: catHitE.id } }]
+            };
+          }
         }
+        /* مش موجود — نقولها صريحة ونقترح أصناف حقيقية منطقية */
+        var askedE = exWords.join(' ');
+        var suggE = st.items.filter(function (x) {
+          var nw = bareAl(norm(x.p.name)).split(' ');
+          return exWords.some(function (w) {
+            return nw.some(function (n) { return n.length >= 3 && (n.indexOf(w) === 0 || w.indexOf(n) === 0); });
+          });
+        }).slice(0, 3);
+        if (!suggE.length) {
+          var bigCat = st.cats.filter(function (c) { return c.displayType !== 'offers'; })
+            .map(function (c) { return { c: c, n: st.items.filter(function (x) { return x.cat.id === c.id; }).length }; })
+            .sort(function (a, b) { return b.n - a.n; })[0];
+          if (bigCat) suggE = st.items.filter(function (x) { return x.cat.id === bigCat.c.id; }).slice(0, 3);
+        }
+        return {
+          text: 'لا يوجد عندنا «' + askedE + '» في قائمة المنيو 🙈' +
+            (suggE.length ? '\nأقرب ما لدينا:\n' + suggE.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nهل تحب أن أخبرك بتفاصيل أحدها؟' : '\nهل تحب أن أعرض لك شيئًا آخر؟'),
+          chips: catChips(st, 4)
+        };
       }
     }
 
@@ -670,8 +699,11 @@
     var near = nearestItems(st, nq, 3);
     if (near.length) {
       remember(near[0]);
+      var cleanT = norm(t).replace(/[؟?]/g, ' ')
+        .replace(/\b(عندكم|عندكو|هل|يوجد|تبيعون|بتبيعوا|فيه|منه|ابغى|ابا|عايز|أريد|اريد|ممكن|لو سمحت)\b/g, ' ')
+        .replace(/\s+/g, ' ').trim() || norm(t);
       return {
-        text: 'لا أجد «' + t + '» بهذا الاسم. ربما تقصد:\n' + near.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nأو اكتب «الأقسام» وأنا أوريك كل اللي عندنا.',
+        text: 'لا يوجد عندنا «' + cleanT + '» في القائمة. ربما تقصد:\n' + near.map(function (x) { return productLine(x.p) + ' (' + x.cat.name + ')'; }).join('\n') + '\nأو اكتب «الأقسام» وأنا أوريك كل اللي عندنا.',
         chips: catChips(st, 4)
       };
     }

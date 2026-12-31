@@ -24,10 +24,10 @@ html[lang="en"] .ar{display:none}html[lang="en"] .en{display:inline}
 
 /* ===== hero: same as the rest of the site ===== */
 /* الهيرو بنفس مقاس هيرو صفحة المناسبات بالظبط (نفس القواعد) — والصورة فيها العنوان */
-.pg-hero{position:relative;overflow:hidden;height:clamp(120px,16vh,176px);background:#17484c}
-@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:clamp(200px,20vh,240px)!important;aspect-ratio:auto!important;max-height:none!important;min-height:0!important}}
+.pg-hero{position:relative;overflow:hidden;height:131px;background:#17484c}
+@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:240px}}
 @media (min-width:1201px) and (orientation:portrait){.pg-hero{height:auto;aspect-ratio:1925/817;max-height:none}}
-@media (max-width:760px){.pg-hero{height:auto;aspect-ratio:2.35/1;min-height:112px;max-height:170px}}
+@media (max-width:699px){.pg-hero{height:143px}}
 .pg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .pg-hero.has-img::after{content:none;display:none}
 .pg-copy{position:absolute;z-index:2;inset-inline-start:clamp(18px,9vw,117px);top:50%;transform:translateY(-50%);
@@ -38,10 +38,10 @@ html[lang="en"] .pg-copy h1{font-family:var(--fed);font-weight:700}
 .pg-sub{margin:0;font-size:clamp(13px,2vw,18px);line-height:1.5;color:#1e2a28}
 
 /* ===== branches stage ===== */
-.wrap{max-width:min(1560px,94vw);margin:0 auto;padding:26px 28px 44px;display:flex;align-items:center;justify-content:center;gap:clamp(28px,3vw,80px);direction:rtl;
-  min-height:calc(100vh - 250px)}
+.wrap{max-width:min(1240px,92vw);margin:0 auto;padding:26px 28px 44px;display:flex;align-items:center;justify-content:center;gap:clamp(36px,3.4vw,64px);direction:rtl;
+  min-height:calc(100vh - 320px)}
 html[lang="en"] .wrap{direction:ltr}
-.copy{width:clamp(322px,27vw,500px);flex:0 0 auto;order:2}
+.copy{width:clamp(322px,26vw,460px);flex:0 0 auto;order:2}
 html[lang="en"] .copy{order:1}
 h2{font:400 clamp(38px,3.2vw,56px)/1.25 var(--fad);color:var(--green)}
 html[lang="en"] h2{font-family:var(--fed);font-weight:700;font-size:32px}
@@ -59,59 +59,55 @@ html[lang="en"] h2:after{background:linear-gradient(270deg,var(--gold),transpare
 html[lang="en"] .th .tt b{font-family:var(--fed);font-size:15px;font-weight:700}
 .th .tt em{font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.3px}
 
-/* ===== isometric map stage (31 Dec: بدل التليفون) ===== */
-.stage{order:1;flex:1 1 auto;display:flex;justify-content:center;align-items:flex-start;padding:0 0 6px;min-width:0}
+.stage{order:1;flex:0 1 auto;display:flex;justify-content:center;align-items:center;perspective:1250px;padding:26px 0 18px}
 html[lang="en"] .stage{order:2}
-.mapstage{position:relative;width:100%;max-width:1150px;margin:0 auto;padding-top:clamp(104px,9.5vw,168px)}
-.mapbox{position:relative;width:100%}
-.mapbox svg.slab{display:block;width:100%;height:auto;overflow:visible}
-.overlay{position:absolute;inset:0;z-index:5}
-.maplbl2{position:absolute;transform:translate(-50%,-50%);font:500 11px/1 var(--fa);letter-spacing:.08em;
-  color:#7d948c;white-space:nowrap;pointer-events:none;z-index:2}
-html[lang="en"] .maplbl2{font-family:var(--fe)}
-.pshadow{position:absolute;width:62px;height:20px;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(18,58,48,.34),rgba(18,58,48,0));filter:blur(1.5px);pointer-events:none}
-/* دبوس طالع من الماب */
-.pin2{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:6;
-  transform:translate(-50%,calc(-100% - 26px));opacity:0;
-  transition:opacity .5s ease,transform .6s cubic-bezier(.22,.9,.28,1)}
-.pin2.in{opacity:1;transform:translate(-50%,calc(-100% - 26px))}
-.pin2 .mk{position:relative;width:clamp(32px,2.2vw,46px);height:clamp(32px,2.2vw,46px);flex:0 0 auto;border-radius:50% 50% 50% 0;
-  transform:rotate(-45deg);background:linear-gradient(155deg,#1f6a5c,#123a30);
-  box-shadow:0 8px 16px rgba(18,58,48,.32),inset 0 0 0 2px rgba(255,255,255,.9);
-  transition:transform .25s,box-shadow .25s}
-.pin2 .mk i{position:absolute;inset:26%;border-radius:50%;background:var(--gold)}
-.pin2.main .mk{background:linear-gradient(155deg,#b8352a,#7d1f16)}
-.pin2.main .mk i{background:#f6dfa0}
-.pin2:hover .mk{transform:rotate(-45deg) translateY(-3px);box-shadow:0 12px 22px rgba(18,58,48,.4),inset 0 0 0 2px rgba(255,255,255,.9)}
-/* ليبل بيل */
-.bell{position:relative;margin-bottom:10px;background:#fff;color:var(--green);border-radius:999px;
-  padding:8px 16px 9px;font:400 clamp(14px,1.02vw,19px)/1 var(--fad);white-space:nowrap;cursor:pointer;
-  box-shadow:0 12px 22px rgba(18,58,48,.18),0 0 0 1px rgba(201,162,39,.45)}
-html[lang="en"] .bell{font-family:var(--fed);font-size:12.5px;font-weight:700;letter-spacing:.2px}
-.bell:after{content:'';position:absolute;left:50%;bottom:-5px;width:11px;height:11px;margin-left:-5.5px;
-  background:#fff;transform:rotate(45deg);border-radius:2px;box-shadow:2px 2px 0 rgba(201,162,39,.35)}
-/* كارت الفرع المفتوح */
-.bcard{width:clamp(178px,17vw,262px);background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;
-  box-shadow:0 24px 46px rgba(18,58,48,.24),0 0 0 1px rgba(201,162,39,.4);margin-bottom:9px;text-align:center}
-.bcard .ph{height:clamp(88px,7.6vw,132px);overflow:hidden;background:#eee9dc}
-.bcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.bcard .bd{padding:9px 11px 11px}
-.bcard .nm{font:400 clamp(18px,1.3vw,23px)/1.2 var(--fad);color:var(--green)}
-html[lang="en"] .bcard .nm{font-family:var(--fed);font-size:14.5px;font-weight:700}
-.bcard .hr{margin-top:5px;font:500 11px/1.5 var(--fa);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
-html[lang="en"] .bcard .hr{font-family:var(--fe)}
-.bcard .hr:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
-.closebell{display:none;margin-bottom:10px;border:0;cursor:pointer;background:#fff;color:#3c4a45;
-  border-radius:999px;padding:7px 14px 8px;font:500 11.5px/1 var(--fa);
-  box-shadow:0 12px 24px rgba(18,58,48,.2),0 0 0 1px rgba(18,58,48,.06)}
-html[lang="en"] .closebell{font-family:var(--fe)}
-.pin2.open .bell{display:none}
-.pin2.open .bcard{display:block;animation:cardIn .34s ease both}
-.pin2.open .closebell{display:inline-flex;align-items:center;gap:5px}
-.pin2:not(.open) .bcard,.pin2:not(.open) .closebell{display:none}
-@keyframes cardIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.pin2{transition:none;opacity:1;transform:translate(-50%,calc(-100% - 26px))}}
+.phone{position:relative;width:clamp(306px,30vw,500px);padding:clamp(11px,.85vw,15px);border-radius:44px;
+  background:linear-gradient(160deg,#2b2f2e 0%,#121716 45%,#0a0f0e 100%);
+  box-shadow:0 46px 74px -22px rgba(18,58,48,.6),0 0 0 1px rgba(201,162,39,.3),inset 0 1px 0 rgba(255,255,255,.14);
+  transform:rotateX(8deg) rotateY(-13deg) rotateZ(-4deg);transform-style:preserve-3d}
+html[lang="en"] .phone{transform:rotateX(8deg) rotateY(13deg) rotateZ(4deg)}
+.phone:after{content:'';position:absolute;inset:0;border-radius:44px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -10px 24px rgba(0,0,0,.5)}
+.screen{position:relative;border-radius:34px;background:#0a2a2b;aspect-ratio:.5;
+  box-shadow:0 0 0 1px rgba(201,162,39,.35);transform-style:preserve-3d}
+.mapclip{position:absolute;inset:0;border-radius:34px;overflow:hidden}
+.screen .map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  filter:brightness(1.14) saturate(1.05) contrast(1.12)}
+.notch{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:72px;height:15px;border-radius:999px;
+  background:#0a0f0e;z-index:9}
+.vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(88% 78% at 50% 46%,rgba(9,44,44,0) 48%,rgba(6,26,27,.30) 84%,rgba(4,18,19,.66) 100%)}
+.maplbl{position:absolute;font-family:'Aref Ruqaa',serif;letter-spacing:1px;color:rgba(216,180,74,.8);
+  text-shadow:0 2px 8px rgba(0,0,0,.85);transform:translate(-50%,-50%);z-index:3;pointer-events:none;white-space:nowrap}
+
+/* overlay + 3d cards */
+.overlay{position:absolute;inset:0;z-index:6;overflow:visible;transform-style:preserve-3d}
+.pin{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.dot{position:absolute;left:-5.5px;top:-5.5px;width:11px;height:11px;border-radius:50%;background:#ffe6a4;
+  box-shadow:0 0 0 3px rgba(232,196,104,.3),0 0 16px 2px rgba(240,204,110,1),0 2px 6px rgba(0,0,0,.6)}
+.dot:after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.2px solid rgba(244,214,136,.8);animation:pl 3s ease-out infinite}
+@keyframes pl{0%{transform:scale(.35);opacity:.9}100%{transform:scale(2.5);opacity:0}}
+.thr{position:absolute;width:2.2px;border-radius:2px;background:linear-gradient(to top,rgba(255,226,150,.98),rgba(226,186,92,.55));
+  box-shadow:0 0 8px rgba(240,204,110,.85),0 0 2px rgba(255,236,180,.9);
+  transform-origin:bottom center;z-index:5;pointer-events:none}
+.thr:after{content:'';position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:#ffe6a4;box-shadow:0 0 10px rgba(240,204,110,.95)}
+.bc{position:absolute;border-radius:10px;cursor:pointer;background:#0a2a2b;border:1px solid rgba(228,190,100,.95);
+  box-shadow:0 4px 0 #a9881f,0 5px 0 #93751c,0 6px 0 #7d6218,0 7px 0 #6a5314,
+    0 26px 32px -8px rgba(4,22,20,.7),0 46px 60px -24px rgba(4,22,20,.55);
+  transform-style:preserve-3d;transition:transform .3s,box-shadow .3s}
+.bc .inner{position:absolute;inset:0;border-radius:9px;overflow:hidden}
+.bc img{width:100%;height:100%;object-fit:cover;display:block}
+.bc .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 3px 6px;text-align:center;color:#ffeec4;
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+  background:linear-gradient(transparent,rgba(6,26,27,.55) 35%,rgba(6,26,27,.97));font:400 15px/1.2 var(--fad);letter-spacing:.5px}
+html[lang="en"] .bc .cap{font-family:var(--fed);font-size:11.5px;font-weight:700;letter-spacing:.2px}
+.bc:before{content:'';position:absolute;inset:0;border-radius:9px;pointer-events:none;z-index:2;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(4,22,20,.28))}
+.bc:hover{box-shadow:0 4px 0 #c9a227,0 5px 0 #a9881f,0 6px 0 #93751c,0 7px 0 #7d6218,
+    0 30px 40px -8px rgba(4,22,20,.75),0 50px 70px -24px rgba(4,22,20,.6)}
+.bc.main{box-shadow:0 5px 0 #d3aa2a,0 6px 0 #b8941f,0 7px 0 #9c7d19,0 8px 0 #846a15,0 9px 0 #6a5314,
+    0 30px 38px -8px rgba(4,22,20,.72),0 0 30px rgba(201,162,39,.4),0 50px 70px -24px rgba(4,22,20,.55)}
 
 /* ===== details sheet ===== */
 .backdrop{position:fixed;inset:0;background:rgba(18,58,48,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
@@ -164,11 +160,6 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
 /* موبايل صغير: صور الفروع بقت شريط بيتسحب، كل صورة ~75% من العرض، ونقط تحته */
 .dots{display:none}
 @media (max-width:560px){
-  .pin2:not(.main):not(.open) .bell{display:none}
-  .bell{font-size:12px;padding:6px 11px 7px}
-  .bcard{width:158px}
-  .bcard .ph{height:78px}
-  .mapstage{padding-top:150px}
   .thumbs{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
   .thumbs::-webkit-scrollbar{display:none}
@@ -193,15 +184,23 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
       <span class="ar">ثلاثة فروع على ساحل الفجيرة، من دبا إلى مربح. اضغط على أي فرع عشان تشوف صورته وعنوانه وساعات العمل ورقم الواتساب.</span>
       <span class="en">Three branches along the Fujairah coast, from Dibba to Marbeh. Tap any branch to see its photo, address, opening hours and WhatsApp.</span>
     </p>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="dots" id="dots"></div>
   </div>
 
   <div class="stage">
-    <div class="mapstage" id="mapstage">
-      <div class="mapbox">
-        <svg class="slab" viewBox="0 0 1000 546" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="vign" cx="50%" cy="50%" r="62%"><stop offset="60%" stop-color="rgba(18,58,48,0)"/><stop offset="100%" stop-color="rgba(18,58,48,.16)"/></radialGradient><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter></defs><ellipse cx="500" cy="536" rx="430" ry="120" fill="rgba(18,58,48,.20)" filter="url(#soft)"/><polygon points="0,250 500,500 500,546 0,296" fill="#0b2b25"/><polygon points="500,500 1000,250 1000,296 500,546" fill="#123a30"/><polygon points="0,250 500,500 500,507 0,257" fill="#1f6a5c" opacity=".85"/><polygon points="500,500 1000,250 1000,257 500,507" fill="#17564a" opacity=".9"/><clipPath id="topclip"><polygon points="500,0 1000,250 500,500 0,250"/></clipPath><g clip-path="url(#topclip)"><g transform="matrix(.5 .25 -.5 .25 500 0)"><rect x="0" y="0" width="1000" height="1000" fill="#f4efe1"/><rect x="0" y="0" width="1000" height="132" fill="#cfe2dc"/><path d="M0 132 Q 160 118 320 136 T 640 128 T 1000 140 L1000 168 L0 168 Z" fill="#e8e2cd"/><path d="M0 132 Q 160 118 320 136 T 640 128 T 1000 140" fill="none" stroke="#a9c3bb" stroke-width="4"/><rect x="120" y="330" width="210" height="150" rx="26" fill="#d6e0c6"/><rect x="640" y="520" width="230" height="170" rx="26" fill="#dbe4cc"/><rect x="330" y="700" width="180" height="130" rx="22" fill="#d6e0c6"/><path d="M40 900 C 240 820 300 700 430 610 S 700 430 940 300" fill="none" stroke="#e3d7ba" stroke-width="34" stroke-linecap="round"/><path d="M40 900 C 240 820 300 700 430 610 S 700 430 940 300" fill="none" stroke="#fbf8ef" stroke-width="22" stroke-linecap="round"/><path d="M120 470 C 300 500 420 470 560 380 S 760 250 900 200" fill="none" stroke="#e3d7ba" stroke-width="28" stroke-linecap="round"/><path d="M120 470 C 300 500 420 470 560 380 S 760 250 900 200" fill="none" stroke="#fbf8ef" stroke-width="16" stroke-linecap="round"/><path d="M420 980 C 470 840 560 760 690 700 S 880 640 980 620" fill="none" stroke="#e3d7ba" stroke-width="28" stroke-linecap="round"/><path d="M420 980 C 470 840 560 760 690 700 S 880 640 980 620" fill="none" stroke="#fbf8ef" stroke-width="16" stroke-linecap="round"/><path d="M40 900 C 240 820 300 700 430 610 S 700 430 940 300" fill="none" stroke="#e6c976" stroke-width="10" stroke-linecap="round" stroke-dasharray="26 20"/><rect x="200" y="200" width="120" height="70" rx="12" fill="#e7e0cc"/><rect x="210" y="210" width="100" height="50" rx="8" fill="#efe9d8"/><rect x="350" y="190" width="90" height="60" rx="12" fill="#e7e0cc"/><rect x="360" y="200" width="70" height="40" rx="8" fill="#efe9d8"/><rect x="520" y="220" width="140" height="80" rx="12" fill="#e7e0cc"/><rect x="530" y="230" width="120" height="60" rx="8" fill="#efe9d8"/><rect x="700" y="300" width="110" height="70" rx="12" fill="#e7e0cc"/><rect x="710" y="310" width="90" height="50" rx="8" fill="#efe9d8"/><rect x="60" y="560" width="120" height="90" rx="12" fill="#e7e0cc"/><rect x="70" y="570" width="100" height="70" rx="8" fill="#efe9d8"/><rect x="200" y="620" width="90" height="70" rx="12" fill="#e7e0cc"/><rect x="210" y="630" width="70" height="50" rx="8" fill="#efe9d8"/><rect x="430" y="430" width="110" height="66" rx="12" fill="#e7e0cc"/><rect x="440" y="440" width="90" height="46" rx="8" fill="#efe9d8"/><rect x="560" y="540" width="120" height="74" rx="12" fill="#e7e0cc"/><rect x="570" y="550" width="100" height="54" rx="8" fill="#efe9d8"/><rect x="740" y="700" width="120" height="80" rx="12" fill="#e7e0cc"/><rect x="750" y="710" width="100" height="60" rx="8" fill="#efe9d8"/><rect x="560" y="840" width="110" height="70" rx="12" fill="#e7e0cc"/><rect x="570" y="850" width="90" height="50" rx="8" fill="#efe9d8"/><rect x="260" y="860" width="120" height="80" rx="12" fill="#e7e0cc"/><rect x="270" y="870" width="100" height="60" rx="8" fill="#efe9d8"/><rect x="80" y="760" width="110" height="70" rx="12" fill="#e7e0cc"/><rect x="90" y="770" width="90" height="50" rx="8" fill="#efe9d8"/><rect x="820" y="470" width="110" height="70" rx="12" fill="#e7e0cc"/><rect x="830" y="480" width="90" height="50" rx="8" fill="#efe9d8"/><rect x="300" y="300" width="80" height="52" rx="12" fill="#e7e0cc"/><rect x="310" y="310" width="60" height="32" rx="8" fill="#efe9d8"/><circle cx="160" cy="250" r="16" fill="#c6d6ba"/><circle cx="174" cy="260" r="12" fill="#bccfb0"/><circle cx="215" cy="270" r="16" fill="#c6d6ba"/><circle cx="229" cy="280" r="12" fill="#bccfb0"/><circle cx="700" cy="880" r="16" fill="#c6d6ba"/><circle cx="714" cy="890" r="12" fill="#bccfb0"/><circle cx="745" cy="905" r="16" fill="#c6d6ba"/><circle cx="759" cy="915" r="12" fill="#bccfb0"/><circle cx="880" cy="760" r="16" fill="#c6d6ba"/><circle cx="894" cy="770" r="12" fill="#bccfb0"/><circle cx="120" cy="880" r="16" fill="#c6d6ba"/><circle cx="134" cy="890" r="12" fill="#bccfb0"/><path d="M40 52 q 40 -14 80 0 t 80 0 t 80 0 t 80 0 t 80 0" fill="none" stroke="#b9d2ca" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M40 86 q 40 -14 80 0 t 80 0 t 80 0 t 80 0 t 80 0" fill="none" stroke="#b9d2ca" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M40 118 q 40 -14 80 0 t 80 0 t 80 0 t 80 0 t 80 0" fill="none" stroke="#b9d2ca" stroke-width="4" stroke-linecap="round" opacity=".8"/><circle cx="424" cy="846" r="7" fill="#bfd0b4"/><circle cx="94" cy="728" r="7" fill="#bfd0b4"/><circle cx="394" cy="776" r="7" fill="#bfd0b4"/><circle cx="951" cy="699" r="7" fill="#bfd0b4"/><circle cx="58" cy="268" r="9" fill="#bfd0b4"/><circle cx="146" cy="408" r="11" fill="#bfd0b4"/><circle cx="662" cy="776" r="7" fill="#bfd0b4"/><circle cx="610" cy="779" r="9" fill="#bfd0b4"/><circle cx="70" cy="406" r="7" fill="#bfd0b4"/><circle cx="335" cy="753" r="11" fill="#bfd0b4"/><circle cx="615" cy="764" r="11" fill="#bfd0b4"/><circle cx="212" cy="561" r="7" fill="#bfd0b4"/></g></g><polygon points="500,0 1000,250 500,500 0,250" fill="none" stroke="rgba(18,58,48,.14)" stroke-width="2"/><polygon points="500,2 998,250 500,498 2,250" fill="url(#vign)" opacity=".55"/></svg>
-        <div class="maplbl2" style="left:78%;top:30%"><span class="ar">خليج عُمان</span><span class="en">Gulf of Oman</span></div>
-        <div class="maplbl2" style="left:20%;top:63%;opacity:.85"><span class="ar">قدفع</span><span class="en">Qidfa</span></div>
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="mapclip">
+          <img class="map" src="map-phone.png" alt="">
+          <div class="maplbl" style="left:86%;top:53%;font-size:12px"><span class="ar">خليج عُمان</span><span class="en">Gulf of Oman</span></div>
+          <div class="maplbl" style="left:19%;top:19%;font-size:11px;opacity:.8"><span class="ar">دبا الفجيرة</span><span class="en">Dibba Al Fujairah</span></div>
+          <div class="maplbl" style="left:64%;top:86%;font-size:11px;opacity:.8"><span class="ar">قدفع</span><span class="en">Qidfa</span></div>
+          <div class="vig"></div>
+        </div>
         <div class="overlay" id="overlay"></div>
+        <div class="notch"></div>
+        <div class="skel" id="skel">…</div>
       </div>
     </div>
   </div>
@@ -269,6 +268,12 @@ const COORDS = [
    على الصورة (اتحسبت من الـ٣ نقط المعروفة على نفس الصورة). */
 const MAP_GEO = { a: 470.2, b: -26423.6, c: -260.3, d: 6672.3 };
 
+/* أماكن الكروت الثلاثة على شاشة الموبايل (نسبة من الشاشة + مقاس + عمق) */
+const SLOTS = [
+  { cw: 124, ch: 134, cl: 44, ct: 6.5, rz: -1.4, tz: 62 },
+  { cw: 108, ch: 118, cl: 3, ct: 30, rz: 2.4, tz: 44 },
+  { cw: 114, ch: 124, cl: 37, ct: 60, rz: -2.6, tz: 52 }
+];
 const AR_DEF = { eyebrow: 'زورونا', title: 'فروعنا', sub: 'تلاتة فروع، طعم طازج واحد. اختار الأقرب ليك.' };
 const EN_DEF = { eyebrow: 'Visit us', title: 'Our Branches', sub: 'Three branches, one fresh taste. Pick the nearest one.' };
 
@@ -295,6 +300,16 @@ function phoneOf(p) {
   const wa = BRANCH_WA_NUMBER[String(p || '').trim()] || (/^5[0-9]{8}$/.test(d) ? d : null);
   return { tel: '+971' + d, wa: wa ? 'https://wa.me/971' + wa.replace(/^0+/, '') : null, waNum: wa ? '0' + wa.replace(/^0+/, '') : '' };
 }
+function coordsOf(b) {
+  const hay = (String(b.name || '') + ' ' + String(b.area || '')).toLowerCase();
+  for (const c of COORDS) if (c.k.some(k => hay.indexOf(k.toLowerCase()) >= 0)) return c;
+  return null;
+}
+function pinOf(c) {
+  if (!c) return null;
+  return { x: MAP_GEO.a * c.lon + MAP_GEO.b, y: MAP_GEO.c * c.lat + MAP_GEO.d };
+}
+
 async function loadPage() {
   const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
   const { getFirestore, doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
@@ -313,72 +328,50 @@ function applyHero(p) {
   if (img.getAttribute('src') !== src) { img.src = src; img.alt = (lang === 'en') ? 'Branches' : 'فروعنا'; }
 }
 
-/* أماكن الفروع على بلاطة الماب الآيزومتريك — (u,v) في مساحة 1000×1000
-   اللي بتتحوّل لنفس إسقاط البلاطة في الـSVG. */
-const MAP_PTS = [
-  { k: ['دبا', 'dibba', 'الرئيسي'], u: .34, v: .46 },
-  { k: ['الرفاعة', 'رفاع', 'rafaah', 'rifa'], u: .14, v: .62 },
-  { k: ['مربح', 'marbeh', 'qidfa', 'قدفع'], u: .66, v: .80 }
-];
-const MAP_FALLBACK = [{ u: .34, v: .46 }, { u: .14, v: .62 }, { u: .66, v: .80 }];
-const SLAB_VH = 546;
-function mapPointOf(b, i) {
-  const hay = (String(b.name || '') + ' ' + String(b.area || '')).toLowerCase();
-  for (const c of MAP_PTS) if (c.k.some(k => hay.indexOf(k.toLowerCase()) >= 0)) return c;
-  return MAP_FALLBACK[i % 3];
+function edgePoint(px, py, l, t, w, h) {
+  const cx = l + w / 2, cy = t + h / 2, dx = cx - px, dy = cy - py;
+  let s = Infinity;
+  if (dx > 0) s = Math.min(s, (l - px) / dx); else if (dx < 0) s = Math.min(s, (l + w - px) / dx);
+  if (dy > 0) s = Math.min(s, (t - py) / dy); else if (dy < 0) s = Math.min(s, (t + h - py) / dy);
+  if (!isFinite(s) || s < 0) return [cx, cy];
+  return [px + dx * s, py + dy * s];
 }
-let openId = null;
-function refreshOpen() {
-  const pins = document.querySelectorAll('#overlay .pin2');
-  Array.prototype.forEach.call(pins, (p, i) => {
-    const b = BR[i]; if (!b) return;
-    p.classList.toggle('open', openId === b.id);
-  });
-}
-function toggleCard(id) { openId = (openId === id) ? null : id; refreshOpen(); }
-function closeCard() { openId = null; refreshOpen(); }
 
 function layout() {
-  const overlay = document.getElementById('overlay');
-  if (!overlay) return;
+  const W = screenEl.clientWidth, H = screenEl.clientHeight, k = W / 300;
   overlay.innerHTML = '';
   if (!BR.length) return;
-  BR.forEach((b, i) => {
-    const pt = mapPointOf(b, i);
-    const x = (500 + 500 * pt.u - 500 * pt.v) / 1000 * 100;
-    const y = (250 * pt.u + 250 * pt.v) / SLAB_VH * 100;
-    const sh = document.createElement('div'); sh.className = 'pshadow';
-    sh.style.cssText = 'left:' + x + '%;top:' + y + '%';
-    overlay.appendChild(sh);
-    const pin = document.createElement('div');
-    pin.className = 'pin2' + (i === 0 ? ' main' : '') + (openId === b.id ? ' open' : '');
-    pin.style.cssText = 'left:' + x + '%;top:' + y + '%;transition-delay:' + (0.1 * i) + 's,' + (0.1 * i) + 's';
+  /* الكارت الأعلى ياخد المكان الأعلى: ترتيب الأماكن حسب مكان الدبوس على الخريطة */
+  const placed = BR.map((b, i) => ({ b, i, pin: pinOf(coordsOf(b)) }))
+    .filter(o => o.pin)
+    .sort((p, q) => p.pin.y - q.pin.y);
+  placed.forEach((o, slotIdx) => {
+    const b = o.b, s = SLOTS[Math.min(slotIdx, SLOTS.length - 1)];
+    const px = o.pin.x / 100 * W, py = o.pin.y / 100 * H;
+    const cw = s.cw * k, ch = s.ch * k, left = s.cl / 100 * W, top = s.ct / 100 * H;
+    const ep = edgePoint(px, py, left, top, cw, ch);
+    const dx = ep[0] - px, dy = ep[1] - py, len = Math.hypot(dx, dy);
+    const ang = -Math.atan2(dx, -dy) * 180 / Math.PI;
+    const thr = document.createElement('div'); thr.className = 'thr';
+    thr.style.cssText = 'left:' + px + 'px;top:' + py + 'px;height:' + len + 'px;transform:translate(-.7px,-100%) rotate(' + ang + 'deg)';
+    overlay.appendChild(thr);
+    const pin = document.createElement('div'); pin.className = 'pin';
+    pin.style.cssText = 'left:' + px + 'px;top:' + py + 'px';
+    pin.innerHTML = '<div class="dot"></div>'; overlay.appendChild(pin);
+    const card = document.createElement('div'); card.className = 'bc' + (o.i === 0 ? ' main' : '');
+    card.style.cssText = 'left:' + left + 'px;top:' + top + 'px;width:' + cw + 'px;height:' + ch + 'px;' +
+      'transform:rotateY(-11deg) rotateX(5deg) rotate(' + s.rz + 'deg) translateZ(' + s.tz + 'px)';
+    card.setAttribute('role', 'button'); card.tabIndex = 0;
     const ph = photoOf(b);
-    pin.innerHTML =
-      '<div class="bcard" role="button" tabindex="0">' +
-        '<div class="ph">' + (ph ? '<img src="' + ph + '" alt="' + b.name + '" loading="lazy">' : '') + '</div>' +
-        '<div class="bd"><div class="nm">' + b.name + '</div>' +
-        (b.hours ? '<div class="hr">' + b.hours + '</div>' : '') + '</div>' +
-      '</div>' +
-      '<button class="closebell" type="button">\u2715 ' + (lang === 'en' ? 'Close' : 'إغلاق') + '</button>' +
-      '<div class="bell" role="button" tabindex="0">' + b.name + '</div>' +
-      '<div class="mk" role="button" tabindex="0"><i></i></div>';
-    const bel = pin.querySelector('.bell'), mk = pin.querySelector('.mk');
-    bel.addEventListener('click', () => toggleCard(b.id));
-    mk.addEventListener('click', () => toggleCard(b.id));
-    pin.querySelector('.closebell').addEventListener('click', e => { e.stopPropagation(); closeCard(); });
-    const card = pin.querySelector('.bcard');
+    card.innerHTML = '<div class="inner">' + (ph ? '<img src="' + ph + '" alt="' + b.name + '">' : '') +
+      '<div class="cap">' + b.name + '</div></div>';
     card.addEventListener('click', () => open(b.id));
     card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(b.id); } });
-    overlay.appendChild(pin);
-  });
-  requestAnimationFrame(() => {
-    Array.prototype.forEach.call(overlay.querySelectorAll('.pin2'), p => p.classList.add('in'));
+    overlay.appendChild(card);
   });
 }
 
 function buildThumbs() {
-  if (!thumbs) return;
   thumbs.innerHTML = '';
   var dotsEl = document.getElementById('dots');
   if (dotsEl) dotsEl.innerHTML = BR.map((b, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('');
@@ -387,7 +380,7 @@ function buildThumbs() {
     const ph = photoOf(b);
     el.innerHTML = '<div class="ph">' + (ph ? '<img src="' + ph + '" alt="' + b.name + '">' : '') + '</div>' +
       '<div class="tt"><b>' + b.name + '</b><em>' + (b.area || '') + '</em></div>';
-    el.addEventListener('click', () => toggleCard(b.id));
+    el.addEventListener('click', () => open(b.id));
     thumbs.appendChild(el);
   });
 }
@@ -427,9 +420,8 @@ backdrop.addEventListener('click', close);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
 function renderAll() {
-  if (openId === null && BR.length) openId = BR[0].id;
-  layout();
-  const skel = document.getElementById('skel'); if (skel) skel.style.display = BR.length ? 'none' : '';
+  buildThumbs(); layout();
+  document.getElementById('skel').style.display = BR.length ? 'none' : '';
   applyHero(PAGE || {});
   postHeight(); setTimeout(postHeight, 600); setTimeout(postHeight, 1600);
 }

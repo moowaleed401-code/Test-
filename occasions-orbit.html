@@ -43,6 +43,10 @@ body, button{font-family: var(--ds-font-body);}
 .site-header .brand{justify-self: end; display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; min-width: 0px;}
 .bt{display: flex; flex-direction: column; align-items: center; line-height: 1;}
 .bt b{font: 600 26px var(--ds-font-display); color: var(--ds-red); white-space: nowrap;}
+/* الاسم العربي في هيدر المناسبات كان بيتحط بخط Playfair اللاتيني (مش عريض ومش عربي).
+   نفس وزن الإنجليزي بالظبط بس بخط El Messiri 700 زي باقي الموقع. */
+html[lang="ar"] .site-header .bt b{font-family: "El Messiri", "Cairo", serif; font-weight: 700; letter-spacing: 0;}
+html[lang="ar"] .site-header .bt span{font-family: "El Messiri", "Cairo", serif; letter-spacing: .08em;}
 .bt span{font: 500 10px var(--ds-font-ui); letter-spacing: 0.2em; color: var(--ds-red); margin-top: 5px; white-space: nowrap;}
 .site-header .kt-logo{flex: 0 0 auto; display: grid; place-items: center; height: 46px; min-width: 46px;}
 .site-header .kt-logo img{height: 46px; width: auto; display: block; mix-blend-mode: multiply;}

@@ -2434,6 +2434,12 @@ const PAGE_HERO_NOCOPY = { catering: true };
    الموبايل/التابلت بالطول، ونسخة عربي ونسخة إنجليزي لكل مقاس. التبديل بيحصل عن
    طريق media query في <picture> واللغة عن طريق AnwarI18n.lang. (١٣ ديسمبر) */
 const PAGE_HERO_SET = {
+  branches: {
+    ar: { wide: 'img/pages/branches-hero-ar-2400-20261231.webp',
+          narrow: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg' },
+    en: { wide: 'img/pages/branches-hero-en-2400-20261231.webp',
+          narrow: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg' }
+  },
   social: {
     ar: { wide: 'img/pages/anwar-hero-social-wide-2400x240-4ab95332.webp',
           narrow: 'img/pages/anwar-hero-social-1600x680-491561c0.webp' },
@@ -2762,22 +2768,24 @@ function wireBranchMaps() {
     }, true);
   }
 }
+const BRANCHES_FAN_COPY = {
+  eyebrow: 'ANWAR LEBANON · BRANCHES',
+  titleAr: ['فروعنا', 'قريبة منك'],
+  titleEn: ['Our branches', 'close to you'],
+  subAr: 'ثلاثة فروع في الفجيرة، ولكلٍّ منها عنوانه وساعات عمله ورقمٌ يجيبك على الواتساب. اختر الفرع الأقرب إليك، واعرف طريقه من هنا.',
+  subEn: 'Three branches across Fujairah, each with its own address, its hours, and a WhatsApp number that answers. Pick the nearest one and find your way there.',
+  chips: [
+    { ar: 'دبا الفجيرة', en: 'Dibba', go: 'dibba' },
+    { ar: 'الرفاعة', en: 'Al Rifa’a', go: 'rifaa' },
+    { ar: 'مربح', en: 'Mirbah', go: 'mirbah' },
+    { ar: 'يوميًا ٦ ص – ١٢ م', en: 'Daily 6 am – 12 midnight' }
+  ]
+};
 function renderBranchesPage(p) {
   p = pageHeroCopy('branches', p);
-  const items = p.items || [];
-  /* مفيش سطر «٣ فروع» تحت الهيرو ومفيش بانر في آخر الصفحة: البانر كان نفس صورة
-     الهيرو فمش بيضيف حاجة، والمساحة اللي كانوا واخدينها بقت للكروت (١٠ ديسمبر، Moo) */
-  const html = pgHero(p) + `<div class="pg-wrap">
-    ${items.length ? branchCardHtml(items[0], true, items.length > 1) : ''}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => branchCardHtml(b, false, false)).join('')}</div>` : ''}
-  </div>`;
-  /* الصور مش كلها بنفس الشكل: اللي صورته بالعرض (دبا ومربح) بنخلي الصورة فوق
-     بعرض الكارت والتفاصيل تحتها، واللي صورته طولية (الرفاعة) تفضل الصورة جنب
-     النص. القرار من مقاس الصورة نفسها مش من اسمها.
-     (كانت السطور دي بعد return فماكانتش بتتنفذ خالص، والـ onload اللي في القالب
-     الـ CSP بيمنعه — فالكروت كانت بتطلع «صورة جنب النص» لحد ما حد يلمسها.) */
-  requestAnimationFrame(() => { markBranchPhotoLayout(); watchBranchPhotoLayout(); wireBranchMaps(); });
-  startBranchStateTick();
-  return html;
+  const art = (window.BRANCHES_ART && window.BRANCHES_ART.svg) || '';
+  requestAnimationFrame(() => { try { if (window.BRANCHES_ART) window.BRANCHES_ART.mount(); } catch (e) { console.warn('branches art:', e); } });
+  return pgHero(p) + '<div class="pg-wrap">' + fanSection(BRANCHES_FAN_COPY, art, { stage: 'pgsf-art' }) + '</div>';
 }
 /* حارس دائم لصفحة الفروع: أي صورة تخلص تحميل أو أي إعادة رسم للكروت بتعيد تمييز
    الترتيب. بيمشي على childList بس (والتمييز بيغيّر كلاس = attribute) فمستحيل
@@ -2909,19 +2917,29 @@ function socialFanDecor() {
   return `<span class="pgsf-ring a" aria-hidden="true"></span><span class="pgsf-ring b" aria-hidden="true"></span>` +
     dots.map((d, i) => `<span class="pgsf-dot d${i + 1}" aria-hidden="true" style="left:${d[0]}%;top:${d[1]}%;width:${d[2]}px;height:${d[2]}px"></span>`).join('');
 }
-function socialFan() {
+function fanSection(copyCfg, slotHtml, opts) {
+  opts = opts || {};
   const en = _isEn();
-  const t = en ? SOCIAL_FAN_COPY.titleEn : SOCIAL_FAN_COPY.titleAr;
+  const t = en ? copyCfg.titleEn : copyCfg.titleAr;
+  const sub = en ? copyCfg.subEn : copyCfg.subAr;
+  const chips = (copyCfg.chips || []).map(c => {
+    const label = escapeHtml(en ? (c.en || c.ar) : c.ar);
+    return c.go ? `<button class="pgsf-chip" data-go="${escapeHtml(c.go)}">${label}</button>`
+                : `<span class="pgsf-chip">${label}</span>`;
+  }).join('');
   const copy = `<div class="pgsf-copy">` +
-    `<p class="pgsf-eyebrow">${escapeHtml(SOCIAL_FAN_COPY.eyebrow)}</p>` +
+    `<p class="pgsf-eyebrow">${escapeHtml(copyCfg.eyebrow)}</p>` +
     `<h2 class="pgsf-title"><span>${escapeHtml(t[0])}</span><em>${escapeHtml(t[1])}</em></h2>` +
-    `<p class="pgsf-sub">${escapeHtml(en ? SOCIAL_FAN_COPY.subEn : SOCIAL_FAN_COPY.subAr)}</p>` +
-    `<div class="pgsf-chips">${SOCIAL_CHIPS.map(c => `<span class="pgsf-chip">${escapeHtml(en ? c.en : c.ar)}</span>`).join('')}</div>` +
+    `<p class="pgsf-sub">${escapeHtml(sub)}</p>` +
+    `<div class="pgsf-chips">${chips}</div>` +
     `</div>`;
   const fan = `<div class="pgsf${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}" style="--flip:${en ? -1 : 1}">` +
     socialFanDecor() +
-    `<div class="pgsf-stage">${SOCIAL_FAN.map(socialFanCard).join('')}</div></div>`;
+    `<div class="${opts.stage || 'pgsf-stage'}">${slotHtml}</div></div>`;
   return `<section class="pgsf-lay${en ? ' is-en' : ''}" dir="${en ? 'ltr' : 'rtl'}">${copy}<div class="pgsf-slot">${fan}</div></section>`;
+}
+function socialFan() {
+  return fanSection(Object.assign({}, SOCIAL_FAN_COPY, { chips: SOCIAL_CHIPS }), SOCIAL_FAN.map(socialFanCard).join(''), {});
 }
 function socialCard(s) {
   const art = PG_SOCIAL_ART[s.kind];

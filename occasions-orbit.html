@@ -3033,6 +3033,8 @@ function step(dir){
   }
   S.panelContentH = 0;
   if (panel) panel.style.top = "";
+  /* صور الكتاب الجاي واللي بعده تبدأ تتحمّل قبل ما الشيت يترسم */
+  warmBook(nxt); warmBook(nxt + 1); warmBook(nxt - 1);
   fillPanel(b.data);
   panel.classList.add("on");
   /* ارتفاع محتوى الشيت بيتقاس من جديد بعد كل سهم، زي ما بيحصل في openBook.

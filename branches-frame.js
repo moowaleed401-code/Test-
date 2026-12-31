@@ -16,7 +16,7 @@
   document.head.appendChild(st);
 
   var lang = function () { return document.documentElement.lang === 'en' ? 'en' : 'ar'; };
-  var src = function () { return './branches.html?embed=1&v=20261231a' + (lang() === 'en' ? '&lang=en' : ''); };
+  var src = function () { return './branches.html?embed=1&v=20261232a' + (lang() === 'en' ? '&lang=en' : ''); };
 
   host.innerHTML = '<iframe id="branchesFrame" src="' + src() + '" title="الفروع" loading="eager"></iframe>';
   var f = document.getElementById('branchesFrame');

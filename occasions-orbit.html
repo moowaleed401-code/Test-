@@ -634,6 +634,11 @@ body.focus .theater{z-index:45}
 .p-acc .pk-ul span{color:var(--mute);white-space:nowrap}
 .p-acc .pk-note{margin:8px 0 0;font-size:.86em;line-height:1.65;color:var(--mute)}
 .p-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* جوّه الموقع بس (embed=1): زرار «اسأل عن المنيو» ثابت في آخر الشاشة يمين
+   (42px + 18px مسافة)، فصف زرار «اعرض المنيو كامل» بيثبت فوقه بـ72px وهو
+   بيسكرول جوه الشيت — مفيش تداخل ومفيش تغيير برّه الإطار. */
+html.embed .p-actions{position:sticky;bottom:72px;background:inherit;z-index:3;padding-top:6px}
+
 .btn{height:44px;padding:0 20px;border-radius:999px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;
   gap:8px;transition:transform .3s var(--spring),background .3s var(--out),color .3s var(--out),border-color .3s var(--out)}
 .btn:hover{transform:translateY(-2px)}

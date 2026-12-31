@@ -1,0 +1,67 @@
+/* رسمة الفروع جوه صفحة #pgBranches — نفس ستايل ملف Moo، مقيّد بالصفحة */
+#pgBranches .card{cursor:pointer;transition:transform .3s}
+#pgBranches .card:hover{transform:translateY(-10px)}
+#pgBranches .card:focus{outline:none}
+#pgBranches dialog{border:0;border-radius:18px;background:#0b0b0d;color:#fff;font:16px/2 'IBM Plex Sans Arabic',sans-serif;width:min(320px,80vw);padding:24px}
+#pgBranches dialog::backdrop{background:#0008}
+#pgBranches dialog a{color:#F2C078}
+@media(prefers-reduced-motion:reduce){#pgBranches .card{transition:none}}
+#pgBranches .ph{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards}
+#pgBranches .pin{animation:drop .7s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:var(--d)}
+#pgBranches .in{animation:pop .8s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:var(--d)}
+#pgBranches .fl{animation:float 4.5s ease-in-out infinite;animation-delay:var(--f)}
+#pgBranches .ring{fill:none;stroke:#e8a94f;stroke-width:4;transform-box:fill-box;transform-origin:center;opacity:0;animation:ping 2.6s ease-out infinite;animation-delay:var(--f)}
+#pgBranches .sweep{animation:sweep 7s ease-in-out 2.4s infinite;transform:translateX(-900px)}
+@keyframes rise{from{opacity:0;translate:0 90px}}
+@keyframes drop{from{opacity:0;translate:0 -120px}}
+@keyframes pop{from{opacity:0;translate:0 60px}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+@keyframes sweep{0%{transform:translateX(-900px)}45%,100%{transform:translateX(2100px)}}
+@media(prefers-reduced-motion:reduce){#pgBranches *{animation:none!important;transition:none!important}
+#pgBranches .sweep{display:none}}
+#pgBranches .l1,#pgBranches .l2{transition:translate .2s ease-out}
+/* ── كارت الفرع بيفتح بأنيميشن من مكانه على الموبايل ── */
+.xw{position:fixed;inset:0;z-index:60;display:none}
+.xw.on{display:block}
+.xbd{position:absolute;inset:0;background:rgba(12,32,33,.42);opacity:0;transition:opacity .4s}
+.xw.on .xbd{opacity:1}
+.xp{position:fixed;transform-origin:top left;transition:transform .5s cubic-bezier(.2,.85,.2,1),box-shadow .4s;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#0b0b0d,#111518);box-shadow:0 40px 80px -30px rgba(10,30,30,.7),inset 0 1px 0 rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;will-change:transform}
+.xp .xp-ph{position:relative;flex:0 0 44%;overflow:hidden}
+.xp .xp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.xp .xp-b{padding:18px 22px 22px;color:#fff;direction:rtl;flex:1 1 auto;min-height:0;overflow:auto}
+.xp h2{margin:0 0 12px;font:700 21px/1.4 'IBM Plex Sans Arabic',sans-serif;color:#fff}
+.xp .row{display:flex;gap:10px;align-items:baseline;margin:0 0 10px;font:400 15px/1.7 'IBM Plex Sans Arabic',sans-serif}
+.xp .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:72px}
+.xp .row span{color:#e9e4dc}
+.xp a{color:#F2C078;text-decoration:none}
+.xp a:hover{text-decoration:underline}
+.xp .det{opacity:0;transition:opacity .25s .18s}
+.xp.in .det{opacity:1}
+.xp-x{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.55);color:#fff;font:400 20px/1 system-ui;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
+.xp-x:hover{background:rgba(10,12,14,.8)}
+
+.card{cursor:pointer;transition:transform .3s}.card:hover{transform:translateY(-10px)}.card:focus,.card:focus-visible{outline:none}.card:focus-visible .bd{stroke:none}
+dialog{border:0;border-radius:18px;background:#0b0b0d;color:#fff;font:16px/2 'IBM Plex Sans Arabic',sans-serif;width:min(320px,80vw);padding:24px}dialog::backdrop{background:#0008}dialog a{color:#F2C078}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}.ph{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards}
+.pin{animation:drop .7s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:var(--d)}
+.in{animation:pop .8s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:var(--d)}
+.fl{animation:float 4.5s ease-in-out infinite;animation-delay:var(--f)}
+.ring{fill:none;stroke:#e8a94f;stroke-width:4;transform-box:fill-box;transform-origin:center;opacity:0;animation:ping 2.6s ease-out infinite;animation-delay:var(--f)}
+.sweep{animation:sweep 7s ease-in-out 2.4s infinite;transform:translateX(-900px)}
+@keyframes rise{from{opacity:0;translate:0 90px}}
+@keyframes drop{from{opacity:0;translate:0 -120px}}
+@keyframes pop{from{opacity:0;translate:0 60px}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+@keyframes sweep{0%{transform:translateX(-900px)}45%,100%{transform:translateX(2100px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sweep{display:none}}
+.l1,.l2{transition:translate .2s ease-out}
+
+.pill{cursor:pointer;outline:0}.pill rect{fill:#3b302e;fill-opacity:.82}.pill text{fill:#f6dcda}.pill.on rect{fill:#fff;fill-opacity:1}.pill.on text{fill:#1c1818}.pill:focus{outline:none}
+dialog h2{margin:0 0 14px;font-size:21px;line-height:1.4;color:#fff}
+dialog .row{display:flex;gap:10px;align-items:baseline;margin:0 0 11px;font-size:15px;line-height:1.7}
+dialog .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:70px}
+dialog .row span{color:#e9e4dc}
+dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff26;background:#17171a;color:#fff;font:600 15px/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+#pgBranches .bmp-still{animation:none!important}

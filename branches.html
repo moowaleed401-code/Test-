@@ -1,457 +1,118 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فروعنا — أنوار لبنان | Our Branches</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --gold:#c9a227;
-  --green:#123a30;
-  --page:#fff; --ink:#1e2a28; --muted:#5b6b66; --cream:#fffdf7;
-  --fa:'Tajawal',system-ui,sans-serif; --fad:'Lalezar','Aref Ruqaa',serif;
-  --fe:'Figtree',system-ui,sans-serif; --fed:'Playfair Display',serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--page);color:var(--ink);font-family:var(--fa);-webkit-font-smoothing:antialiased}
-html[lang="en"] body{font-family:var(--fe);direction:ltr}
-html[lang="en"]{direction:ltr}
-.ar{display:inline}.en{display:none}
-html[lang="en"] .ar{display:none}html[lang="en"] .en{display:inline}
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فروع أنور لبنان</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>html,body{height:100%;margin:0;background:#F5F1E9;overflow:hidden}svg{display:block;width:100%;height:100%;font-family:'IBM Plex Sans Arabic',sans-serif}
+.card{cursor:pointer;transition:transform .3s}.card:hover,.card:focus-visible{transform:translateY(-10px);outline:0}.card:focus-visible .bd{stroke:#C8913F}
+dialog{border:0;border-radius:18px;background:#0b0b0d;color:#fff;font:16px/2 'IBM Plex Sans Arabic',sans-serif;width:min(320px,80vw);padding:24px}dialog::backdrop{background:#0008}dialog a{color:#F2C078}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}.ph{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards}
+.pin{animation:drop .7s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:var(--d)}
+.in{animation:pop .8s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:var(--d)}
+.fl{animation:float 4.5s ease-in-out infinite;animation-delay:var(--f)}
+.ring{fill:none;stroke:#e8a94f;stroke-width:4;transform-box:fill-box;transform-origin:center;opacity:0;animation:ping 2.6s ease-out infinite;animation-delay:var(--f)}
+.sweep{animation:sweep 7s ease-in-out 2.4s infinite;transform:translateX(-900px)}
+@keyframes rise{from{opacity:0;translate:0 90px}}
+@keyframes drop{from{opacity:0;translate:0 -120px}}
+@keyframes pop{from{opacity:0;translate:0 60px}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+@keyframes sweep{0%{transform:translateX(-900px)}45%,100%{transform:translateX(2100px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sweep{display:none}}
+.l1,.l2{transition:translate .2s ease-out}
 
-/* ===== hero: same as the rest of the site ===== */
-/* الهيرو بنفس مقاس هيرو صفحة المناسبات بالظبط (نفس القواعد) — والصورة فيها العنوان */
-.pg-hero{position:relative;overflow:hidden;height:131px;background:#17484c}
-@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:240px}}
-@media (min-width:1201px) and (orientation:portrait){.pg-hero{height:auto;aspect-ratio:1925/817;max-height:none}}
-@media (max-width:699px){.pg-hero{height:143px}}
-.pg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.pg-hero.has-img::after{content:none;display:none}
-.pg-copy{position:absolute;z-index:2;inset-inline-start:clamp(18px,9vw,117px);top:50%;transform:translateY(-50%);
-  max-width:min(480px,70%);text-align:start}
-.pg-eyebrow{margin:0 0 8px;font:600 clamp(11px,1.4vw,14px)/1 var(--fa);letter-spacing:.22em;color:#8a6d1f;text-transform:uppercase}
-.pg-copy h1{margin:0 0 12px;font:400 clamp(26px,5vw,52px)/1.15 var(--fad);color:var(--green)}
-html[lang="en"] .pg-copy h1{font-family:var(--fed);font-weight:700}
-.pg-sub{margin:0;font-size:clamp(13px,2vw,18px);line-height:1.5;color:#1e2a28}
-
-/* ===== branches stage ===== */
-.wrap{max-width:min(1240px,92vw);margin:0 auto;padding:26px 28px 44px;display:flex;align-items:center;justify-content:center;gap:clamp(36px,3.4vw,64px);direction:rtl;
-  min-height:calc(100vh - 320px)}
-html[lang="en"] .wrap{direction:ltr}
-.copy{width:clamp(322px,26vw,460px);flex:0 0 auto;order:2}
-html[lang="en"] .copy{order:1}
-h2{font:400 clamp(38px,3.2vw,56px)/1.25 var(--fad);color:var(--green)}
-html[lang="en"] h2{font-family:var(--fed);font-weight:700;font-size:32px}
-h2:after{content:'';display:block;width:58px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--gold),transparent)}
-html[lang="en"] h2:after{background:linear-gradient(270deg,var(--gold),transparent)}
-.lead{margin-top:12px;font-size:clamp(14.5px,1.1vw,17.5px);line-height:1.85;color:var(--muted);font-weight:300}
-.thumbs{margin-top:20px;display:flex;flex-direction:column;gap:10px}
-.th{border:1px solid #e6e6e3;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:start;
-  box-shadow:0 10px 22px rgba(18,58,48,.10);transition:transform .25s,border-color .25s,box-shadow .25s;font:inherit;color:inherit}
-.th:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.6);box-shadow:0 16px 28px rgba(18,58,48,.16)}
-.th .ph{height:clamp(78px,6.4vw,112px);overflow:hidden}
-.th .ph img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
-.th .tt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;border-top:1px solid #eee}
-.th .tt b{font:400 clamp(18px,1.35vw,23px)/1 var(--fad);color:var(--green)}
-html[lang="en"] .th .tt b{font-family:var(--fed);font-size:15px;font-weight:700}
-.th .tt em{font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.3px}
-
-.stage{order:1;flex:0 1 auto;display:flex;justify-content:center;align-items:center;perspective:1250px;padding:26px 0 18px}
-html[lang="en"] .stage{order:2}
-.phone{position:relative;width:clamp(306px,30vw,500px);padding:clamp(11px,.85vw,15px);border-radius:44px;
-  background:linear-gradient(160deg,#2b2f2e 0%,#121716 45%,#0a0f0e 100%);
-  box-shadow:0 46px 74px -22px rgba(18,58,48,.6),0 0 0 1px rgba(201,162,39,.3),inset 0 1px 0 rgba(255,255,255,.14);
-  transform:rotateX(8deg) rotateY(-13deg) rotateZ(-4deg);transform-style:preserve-3d}
-html[lang="en"] .phone{transform:rotateX(8deg) rotateY(13deg) rotateZ(4deg)}
-.phone:after{content:'';position:absolute;inset:0;border-radius:44px;pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -10px 24px rgba(0,0,0,.5)}
-.screen{position:relative;border-radius:34px;background:#0a2a2b;aspect-ratio:.5;
-  box-shadow:0 0 0 1px rgba(201,162,39,.35);transform-style:preserve-3d}
-.mapclip{position:absolute;inset:0;border-radius:34px;overflow:hidden}
-.screen .map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  filter:brightness(1.14) saturate(1.05) contrast(1.12)}
-.notch{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:72px;height:15px;border-radius:999px;
-  background:#0a0f0e;z-index:9}
-.vig{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(88% 78% at 50% 46%,rgba(9,44,44,0) 48%,rgba(6,26,27,.30) 84%,rgba(4,18,19,.66) 100%)}
-.maplbl{position:absolute;font-family:'Aref Ruqaa',serif;letter-spacing:1px;color:rgba(216,180,74,.8);
-  text-shadow:0 2px 8px rgba(0,0,0,.85);transform:translate(-50%,-50%);z-index:3;pointer-events:none;white-space:nowrap}
-
-/* overlay + 3d cards */
-.overlay{position:absolute;inset:0;z-index:6;overflow:visible;transform-style:preserve-3d}
-.pin{position:absolute;width:0;height:0;transform-style:preserve-3d}
-.dot{position:absolute;left:-5.5px;top:-5.5px;width:11px;height:11px;border-radius:50%;background:#ffe6a4;
-  box-shadow:0 0 0 3px rgba(232,196,104,.3),0 0 16px 2px rgba(240,204,110,1),0 2px 6px rgba(0,0,0,.6)}
-.dot:after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.2px solid rgba(244,214,136,.8);animation:pl 3s ease-out infinite}
-@keyframes pl{0%{transform:scale(.35);opacity:.9}100%{transform:scale(2.5);opacity:0}}
-.thr{position:absolute;width:2.2px;border-radius:2px;background:linear-gradient(to top,rgba(255,226,150,.98),rgba(226,186,92,.55));
-  box-shadow:0 0 8px rgba(240,204,110,.85),0 0 2px rgba(255,236,180,.9);
-  transform-origin:bottom center;z-index:5;pointer-events:none}
-.thr:after{content:'';position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
-  background:#ffe6a4;box-shadow:0 0 10px rgba(240,204,110,.95)}
-.bc{position:absolute;border-radius:10px;cursor:pointer;background:#0a2a2b;border:1px solid rgba(228,190,100,.95);
-  box-shadow:0 4px 0 #a9881f,0 5px 0 #93751c,0 6px 0 #7d6218,0 7px 0 #6a5314,
-    0 26px 32px -8px rgba(4,22,20,.7),0 46px 60px -24px rgba(4,22,20,.55);
-  transform-style:preserve-3d;transition:transform .3s,box-shadow .3s}
-.bc .inner{position:absolute;inset:0;border-radius:9px;overflow:hidden}
-.bc img{width:100%;height:100%;object-fit:cover;display:block}
-.bc .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 3px 6px;text-align:center;color:#ffeec4;
-  text-shadow:0 1px 4px rgba(0,0,0,.9);
-  background:linear-gradient(transparent,rgba(6,26,27,.55) 35%,rgba(6,26,27,.97));font:400 15px/1.2 var(--fad);letter-spacing:.5px}
-html[lang="en"] .bc .cap{font-family:var(--fed);font-size:11.5px;font-weight:700;letter-spacing:.2px}
-.bc:before{content:'';position:absolute;inset:0;border-radius:9px;pointer-events:none;z-index:2;
-  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(4,22,20,.28))}
-.bc:hover{box-shadow:0 4px 0 #c9a227,0 5px 0 #a9881f,0 6px 0 #93751c,0 7px 0 #7d6218,
-    0 30px 40px -8px rgba(4,22,20,.75),0 50px 70px -24px rgba(4,22,20,.6)}
-.bc.main{box-shadow:0 5px 0 #d3aa2a,0 6px 0 #b8941f,0 7px 0 #9c7d19,0 8px 0 #846a15,0 9px 0 #6a5314,
-    0 30px 38px -8px rgba(4,22,20,.72),0 0 30px rgba(201,162,39,.4),0 50px 70px -24px rgba(4,22,20,.55)}
-
-/* ===== details sheet ===== */
-.backdrop{position:fixed;inset:0;background:rgba(18,58,48,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
-.backdrop.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;z-index:60;
-  width:362px;max-width:92vw;border-radius:16px;overflow:hidden;background:var(--cream);
-  border:1px solid rgba(201,162,39,.55);box-shadow:0 40px 70px rgba(18,58,48,.45);transition:opacity .28s,transform .28s}
-.sheet.open{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
-.sheet .big{position:relative;height:186px;overflow:hidden;border-bottom:1px solid rgba(201,162,39,.4)}
-.sheet .big img{width:100%;height:100%;object-fit:cover;display:block}
-.sheet .big:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(18,58,48,.32))}
-.sb{padding:15px 18px 17px}
-.sn{font:400 26px/1.2 var(--fad);color:var(--green)}
-html[lang="en"] .sn{font-family:var(--fed);font-size:21px;font-weight:700}
-.sn span{font-family:var(--fa);font-size:10.5px;color:var(--gold);margin-inline-start:9px;letter-spacing:.4px}
-html[lang="en"] .sn span{font-family:var(--fe);letter-spacing:.8px}
-.sn:after{content:'';display:block;width:52px;height:2px;margin-top:9px;
-  background:linear-gradient(90deg,var(--gold),rgba(201,162,39,0))}
-html[lang="en"] .sn:after{background:linear-gradient(270deg,var(--gold),rgba(201,162,39,0))}
-.sa{font-size:13px;line-height:1.8;color:#3c4a45;margin-top:10px}
-.sh{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-top:7px}
-.sh:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
-.sbtn{display:flex;gap:9px;margin-top:15px}
-.sbtn a{flex:1;text-align:center;padding:11px 0;border-radius:10px;font:500 12px/1 var(--fa);text-decoration:none;
-  transition:filter .2s,transform .2s}
-html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
-.sbtn a:hover{filter:brightness(.94);transform:translateY(-1px)}
-.sbtn .wa{background:var(--green);color:#fff;border:1px solid var(--green)}
-.sbtn .tel{background:#fff;color:#7a5f13;border:1px solid rgba(201,162,39,.8)}
-.sheet .x{position:absolute;inset-inline-start:10px;top:10px;width:27px;height:27px;border-radius:50%;
-  border:1px solid rgba(201,162,39,.7);background:rgba(255,255,255,.94);color:#7a5f13;font-size:15px;line-height:1;
-  cursor:pointer;z-index:3;box-shadow:0 4px 10px rgba(18,58,48,.2)}
-.langbtn{position:fixed;inset-inline-end:18px;top:18px;z-index:70;padding:8px 16px;border-radius:999px;background:#fff;
-  border:1px solid rgba(18,58,48,.25);color:var(--green);cursor:pointer;font:500 12px/1 var(--fe);letter-spacing:1px;
-  box-shadow:0 6px 16px rgba(18,58,48,.12)}
-.skel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fc3b8;font:500 12px/1 var(--fa);letter-spacing:1px}
-
-@media (max-width:900px){
-  .wrap{flex-direction:column;gap:10px;padding:16px 16px 30px}
-  .copy{width:100%;order:1;text-align:center}
-  h2{font-size:32px}
-  h2:after{margin:10px auto 0}
-  .lead{margin-top:10px;font-size:14px}
-  .thumbs{flex-direction:row;gap:9px;margin-top:12px}
-  .th{flex:1}.th .ph{height:58px}.th .tt{padding:6px 9px}.th .tt b{font-size:15px}
-  .stage{order:2;width:100%;padding:22px 0 4px}
-  .phone{width:352px;transform:rotateX(6deg) rotateY(-9deg) rotateZ(-3deg)}
-  html[lang="en"] .phone{transform:rotateX(6deg) rotateY(9deg) rotateZ(3deg)}
-}
-/* موبايل صغير: صور الفروع بقت شريط بيتسحب، كل صورة ~75% من العرض، ونقط تحته */
-.dots{display:none}
-@media (max-width:560px){
-  .thumbs{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-  .thumbs::-webkit-scrollbar{display:none}
-  .th{flex:0 0 75%;scroll-snap-align:center}
-  .dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
-  .dots i{width:6px;height:6px;border-radius:50%;background:#d9d4c6;transition:background .2s,transform .2s}
-  .dots i.on{background:var(--gold);transform:scale(1.3)}
-}
-</style>
-</head>
-<body>
-<button class="langbtn" id="langBtn" type="button">EN</button>
-
-<section class="pg-hero has-img">
-  <img id="heroImg" src="img/pages/branches-hero-ar-2400-20261231.webp" alt="فروعنا">
-</section>
-
-<div class="wrap">
-  <div class="copy">
-    <h2><span class="ar">اختار فرعك</span><span class="en">Pick your branch</span></h2>
-    <p class="lead">
-      <span class="ar">ثلاثة فروع على ساحل الفجيرة، من دبا إلى مربح. اضغط على أي فرع عشان تشوف صورته وعنوانه وساعات العمل ورقم الواتساب.</span>
-      <span class="en">Three branches along the Fujairah coast, from Dibba to Marbeh. Tap any branch to see its photo, address, opening hours and WhatsApp.</span>
-    </p>
-    <div class="thumbs" id="thumbs"></div>
-    <div class="dots" id="dots"></div>
-  </div>
-
-  <div class="stage">
-    <div class="phone">
-      <div class="screen" id="screen">
-        <div class="mapclip">
-          <img class="map" src="map-phone.png" alt="">
-          <div class="maplbl" style="left:86%;top:53%;font-size:12px"><span class="ar">خليج عُمان</span><span class="en">Gulf of Oman</span></div>
-          <div class="maplbl" style="left:19%;top:19%;font-size:11px;opacity:.8"><span class="ar">دبا الفجيرة</span><span class="en">Dibba Al Fujairah</span></div>
-          <div class="maplbl" style="left:64%;top:86%;font-size:11px;opacity:.8"><span class="ar">قدفع</span><span class="en">Qidfa</span></div>
-          <div class="vig"></div>
-        </div>
-        <div class="overlay" id="overlay"></div>
-        <div class="notch"></div>
-        <div class="skel" id="skel">…</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="backdrop" id="backdrop"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true">
-  <button class="x" id="closeBtn" type="button" aria-label="إغلاق">&#215;</button>
-  <div class="big"><img id="sheetImg" src="" alt=""></div>
-  <div class="sb">
-    <div class="sn"><span id="sheetName"></span><span id="sheetTag"></span></div>
-    <div class="sa" id="sheetAddr"></div>
-    <div class="sh" id="sheetHours"></div>
-    <div class="sbtn">
-      <a class="wa" id="sheetWa" target="_blank" rel="noopener"></a>
-      <a class="tel" id="sheetTel" href="#"></a>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-/* ── بيانات الفروع ─────────────────────────────────────────────────────
-   مفيش أي بيانات فرع محروقة في الصفحة: الاسم والعنوان والساعات والتليفون
-   وصورة الفرع ولينك الماب كلهم بيتقروا من نفس المستند اللي الصفحة الحية
-   والكشك بيقروا منه:  siteSettings/hero  →  pages.branches.items
-   (نفس مصدر firebase-app.js / kiosk-app.js، فلو Moo عدّل فرع من اللوحة
-   الصفحة بتتغير معاه). لو القراءة فشلت الصفحة بتفضل فاضية من غير بيانات
-   غلط بدل ما تعرض حاجة قديمة. */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAKl1UlS80cxOAtGTsbtR_x-IB_oVemPk8",
-  authDomain: "anwar-lebanon-test.firebaseapp.com",
-  projectId: "anwar-lebanon-test",
-  storageBucket: "anwar-lebanon-test.firebasestorage.app",
-  messagingSenderId: "917879638065",
-  appId: "1:917879638065:web:46bf57a63d4ef8a55d6d10"
-};
-const CDN = 'https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_700,c_limit/';
-
-/* نفس جدول التصحيح المؤقت اللي في kiosk-app.js: صورتي مربح والرفاعة متبادلتين
-   في بيانات اللوحة. مربوط بنص الرابط، فلو الصور اتصلحت من اللوحة الجدول بيسكت
-   لوحده. (مش بنلمس kiosk-app.js) */
-const BRANCH_PHOTO_FIX = {
-  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png':
-    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png',
-  'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663549/xmtrmktryeouothxybux.png':
-    'https://res.cloudinary.com/equ8tj7v/image/upload/v1796663497/n1biamrzanbwowjgpjpx.png'
-};
-/* تصحيح مؤقت للساعات: اللوحة فيها «١٢:٠٠ ص» ونهاية اليوم الصح ١٢:٠٠ م (Moo،
-   أكّد الساعات ٦:٠٠ ص – ١٢:٠٠ م). مربوط بنص الساعات بالظبط، فلو اللوحة اتصلحت
-   التصحيح بيسكت لوحده. */
-const BRANCH_HOURS_FIX = { '٦:٠٠ ص – ١٢:٠٠ ص': '٦:٠٠ ص – ١٢:٠٠ م' };
-const fixHours = h => { const k = String(h || '').trim(); return BRANCH_HOURS_FIX[k] || k; };
-/* دبا رقمه في اللوحة أرضي (092442889) وواتسابه 0507082056 — نفس جدول kiosk-app.js */
-const BRANCH_WA_NUMBER = { '092442889': '0507082056' };
-
-/* إحداثيات الفروع — الحاجة الوحيدة اللي مش موجودة في اللوحة أصلًا (اللوحة فيها
-   لينك جوجل ماب بس). النقط متأكدة من لينك الماب نفسه: بلس كود مربح 79M2+99
-   والرفاعة H7P3 اللي طالعين من لينكات Moo = نفس النقط دي. */
-const COORDS = [
-  { k: ['دبا', 'dibba', 'الرئيسي'], lat: 25.5984, lon: 56.2834 },
-  { k: ['مربح', 'marbeh', 'qidfa', 'قدفع'], lat: 25.2834, lon: 56.3509 },
-  { k: ['الرفاعة', 'رفاع', 'rafaah', 'rifa'], lat: 25.5866, lon: 56.2549 }
+.pill{cursor:pointer;outline:0}.pill rect{fill:#3b302e;fill-opacity:.82}.pill text{fill:#f6dcda}.pill.on rect{fill:#fff;fill-opacity:1}.pill.on text{fill:#1c1818}.pill:focus-visible rect{stroke:#C8913F;stroke-width:5}
+dialog h2{margin:0 0 14px;font-size:21px;line-height:1.4;color:#fff}
+dialog .row{display:flex;gap:10px;align-items:baseline;margin:0 0 11px;font-size:15px;line-height:1.7}
+dialog .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:70px}
+dialog .row span{color:#e9e4dc}
+dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff26;background:#17171a;color:#fff;font:600 15px/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+</style></head><body>
+<svg viewBox="0 0 2296 1599" preserveAspectRatio="xMidYMid meet" direction="rtl">
+<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter><filter id="g" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="s"><path id="sp"/></clipPath></defs>
+<path fill="#F5F1E9" d="M0 24Q20 8 50 5H2245Q2285 12 2296 45V1555Q2275 1583 2240 1587H50Q15 1583 0 1560Z"/>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="500" y1="0" x2="2300" y2="0"><stop stop-color="#6a6965"/><stop offset=".12" stop-color="#1c1c1e"/><stop offset=".32" stop-color="#333336"/><stop offset=".34" stop-color="#98958f"/><stop offset=".42" stop-color="#2a2a2c"/><stop offset=".85" stop-color="#19191b"/><stop offset="1" stop-color="#706e69"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d6d3cc"/><stop offset=".25" stop-color="#55534f"/><stop offset=".55" stop-color="#a5a29b"/><stop offset=".8" stop-color="#424140"/><stop offset="1" stop-color="#cbc8c1"/></linearGradient>
+<g class="ph"><linearGradient id="face" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#5a6873"/><stop offset=".55" stop-color="#38444d"/><stop offset="1" stop-color="#29333b"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cbd6de"/><stop offset=".45" stop-color="#66737d"/><stop offset="1" stop-color="#3b4750"/></linearGradient><g id="body"></g><g clip-path="url(#s)"><rect x="500" y="450" width="1800" height="1000" fill="#D9CFBB"/><g id="relief"></g>
+<g fill="none" stroke="#6d6a62" stroke-width="5" opacity=".75"><path d="M680 995C690 1020 745 1030 735 1055S660 1080 665 1115S700 1130 730 1125S790 1180 820 1230S870 1255 920 1250S1000 1215 1050 1232M1145 940C1180 930 1220 945 1255 970S1320 990 1385 990M1560 590C1535 630 1560 650 1600 660M1297 895C1310 930 1330 940 1350 950M590 1095L640 1140L660 1170"/></g>
+<g fill="none" stroke="#f4f2ec" stroke-width="6"><path d="M975 1350C1010 1270 1060 1215 1105 1190S1240 1100 1290 1050S1410 975 1440 920S1560 850 1600 820S1690 760 1690 735S1650 700 1600 700S1420 700 1365 690S1275 675 1258 650M915 1165C960 1180 1030 1185 1090 1200M1125 960C1140 990 1125 1020 1145 1055S1180 1085 1215 1110M1125 960C1115 930 1170 900 1180 865M1300 880C1340 870 1360 830 1385 790S1450 770 1500 735M778 1012C800 1060 770 1090 800 1110S850 1140 870 1150M1690 735C1720 700 1750 690 1745 650S1700 600 1720 570"/><path stroke-width="3" d="M870 1290C880 1240 920 1220 910 1180M940 830C960 870 940 890 950 905M1340 950C1390 940 1410 920 1430 905M1500 560C1540 600 1620 590 1650 600M620 1010L700 1080L790 1110"/></g>
+<path id="grid" fill="none" stroke="#f4f2ec" stroke-width="2.5"/>
+<path fill="#639AB5" stroke="#E6D6AC" stroke-width="9" d="M985 1420C1000 1330 1030 1290 1065 1255S1100 1215 1103 1213C1140 1190 1190 1150 1225 1120L1215 1112L1232 1100L1250 1122L1275 1100C1300 1080 1340 1050 1370 1030S1430 975 1460 955S1470 925 1500 915S1560 885 1565 870S1600 850 1610 840S1620 815 1650 805S1690 765 1730 745S1700 700 1710 680S1720 640 1765 620S1850 610 1900 560L1990 500L2300 700L1150 1460Z"/>
+<path fill="#6FA3BC" opacity=".6" d="M1300 1120C1400 1060 1520 960 1600 910S1700 830 1750 790S1770 700 1800 670S1760 750 1730 800S1640 900 1560 960S1370 1120 1290 1170Z"/>
+<path fill="#8fae8e" d="M1318 1028l32-22 14 12-32 22z"/><path stroke="#d8d4c6" stroke-width="7" fill="none" d="M1522 965L1565 915M1215 1112l15 14 20-6"/></g>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="glass"></g></g><g id="pins"></g><g id="cards"></g></svg>
+<dialog dir="rtl"><h2></h2><div class="dl"></div><form method="dialog"><button>إغلاق</button></form></dialog>
+<script>
+const $=i=>document.getElementById(i),add=(p,h)=>$(p).insertAdjacentHTML('beforeend',h);
+let k=7;const r=()=>(k=k*16807%2147483647)/2147483647;
+// mountain relief: branching ridges
+for(const [x,y,s] of [[1700,600,1.3],[1580,625,1.2],[1500,665,1],[1620,740,.8],[1450,790,1.1],[1340,810,.9],[1260,950,1],[1170,900,.9],[1330,740,.8],[960,1110,1.2],[830,1180,1],[730,1150,.8],[1050,1050,.6],[900,950,.8],[1800,540,1],[1530,800,.7]]){
+for(let i=0;i<75;i++){let a=x+(r()-.5)*180*s,b=y+(r()-.5)*100*s,l=(18+r()*32)*s;add('relief',`<path fill="${r()<.55?'#8f7b60':'#f1e9d6'}" opacity="${.35+r()*.4}" d="M${a} ${b}l${l*.4} ${l*.3} ${l*.6} ${l*.55} ${-l*.75} ${-l*.3}z"/>`)}}
+let d='';for(let i=0;i<8;i++)d+=`M${1100+i*22} ${1135-i*14}l80 52`;for(let i=0;i<5;i++)d+=`M${1100+i*20} ${1135+i*13}l165 -105`;$('grid').setAttribute('d',d);
+[[1654,722,580],[1241,985,836],[889,1162,1014]].forEach(([x,y,top],i)=>add('pins',`<g class="pin" style="--d:${1.3-i*.25}s"><ellipse class="ring" style="--f:${2+i*.5}s" cx="${x}" cy="${y+3}" rx="24" ry="12"/><ellipse cx="${x}" cy="${y+3}" rx="34" ry="18" fill="#ffc56b" filter="url(#g)"/><ellipse cx="${x}" cy="${y+3}" rx="23" ry="11" fill="#f6c877" stroke="#fff0cc" stroke-width="3"/><path fill="#C8913F" stroke="#f3c97c" stroke-width="3" d="M${x} ${y}C${x-10} ${y-22} ${x-30} ${y-42} ${x-30} ${y-49}a30 30 0 1 1 60 0C${x+30} ${y-42} ${x+10} ${y-22} ${x} ${y}Z"/><circle cx="${x}" cy="${y-48}" r="12" fill="#d9b27a" stroke="#ffe3ac" stroke-width="4"/></g>`));
+add('pins','<ellipse cx="1785" cy="690" rx="70" ry="38" fill="#24475c" opacity=".45" filter="url(#b)"/>');
+function quad(p,rad){return p.map((c,i)=>{const t=o=>{const n=p[(i+o+4)%4],l=Math.hypot(n[0]-c[0],n[1]-c[1]);return c.map((v,j)=>v+(n[j]-v)*rad/l)};return (i?'L':'M')+t(-1)+'Q'+c+' '+t(1)}).join('')+'Z'}
+// realistic phone: extruded metal body, black glass, screen
+const P=[[500,1100],[1715,405],[2265,725],[1095,1470]];
+const inset=d=>P.map((c,i)=>{const [u,v]=[P[(i+3)%4],P[(i+1)%4]].map(n=>{const l=Math.hypot(n[0]-c[0],n[1]-c[1]);return[(n[0]-c[0])/l,(n[1]-c[1])/l]}),k=d/Math.abs(u[0]*v[1]-u[1]*v[0]);return[c[0]+(u[0]+v[0])*k,c[1]+(u[1]+v[1])*k]});
+const O=quad(P,112),S=quad(inset(28),86);$('sp').setAttribute('d',S);
+let h=`<path d="${O}" transform="translate(0 85)" fill="#4a3c28" opacity=".28" filter="url(#b)"/><path d="${O}" transform="translate(0 56)" fill="#3a3020" opacity=".35" filter="url(#g)"/>`;
+for(let z=52;z>0;z-=2)h+=`<path d="${O}" transform="translate(0 ${z})" fill="url(#side)"/>`;
+h+=`<path d="${O}" fill="url(#rim)"/><path d="${quad(inset(9),104)}" fill="#0b0f13"/>`;
+const at=(a,b,t,dy)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+dy];
+const line=(a,b,t0,t1,dy,c,w)=>`<path d="M${at(a,b,t0,dy)}L${at(a,b,t1,dy)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const [L,T,R,B]=P;
+// side buttons
+for(const [a,b] of [[.2,.3],[.34,.44],[.52,.57]])h+=line(B,R,a,b,30,'#0e151a',17)+line(B,R,a,b,27,'#6f6d69',11);
+// bottom edge: USB-C and speaker holes
+h+=line(L,B,.43,.57,31,'#8f8c86',21)+line(L,B,.435,.565,31,'#06090b',15);
+for(const t of [.2,.232,.264,.296,.328,.375,.625,.668,.7,.732,.764,.796])h+=line(L,B,t,t,31,'#06090b',11);
+for(const t of [.09,.88])h+=`<path d="M${at(B,R,t,6)}v44" stroke="#77746e" stroke-width="7"/>`;
+add('body',h);
+add('glass',`<clipPath id="sc"><path d="${S}"/></clipPath><g clip-path="url(#sc)" pointer-events="none"><path class="sweep" d="M700 300h170L470 1500H300z" fill="#fff" opacity=".14"/></g><path d="${S}" fill="url(#gl)" pointer-events="none"/><path d="${S}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><path d="M1888 578L1966 624" stroke="#000" stroke-width="44" stroke-linecap="round"/><circle cx="1964" cy="623" r="9" fill="#14233a"/><path d="M773 1212L917 1302" stroke="#111" stroke-width="10" stroke-linecap="round"/>`);
+// three identical upright glass cards, one per pin
+const CDN='https://res.cloudinary.com/equ8tj7v/image/upload/f_auto,q_auto,w_700,c_limit/';
+const HOURS='٦:٠٠ ص – ١٢:٠٠ ص';
+/* صور الفروع الحقيقية من بيانات الموقع (Cloudinary) زي ما هي في اللوحة.
+   مربح = الصورة اللي على لوحة الفرع رقم 052 744 0118، والرفاعة = 052 680 8029. */
+const BRS=[
+ ['dibba','دبا الفجيرة','4.8',1654,722,{img:CDN+'v1796663470/fhgfcq6jwlintohufvrv.jpg',addr:'مقابل مسجد الشيخ زايد — المهلب، دبا الفجيرة',tel:'092442889',wa:'0507082056',map:'https://maps.app.goo.gl/GKNfJciwtpbubGek7'}],
+ ['rifaa','الرفاعة','',1241,985,{img:CDN+'v1796663497/n1biamrzanbwowjgpjpx.png',addr:'الرفاعة، دبا الفجيرة',tel:'0526808029',wa:'0526808029',pos:'xMidYMin',map:'https://maps.app.goo.gl/bVNuioGiiid4NvuM9'}],
+ ['mirbah','مربح','',889,1162,{img:CDN+'v1796663549/xmtrmktryeouothxybux.png',addr:'مربح، الفجيرة',tel:'0527440118',wa:'0527440118',map:''}]
 ];
-/* خريطة الموبايل صورة واحدة مقصوصة من OSM، والدالة دي بتحوّل أي إحداثي لنسبة
-   على الصورة (اتحسبت من الـ٣ نقط المعروفة على نفس الصورة). */
-const MAP_GEO = { a: 470.2, b: -26423.6, c: -260.3, d: 6672.3 };
-
-/* أماكن الكروت الثلاثة على شاشة الموبايل (نسبة من الشاشة + مقاس + عمق) */
-const SLOTS = [
-  { cw: 124, ch: 134, cl: 44, ct: 6.5, rz: -1.4, tz: 62 },
-  { cw: 108, ch: 118, cl: 3, ct: 30, rz: 2.4, tz: 44 },
-  { cw: 114, ch: 124, cl: 37, ct: 60, rz: -2.6, tz: 52 }
-];
-const AR_DEF = { eyebrow: 'زورونا', title: 'فروعنا', sub: 'تلاتة فروع، طعم طازج واحد. اختار الأقرب ليك.' };
-const EN_DEF = { eyebrow: 'Visit us', title: 'Our Branches', sub: 'Three branches, one fresh taste. Pick the nearest one.' };
-
-const EMBED = new URLSearchParams(location.search).get('embed') === '1';
-/* جوه الموقع (iframe): الصفحة بتاخد ارتفاعها وتبعتّه للأب، وزر اللغة بيختفي لأن
-   الموقع هو اللي بيحدد اللغة (?lang=en) — نفس طريقة صفحة المناسبات. */
-if (EMBED) { const lb = document.getElementById('langBtn'); if (lb) lb.style.display = 'none'; }
-function postHeight() {
-  if (!EMBED || window.parent === window) return;
-  try { window.parent.postMessage({ anwarBranchHeight: Math.ceil(document.documentElement.scrollHeight) }, '*'); } catch (e) {}
-}
-let lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
-let PAGE = null, BR = [];
-const screenEl = document.getElementById('screen'), overlay = document.getElementById('overlay');
-const thumbs = document.getElementById('thumbs'), sheet = document.getElementById('sheet'), backdrop = document.getElementById('backdrop');
-
-const digits = s => String(s || '').replace(/[\u0660-\u0669]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-const photoOf = b => { const u = String(b.image || '').trim(); return u ? (BRANCH_PHOTO_FIX[u] || u) : ''; };
-function phoneOf(p) {
-  let d = String(p || '').replace(/[^0-9]/g, '');
-  if (d.indexOf('971') === 0) d = d.slice(3);
-  d = d.replace(/^0+/, '');
-  if (!d) return null;
-  const wa = BRANCH_WA_NUMBER[String(p || '').trim()] || (/^5[0-9]{8}$/.test(d) ? d : null);
-  return { tel: '+971' + d, wa: wa ? 'https://wa.me/971' + wa.replace(/^0+/, '') : null, waNum: wa ? '0' + wa.replace(/^0+/, '') : '' };
-}
-function coordsOf(b) {
-  const hay = (String(b.name || '') + ' ' + String(b.area || '')).toLowerCase();
-  for (const c of COORDS) if (c.k.some(k => hay.indexOf(k.toLowerCase()) >= 0)) return c;
-  return null;
-}
-function pinOf(c) {
-  if (!c) return null;
-  return { x: MAP_GEO.a * c.lon + MAP_GEO.b, y: MAP_GEO.c * c.lat + MAP_GEO.d };
-}
-
-async function loadPage() {
-  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-  const { getFirestore, doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-  const app = initializeApp(FIREBASE_CONFIG);
-  const snap = await getDoc(doc(getFirestore(app), 'siteSettings', 'hero'));
-  const pages = (snap.exists() ? snap.data() : {}).pages || {};
-  return pages.branches || {};
-}
-
-function applyHero(p) {
-  const img = document.getElementById('heroImg');
-  if (!img) return;
-  const src = (lang === 'en')
-    ? 'img/pages/branches-hero-en-2400-20261231.webp'
-    : 'img/pages/branches-hero-ar-2400-20261231.webp';
-  if (img.getAttribute('src') !== src) { img.src = src; img.alt = (lang === 'en') ? 'Branches' : 'فروعنا'; }
-}
-
-function edgePoint(px, py, l, t, w, h) {
-  const cx = l + w / 2, cy = t + h / 2, dx = cx - px, dy = cy - py;
-  let s = Infinity;
-  if (dx > 0) s = Math.min(s, (l - px) / dx); else if (dx < 0) s = Math.min(s, (l + w - px) / dx);
-  if (dy > 0) s = Math.min(s, (t - py) / dy); else if (dy < 0) s = Math.min(s, (t + h - py) / dy);
-  if (!isFinite(s) || s < 0) return [cx, cy];
-  return [px + dx * s, py + dy * s];
-}
-
-function layout() {
-  const W = screenEl.clientWidth, H = screenEl.clientHeight, k = W / 300;
-  overlay.innerHTML = '';
-  if (!BR.length) return;
-  /* الكارت الأعلى ياخد المكان الأعلى: ترتيب الأماكن حسب مكان الدبوس على الخريطة */
-  const placed = BR.map((b, i) => ({ b, i, pin: pinOf(coordsOf(b)) }))
-    .filter(o => o.pin)
-    .sort((p, q) => p.pin.y - q.pin.y);
-  placed.forEach((o, slotIdx) => {
-    const b = o.b, s = SLOTS[Math.min(slotIdx, SLOTS.length - 1)];
-    const px = o.pin.x / 100 * W, py = o.pin.y / 100 * H;
-    const cw = s.cw * k, ch = s.ch * k, left = s.cl / 100 * W, top = s.ct / 100 * H;
-    const ep = edgePoint(px, py, left, top, cw, ch);
-    const dx = ep[0] - px, dy = ep[1] - py, len = Math.hypot(dx, dy);
-    const ang = -Math.atan2(dx, -dy) * 180 / Math.PI;
-    const thr = document.createElement('div'); thr.className = 'thr';
-    thr.style.cssText = 'left:' + px + 'px;top:' + py + 'px;height:' + len + 'px;transform:translate(-.7px,-100%) rotate(' + ang + 'deg)';
-    overlay.appendChild(thr);
-    const pin = document.createElement('div'); pin.className = 'pin';
-    pin.style.cssText = 'left:' + px + 'px;top:' + py + 'px';
-    pin.innerHTML = '<div class="dot"></div>'; overlay.appendChild(pin);
-    const card = document.createElement('div'); card.className = 'bc' + (o.i === 0 ? ' main' : '');
-    card.style.cssText = 'left:' + left + 'px;top:' + top + 'px;width:' + cw + 'px;height:' + ch + 'px;' +
-      'transform:rotateY(-11deg) rotateX(5deg) rotate(' + s.rz + 'deg) translateZ(' + s.tz + 'px)';
-    card.setAttribute('role', 'button'); card.tabIndex = 0;
-    const ph = photoOf(b);
-    card.innerHTML = '<div class="inner">' + (ph ? '<img src="' + ph + '" alt="' + b.name + '">' : '') +
-      '<div class="cap">' + b.name + '</div></div>';
-    card.addEventListener('click', () => open(b.id));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(b.id); } });
-    overlay.appendChild(card);
-  });
-}
-
-function buildThumbs() {
-  thumbs.innerHTML = '';
-  var dotsEl = document.getElementById('dots');
-  if (dotsEl) dotsEl.innerHTML = BR.map((b, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('');
-  BR.forEach(b => {
-    const el = document.createElement('button'); el.type = 'button'; el.className = 'th';
-    const ph = photoOf(b);
-    el.innerHTML = '<div class="ph">' + (ph ? '<img src="' + ph + '" alt="' + b.name + '">' : '') + '</div>' +
-      '<div class="tt"><b>' + b.name + '</b><em>' + (b.area || '') + '</em></div>';
-    el.addEventListener('click', () => open(b.id));
-    thumbs.appendChild(el);
-  });
-}
-
-/* النقط بتتبع الصورة الظاهرة في شريط الموبايل */
-if (thumbs) thumbs.addEventListener('scroll', function () {
-  var dotsEl = document.getElementById('dots');
-  if (!dotsEl || !thumbs.children.length) return;
-  var w = thumbs.children[0].getBoundingClientRect().width + 9;
-  var i = Math.max(0, Math.min(thumbs.children.length - 1, Math.round(thumbs.scrollLeft / w)));
-  Array.prototype.forEach.call(dotsEl.children, (d, k) => d.classList.toggle('on', k === i));
-}, { passive: true });
-
-function open(id) {
-  const b = BR.filter(x => x.id === id)[0]; if (!b) return;
-  const ph = photoOf(b);
-  const si = document.getElementById('sheetImg');
-  si.style.display = ph ? '' : 'none'; if (ph) si.src = ph;
-  document.getElementById('sheetName').textContent = b.name;
-  document.getElementById('sheetTag').textContent = b.area || '';
-  const addr = document.getElementById('sheetAddr');
-  addr.textContent = b.address || ''; addr.style.display = b.address ? '' : 'none';
-  const hrs = document.getElementById('sheetHours');
-  hrs.textContent = b.hours || ''; hrs.style.display = b.hours ? '' : 'none';
-  const p = phoneOf(b.phone);
-  const wa = document.getElementById('sheetWa'), tel = document.getElementById('sheetTel');
-  if (p && p.wa) { wa.href = p.wa; wa.textContent = lang === 'en' ? 'WhatsApp' : 'واتساب'; wa.style.display = ''; }
-  else if (b.mapUrl) { wa.href = b.mapUrl; wa.textContent = lang === 'en' ? 'Directions' : 'الاتجاهات'; wa.style.display = ''; }
-  else wa.style.display = 'none';
-  if (p) { tel.href = 'tel:' + p.tel; tel.textContent = digits(b.phone) || p.tel; tel.style.display = ''; }
-  else tel.style.display = 'none';
-  sheet.classList.add('open'); backdrop.classList.add('open');
-}
-function close() { sheet.classList.remove('open'); backdrop.classList.remove('open'); }
-document.getElementById('closeBtn').addEventListener('click', close);
-backdrop.addEventListener('click', close);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
-function renderAll() {
-  buildThumbs(); layout();
-  document.getElementById('skel').style.display = BR.length ? 'none' : '';
-  applyHero(PAGE || {});
-  postHeight(); setTimeout(postHeight, 600); setTimeout(postHeight, 1600);
-}
-document.getElementById('langBtn').addEventListener('click', () => {
-  lang = (lang === 'en') ? 'ar' : 'en';
-  document.documentElement.lang = lang;
-  document.getElementById('langBtn').textContent = (lang === 'en') ? 'عربي' : 'EN';
-  renderAll();
-});
-
-const qs = new URLSearchParams(location.search);
-if (qs.get('lang') === 'en') { lang = 'en'; document.documentElement.lang = 'en'; document.getElementById('langBtn').textContent = 'عربي'; }
-applyHero({});
-
-try {
-  PAGE = await loadPage();
-} catch (e) {
-  console.warn('branches: Firestore read failed', e);
-  PAGE = {};
-}
-BR = (Array.isArray(PAGE.items) ? PAGE.items : []).map((x, i) => ({
-  id: x.id || ('i' + i), name: String(x.name || '').trim(), area: String(x.area || '').trim(),
-  address: String(x.address || '').trim(), hours: digits(fixHours(x.hours)), phone: String(x.phone || '').trim(),
-  image: String(x.image || '').trim(), mapUrl: String(x.mapUrl || '').trim(), status: x.status || ''
-})).filter(b => b.name);
-renderAll();
-if (qs.get('open')) setTimeout(() => open(qs.get('open')), 300);
-let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); postHeight(); }, 120); });
-window.addEventListener('load', () => { layout(); postHeight(); });
-window.addEventListener('message', e => { if (e && e.data && e.data.anwarLang) { lang = e.data.anwarLang === 'en' ? 'en' : 'ar'; document.documentElement.lang = lang; renderAll(); } });
-</script>
-</body>
-</html>
+const BRSD={};
+BRS.forEach(([id,name,rate,px,py,d],i)=>{BRSD[id]=Object.assign({name:name,rate:rate},d);const x=px-170,y=py-400,w=340,h=296;
+add('cards',`<g class="in" style="--d:${1.5-i*.2}s"><g class="fl" style="--f:${-i*1.5}s"><g class="card" tabindex="0" role="button" aria-label="تفاصيل ${name}" data-n="${name}" data-k="${id}">
+<path d="M${px} ${y+h}V${py-78}" stroke="#2c2523" stroke-opacity=".55" stroke-width="3"/>
+<rect x="${x}" y="${y+14}" width="${w}" height="${h}" rx="30" fill="#1c140e" opacity=".35" filter="url(#b)"/>
+<rect class="bd" x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="#0b0b0d" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+<clipPath id="${id}"><rect x="${x+10}" y="${y+10}" width="${w-20}" height="188" rx="22"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="200" fill="#777"/><image href="${d.img}" x="${x+10}" y="${y+10}" width="${w-20}" height="188" preserveAspectRatio="${d.pos||'xMidYMid'} slice" onerror="this.remove()"/></g>
+<circle cx="${x+w-42}" cy="${y+42}" r="23" fill="#141111" fill-opacity=".55"/><path transform="translate(${x+w-42} ${y+42}) scale(.7)" fill="none" stroke="#fff" stroke-width="3.5" d="M0 14C-10 7-16 1-16-6a8.500 8.500 0 0 1 16-4a8.500 8.500 0 0 1 16 4C16 1 10 7 0 14Z"/>
+<text x="${x+w-24}" y="${y+242}" text-anchor="start" font-size="32" font-weight="700" fill="#fff">${name}</text>
+${rate?`<text direction="ltr" x="${x+24}" y="${y+240}" font-size="26" font-weight="700" fill="#fff"><tspan fill="#F2BC6B">★</tspan> ${rate}</text>`:''}
+<text x="${x+w-24}" y="${y+276}" text-anchor="start" font-size="22" fill="#fff" fill-opacity=".6">عرض التفاصيل</text></g></g></g>`)});
+const cards=[...document.querySelectorAll('.card')];
+const key=(e,f)=>{e.onclick=f;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();f()}}};
+const dl=document.querySelector('dialog');
+const waLink=n=>'https://wa.me/971'+String(n).replace(/^0+/,'');
+const rowsOf=b=>{
+  const r=[];
+  if(b.addr)r.push('<p class="row"><b>العنوان</b><span>'+b.addr+'</span></p>');
+  r.push('<p class="row"><b>ساعات العمل</b><span>'+HOURS+'</span></p>');
+  if(b.wa)r.push('<p class="row"><b>واتساب</b><a href="'+waLink(b.wa)+'" target="_blank" rel="noopener">'+b.wa+'</a></p>');
+  if(b.tel)r.push('<p class="row"><b>تليفون</b><a href="tel:+971'+String(b.tel).replace(/^0+/,'')+'">'+b.tel+'</a></p>');
+  if(b.map)r.push('<p class="row"><b>الاتجاهات</b><a href="'+b.map+'" target="_blank" rel="noopener">افتح في خرائط جوجل</a></p>');
+  return r.join('');
+};
+const open=e=>{const b=BRSD[e.dataset.k]||{name:e.dataset.n};
+  dl.querySelector('h2').textContent=b.name;
+  dl.querySelector('.dl').innerHTML=rowsOf(b);
+  dl.showModal()};
+cards.forEach(e=>key(e,()=>open(e)));
+/* كادر عمودي: نقصّ الهامش الفاضي من شمال الصورة (نفس اللون) فالرسمة تاخد العرض
+   كله وتكبر قد ما تقدر من غير ما تتقطع أي كارت أو دبوس. */
+const svgEl=document.querySelector('svg'),VB_WIDE='0 0 2296 1599',VB_TALL='450 0 1846 1599';
+const fitVB=()=>svgEl.setAttribute('viewBox',innerHeight>innerWidth?VB_TALL:VB_WIDE);
+fitVB();addEventListener('resize',fitVB);addEventListener('orientationchange',fitVB);
+const postHeight=()=>{try{parent.postMessage({anwarBranchHeight:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(e){}};
+addEventListener('load',postHeight);addEventListener('resize',postHeight);setTimeout(postHeight,600);
+</script></body></html>

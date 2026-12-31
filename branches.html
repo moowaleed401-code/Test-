@@ -69,13 +69,13 @@ html[lang="en"] .stage{order:2}
 .maplbl2{position:absolute;transform:translate(-50%,-50%);font:500 11px/1 var(--fa);letter-spacing:.08em;
   color:#7d948c;white-space:nowrap;pointer-events:none;z-index:2}
 html[lang="en"] .maplbl2{font-family:var(--fe)}
-.pshadow{position:absolute;width:54px;height:18px;transform:translate(-50%,-50%);border-radius:50%;
+.pshadow{position:absolute;width:62px;height:20px;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(closest-side,rgba(18,58,48,.34),rgba(18,58,48,0));filter:blur(1.5px);pointer-events:none}
 /* دبوس طالع من الماب */
 .pin2{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:6;
-  transform:translate(-50%,calc(-100% + 22px));opacity:0;
+  transform:translate(-50%,calc(-100% - 26px));opacity:0;
   transition:opacity .5s ease,transform .6s cubic-bezier(.22,.9,.28,1)}
-.pin2.in{opacity:1;transform:translate(-50%,-100%)}
+.pin2.in{opacity:1;transform:translate(-50%,calc(-100% - 26px))}
 .pin2 .mk{position:relative;width:clamp(32px,2.2vw,46px);height:clamp(32px,2.2vw,46px);flex:0 0 auto;border-radius:50% 50% 50% 0;
   transform:rotate(-45deg);background:linear-gradient(155deg,#1f6a5c,#123a30);
   box-shadow:0 8px 16px rgba(18,58,48,.32),inset 0 0 0 2px rgba(255,255,255,.9);
@@ -111,7 +111,7 @@ html[lang="en"] .closebell{font-family:var(--fe)}
 .pin2.open .closebell{display:inline-flex;align-items:center;gap:5px}
 .pin2:not(.open) .bcard,.pin2:not(.open) .closebell{display:none}
 @keyframes cardIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.pin2{transition:none;opacity:1;transform:translate(-50%,-100%)}}
+@media (prefers-reduced-motion:reduce){.pin2{transition:none;opacity:1;transform:translate(-50%,calc(-100% - 26px))}}
 
 /* ===== details sheet ===== */
 .backdrop{position:fixed;inset:0;background:rgba(18,58,48,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
@@ -164,6 +164,7 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
 /* موبايل صغير: صور الفروع بقت شريط بيتسحب، كل صورة ~75% من العرض، ونقط تحته */
 .dots{display:none}
 @media (max-width:560px){
+  .pin2:not(.main):not(.open) .bell{display:none}
   .bell{font-size:12px;padding:6px 11px 7px}
   .bcard{width:158px}
   .bcard .ph{height:78px}
@@ -192,8 +193,6 @@ html[lang="en"] .sbtn a{font-family:var(--fe);letter-spacing:.2px}
       <span class="ar">ثلاثة فروع على ساحل الفجيرة، من دبا إلى مربح. اضغط على أي فرع عشان تشوف صورته وعنوانه وساعات العمل ورقم الواتساب.</span>
       <span class="en">Three branches along the Fujairah coast, from Dibba to Marbeh. Tap any branch to see its photo, address, opening hours and WhatsApp.</span>
     </p>
-    <div class="thumbs" id="thumbs"></div>
-    <div class="dots" id="dots"></div>
   </div>
 
   <div class="stage">
@@ -379,6 +378,7 @@ function layout() {
 }
 
 function buildThumbs() {
+  if (!thumbs) return;
   thumbs.innerHTML = '';
   var dotsEl = document.getElementById('dots');
   if (dotsEl) dotsEl.innerHTML = BR.map((b, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('');
@@ -428,7 +428,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
 function renderAll() {
   if (openId === null && BR.length) openId = BR[0].id;
-  buildThumbs(); layout();
+  layout();
   const skel = document.getElementById('skel'); if (skel) skel.style.display = BR.length ? 'none' : '';
   applyHero(PAGE || {});
   postHeight(); setTimeout(postHeight, 600); setTimeout(postHeight, 1600);

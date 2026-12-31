@@ -2438,7 +2438,7 @@ const PAGE_HERO_SET = {
     ar: { wide: 'img/pages/branches-hero-ar-2400-20261231.webp',
           narrow: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg' },
     en: { wide: 'img/pages/branches-hero-en-2400-20261231.webp',
-          narrow: 'img/pages/anwar-hero-branches-1600x679-b082792a.jpg' }
+          narrow: 'img/pages/branches-hero-en-1600x679-20270101.jpg' }
   },
   social: {
     ar: { wide: 'img/pages/anwar-hero-social-wide-2400x240-4ab95332.webp',
@@ -2783,9 +2783,20 @@ const BRANCHES_FAN_COPY = {
 };
 function renderBranchesPage(p) {
   p = pageHeroCopy('branches', p);
-  const art = (window.BRANCHES_ART && window.BRANCHES_ART.svg) || '';
-  requestAnimationFrame(() => { try { if (window.BRANCHES_ART) window.BRANCHES_ART.mount(); } catch (e) { console.warn('branches art:', e); } });
-  return pgHero(p) + '<div class="pg-wrap">' + fanSection(BRANCHES_FAN_COPY, art, { stage: 'pgsf-art' }) + '</div>';
+  const items = p.items || [];
+  /* مفيش سطر «٣ فروع» تحت الهيرو ومفيش بانر في آخر الصفحة: البانر كان نفس صورة
+     الهيرو فمش بيضيف حاجة، والمساحة اللي كانوا واخدينها بقت للكروت (١٠ ديسمبر، Moo) */
+  const html = pgHero(p) + `<div class="pg-wrap">
+    ${items.length ? branchCardHtml(items[0], true, items.length > 1) : ''}${items.length > 1 ? `<div class="pg-bgrid">${items.slice(1).map(b => branchCardHtml(b, false, false)).join('')}</div>` : ''}
+  </div>`;
+  /* الصور مش كلها بنفس الشكل: اللي صورته بالعرض (دبا ومربح) بنخلي الصورة فوق
+     بعرض الكارت والتفاصيل تحتها، واللي صورته طولية (الرفاعة) تفضل الصورة جنب
+     النص. القرار من مقاس الصورة نفسها مش من اسمها.
+     (كانت السطور دي بعد return فماكانتش بتتنفذ خالص، والـ onload اللي في القالب
+     الـ CSP بيمنعه — فالكروت كانت بتطلع «صورة جنب النص» لحد ما حد يلمسها.) */
+  requestAnimationFrame(() => { markBranchPhotoLayout(); watchBranchPhotoLayout(); wireBranchMaps(); });
+  startBranchStateTick();
+  return html;
 }
 /* حارس دائم لصفحة الفروع: أي صورة تخلص تحميل أو أي إعادة رسم للكروت بتعيد تمييز
    الترتيب. بيمشي على childList بس (والتمييز بيغيّر كلاس = attribute) فمستحيل

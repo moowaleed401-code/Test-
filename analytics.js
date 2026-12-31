@@ -165,7 +165,8 @@
     if (params.search_term) bump('q.' + searchKey(params.search_term));
     if (params.branch) bump('branch.' + clean(params.branch));
     if (params.book) bump('book.' + clean(params.book));
-    if (params.language) bump('lang.' + clean(params.language, 5));
+    /* نسبة عربي/إنجليزي بتتحسب من تبديل اللغة بس — مش من كل حدث بيبعت اللغة */
+    if (params.language && name === 'switch_language') bump('lang.' + clean(params.language, 5));
     if (DEBUG) console.log('[stats]', name, params);
   }
 

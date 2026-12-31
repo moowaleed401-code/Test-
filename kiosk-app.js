@@ -1420,9 +1420,28 @@ function ensureItemSheet() {
   return el;
 }
 
+/* اسم القسم بتاع صنف — للأحداث بس (المنتج مش شايل categoryId دايمًا) */
+function productCategoryName(item) {
+  try {
+    if (!item) return '';
+    if (item.categoryId != null) {
+      const c0 = liveState.categories.find(x => x.id === item.categoryId);
+      if (c0) return c0.name || '';
+    }
+    for (const k in liveState.products) {
+      if ((liveState.products[k] || []).some(p => p && p.id === item.id)) {
+        const c = liveState.categories.find(x => x.id === k);
+        return (c && c.name) || '';
+      }
+    }
+  } catch (e) {}
+  return '';
+}
 function openItemSheet(id) {
   const item = findProductById(id);
   if (!item) { safeInvoke(openProduct, id); return; }
+  /* إحصائيات: الكارت بيفتح الشيت ده مش صفحة الصنف، فده أهم رقم في الموقع */
+  try { window.AnwarStats && window.AnwarStats.track('open_product', { product: nameFor(item) || '', category: productCategoryName(item), language: document.documentElement.lang === 'en' ? 'en' : 'ar' }); } catch (e) {}
   const el = ensureItemSheet();
   itemSheetLastFocus = document.activeElement;
   el.dataset.itemId = String(item.id);
@@ -1487,7 +1506,7 @@ function openProduct(id) {
   try { const sh = document.getElementById('itemSheet'); if (sh && sh.classList.contains('open')) closeItemSheet(); } catch (e) {}
   currentProductId = id;
   currentProductFav = false;
-  try { window.AnwarStats && window.AnwarStats.track('open_product', { product: nameFor(item) || '', category: (liveState.categories.find(c => c.id === item.categoryId) || {}).name || '' }); } catch (e) {}
+  try { window.AnwarStats && window.AnwarStats.track('open_product', { product: nameFor(item) || '', category: productCategoryName(item), language: document.documentElement.lang === 'en' ? 'en' : 'ar' }); } catch (e) {}
 
   document.getElementById('pd-fav-btn').textContent = '🤍';
   document.getElementById('pd-fav-btn').classList.remove('active');

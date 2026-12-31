@@ -72,11 +72,24 @@ if(window.__bmpBuilt){document.querySelectorAll('#pgBranches .in,#pgBranches .ph
 window.__bmpBuilt=true;
 // الموبايل: الكانفس كله (1850) بيخلّي الكروت ٦٦px ومتلخبطة. بنقرّب على منطقة الكروت
 // والدبابيس بس، فالكروت تبقى ~١٠٠px وتتقري، والموبايل يفضل حواليهم. (١ يناير)
-var _mq=window.matchMedia('(max-width:699px)');
-function _setVB(){var sv=document.querySelector('#pgBranches .pgsf-art svg');if(!sv)return;
-  sv.setAttribute('viewBox',_mq.matches?'660 300 1220 850':'460 290 1850 1220');}
-_setVB();
-if(_mq.addEventListener)_mq.addEventListener('change',_setVB);
+// الموبايل مش بيشيل الكروت جوه الرسمة: الموبايل بيبان كامل، والكروت بتبقى عمود تحته.
+function _buildList(){
+  var slot=document.querySelector('#pgBranches .pgsf-slot'); if(!slot) return;
+  var old=document.getElementById('bmp-list'); if(old) old.remove();
+  var wrap=document.createElement('div'); wrap.className='bmp-list'; wrap.id='bmp-list';
+  BRS.forEach(function(b){
+    var d=BRSD[b[0]]||{};
+    var el=document.createElement('button'); el.type='button'; el.className='bmp-lcard';
+    el.setAttribute('data-k',b[0]); el.setAttribute('aria-label','تفاصيل '+b[1]);
+    el.innerHTML='<span class="ph"><img src="'+(d.img||'')+'" alt="" loading="lazy"></span>'+
+      '<span class="tx"><span class="nm">'+b[1]+'</span>'+
+      (b[2]?'<span class="rt">★ '+b[2]+'</span>':'')+
+      '<span class="cta">عرض التفاصيل</span></span>';
+    el.addEventListener('click',function(){ open(el); });
+    wrap.appendChild(el);
+  });
+  slot.appendChild(wrap);
+}
 const cards=[...document.querySelectorAll('#pgBranches .card')];
 const key=(e,f)=>{e.onclick=f;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();f()}}};
 const xw=document.getElementById('xw'),xp=document.getElementById('xp'),xbd=document.getElementById('xbd'),xpX=document.getElementById('xpX');
@@ -111,7 +124,8 @@ const open=e=>{
   lastFocus=e;};
 xbd.addEventListener('click',closeXp); xpX.addEventListener('click',closeXp);
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&xw.classList.contains('on'))closeXp();});
-document.querySelector('#pgBranches .pgsf-chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const c=document.querySelector('[data-k="'+b.dataset.go+'"]');if(c)open(c);});
+_buildList();
+document.querySelector('#pgBranches .pgsf-chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const c=document.querySelector('#bmp-list [data-k="'+b.dataset.go+'"]')||document.querySelector('#bmp-cards [data-k="'+b.dataset.go+'"]');if(c)open(c);});
 cards.forEach(e=>key(e,()=>open(e)));
 /* كادر عمودي: نقصّ الهامش الفاضي من شمال الصورة (نفس اللون) فالرسمة تاخد العرض
    كله وتكبر قد ما تقدر من غير ما تتقطع أي كارت أو دبوس. */

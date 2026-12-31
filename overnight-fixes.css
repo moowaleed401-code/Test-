@@ -1049,10 +1049,23 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* الكارت بيقيس نفسه بعرض عموده، وبسقف من ارتفاع الشاشة */
 :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .66),calc((100vh - 250px) / 1.265),640px)}
 @media (max-width:699px){
-  :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr);gap:20px}
+  :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr);gap:6px}
   :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .78),calc((100vh - 430px) / 1.615))}
-  :is(#pgSocial,#pgBranches) .pgsf-title{font-size:clamp(26px,7.4vw,34px)}
+  :is(#pgSocial,#pgBranches) .pgsf-title{font-size:clamp(38px,11.4vw,52px)}
   :is(#pgSocial,#pgBranches) .pgsf-sub{max-width:none}
+}
+/* ── الموبايل: الكلام كان صغير زي الكابشن، والهيرو كان بيتقص من فوق (١ يناير، طلب Moo) ── */
+@media (max-width:699px){
+  :is(#pgSocial,#pgBranches) .pg-hero{height:auto!important;min-height:0!important;aspect-ratio:1600 / 679!important;overflow:visible!important}
+  :is(#pgSocial,#pgBranches) .pg-hero > picture{height:auto!important}
+  :is(#pgSocial,#pgBranches) .pg-hero > picture > img{height:auto!important;width:100%!important;object-fit:contain!important;object-position:center!important}
+  :is(#pgSocial,#pgBranches) .pgsf-eyebrow{font-size:12px;letter-spacing:.2em}
+  :is(#pgSocial,#pgBranches) .pgsf-title{line-height:1.18}
+  :is(#pgSocial,#pgBranches) .pgsf-sub{font-size:16px;line-height:1.95;margin-top:16px}
+  :is(#pgSocial,#pgBranches) .pgsf-chips{gap:9px;margin-top:18px}
+  :is(#pgSocial,#pgBranches) .pgsf-chip{font-size:14px;padding:9px 16px}
+  :is(#pgSocial,#pgBranches) .pgsf-stage{margin-top:-6vw}
+  #pgBranches .pgsf-art{margin-top:-7vw}
 }
 @media (prefers-reduced-motion:reduce){
   :is(#pgSocial,#pgBranches) .pgsf-ring.b,:is(#pgSocial,#pgBranches) .pgsf-dot{animation:none}

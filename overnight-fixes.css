@@ -1065,7 +1065,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   :is(#pgSocial,#pgBranches) .pgsf-chips{gap:9px;margin-top:18px}
   :is(#pgSocial,#pgBranches) .pgsf-chip{font-size:14px;padding:9px 16px}
   :is(#pgSocial,#pgBranches) .pgsf-stage{margin-top:-6vw}
-  #pgBranches .pgsf-art{margin-top:-7vw;aspect-ratio:1220 / 850}
+  #pgBranches .pgsf-art{margin-top:-7vw}
 }
 @media (prefers-reduced-motion:reduce){
   :is(#pgSocial,#pgBranches) .pgsf-ring.b,:is(#pgSocial,#pgBranches) .pgsf-dot{animation:none}
@@ -1079,13 +1079,15 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
 /* الكروت تكبر مع الصفحة: عمود الكروت بياخد نسبة أكبر، والكارت بياخد نسبة من
    عموده، مع سقف من ارتفاع الشاشة عشان ما ينزلش تحت الطية. */
 @media (min-width:1280px){
-  :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,2.6vw,56px)}
+  /* عمود الرسمة بقى أوسع من عمود الكلام: الرسمة/الكروت تاخد المساحة بدل ما تسيب بياض (١ يناير) */
+  :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(24px,2.6vw,56px)}
   :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .68),calc((100vh - 200px) / 1.265),640px);--sx:calc(var(--cw) * .09)}
   :is(#pgSocial,#pgBranches) .pgsf-title{font-size:clamp(32px,3vw,50px)}
   :is(#pgSocial,#pgBranches) .pgsf-sub{font-size:clamp(14px,1.1vw,17px)}
 }
 @media (min-width:1600px){
-  :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,2.4vw,64px)}
+  :is(#pgSocial,#pgBranches) .pgsf-lay{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,2.4vw,64px)}
+  #pgBranches .pgsf-art{width:calc(100% + 10vw);margin-inline-end:calc(-10vw)}
   :is(#pgSocial,#pgBranches) .pgsf{--cw:min(calc(100cqw * .72),calc((100vh - 150px) / 1.265),720px);--sx:calc(var(--cw) * .08)}
   :is(#pgSocial,#pgBranches) .pgsf-title{font-size:clamp(40px,2.9vw,56px)}
   :is(#pgSocial,#pgBranches) .pgsf-sub{font-size:clamp(15px,1.05vw,18px)}
@@ -1202,10 +1204,10 @@ html[lang="en"] .site-header .brand .bt b.bt-name > .bn-en{opacity:1;transform:n
 #pgBranches .pgsf-art{
   position:relative;z-index:1;
   width:calc(100% + 9vw);margin-inline-end:calc(-9vw);
-  aspect-ratio:1850/1220;
+  aspect-ratio:1850 / 1220;
 }
 #pgBranches .pgsf-art svg{display:block;width:100%;height:auto;max-width:none}
-#pgBranches .pgsf-lay{min-height:calc(100vh - 230px)}
+#pgBranches .pgsf-lay{min-height:calc(100vh - 300px)}
 @media (max-width:900px){#pgBranches .pgsf-art{width:100%;margin-inline-end:0}}
 #pgBranches .pgsf-chip[data-go]{cursor:pointer;font-family:inherit}
 #pgBranches .pgsf-chip[data-go]:hover{background:rgba(254,199,78,.28);border-color:rgba(184,131,10,.7)}

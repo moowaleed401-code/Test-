@@ -225,10 +225,13 @@ function catCardImage(cat) {
   if (enUrl && catArtIsEn()) return enUrl;
   return catCardArUrl(cat);
 }
-/* بانر صفحة القسم */
+/* بانر صفحة القسم
+   بانرات الأقسام الإنجليزية لسه بتتولّد، فبنطلبش ملف إنجليزي غير لما يكون موجود فعلاً
+   (القائمة دي بتتوسّع مع كل بانر جديد). لحد ساعتها صفحة القسم بتفضل ببانرها العربي. */
+const CAT_BANNER_EN_READY = new Set([]);
 function catHeaderImage(cat, width) {
   const enUrl = catArtEnUrl(cat, 'banner');
-  if (enUrl && catArtIsEn()) return avifUrl(enUrl);
+  if (enUrl && catArtIsEn() && CAT_BANNER_EN_READY.has(CAT_ART_EN[String((cat && cat.name) || '').trim()])) return avifUrl(enUrl);
   return catBannerArUrl(cat);
 }
 

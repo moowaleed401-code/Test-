@@ -124,8 +124,8 @@ const open=e=>{
   lastFocus=e;};
 xbd.addEventListener('click',closeXp); xpX.addEventListener('click',closeXp);
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&xw.classList.contains('on'))closeXp();});
-_buildList();
-document.querySelector('#pgBranches .pgsf-chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const c=document.querySelector('#bmp-list [data-k="'+b.dataset.go+'"]')||document.querySelector('#bmp-cards [data-k="'+b.dataset.go+'"]');if(c)open(c);});
+var _chips=document.querySelector('#pgBranches .pgsf-chips');
+if(_chips)_chips.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const c=document.querySelector('#bmp-cards [data-k="'+b.dataset.go+'"]');if(c)open(c);});
 cards.forEach(e=>key(e,()=>open(e)));
 /* كادر عمودي: نقصّ الهامش الفاضي من شمال الصورة (نفس اللون) فالرسمة تاخد العرض
    كله وتكبر قد ما تقدر من غير ما تتقطع أي كارت أو دبوس. */

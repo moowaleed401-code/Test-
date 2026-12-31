@@ -141,3 +141,13 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
   #pgBranches .pg-bgrid .pg-bbt{margin:12px 14px 14px!important}
   #pgBranches .pg-bgrid .pg-bbt a{height:40px!important;font-size:13px!important}
 }
+
+/* ترتيب عناصر الكارت واحد في كل الكروت وعلى كل المقاسات:
+   الشارة ← الاسم ← المواعيد ← العنوان (لو موجود) ← واتساب ← الخريطة ← الاتجاهات.
+   على الموبايل كنا بنعرض شريط مواعيد مكرر بعد الهيدر، فكان بيطلع بعد زرار واتساب
+   في الكروت اللي ملهاش عنوان. بنخفي المكرر ونستخدم اللي جوه الهيدر. (١ يناير) */
+@media (max-width:699px){
+  #pgBranches .pg-btop .pg-bhrs{display:flex!important;margin-top:6px!important;justify-self:start}
+  #pgBranches .pg-bhrs-m{display:none!important}
+  #pgBranches .pg-btop{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+}

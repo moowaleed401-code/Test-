@@ -144,6 +144,53 @@ const REPO_CAT_IMAGES = {
 function repoCatSlug(cat) {
   return REPO_CAT_IMAGES[String((cat && cat.name) || '').trim()] || '';
 }
+/* ── صور الأقسام بالإنجليزي (١ يناير ٢٠٢٧) ──
+   نفس رسمة كل قسم بالظبط — نفس الأخضر ونفس العنوان في مكانه — بس العنوان إنجليزي
+   جوّه الصورة نفسها، مش مكتوب فوقها. ملفات مستقلة جانب العربية في img/cat،
+   والعربي ما بيتغيّرش خالص ولا بيتحمّل أي ملف إنجليزي وهو في وضع العربي. */
+const CAT_ART_EN = {
+  'الحلويات الشرقية': 'oriental',
+  'فطائر ومعجنات': 'fatayer',
+  'قوالب الكيك': 'cakes',
+  'حلويات غربية': 'western',
+  'تشكيلة شوكولاتة': 'chocolate',
+  'البيتزا': 'pizza',
+  'فطير مشلتت': 'feteer',
+  'نواشف': 'nawashif',
+  'المكسرات': 'nuts',
+  'مواد غذائية': 'pantry',
+  'عروضنا': 'offers',
+  'المشروبات والتحلية': 'drinks'
+};
+function catArtIsEn() {
+  try { if (window.AnwarI18n && window.AnwarI18n.lang) return window.AnwarI18n.lang === 'en'; } catch (e) {}
+  return document.documentElement.lang === 'en';
+}
+function catArtEnUrl(cat, kind) {
+  const slug = CAT_ART_EN[String((cat && cat.name) || '').trim()];
+  return slug ? `img/cat/${slug}-en-${kind === 'banner' ? '2200x934' : '500x375'}.webp` : '';
+}
+function catCardArUrl(cat) {
+  const slug = repoCatSlug(cat);
+  return slug ? avifUrl(`img/cat/${slug}-500x375.webp`) : cldOptimize((cat && cat.imageUrl) || '', 500);
+}
+function catBannerArUrl(cat) {
+  const slug = repoCatSlug(cat);
+  return slug ? avifUrl(`img/cat/${slug}-2200x934.webp`) : cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', 900);
+}
+/* أول ما اللغة تتحوّل إنجليزي بنبدأ نحمّل صور الأقسام الإنجليزية قبل إعادة الرسم،
+   فالكروت ما بتفضلش فاضية مستنية التحميل. */
+let catArtEnWarmed = false;
+function warmCatArtEn() {
+  if (catArtEnWarmed || !catArtIsEn()) return;
+  catArtEnWarmed = true;
+  Object.keys(CAT_ART_EN).forEach(function (name) {
+    const im = new Image();
+    im.src = `img/cat/${CAT_ART_EN[name]}-en-500x375.webp`;
+  });
+}
+catArtEnWarmed = false;
+try { document.addEventListener('anwar:lang', function () { try { warmCatArtEn(); } catch (e) {} }); } catch (e) {}
 /* ═══ AVIF: نفس الصورة بصيغة أخف (٢٠ ديسمبر) ═══
    الصور اللي بتتبني في HTML بتلف في <picture> و<source type="image/avif">، والمتصفح
    اللي مابيفهمهاش بينزل الـWebP زي الأول. والصور اللي بتتحط بـ.src بتتحوّل للـAVIF
@@ -167,6 +214,9 @@ function avifPic(webpUrl, imgHTML) {
 }
 /* كارت القسم: 4:3 — 250×188 (1×) و500×375 (2×) من نفس الصورة */
 function catImgAttrs(cat) {
+  /* الإنجليزي: صورة القسم الإنجليزية بنفس مقاس ٤:٣، والعربي زي ما هو بالظبط */
+  const enUrl = catArtEnUrl(cat, 'card');
+  if (enUrl && catArtIsEn()) return ` src="${escapeHtml(enUrl)}" width="500" height="375"`;
   const slug = repoCatSlug(cat);
   if (!slug) return ` src="${escapeHtml(cldOptimize((cat && cat.imageUrl) || '', 500))}"`;
   /* صورة واحدة عادية بـsrc مباشر وبدون srcset: التابلت القديم في المحل كان بيسيب
@@ -175,14 +225,15 @@ function catImgAttrs(cat) {
 }
 /* لو المنتج مش ليه صورة، الكارت بياخد صورة القسم */
 function catCardImage(cat) {
-  const slug = repoCatSlug(cat);
-  return slug ? avifUrl(`img/cat/${slug}-500x375.webp`) : cldOptimize((cat && cat.imageUrl) || '', 500);
+  const enUrl = catArtEnUrl(cat, 'card');
+  if (enUrl && catArtIsEn()) return enUrl;
+  return catCardArUrl(cat);
 }
 /* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
-  const slug = repoCatSlug(cat);
-  if (slug) return avifUrl(`img/cat/${slug}-2200x934.webp`);
-  return cldOptimize((cat && (cat.bannerImageUrl || cat.imageUrl)) || '', width || 900);
+  const enUrl = catArtEnUrl(cat, 'banner');
+  if (enUrl && catArtIsEn()) return avifUrl(enUrl);
+  return catBannerArUrl(cat);
 }
 
 /* ── Skeleton: كروت رمادية بنفس مقاسات الكروت الحقيقية لحد ما البيانات توصل ── */
@@ -2610,31 +2661,6 @@ function branchHours(b) {
   const own = String((b && b.hours) || '').trim();
   return own || BRANCH_HOURS_FALLBACK[_isEn() ? 'en' : 'ar'];
 }
-/* المواعيد بتتخزن عربي في البيانات، ولازم تتقرا إنجليزي في الوضع الإنجليزي:
-   «٦:٠٠ ص – ١٢:٠٠ ص» تبقى «6:00 AM – 12:00 AM». تحويل أرقام + ص/م بس،
-   مفيش أي تغيير في المعنى ولا في نص البيانات نفسه. (١ يناير) */
-function branchHoursEn(txt) {
-  const s = String(txt || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g, ' ').trim();
-  if (!s) return s;
-  const m = s.match(/^(\d{1,2})[:.](\d{2})\s*(ص|م|am|pm)?\s*(?:-|–|—|to|الى|إلى)\s*(\d{1,2})[:.](\d{2})\s*(ص|م|am|pm)?$/i);
-  if (!m) return s;
-  const mer = (x, def) => !x ? def : (/^(ص|am)$/i.test(x) ? 'AM' : (/^(م|pm)$/i.test(x) ? 'PM' : def));
-  return m[1] + ':' + m[2] + ' ' + mer(m[3], 'AM') + ' – ' + m[4] + ':' + m[5] + ' ' + mer(m[6], 'PM');
-}
-/* العناوين في البيانات عربي. لو الأدمن حط addressEn بنستخدمه، وإلا ترجمة أمينة
-   للعنوان العربي الموجود — مش عنوان جديد. (١ يناير) */
-const BRANCH_ADDR_EN = {
-  'شارع الشيخ محمد بن حمد الشرقي، وسط المدينة، دبا الفجيرة': 'Sheikh Mohammed bin Hamad Al Sharqi St, City Centre, Dibba Fujairah',
-  'مربح، الفجيرة': 'Murbah, Fujairah',
-  'الرفاعة، دبا الفجيرة': "Al Rifaa, Dibba Fujairah"
-};
-function branchAddr(b) {
-  if (!b) return '';
-  const ar = String(b.address || '').trim();
-  if (!_isEn()) return ar;
-  const own = String(b.addressEn || '').trim();
-  return own || BRANCH_ADDR_EN[ar] || ar;
-}
 /* «مفتوح الآن» من ساعات العمل نفسها. لو النص مش بصيغة مقروءة (٩:٠٠ ص - ١٢:٠٠ م)
    بنرجّع null ومانعرضش أي مؤشر، بدل ما نوري حالة غلط للزبون.
    التوقيت بتوقيت الإمارات (UTC+4) لأن كل الفروع هناك. */
@@ -2724,7 +2750,6 @@ function branchCardHtml(b, feat, multi) {
   const cid = branchCidDec(branchMapCid(b)) || branchCidFromEmbed(b.mapUrl);
   const mapsLink = branchMapsLink(b);
   const hours = branchHours(b);
-  const hoursTxt = _isEn() ? branchHoursEn(hours) : hours;
   const live = branchOpenState(hours);
   const onLbl = L2('Open now', 'مفتوح الآن'), offLbl = L2('Closed now', 'مغلق الآن');
   /* الحالة: لو الأدمن حط «مفتوح/مغلق» بنحترمه. لو لأ، بتتحسب من الساعات
@@ -2762,11 +2787,11 @@ function branchCardHtml(b, feat, multi) {
   const phoneBtn = tel
     ? `<a class="pg-bwa" href="${escapeHtml(tel)}"${isWa ? ' target="_blank" rel="noopener noreferrer"' : ''}>${isWa ? PG_WA_W : PG_PH_W}<span dir="ltr">${escapeHtml(shownPhone)}</span></a>`
     : '';
-  const chip = hours ? `<div class="pg-bhrs">${PG_CLOCK}<span class="lbl">${L2('every day', 'يوميًا')}</span><strong dir="auto">${escapeHtml(hoursTxt)}</strong></div>` : '';
+  const chip = hours ? `<div class="pg-bhrs">${PG_CLOCK}<span class="lbl">${L2('every day', 'يوميًا')}</span><strong dir="auto">${escapeHtml(hours)}</strong></div>` : '';
   return `<article class="${feat ? 'pg-feat' : 'pg-bcard'}"><div class="pg-bmap pg-bphoto">${photo}${tag}</div>
       <div class="pg-bhead">${st}
         <div class="pg-btop"><h3 dir="auto">${escapeHtml(nm)}</h3>${chip}</div>
-        ${branchAddr(b) ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(branchAddr(b))}</span></p>` : ''}
+        ${b.address ? `<p class="pg-brow">${PG_ICON.pin}<span dir="auto">${escapeHtml(b.address)}</span></p>` : ''}
         ${phoneBtn}
       </div>
       ${chip.replace('class="pg-bhrs"', 'class="pg-bhrs pg-bhrs-m"').replace(/<span class="lbl">[^<]*<\/span>/, '')}

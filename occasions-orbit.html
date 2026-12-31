@@ -3027,6 +3027,13 @@ function step(dir){
   b.openWanted = false;
   b.node.classList.remove("isopen");
   S.focus = nxt;
+  /* إحصائيات: الكتاب اللي بقى في التركيز بعد السهم (مش بيتكرر — step بيرجع
+     بدري لو الكتاب هو هو). */
+  try{
+    if (window.AnwarStats && window.AnwarStats.track){
+      window.AnwarStats.track("open_occasion_book", { book: (b.data && b.data.title) || "", language: LANG() });
+    }
+  }catch(e){}
   if (!document.body.classList.contains("focus")){
     document.body.classList.add("focus");
     measure();

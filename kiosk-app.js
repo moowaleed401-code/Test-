@@ -136,6 +136,8 @@ const REPO_CAT_IMAGES = {
   'فطير مشلتت': 'feteer',
   'نواشف': 'nawashif',
   'المكسرات': 'nuts',
+  'عروضنا': 'offers',
+  'مواد غذائية': 'pantry',
   'البيتزا': 'pizza',
   'حلويات غربية': 'western'
 };
@@ -156,6 +158,8 @@ const CAT_ART_EN = {
   'فطير مشلتت': 'feteer',
   'نواشف': 'nawashif',
   'المكسرات': 'nuts',
+  'مواد غذائية': 'pantry',
+  'عروضنا': 'offers',
   'المشروبات والتحلية': 'drinks'
 };
 function catArtIsEn() {
@@ -225,13 +229,10 @@ function catCardImage(cat) {
   if (enUrl && catArtIsEn()) return enUrl;
   return catCardArUrl(cat);
 }
-/* بانر صفحة القسم
-   بانرات الأقسام الإنجليزية لسه بتتولّد، فبنطلبش ملف إنجليزي غير لما يكون موجود فعلاً
-   (القائمة دي بتتوسّع مع كل بانر جديد). لحد ساعتها صفحة القسم بتفضل ببانرها العربي. */
-const CAT_BANNER_EN_READY = new Set([]);
+/* بانر صفحة القسم */
 function catHeaderImage(cat, width) {
   const enUrl = catArtEnUrl(cat, 'banner');
-  if (enUrl && catArtIsEn() && CAT_BANNER_EN_READY.has(CAT_ART_EN[String((cat && cat.name) || '').trim()])) return avifUrl(enUrl);
+  if (enUrl && catArtIsEn()) return avifUrl(enUrl);
   return catBannerArUrl(cat);
 }
 
@@ -292,7 +293,16 @@ function setupImageLoading(img, fallback) {
         return;
       }
     }
-    // 2) still failing → neat placeholder, never a broken-image icon
+    // 2) قبل المربّع الفاضي: لو العنصر مسجّل بديل عربي (هيرو القسم الإنجليزي مش موجود في الريبو)
+    //    بنستخدمه بدل ما نعرض "الصورة غير متاحة" (مراجعة 2027-01-01)
+    if (img.dataset.fbAr && !img.dataset.fbArUsed && img.getAttribute('src') !== img.dataset.fbAr) {
+      img.dataset.fbArUsed = '1';
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', fail, { once: true });
+      img.src = img.dataset.fbAr;
+      return;
+    }
+    // 3) still failing → neat placeholder, never a broken-image icon
     if (img.src !== fallback) img.src = fallback;
     done();
   };
@@ -330,7 +340,7 @@ window.addEventListener('resize', () => {
 /* ══════════════════════════════════════
    عرض الصفحة الرئيسية (الأقسام)
 ══════════════════════════════════════ */
-const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F5EDE3'/%3E%3Ccircle cx='200' cy='120' r='45' fill='%23EAD9C5'/%3E%3Ctext x='200' y='195' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23B07040'%3Eالصورة غير متاحة%3C/text%3E%3C/svg%3E";
+const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F5EDE3'/%3E%3Ccircle cx='200' cy='120' r='45' fill='%23EAD9C5'/%3E%3C/svg%3E"; /* بديل محايد بدون أي نص: ممنوع "الصورة غير متاحة" تظهر للزائر (مراجعة 2027-01-01) */
 
 
 /* ── Homepage Hero — driven by siteSettings/hero with safe defaults ── */
@@ -1013,6 +1023,9 @@ function openCategory(catId) {
   const bannerImg = document.getElementById('inner-banner');
   bannerImg.classList.remove('img-loaded');
   bannerImg.src = catHeaderImage(cat, 900);
+  /* بديل عربي لو صورة الهيرو الإنجليزية ناقصة — ممنوع يظهر مربّع "الصورة غير متاحة" */
+  bannerImg.dataset.fbAr = catBannerArUrl(cat);
+  delete bannerImg.dataset.fbArUsed;
   setupImageLoading(bannerImg, fallbackImg);
   const innerTagEl = document.getElementById('inner-tag');
   const isWesternSweets = (cat.name || '').includes('حلويات غربية');
@@ -3740,3 +3753,4 @@ try { new MutationObserver(syncSearchPlaceholder).observe(document.documentEleme
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(go, 0));
   else setTimeout(go, 0);
 })();
+

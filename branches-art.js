@@ -70,6 +70,13 @@ ${rate?`<text direction="ltr" x="${x+24}" y="${y+240}" font-size="26" font-weigh
 <text x="${x+w-24}" y="${y+276}" text-anchor="start" font-size="22" fill="#fff" fill-opacity=".6">عرض التفاصيل</text></g></g></g>`)});
 if(window.__bmpBuilt){document.querySelectorAll('#pgBranches .in,#pgBranches .ph').forEach(function(g){g.classList.add('bmp-still')});}
 window.__bmpBuilt=true;
+// الموبايل: الكانفس كله (1850) بيخلّي الكروت ٦٦px ومتلخبطة. بنقرّب على منطقة الكروت
+// والدبابيس بس، فالكروت تبقى ~١٠٠px وتتقري، والموبايل يفضل حواليهم. (١ يناير)
+var _mq=window.matchMedia('(max-width:699px)');
+function _setVB(){var sv=document.querySelector('#pgBranches .pgsf-art svg');if(!sv)return;
+  sv.setAttribute('viewBox',_mq.matches?'660 300 1220 850':'460 290 1850 1220');}
+_setVB();
+if(_mq.addEventListener)_mq.addEventListener('change',_setVB);
 const cards=[...document.querySelectorAll('#pgBranches .card')];
 const key=(e,f)=>{e.onclick=f;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();f()}}};
 const xw=document.getElementById('xw'),xp=document.getElementById('xp'),xbd=document.getElementById('xbd'),xpX=document.getElementById('xpX');

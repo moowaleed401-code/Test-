@@ -207,5 +207,13 @@ html[lang="en"] #page-menu #view-home #homePromoBand .hpb-line > span:first-chil
 .lang-toggle[lang="ar"]{font-size:17px!important;font-weight:700!important}
 /* 10) شريط "ثبّت التطبيق" ما يغطيش آخر محتوى تابعنا */
 html.hash-social #view-social{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+/* زر الرجوع فوق هيرو صفحة القسم: أحمر بسهم واضح، نفس شكل المناسبات */
+.pg-hero .inner-back-btn{background:#8c0f14!important;color:#fff!important;font-size:20px!important;font-weight:700!important;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)!important}
+html[dir="ltr"] .pg-hero .inner-back-btn{transform:scaleX(-1)}
+/* صورة الهيرو تتقص بشكل نظيف مهما كان مقاس الملف */
+#view-inner .inner-banner-wrap.pg-hero img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+/* 12) شريط تابات/فلاتر القسم: ما يقطعش آخر شيب من نص الكلمة */
+#sectionTabsBar{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);scroll-padding-inline:16px}
 /* ==== نهاية إصلاحات مراجعة 2027-01-01 ==== */
+
 

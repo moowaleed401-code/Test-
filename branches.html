@@ -1,6 +1,65 @@
-<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فروع أنور لبنان</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فروع أنور لبنان</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<style>html,body{height:100%;margin:0;background:#F5F1E9;overflow:hidden}svg{display:block;width:100%;height:100%;font-family:'IBM Plex Sans Arabic',sans-serif}
+<style>
+html,body{margin:0;background:#fff;overflow-x:hidden}
+body{font-family:'Cairo',system-ui,sans-serif;color:#174648;display:flex;flex-direction:column;min-height:100vh}
+/* ── الهيرو: نفس بانر صفحة تابعنا (نفس المقاسات) ── */
+.pg-hero{position:relative;overflow:hidden;background:#174648}
+.pg-hero picture{display:block;width:100%;line-height:0;font-size:0}
+.pg-hero img{display:block;width:100%;height:auto}
+@media (min-width:761px) and (orientation:landscape){.pg-hero{height:16vh;min-height:104px}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
+@media (min-width:700px) and (max-width:1200px) and (orientation:portrait){.pg-hero{height:clamp(200px,20vh,240px)}.pg-hero img{height:100%;object-fit:cover;object-position:center}}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:clamp(8px,1.6vw,26px) clamp(16px,4vw,44px) clamp(18px,3vw,40px);flex:1 1 auto;display:flex;align-items:center}
+.lay{width:100%}
+/* ── نفس شبكة صفحة تابعنا: كلام على اليمين، الصورة على الشمال ── */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(14px,3vw,52px);position:relative}
+@media (max-width:900px){.lay{grid-template-columns:1fr;gap:clamp(6px,2vw,18px)}}
+.copy{min-width:0}
+.eyebrow{font:700 clamp(10px,1.1vw,12px)/1.4 'Cairo',system-ui,sans-serif;letter-spacing:.34em;color:#B8830A;margin:0 0 10px;text-transform:uppercase}
+.title{font:700 clamp(24px,3.2vw,46px)/1.3 'Aref Ruqaa','Cairo',serif;color:#174648;margin:0 0 12px}
+.title span,.title em{display:block;font-style:normal}
+.title em{color:#B8830A}
+.sub{font:500 clamp(13px,1.15vw,15.5px)/1.95 'Cairo',system-ui,sans-serif;color:#4a5b57;margin:0 0 18px;max-width:42ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 clamp(11px,1vw,12.5px)/1 'Cairo',system-ui,sans-serif;color:#174648;padding:7px 13px;border-radius:999px;border:1px solid rgba(184,131,10,.35);background:rgba(254,199,78,.10);white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.chip:hover,.chip:focus-visible{background:rgba(254,199,78,.28);border-color:rgba(184,131,10,.7);outline:0}
+.chip.plain{cursor:default;background:transparent;border-style:dashed}
+/* ── دواير ونقط الخلفية (نفس حركة تابعنا) ورا الموبايل ── */
+.slot{position:relative;container-type:inline-size;min-width:0;isolation:isolate}
+.slot .ring{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.slot .ring.a{left:34%;top:46%;width:82%;aspect-ratio:1;border:1px solid rgba(23,70,72,.11);transform:translate(-50%,-50%) rotate(-12deg)}
+.slot .ring.b{left:38%;top:48%;width:108%;height:64%;border:1px solid rgba(184,131,10,.32);animation:ringspin 90s linear infinite}
+@keyframes ringspin{from{transform:translate(-50%,-50%) rotate(-12deg)}to{transform:translate(-50%,-50%) rotate(348deg)}}
+.slot .dot{position:absolute;border-radius:50%;background:#D4A830;opacity:.5;box-shadow:0 0 10px 2px rgba(212,168,48,.35);pointer-events:none;z-index:0;animation:dotdrift 9s ease-in-out infinite alternate}
+@keyframes dotdrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(7px,-12px,0)}}
+.slot .dot.d2{animation-duration:11s;animation-delay:-2s;opacity:.4}
+.slot .dot.d3{animation-duration:13s;animation-delay:-4s;opacity:.35}
+.slot .dot.d4{animation-duration:8s;animation-delay:-1s;opacity:.45}
+.slot .dot.d5{animation-duration:12s;animation-delay:-5s;opacity:.4}
+.slot .dot.d6{animation-duration:10s;animation-delay:-3s;opacity:.35}
+.art{position:relative;z-index:1;max-width:100%;padding:clamp(4px,1.4vw,18px) 0}
+svg{display:block;width:100%;height:auto;font-family:'IBM Plex Sans Arabic',sans-serif}
+@media (prefers-reduced-motion:reduce){.slot .ring,.slot .dot{animation:none}}
+/* ── كارت الفرع بيفتح بأنيميشن من مكانه على الموبايل ── */
+.xw{position:fixed;inset:0;z-index:60;display:none}
+.xw.on{display:block}
+.xbd{position:absolute;inset:0;background:rgba(12,32,33,.42);opacity:0;transition:opacity .4s}
+.xw.on .xbd{opacity:1}
+.xp{position:fixed;transform-origin:top left;transition:transform .5s cubic-bezier(.2,.85,.2,1),box-shadow .4s;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#0b0b0d,#111518);box-shadow:0 40px 80px -30px rgba(10,30,30,.7),inset 0 1px 0 rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;will-change:transform}
+.xp .xp-ph{position:relative;flex:0 0 44%;overflow:hidden}
+.xp .xp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.xp .xp-b{padding:18px 22px 22px;color:#fff;direction:rtl;flex:1 1 auto;min-height:0;overflow:auto}
+.xp h2{margin:0 0 12px;font:700 21px/1.4 'IBM Plex Sans Arabic',sans-serif;color:#fff}
+.xp .row{display:flex;gap:10px;align-items:baseline;margin:0 0 10px;font:400 15px/1.7 'IBM Plex Sans Arabic',sans-serif}
+.xp .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:72px}
+.xp .row span{color:#e9e4dc}
+.xp a{color:#F2C078;text-decoration:none}
+.xp a:hover{text-decoration:underline}
+.xp .det{opacity:0;transition:opacity .25s .18s}
+.xp.in .det{opacity:1}
+.xp-x{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.55);color:#fff;font:400 20px/1 system-ui;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
+.xp-x:hover{background:rgba(10,12,14,.8)}
+
 .card{cursor:pointer;transition:transform .3s}.card:hover,.card:focus-visible{transform:translateY(-10px);outline:0}.card:focus-visible .bd{stroke:#C8913F}
 dialog{border:0;border-radius:18px;background:#0b0b0d;color:#fff;font:16px/2 'IBM Plex Sans Arabic',sans-serif;width:min(320px,80vw);padding:24px}dialog::backdrop{background:#0008}dialog a{color:#F2C078}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}.ph{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards}
@@ -25,10 +84,31 @@ dialog .row b{color:#F2C078;font-weight:700;flex:0 0 auto;min-width:70px}
 dialog .row span{color:#e9e4dc}
 dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff26;background:#17171a;color:#fff;font:600 15px/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 </style></head><body>
-<svg viewBox="0 0 2296 1599" preserveAspectRatio="xMidYMid meet" direction="rtl">
+<section class="pg-hero"><picture><source media="(min-width:761px) and (orientation:landscape)" srcset="img/pages/branches-hero-ar-2400-20261231.webp"><img src="img/pages/anwar-hero-branches-1600x679-b082792a.jpg" alt="فروع أنوار لبنان"></picture></section>
+<main class="wrap"><section class="lay">
+<div class="copy">
+ <p class="eyebrow">ANWAR LEBANON · BRANCHES</p>
+ <h1 class="title"><span>فروعنا</span><em>قريبة منك</em></h1>
+ <p class="sub">ثلاثة فروع في الفجيرة، ولكلٍّ منها عنوانه وساعات عمله ورقمٌ يجيبك على الواتساب. اختر الفرع الأقرب إليك، واعرف طريقه من هنا.</p>
+ <div class="chips" id="chips">
+  <button class="chip" data-go="dibba">دبا الفجيرة</button>
+  <button class="chip" data-go="rifaa">الرفاعة</button>
+  <button class="chip" data-go="mirbah">مربح</button>
+  <span class="chip plain">يوميًا ٦ ص – ١٢ م</span>
+ </div>
+</div>
+<div class="slot">
+ <span class="ring a" aria-hidden="true"></span><span class="ring b" aria-hidden="true"></span>
+ <span class="dot d1" style="left:18%;top:22%;width:4px;height:4px" aria-hidden="true"></span>
+ <span class="dot d2" style="left:72%;top:14%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="dot d3" style="left:88%;top:52%;width:5px;height:5px" aria-hidden="true"></span>
+ <span class="dot d4" style="left:30%;top:74%;width:3px;height:3px" aria-hidden="true"></span>
+ <span class="dot d5" style="left:62%;top:86%;width:4px;height:4px" aria-hidden="true"></span>
+ <span class="dot d6" style="left:10%;top:56%;width:3px;height:3px" aria-hidden="true"></span>
+ <div class="art"><svg viewBox="440 240 1880 1300" preserveAspectRatio="xMidYMid meet" direction="rtl">
 <defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter><filter id="g" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
 <clipPath id="s"><path id="sp"/></clipPath></defs>
-<path fill="#F5F1E9" d="M0 24Q20 8 50 5H2245Q2285 12 2296 45V1555Q2275 1583 2240 1587H50Q15 1583 0 1560Z"/>
+
 <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="500" y1="0" x2="2300" y2="0"><stop stop-color="#6a6965"/><stop offset=".12" stop-color="#1c1c1e"/><stop offset=".32" stop-color="#333336"/><stop offset=".34" stop-color="#98958f"/><stop offset=".42" stop-color="#2a2a2c"/><stop offset=".85" stop-color="#19191b"/><stop offset="1" stop-color="#706e69"/></linearGradient>
 <linearGradient id="rim" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d6d3cc"/><stop offset=".25" stop-color="#55534f"/><stop offset=".55" stop-color="#a5a29b"/><stop offset=".8" stop-color="#424140"/><stop offset="1" stop-color="#cbc8c1"/></linearGradient>
 <g class="ph"><linearGradient id="face" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#5a6873"/><stop offset=".55" stop-color="#38444d"/><stop offset="1" stop-color="#29333b"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cbd6de"/><stop offset=".45" stop-color="#66737d"/><stop offset="1" stop-color="#3b4750"/></linearGradient><g id="body"></g><g clip-path="url(#s)"><rect x="500" y="450" width="1800" height="1000" fill="#D9CFBB"/><g id="relief"></g>
@@ -40,7 +120,16 @@ dialog button{margin-top:16px;width:100%;padding:11px;border-radius:12px;border:
 <path fill="#8fae8e" d="M1318 1028l32-22 14 12-32 22z"/><path stroke="#d8d4c6" stroke-width="7" fill="none" d="M1522 965L1565 915M1215 1112l15 14 20-6"/></g>
 <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <g id="glass"></g></g><g id="pins"></g><g id="cards"></g></svg>
-<dialog dir="rtl"><h2></h2><div class="dl"></div><form method="dialog"><button>إغلاق</button></form></dialog>
+</div></div>
+</section></main>
+<div class="xw" id="xw">
+ <div class="xbd" id="xbd"></div>
+ <div class="xp" id="xp" role="dialog" aria-modal="true" aria-labelledby="xpName">
+  <button class="xp-x" id="xpX" aria-label="إغلاق">×</button>
+  <div class="xp-ph"><img id="xpImg" alt=""></div>
+  <div class="xp-b"><h2 id="xpName"></h2><div class="det" id="xpRows"></div></div>
+ </div>
+</div>
 <script>
 const $=i=>document.getElementById(i),add=(p,h)=>$(p).insertAdjacentHTML('beforeend',h);
 let k=7;const r=()=>(k=k*16807%2147483647)/2147483647;
@@ -92,7 +181,7 @@ ${rate?`<text direction="ltr" x="${x+24}" y="${y+240}" font-size="26" font-weigh
 <text x="${x+w-24}" y="${y+276}" text-anchor="start" font-size="22" fill="#fff" fill-opacity=".6">عرض التفاصيل</text></g></g></g>`)});
 const cards=[...document.querySelectorAll('.card')];
 const key=(e,f)=>{e.onclick=f;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();f()}}};
-const dl=document.querySelector('dialog');
+const xw=document.getElementById('xw'),xp=document.getElementById('xp'),xbd=document.getElementById('xbd'),xpX=document.getElementById('xpX');
 const waLink=n=>'https://wa.me/971'+String(n).replace(/^0+/,'');
 const rowsOf=b=>{
   const r=[];
@@ -103,16 +192,31 @@ const rowsOf=b=>{
   if(b.map)r.push('<p class="row"><b>الاتجاهات</b><a href="'+b.map+'" target="_blank" rel="noopener">افتح في خرائط جوجل</a></p>');
   return r.join('');
 };
-const open=e=>{const b=BRSD[e.dataset.k]||{name:e.dataset.n};
-  dl.querySelector('h2').textContent=b.name;
-  dl.querySelector('.dl').innerHTML=rowsOf(b);
-  dl.showModal()};
+let lastFocus=null;
+const closeXp=()=>{xp.classList.remove('in');xw.classList.remove('on');xp.style.transform='none';xp.style.width='0px';xp.style.height='0px';
+  setTimeout(()=>{xw.style.display='none';},420); if(lastFocus&&lastFocus.focus)lastFocus.focus();};
+const open=e=>{
+  const k=e.dataset.k, b=BRSD[k]||{name:e.dataset.n};
+  const g=e.closest('g'); const r=(g||e).getBoundingClientRect();
+  document.getElementById('xpName').textContent=b.name;
+  document.getElementById('xpRows').innerHTML=rowsOf(b);
+  const im=document.getElementById('xpImg'); im.src=b.img||''; im.alt=b.name;
+  const W=Math.min(430,innerWidth*0.9), H=Math.min(innerHeight*0.8,520);
+  const L=Math.round((innerWidth-W)/2), T=Math.round((innerHeight-H)/2);
+  xw.style.display='block';
+  xp.style.width=W+'px'; xp.style.height=H+'px'; xp.style.left=L+'px'; xp.style.top=T+'px';
+  const sx=Math.max(.12,r.width/W), sy=Math.max(.12,r.height/H);
+  xp.style.transition='none'; xp.style.transform=`translate(${r.left-L}px,${r.top-T}px) scale(${sx},${sy})`;
+  void xp.offsetWidth;
+  xp.style.transition='';
+  requestAnimationFrame(()=>{xp.style.transform='none';xw.classList.add('on');xp.classList.add('in');});
+  lastFocus=e;};
+xbd.addEventListener('click',closeXp); xpX.addEventListener('click',closeXp);
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&xw.classList.contains('on'))closeXp();});
+document.getElementById('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const c=document.querySelector('[data-k="'+b.dataset.go+'"]');if(c)open(c);});
 cards.forEach(e=>key(e,()=>open(e)));
 /* كادر عمودي: نقصّ الهامش الفاضي من شمال الصورة (نفس اللون) فالرسمة تاخد العرض
    كله وتكبر قد ما تقدر من غير ما تتقطع أي كارت أو دبوس. */
-const svgEl=document.querySelector('svg'),VB_WIDE='0 0 2296 1599',VB_TALL='450 0 1846 1599';
-const fitVB=()=>svgEl.setAttribute('viewBox',innerHeight>innerWidth?VB_TALL:VB_WIDE);
-fitVB();addEventListener('resize',fitVB);addEventListener('orientationchange',fitVB);
 const postHeight=()=>{try{parent.postMessage({anwarBranchHeight:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(e){}};
 addEventListener('load',postHeight);addEventListener('resize',postHeight);setTimeout(postHeight,600);
 </script></body></html>

@@ -1065,7 +1065,7 @@ html[lang="en"] #pgBranches .pg-bhrs{direction:ltr}
   :is(#pgSocial,#pgBranches) .pgsf-chips{gap:9px;margin-top:18px}
   :is(#pgSocial,#pgBranches) .pgsf-chip{font-size:14px;padding:9px 16px}
   :is(#pgSocial,#pgBranches) .pgsf-stage{margin-top:-6vw}
-  #pgBranches .pgsf-art{margin-top:-7vw}
+  #pgBranches .pgsf-art{margin-top:-7vw;aspect-ratio:1220 / 850}
 }
 @media (prefers-reduced-motion:reduce){
   :is(#pgSocial,#pgBranches) .pgsf-ring.b,:is(#pgSocial,#pgBranches) .pgsf-dot{animation:none}

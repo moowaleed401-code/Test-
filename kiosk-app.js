@@ -136,8 +136,6 @@ const REPO_CAT_IMAGES = {
   'فطير مشلتت': 'feteer',
   'نواشف': 'nawashif',
   'المكسرات': 'nuts',
-  'عروضنا': 'offers',
-  'مواد غذائية': 'pantry',
   'البيتزا': 'pizza',
   'حلويات غربية': 'western'
 };
@@ -158,8 +156,6 @@ const CAT_ART_EN = {
   'فطير مشلتت': 'feteer',
   'نواشف': 'nawashif',
   'المكسرات': 'nuts',
-  'مواد غذائية': 'pantry',
-  'عروضنا': 'offers',
   'المشروبات والتحلية': 'drinks'
 };
 function catArtIsEn() {

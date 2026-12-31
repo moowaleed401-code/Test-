@@ -1544,6 +1544,18 @@ function buildBooks(){
     b3d.appendChild(el("div","face edge-b"));
     node.appendChild(b3d);
     stage.appendChild(node);
+    /* a11y: الغلاف زرار — يتفتح بالكيبورد ويتقرأ بقارئ الشاشة (مراجعة 2027-01-01) */
+    node.setAttribute("role","button");
+    node.setAttribute("tabindex","0");
+    node.setAttribute("aria-label", b.title);
+    (function(idx, nd){
+      nd.addEventListener("keydown", function(ev){
+        if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar"){
+          ev.preventDefault();
+          if (typeof openBook === "function") openBook(idx);
+        }
+      });
+    })(i, node);
 
     var shadow = el("div","shadow");
     stage.appendChild(shadow);
@@ -3486,3 +3498,4 @@ html.embed #occDrawer{display:none!important}
 </script>
 </body>
 </html>
+
